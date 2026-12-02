@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sieve — SQL for the files on your desk</title>
+<meta name="description" content="Open a CSV, TSV, JSON or NDJSON file and query it with real SQL in your browser. Joins, aggregates, charts and clean exports. Nothing is uploaded, no account needed, works offline." />
+<meta name="theme-color" content="#0b0d11" />
+<meta property="og:title" content="Sieve — SQL for the files on your desk" />
+<meta property="og:description" content="Real SQL over local CSV and JSON files. 100% in your browser: no upload, no sign-up, no install." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ─────────────────────────────  LANDING  ───────────────────────────── -->
+<div id="landing">
+  <header class="site-nav">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10l-4 6v6l-2 1v-7z"/><path d="M15 9h5l-2 3v5l-1.5.8V12z" opacity=".55"/></svg>
+      </span>
+      Sieve
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm hide-sm" href="#/app">Open workbench</a>
+      <a class="btn btn-primary btn-sm" href="#/app">Start free</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="badge"><span class="pulse"></span> 100% in your browser · no upload · no account</span>
+        <h1>Query any CSV like a database.<br /><span class="grad">Nothing leaves your browser.</span></h1>
+        <p class="lede">
+          Drop in a CSV, TSV, JSON or NDJSON file and run real SQL on it — joins, aggregates,
+          <code>CASE</code>, <code>LIKE</code>, the lot. Charts and clean exports in one click.
+          No install, no sign-up, no upload, and it keeps working with the Wi-Fi off.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="#/app">Open the workbench<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button class="btn btn-ghost btn-lg" id="hero-sample" type="button">Explore 6,000 sample rows</button>
+        </div>
+        <ul class="hero-points">
+          <li><b>0</b> bytes uploaded</li>
+          <li><b>0</b> dependencies</li>
+          <li><b>0</b> accounts</li>
+          <li>Works offline</li>
+        </ul>
+      </div>
+
+      <div class="hero-demo">
+        <div class="demo-card" id="demo-card">
+          <div class="demo-bar">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="demo-file" id="demo-file">orders.csv · 6,000 rows</span>
+            <span class="demo-pill">local</span>
+          </div>
+          <pre class="demo-sql" id="hero-sql"></pre>
+          <div class="demo-result" id="hero-result"></div>
+          <div class="demo-foot" id="hero-meta">running in this tab…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="What Sieve guarantees">
+      <div><b>Nothing uploaded</b><span>Files are read with the browser's File API and never leave the tab.</span></div>
+      <div><b>Real SQL, not filters</b><span>Joins, GROUP BY, HAVING, CASE, LIKE and aggregates — written by hand, zero libraries.</span></div>
+      <div><b>Instant on 50k rows</b><span>Virtualized grid and a columnar-fast scan keep queries in the milliseconds.</span></div>
+      <div><b>One file, one deploy</b><span>Static files on GitHub Pages, Cloudflare Pages or Vercel — $0 to host.</span></div>
+    </section>
+
+    <section id="features" class="section">
+      <header class="section-head">
+        <p class="eyebrow">What's inside</p>
+        <h2>A workbench, not a demo</h2>
+        <p class="section-lede">Everything you normally open five different sites for — in one screen that never phones home.</p>
+      </header>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon">⌘</div>
+          <h3>SQL that behaves like SQL</h3>
+          <p>Inner and left joins, <code>GROUP BY</code>, <code>HAVING</code>, <code>DISTINCT</code>, <code>CASE</code>, <code>BETWEEN</code>, <code>LIKE</code>, <code>COUNT(DISTINCT …)</code>, aliases in <code>GROUP BY</code>. Clear errors with a caret where the query broke.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">▤</div>
+          <h3>Profiles in one click</h3>
+          <p>Types inferred on load — numbers, dates, booleans, leading-zero IDs kept as text. Fill rate, distinct counts, min/max/mean and the top values of every column.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">◔</div>
+          <h3>Charts without leaving</h3>
+          <p>Bar, line, area, scatter and donut from any result, with a suggestion that reads your columns. Export as crisp SVG or 2× PNG.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">⇩</div>
+          <h3>Exports people actually need</h3>
+          <p>CSV, TSV for Sheets, JSON, a Markdown table for docs and chat, or <code>INSERT</code> statements to load into a real database.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">✈</div>
+          <h3>Offline by design</h3>
+          <p>A service worker caches the app after the first visit. On a plane, on a train, behind a corporate proxy — open the tab and query.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">⛨</div>
+          <h3>Privacy you can verify</h3>
+          <p>No analytics, no fonts, no CDN, no cookies. Open DevTools, watch the network tab: loading a file makes zero requests.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="section section-alt">
+      <header class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps, no setup</h2>
+      </header>
+      <ol class="steps">
+        <li><span>01</span><h3>Drop a file</h3><p>CSV, TSV, semicolon or pipe separated, JSON array, JSONL. Multiple files become multiple tables you can join.</p></li>
+        <li><span>02</span><h3>Write a query</h3><p>Autocomplete knows your tables and columns. Press ⌘↵ (Ctrl↵) to run. The result appears in a scrollable grid that handles 100k rows.</p></li>
+        <li><span>03</span><h3>Take it away</h3><p>Format the result for the place it's going — a spreadsheet, a PR description, a migration file — or chart it and export an image.</p></li>
+      </ol>
+    </section>
+
+    <section class="section showcase">
+      <div class="showcase-copy">
+        <p class="eyebrow">The workbench</p>
+        <h2>Drop a file, get answers</h2>
+        <p class="section-lede">Queries, results, charts and column profiles live on one screen. Everything is keyboard-first: run with ⌘↵, move with the arrows, copy a cell with ⌘C.</p>
+        <ul class="check-list">
+          <li>Saved queries and history stay in <code>localStorage</code> on this device.</li>
+          <li>Two files join on any key — no import step, no upload.</li>
+          <li>Free forever for files up to 50,000 rows.</li>
+        </ul>
+        <a class="btn btn-primary" href="#/app">Try it with sample data</a>
+      </div>
+      <figure class="showcase-shot">
+        <img src="./assets/app-preview.png" alt="The Sieve workbench: a SQL query on the left, a result table on the right." loading="lazy" />
+      </figure>
+    </section>
+
+    <section id="pricing" class="section">
+      <header class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Free for the work you do every day</h2>
+        <p class="section-lede">Pay only when a file gets big or the exports become a habit. No per-seat maths, no data leaving your machine to be "processed".</p>
+      </header>
+      <div class="pricing">
+        <article class="price-card">
+          <h3>Free</h3>
+          <p class="price"><span>$0</span> forever</p>
+          <ul>
+            <li>Unlimited queries</li>
+            <li>Files up to <b>50,000 rows</b></li>
+            <li>CSV, TSV, JSON, Markdown, SQL export</li>
+            <li>3 saved queries</li>
+            <li>SVG charts</li>
+            <li>Works offline</li>
+          </ul>
+          <a class="btn btn-ghost" href="#/app">Start free</a>
+        </article>
+        <article class="price-card price-card-pro">
+          <div class="price-flag">Launch price</div>
+          <h3>Pro</h3>
+          <p class="price"><span>$6</span>/month <em>or $49 once</em></p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Files up to <b>500,000 rows</b></li>
+            <li>Unlimited saved queries</li>
+            <li>2× PNG chart export</li>
+            <li>Batch CSV export of every table</li>
+            <li>Workspace backup &amp; restore</li>
+          </ul>
+          <button class="btn btn-primary" id="pricing-upgrade" type="button">Get a licence key</button>
+        </article>
+      </div>
+      <p class="pricing-note">Licence keys are verified offline with a public key — buying one never sends your files or even your device anywhere.</p>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <header class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Fair questions</h2>
+      </header>
+      <div class="faq">
+        <details>
+          <summary>Where do my files go?</summary>
+          <p>Nowhere. They are read with the browser's File API and parsed in memory. Sieve makes no network requests at all after the page loads — you can load a 20&nbsp;MB CSV with the network tab open and watch it stay empty. Closing the tab discards the data.</p>
+        </details>
+        <details>
+          <summary>Which SQL is supported?</summary>
+          <p><code>SELECT</code> with expressions and aliases, <code>DISTINCT</code>, <code>FROM</code> with <code>INNER</code>/<code>LEFT</code> joins, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>LIMIT</code>/<code>OFFSET</code>, aggregates (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>MEDIAN</code>, <code>GROUP_CONCAT</code>) and about twenty scalar functions. It is a reading engine: nothing here writes to your database.</p>
+        </details>
+        <details>
+          <summary>Why not just use a query engine compiled to WebAssembly?</summary>
+          <p>Because this one has to keep working with no network and no 3&nbsp;MB download, and because a hand-written engine gives error messages that point at your mistake instead of a stack trace. It is fast enough for the files people actually open — hundreds of thousands of rows — and the grid never renders more than the visible window.</p>
+        </details>
+        <details>
+          <summary>What happens to a file bigger than the free limit?</summary>
+          <p>Sieve loads the first 50,000 rows and tells you exactly how many it skipped. You can still query that sample, or unlock Pro for 500,000 rows. Nothing is truncated silently.</p>
+        </details>
+        <details>
+          <summary>Does it work on my phone?</summary>
+          <p>Yes — the layout collapses to a single column and the grid scrolls. It is best on a tablet or laptop, where a keyboard is around.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <h2>Your next CSV deserves better than a spreadsheet.</h2>
+      <p>No sign-up. No upload. No subscription to try it.</p>
+      <a class="btn btn-primary btn-lg" href="#/app">Open the workbench</a>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-brand">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">▦</span> Sieve</span>
+      <p>SQL for the files on your desk. Built as one static page with zero dependencies.</p>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+      <div><h4>Privacy</h4><a href="#/privacy">Data handling</a><a href="#faq">No tracking</a></div>
+      <div><h4>Built with</h4><span>Vanilla JS</span><span>SVG</span><span>CSS</span><span>WebCrypto</span></div>
+    </div>
+    <p class="foot-legal">© 2026 Sieve. Files are processed on your device; this site sets no cookies.</p>
+  </footer>
+</div>
+
+<!-- ─────────────────────────────  WORKBENCH  ───────────────────────────── -->
+<div id="app" hidden>
+  <header class="app-bar">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10l-4 6v6l-2 1v-7z"/><path d="M15 9h5l-2 3v5l-1.5.8V12z" opacity=".55"/></svg>
+      </span>
+      <span class="brand-word">Sieve</span>
+    </a>
+    <div class="table-tabs" id="table-tabs" role="tablist" aria-label="Loaded tables"></div>
+    <button class="btn btn-ghost btn-sm" id="add-data" type="button" title="Open a CSV or JSON file">＋ Data</button>
+    <div class="app-bar-right">
+      <button class="plan-pill" id="plan-pill" type="button" title="Plan and licence">Free</button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+      </button>
+      <button class="icon-btn" id="shortcuts-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" aria-label="Data and queries">
+      <section class="side-block">
+        <h3>Data <button class="mini" id="add-data-2" type="button" title="Open a file">＋</button></h3>
+        <div id="schema-list" class="schema-list"></div>
+        <button class="side-link" id="load-sample" type="button">Load sample data</button>
+      </section>
+      <section class="side-block">
+        <h3>Saved queries</h3>
+        <div id="saved-list" class="list"></div>
+      </section>
+      <section class="side-block">
+        <h3>History <button class="mini" id="clear-history" type="button" title="Clear history">×</button></h3>
+        <div id="history-list" class="list"></div>
+      </section>
+      <div class="side-foot">
+        <button class="btn btn-ghost btn-xs" id="export-workspace" type="button">Backup</button>
+        <button class="btn btn-ghost btn-xs" id="import-workspace" type="button">Restore</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="panel editor-panel">
+        <div class="panel-head">
+          <div class="panel-title">Query <span class="hint" id="query-hint">⌘↵ to run</span></div>
+          <div class="panel-actions">
+            <select id="example-select" class="select-sm" aria-label="Example queries">
+              <option value="">Examples…</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="format-btn" type="button">Format</button>
+            <button class="btn btn-ghost btn-sm" id="save-query-btn" type="button">Save</button>
+            <button class="btn btn-primary btn-sm" id="run-btn" type="button">Run <span class="kbd">⌘↵</span></button>
+          </div>
+        </div>
+        <div id="editor"></div>
+        <div class="error-bar" id="error-bar" hidden></div>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="panel-head result-head">
+          <div class="tabs" role="tablist">
+            <button class="tab is-active" data-tab="results" role="tab" type="button">Results</button>
+            <button class="tab" data-tab="chart" role="tab" type="button">Chart</button>
+            <button class="tab" data-tab="profile" role="tab" type="button">Profile</button>
+          </div>
+          <div class="panel-actions" id="result-actions"></div>
+        </div>
+        <div class="tab-body" id="tab-results">
+          <div id="grid" class="grid-host"></div>
+          <div class="grid-empty" id="grid-empty" hidden>
+            <p>No rows. Try relaxing a <code>WHERE</code> clause or check the spelling of a value.</p>
+          </div>
+        </div>
+        <div class="tab-body" id="tab-chart" hidden>
+          <div class="chart-controls" id="chart-controls"></div>
+          <div class="chart-stage" id="chart-stage"></div>
+        </div>
+        <div class="tab-body" id="tab-profile" hidden>
+          <div class="profile-grid" id="profile-grid"></div>
+        </div>
+        <div class="status-bar" id="status-bar"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="empty-overlay" id="empty-state">
+    <div class="drop-card">
+      <div class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 32V12M16 20l8-8 8 8"/><path d="M8 30v6a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-6"/></svg>
+      </div>
+      <h2>Drop a CSV or JSON file</h2>
+      <p>It's parsed right here in the tab. Nothing is uploaded — not the file, not the file name.</p>
+      <div class="drop-actions">
+        <button class="btn btn-primary" id="pick-file" type="button">Choose a file</button>
+        <button class="btn btn-ghost" id="load-sample-2" type="button">Or explore 6,000 sample rows</button>
+      </div>
+      <p class="drop-formats">CSV · TSV · semicolon · pipe · JSON · NDJSON &nbsp;—&nbsp; up to 50,000 rows on Free</p>
+    </div>
+  </div>
+  <input type="file" id="file-input" accept=".csv,.tsv,.txt,.json,.ndjson,.jsonl,text/csv,application/json" multiple hidden />
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<noscript><p style="padding:40px;font:16px sans-serif">Sieve runs entirely in your browser with JavaScript. Nothing is sent to a server.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

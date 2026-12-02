@@ -1,0 +1,7 @@
+# Development licence signing key — never published (see tools/dev-keys/README.md)
+tools/dev-keys/*.pem
+
+# OS / editor noise
+.DS_Store
+__pycache__/
+*.pyc

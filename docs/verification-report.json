@@ -1,0 +1,162 @@
+[
+  {
+    "check": "landing: hero query renders 5 rows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "landing: headline present",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "landing: no JS errors",
+    "ok": true,
+    "detail": "[]"
+  },
+  {
+    "check": "theme: light applied",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "app: empty state shown",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "app: sample loads 6,000-row table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "app: first query returns 5 rows",
+    "ok": true,
+    "detail": "5 rows \u00b7 3 columns \u00b7 24 ms Free \u00b7 50,000 rows per file"
+  },
+  {
+    "check": "app: grid has no overlap",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "query: join example returns 12 rows",
+    "ok": true,
+    "detail": "12 rows \u00b7 3 columns \u00b7 63 ms Free \u00b7 50,000 rows per file"
+  },
+  {
+    "check": "chart: svg rendered",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "profile: one card per column",
+    "ok": true,
+    "detail": "12 cards"
+  },
+  {
+    "check": "grid: clicking a header sorts",
+    "ok": true,
+    "detail": "'1\\nCanada\\n110\\n349.97' \u2192 '1\\nJapan\\n35\\n322.92'"
+  },
+  {
+    "check": "errors: unknown column is explained inline",
+    "ok": true,
+    "detail": "\u2715 Unknown column \"nope\" (reference) SELECT nope FROM orders ^"
+  },
+  {
+    "check": "upload: a CSV file becomes a table",
+    "ok": true,
+    "detail": "3 tabs"
+  },
+  {
+    "check": "upload: leading zeros kept as text",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "limits: free plan keeps 50,000 rows of a 60,000-row file",
+    "ok": true,
+    "detail": "50 rows \u00b7 3 columns \u00b7 195 ms \u00b7 Only the first 50,000 rows were loaded \u2014 the rest of vibe01-big.csv was skipped (Free limit: 50,000 rows per file). Free \u00b7 50,000"
+  },
+  {
+    "check": "limits: skipping is stated, not silent",
+    "ok": true,
+    "detail": "50 rows \u00b7 3 columns \u00b7 195 ms \u00b7 Only the first 50,000 rows were loaded \u2014 the rest of vibe01-big.csv was skipped (Free limit: 50,000 rows per file). Free \u00b7 50,000"
+  },
+  {
+    "check": "limits: big file became its own table",
+    "ok": true,
+    "detail": "orders 6,000 \u00d7 customers 900 \u00d7 vibe01_upload 3 \u00d7 vibe01_big 50,000 \u00d7"
+  },
+  {
+    "check": "upload: JSON array of objects becomes a table",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "upload: nested values are kept as JSON text",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "editor: format uppercases and breaks clauses",
+    "ok": true,
+    "detail": "SELECT sku, |        qty | FROM vibe01_items | WHERE qty > 1 | ORDER BY qty desc"
+  },
+  {
+    "check": "editor: formatted query still runs",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "editor: formatted query returns rows",
+    "ok": true,
+    "detail": "2 rows \u00b7 2 columns \u00b7 <1 ms Free \u00b7 50,000 rows per file"
+  },
+  {
+    "check": "export: five formats offered",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "export: CSV download is well formed",
+    "ok": true,
+    "detail": "sku,qty"
+  },
+  {
+    "check": "licence: demo key verifies offline",
+    "ok": true,
+    "detail": "Demo Pro activated \u2014 demo@sieve.local \u00b7 expires 2031-11-05"
+  },
+  {
+    "check": "chart: PNG export produces a real PNG",
+    "ok": true,
+    "detail": "79120 bytes"
+  },
+  {
+    "check": "keyboard: Ctrl+Enter runs",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "pwa: service worker registered",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "offline: the app reloads with no network",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "network: zero external requests",
+    "ok": true,
+    "detail": "[]"
+  },
+  {
+    "check": "no runtime errors across the run",
+    "ok": true,
+    "detail": "[]"
+  }
+]
