@@ -4,7 +4,7 @@ Sieve is a **local-first data workbench**: drop a CSV, TSV, JSON or NDJSON file 
 with real SQL in the browser tab. Joins, aggregates, `CASE`, `LIKE`, charts, column profiles
 and clean exports — with **no server, no upload, no account, no dependencies and no build step**.
 
-**Live:** <https://kmisuk9999-stack.github.io/sieve/> — try it with the 6,000-row sample, no sign-up.
+**Live:** <https://kmisuk9999-stack.github.io/kKk/> — try it with the 6,000-row sample, no sign-up.
 
 ![The Sieve workbench](assets/app-preview.png)
 
