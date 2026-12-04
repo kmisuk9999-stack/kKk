@@ -110,8 +110,8 @@
 
 <p>These nine checks take a few minutes and catch the failures that survive a visual inspection. The sample file used below is a deliberately messy export — <a href="https://kmisuk9999-stack.github.io/kKk/blog/assets/messy-orders.csv">messy-orders.csv</a>, 13 lines, 12 data rows — and each check catches something in it.</p>
 
-<details class="toc" open>
-  <summary>On this page</summary>
+<nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
   <ol>
     <li><a href="#count">Start with a copy and a real row count</a></li>
     <li><a href="#checks">The nine checks</a></li>
@@ -120,7 +120,7 @@
     <li><a href="#clean">Clean, and keep the evidence</a></li>
     <li><a href="#after">After the import</a></li>
   </ol>
-</details>
+</nav>
 <h2 id="count">Start with a copy and a real row count</h2>
 
 <p>Work on a copy, keep the original untouched, and count before you change anything. <code>wc -l</code> is the quick check, with two caveats: it counts newlines rather than records, and a file that ends without a final newline is one short.</p>

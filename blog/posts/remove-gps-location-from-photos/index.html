@@ -110,8 +110,8 @@
 
 <p>That block is not hidden in a secret way. It sits at the top of the file in a documented format, and any photo viewer, file manager or command-line tool can print it. The reason most people never see it is that the software they use shows the picture and quietly ignores the rest.</p>
 
-<details class="toc" open>
-  <summary>On this page</summary>
+<nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
   <ol>
     <li><a href="#what-is-stored">What is stored in a photo</a></li>
     <li><a href="#check-your-file">Check a file in under a minute</a></li>
@@ -121,7 +121,7 @@
     <li><a href="#what-remains">What still gives you away</a></li>
     <li><a href="#size">What it costs in file size</a></li>
   </ol>
-</details>
+</nav>
 <h2 id="what-is-stored">What is stored in a photo</h2>
 
 <p>A JPEG or HEIC file starts with a short header followed by segments. One of those segments holds EXIF, a structure borrowed from TIFF. Inside it are named tags with typed values. The location is not stored as a single string but as latitude and longitude in degrees, minutes and seconds, each with a reference letter for north/south and east/west. Put together, the numbers resolve to a point on the street — often the doorway.</p>

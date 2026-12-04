@@ -110,8 +110,8 @@
 
 <p>A contract, a passport scan, a medical report and a signed offer letter are the files people merge. They are also the files you would least like sitting in a stranger's storage bucket with an unclear deletion policy. The work itself is mechanical, and it can be done on your own machine in the time it takes to find a website.</p>
 
-<details class="toc" open>
-  <summary>On this page</summary>
+<nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
   <ol>
     <li><a href="#what-a-merge-does">What a merge actually does</a></li>
     <li><a href="#ranges">Page ranges are simpler than they look</a></li>
@@ -122,7 +122,7 @@
     <li><a href="#check">Check before you send</a></li>
     <li><a href="#limits">When the browser is the wrong place</a></li>
   </ol>
-</details>
+</nav>
 <h2 id="what-a-merge-does">What a merge actually does</h2>
 
 <p>A PDF is a container. It holds page objects, and each page points to the content streams, fonts and images it needs. Merging does not take screenshots of your pages or re-render them. It copies the page objects into a new document and rebuilds the cross-reference table that tells a reader where everything is.</p>
@@ -201,7 +201,7 @@
   <li><strong>First and last page.</strong> Open the file, not just the preview. Cover pages and signature pages are the two that get dropped.</li>
   <li><strong>Rotation.</strong> A sideways scan is obvious in the first second and embarrassing in the third. Rotate the page, not the viewer.</li>
   <li><strong>Text.</strong> Try to select a paragraph. If nothing selects, the page is an image and the recipient cannot search it.</li>
-  <li><strong>Size.</strong> Most mail servers reject attachments over 20–25 MB. A 17-page merge of three generated test documents (5, 3 and 9 pages; 0.78 MB, 0.45 MB and 1.52 MB) came out at 2.74 MB — the sum of the inputs, because copying pages does not recompress them. A 12 MB scan will still be 12 MB after merging.</li>
+  <li><strong>Size.</strong> Most mail servers reject attachments over 20–25 MB. A test merge of three documents (5, 3 and 9 pages; 0.78 MB, 0.45 MB and 1.52 MB) produced a 17-page, 2.74 MB file — the sum of the inputs, because copying pages does not recompress them. A 12 MB scan will still be 12 MB after merging.</li>
   <li><strong>One phone.</strong> Open the result on a phone before sending. If it renders there, it will render anywhere.</li>
 </ul>
 
