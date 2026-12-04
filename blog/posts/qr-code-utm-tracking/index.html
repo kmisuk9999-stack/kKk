@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR codes with UTM tags: how to measure print traffic — Offprint</title>
+<meta name="description" content="A printed QR code only tells you it was scanned. Add UTM parameters and every poster, menu and flyer reports its own traffic, with one link per placement.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/qr-code-utm-tracking/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="QR codes with UTM tags: how to measure print traffic — Offprint">
+<meta property="og:description" content="A printed QR code only tells you it was scanned. Add UTM parameters and every poster, menu and flyer reports its own traffic, with one link per placement.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/qr-code-utm-tracking/">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="QR codes with UTM tags: how to measure print traffic — Offprint">
+<meta name="twitter:description" content="A printed QR code only tells you it was scanned. Add UTM parameters and every poster, menu and flyer reports its own traffic, with one link per placement.">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "QR codes with UTM tags: measuring a print campaign",
+      "description": "A printed QR code only tells you it was scanned. Add UTM parameters and every poster, menu and flyer reports its own traffic, with one link per placement.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "en",
+      "articleSection": "Print",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/qr-code-utm-tracking/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/qr-code-utm-tracking/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Print",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "QR codes with UTM tags: measuring a print campaign",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/qr-code-utm-tracking/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="https://kmisuk9999-stack.github.io/kKk/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Print</a></p>
+  <h1>QR codes with UTM tags: measuring a print campaign</h1>
+  <p class="standfirst">Print is the last channel where you can put a link on a wall and learn nothing. A QR code plus four query parameters fixes that, provided the code still scans.</p>
+  <div class="article-meta">
+    <span>Published 5 December 2026</span>
+    <span>6 min read</span>
+    <span>Sizes and error correction from the QR spec</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<div class="ad-slot" data-ad-slot="article-top"><!-- AdSense: paste one ad unit here; it renders when this box has content. --></div>
+<p>A poster is the cheapest place to put a link and the worst place to learn from it. Someone scans the code, the page opens, and your analytics records a visitor with no idea which wall they were standing in front of. Do that across twelve placements and the only number you have is a total.</p>
+
+<p>The fix is not a special QR analytics service. It is the same four query parameters that web marketers have used for twenty years, put into the destination URL before the code is generated. Each code carries its own tags, so each placement reports separately in the analytics you already read.</p>
+
+<details class="toc" open>
+  <summary>On this page</summary>
+  <ol>
+    <li><a href="#url">The URL is the tracking</a></li>
+    <li><a href="#matrix">One code per placement</a></li>
+    <li><a href="#scan">Make the code survive the wall</a></li>
+    <li><a href="#print">What to send the printer</a></li>
+    <li><a href="#measure">Reading the result</a></li>
+    <li><a href="#failures">The failures that waste a print run</a></li>
+  </ol>
+</details>
+<h2 id="url">The URL is the tracking</h2>
+
+<p>A tagged destination looks like this:</p>
+
+<pre><code>https://example.com/spring?utm_source=poster&amp;utm_medium=print&amp;utm_campaign=spring-2027&amp;utm_content=station-a3</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Parameter</th><th>Answers</th><th>Keep it to</th></tr></thead>
+  <tbody>
+    <tr><td><code>utm_source</code></td><td>Which surface the scan came from</td><td><code>poster</code>, <code>menu</code>, <code>receipt</code>, <code>flyer</code></td></tr>
+    <tr><td><code>utm_medium</code></td><td>What kind of traffic it is</td><td><code>print</code>, or <code>qr</code> if you also track codes online</td></tr>
+    <tr><td><code>utm_campaign</code></td><td>Which campaign the placement belongs to</td><td><code>spring-2027</code>, <code>launch-berlin</code></td></tr>
+    <tr><td><code>utm_content</code></td><td>Which creative or position, when one campaign has several</td><td><code>station-a3</code>, <code>table-tent</code>, <code>receipt-footer</code></td></tr>
+    <tr><td><code>utm_term</code></td><td>Paid keyword, only for search ads</td><td>usually left out of print</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Four rules keep the reports readable. Use lowercase and hyphens, one spelling per surface: <code>instagram</code> and <code>Instagram</code> become two rows in most analytics tools, and neither of them is the number you want. Put the campaign name in <code>utm_campaign</code>, not in the source. Do not tag internal links — a tagged link inside your own site starts a new session and overwrites the original source. And keep the campaign name time-boxed so next year's version is a different row rather than the same one growing forever.</p>
+
+<h2 id="matrix">One code per placement</h2>
+
+<p>The practical unit is a small table: one row per physical placement, one code per row. This is also the file you hand to a printer, and the file you open when a number looks strange six weeks later.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Placement</th><th><code>utm_source</code></th><th><code>utm_medium</code></th><th><code>utm_content</code></th></tr></thead>
+  <tbody>
+    <tr><td>Station poster, A3</td><td>poster</td><td>print</td><td>station-a3</td></tr>
+    <tr><td>Table tent, 10 × 15 cm</td><td>tabletent</td><td>print</td><td>table-tent</td></tr>
+    <tr><td>Receipt footer</td><td>receipt</td><td>print</td><td>receipt-footer</td></tr>
+    <tr><td>Package insert</td><td>insert</td><td>print</td><td>box-insert</td></tr>
+    <tr><td>Instagram story</td><td>instagram</td><td>social</td><td>story-cta</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Do not reuse one code across placements to save design time. A code that appears on both the poster and the receipt can only tell you that someone scanned something. <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost</a> builds the tagged URL and the code together, keeps the rows in a table and exports the whole campaign as CSV, which is the version to keep with the print files.</p>
+
+<h2 id="scan">Make the code survive the wall</h2>
+
+<p>Scanning fails in ordinary, predictable ways: too small, too little contrast, laminated under a reflection, or half-covered by a logo. Four settings prevent most of it.</p>
+
+<h3>Error correction</h3>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Level</th><th>Recoverable damage</th><th>Use for</th></tr></thead>
+  <tbody>
+    <tr><td>L</td><td>about 7%</td><td>Clean screens, short URLs, plenty of space</td></tr>
+    <tr><td>M</td><td>about 15%</td><td>Standard print in good light</td></tr>
+    <tr><td>Q</td><td>about 25%</td><td>Posters, packaging, anything that might get scuffed</td></tr>
+    <tr><td>H</td><td>about 30%</td><td>Codes with a logo in the middle, or printed on a curved or dirty surface</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Higher correction means more modules for the same URL, which is why a logo is not free: the code grows denser to keep the same reliability. Keep a logo inside roughly a fifth of the code's width and use level H. Waypost raises the level automatically when a logo is added and warns when the logo is too large.</p>
+
+<h3>Quiet zone and contrast</h3>
+
+<p>The blank border around a code is part of the specification: four modules on every side. Printers trim to the artwork edge, so include the border in the file rather than assuming the paper will provide it. Keep dark modules on a light background. A pale grey code on white, or white modules on a dark photo, defeats the scanner's contrast threshold even when it looks elegant on screen.</p>
+
+<h3>Size</h3>
+
+<p>A common rule of thumb is a 10:1 ratio between scanning distance and code width: a 2 cm code reads from about 20 cm, a 4 cm code from 40 cm. Combine that with the module count, because the same physical size holds fewer modules before they become unreadable.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>QR version</th><th>Grid</th><th>Printed width at 0.5 mm per module*</th><th>Typical content</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>21 × 21</td><td>14.5 mm</td><td>A short URL with no tags</td></tr>
+    <tr><td>4</td><td>33 × 33</td><td>20.5 mm</td><td>A short URL plus a campaign tag</td></tr>
+    <tr><td>7</td><td>45 × 45</td><td>26.5 mm</td><td>Full URL with three or four UTM parameters</td></tr>
+    <tr><td>10</td><td>57 × 57</td><td>32.5 mm</td><td>Long URLs, tracking plus a redirect path</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p style="font-size:.85rem;color:var(--muted);font-family:var(--sans)">* Width includes the four-module quiet zone on both sides: (modules + 8) × 0.5 mm. Keep each module at 0.4 mm or larger; below that, ink spread on uncoated paper closes the gaps between dots.</p>
+
+<p>The lesson is to shorten the URL before you add parameters, not after. A campaign link with four tags on a long product URL can push a code from version 4 to version 10, doubling the printed area needed for the same scan distance.</p>
+
+<h2 id="print">What to send the printer</h2>
+
+<ul>
+  <li><strong>SVG, not a screenshot.</strong> Vector art stays sharp at any size, and the printer can place it without resampling. A 512 px PNG blown up to A3 looks fine on your monitor and fuzzy on the wall.</li>
+  <li><strong>One colour, dark.</strong> Pure black (K100) or a dark brand colour on white. Rich black built from four inks can blur at small module sizes on cheap stock.</li>
+  <li><strong>Space around it.</strong> No text, crop mark or fold line inside the quiet zone.</li>
+  <li><strong>Flat surfaces.</strong> Codes on curved bottles or shrink-wrapped packaging distort at the edges; move the code to a flat panel or accept a larger print.</li>
+  <li><strong>Test at final size, on the real material.</strong> Print one copy, stick it on the wall, and scan it with three phones at the distance a real person would stand. Do this before the run, not after.</li>
+</ul>
+
+<h2 id="measure">Reading the result</h2>
+
+<p>Scans show up as sessions with a source and medium. In Google Analytics 4, open Reports → Acquisition → Traffic acquisition and set the dimension to Session source / medium. A scan of the station poster should appear as <code>poster / print</code>; the table tent as <code>tabletent / print</code>.</p>
+
+<p>GA4's default channel groups were built for the web and have no print channel. Traffic tagged <code>utm_medium=print</code> often falls into “Unassigned” until you create a custom channel group that matches <code>print|qr</code>. Do that once, at the start, or the numbers will look broken and someone will conclude the codes do not work.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Question</th><th>Where it is answered</th></tr></thead>
+  <tbody>
+    <tr><td>Which placement produced the most visits?</td><td>Session source / medium, filtered to campaign <code>spring-2027</code></td></tr>
+    <tr><td>Which placement produced the most sign-ups?</td><td>Conversions by session source / medium</td></tr>
+    <tr><td>Do people who scan behave differently from web visitors?</td><td>Landing page report, compare engagement time and conversion rate</td></tr>
+    <tr><td>How many scans versus how many visitors?</td><td>Your QR service's scan count versus sessions; they rarely match, and the gap is repeat scans, failed loads and people who close the tab</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>A scan count is not an audience count. One person can scan a menu four times a week, and a code can be scanned on a bus while the page never loads. Treat the tagged session as the unit that matters, and the scan total as a rough production metric.</p>
+
+<h2 id="failures">The failures that waste a print run</h2>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>What happened</th><th>Why</th><th>Prevention</th></tr></thead>
+  <tbody>
+    <tr><td>All traffic shows as direct</td><td>Tagged URL was replaced by a short link that drops the query string</td><td>Test the final URL in a browser before printing; the parameters must survive every redirect</td></tr>
+    <tr><td>Two placements report as one</td><td>Same code reused on both</td><td>One code per row in the campaign table</td></tr>
+    <tr><td>Source splits into three rows</td><td><code>Poster</code>, <code>poster</code> and <code>poster-2</code> from different templates</td><td>Generate every code from the same table; do not retype</td></tr>
+    <tr><td>Code stops working after a year</td><td>It points at a subscription redirect service</td><td>Point the code at a URL you control; a static code to your own domain cannot expire</td></tr>
+    <tr><td>Logo covers one corner</td><td>Finder patterns sit in three corners and are what the scanner locks onto</td><td>Keep the logo centred and under a fifth of the width</td></tr>
+    <tr><td>App installs show no campaign</td><td>App stores do not pass UTM parameters through to the install</td><td>Send the code to a landing page that detects the device and links onward</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>None of this needs a paid platform. It needs one spreadsheet of placements, a code generator that keeps the URL and the artwork together, and a test scan at final size. The print run is the expensive part; the measurement is nearly free once the URL carries its own label.</p>
+<aside class="affiliate" data-affiliate="article-end"><!-- Affiliate links go here when a programme is approved. Empty boxes are hidden by CSS. --></aside></div></div>
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">The tool in this guide</p>
+  <h2>Waypost</h2>
+  <p>Print-ready QR codes plus a UTM builder with CSV export. Free, no account, and the file stays in the tab.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/qr/">Open Waypost →</a>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/">How to remove GPS location and other metadata from a photo<span>6 min</span></a></li>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/">How to query a CSV file with SQL in the browser<span>6 min</span></a></li>
+  </ul>
+</nav>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send: photos, spreadsheets, PDFs and print campaigns.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub — Remove GPS and camera data from photos, then shrink them.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve — Open a CSV or JSON file and query it with SQL. Nothing uploaded.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire — Merge, split, rotate and reorder PDF pages in the browser.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost — Print-ready QR codes plus a UTM builder with CSV export.</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <p class="colophon">Written and built by hand. The pages are static HTML and CSS: no cookies, no analytics, no third-party scripts. Tools linked here run on your own device.</p>
+  </div>
+</footer>
+</body>
+</html>

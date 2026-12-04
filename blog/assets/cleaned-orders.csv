@@ -1,0 +1,10 @@
+order_id,order_date,sku,customer,email,amount,status
+2001,2026-04-03,00123,Hana Lee,hana@example.com,1290.50,paid
+2002,2026-04-04,00457,Jonas Weber,jonas@example.com,89.00,paid
+2003,2026-04-05,00981,Mia Chen,mia@example.com,240.00,paid
+2004,2026-04-06,00120,Noah Kim,noah@example.com,75.00,paid
+2006,2026-04-08,00045,Liam O'Neil,liam@example.com,54.20,refunded
+2007,2026-04-09,00310,Emma Sato,emma@example.com,1020.00,paid
+2008,2026-04-10,00200,Olivia Brown,olivia@example.com,15.00,paid
+2009,2026-04-11,00640,Ethan Park,ethan@example.com,320.00,paid
+2010,2026-04-12,00123,Hana Lee,hana@example.com,1290.50,paid

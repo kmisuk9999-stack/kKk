@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query a CSV with SQL in the browser (no install) — Offprint</title>
+<meta name="description" content="Turn a spreadsheet into something you can question. Real SQL over a local CSV, five queries worth keeping, and the formatting traps that quietly break your totals.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="Query a CSV with SQL in the browser (no install) — Offprint">
+<meta property="og:description" content="Turn a spreadsheet into something you can question. Real SQL over a local CSV, five queries worth keeping, and the formatting traps that quietly break your totals.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Query a CSV with SQL in the browser (no install) — Offprint">
+<meta name="twitter:description" content="Turn a spreadsheet into something you can question. Real SQL over a local CSV, five queries worth keeping, and the formatting traps that quietly break your totals.">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to query a CSV file with SQL in the browser",
+      "description": "Turn a spreadsheet into something you can question. Real SQL over a local CSV, five queries worth keeping, and the formatting traps that quietly break your totals.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "en",
+      "articleSection": "Data",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Data",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to query a CSV file with SQL in the browser",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="https://kmisuk9999-stack.github.io/kKk/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Data</a></p>
+  <h1>How to query a CSV file with SQL in the browser</h1>
+  <p class="standfirst">A spreadsheet answers the question you already had. SQL answers the next four. This is a working setup for querying a CSV in a browser tab, with the sample files and the exact queries.</p>
+  <div class="article-meta">
+    <span>Published 5 December 2026</span>
+    <span>6 min read</span>
+    <span>Sample files included</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<div class="ad-slot" data-ad-slot="article-top"><!-- AdSense: paste one ad unit here; it renders when this box has content. --></div>
+<p>Every few weeks a file arrives with a question attached: which region sold most, which customers stopped ordering, how many rows in this export are duplicates. In a spreadsheet, each question becomes another column, another formula, another chance to drag a range one row short.</p>
+
+<p>SQL is the same work with the arithmetic written down. Load the file once, describe what you want, run it. If the answer looks wrong, you read the query instead of auditing cells. It used to require a database server; now it fits in a browser tab that never sends the file anywhere.</p>
+
+<details class="toc" open>
+  <summary>On this page</summary>
+  <ol>
+    <li><a href="#setup">What you need</a></li>
+    <li><a href="#load">Load the file and run the first query</a></li>
+    <li><a href="#queries">Five queries worth keeping</a></li>
+    <li><a href="#traps">Why the numbers can still be wrong</a></li>
+    <li><a href="#limits">When a tab is the wrong tool</a></li>
+    <li><a href="#keep">Keep the query with the file</a></li>
+  </ol>
+</details>
+<h2 id="setup">What you need</h2>
+
+<ul>
+  <li>A CSV, TSV, JSON or NDJSON file.</li>
+  <li>A browser. <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve</a> loads the file locally and runs a read-only SQL dialect over it; there is no server step and no upload, and it keeps working offline after the first load.</li>
+  <li>Two sample files if you want to follow along: <a href="https://kmisuk9999-stack.github.io/kKk/blog/assets/sample-orders.csv">orders.csv</a> (24 rows) and <a href="https://kmisuk9999-stack.github.io/kKk/blog/assets/sample-customers.csv">customers.csv</a> (8 rows).</li>
+</ul>
+
+<p>The orders file looks like this — one row per order, with a status that matters more than it looks:</p>
+
+<pre><code>order_id,order_date,customer,email,region,product,units,unit_price,status
+1001,2026-01-04,한지우,jiwoo@example.com,Seoul,Desk lamp,2,39.00,completed
+1002,2026-01-05,Marcus Webb,marcus@example.com,North,Notebook A5,6,6.50,completed
+1003,2026-01-09,한지우,jiwoo@example.com,Seoul,Notebook A5,12,6.50,completed
+1004,2026-01-11,Elena Rossi,elena@example.com,South,Cable organiser,3,9.90,cancelled</code></pre>
+
+<h2 id="load">Load the file and run the first query</h2>
+
+<ol>
+  <li>Open Sieve and drop <code>orders.csv</code> on the page, or use the sample data button to see the workbench first.</li>
+  <li>Check the column types it inferred. A column of prices should read as a number, <code>order_date</code> as a date, and <code>order_id</code> as a number only because it has no leading zeros. A product code like <code>00123</code> is kept as text, which is what you want.</li>
+  <li>Paste a query and press <code>⌘↵</code> (or <code>Ctrl+↵</code>). The result table appears below; export it as CSV or Markdown when you are done.</li>
+</ol>
+
+<p>The first useful question is not “how much did we sell” but “how much did we actually sell, by region, ignoring cancelled and refunded orders”. Those are different numbers, and the difference is usually the point of the exercise.</p>
+
+<pre><code>SELECT region,
+       COUNT(*)                AS orders,
+       SUM(units * unit_price) AS revenue
+FROM orders
+WHERE status = 'completed'
+GROUP BY region
+ORDER BY revenue DESC;</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>region</th><th>orders</th><th>revenue</th></tr></thead>
+  <tbody>
+    <tr><td>South</td><td>6</td><td>318.6</td></tr>
+    <tr><td>Seoul</td><td>5</td><td>278.7</td></tr>
+    <tr><td>North</td><td>6</td><td>273.3</td></tr>
+    <tr><td>West</td><td>4</td><td>250.5</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>South has the highest revenue with six orders; West has four orders and the highest average order value, 62.63 against North's 45.55. That second fact never shows up in a revenue ranking, and it is the kind of thing a query gives you for free:</p>
+
+<pre><code>SELECT region,
+       COUNT(*)                       AS orders,
+       ROUND(AVG(units * unit_price), 2) AS avg_order
+FROM orders
+WHERE status = 'completed'
+GROUP BY region
+ORDER BY avg_order DESC;</code></pre>
+
+<h2 id="queries">Five queries worth keeping</h2>
+
+<h3>1. Best sellers by units, with revenue beside them</h3>
+
+<pre><code>SELECT product,
+       SUM(units)                            AS units,
+       ROUND(SUM(units * unit_price), 2)     AS revenue
+FROM orders
+WHERE status = 'completed'
+GROUP BY product
+ORDER BY units DESC;</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>product</th><th>units</th><th>revenue</th></tr></thead>
+  <tbody>
+    <tr><td>Notebook A5</td><td>45</td><td>292.5</td></tr>
+    <tr><td>Cable organiser</td><td>14</td><td>138.6</td></tr>
+    <tr><td>Desk lamp</td><td>8</td><td>312.0</td></tr>
+    <tr><td>Monitor stand</td><td>7</td><td>378.0</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Units and revenue disagree, which is normal: the cheapest product moves the most pieces, the most expensive one earns the most money. A single “top product” chart hides one of those facts.</p>
+
+<h3>2. Customers with no completed order</h3>
+
+<p>This one needs both files loaded, because the answer is defined by absence: a customer in one table with no matching row in the other. A <code>LEFT JOIN</code> keeps every customer and fills in <code>NULL</code> where there is no match; the <code>status</code> filter belongs in the join condition, not in a <code>WHERE</code> clause, or it would remove the unmatched customers too.</p>
+
+<pre><code>SELECT c.name,
+       COUNT(o.order_id) AS completed_orders
+FROM customers c
+LEFT JOIN orders o
+       ON c.email = o.email
+      AND o.status = 'completed'
+GROUP BY c.name
+ORDER BY completed_orders, c.name;</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>name</th><th>completed_orders</th></tr></thead>
+  <tbody>
+    <tr><td>Lucas Meyer</td><td>0</td></tr>
+    <tr><td>Priya Nair</td><td>0</td></tr>
+    <tr><td>Tomas Berg</td><td>2</td></tr>
+    <tr><td>Elena Rossi</td><td>3</td></tr>
+    <tr><td>Sofia Marin</td><td>3</td></tr>
+    <tr><td>Ada Okafor</td><td>4</td></tr>
+    <tr><td>Marcus Webb</td><td>4</td></tr>
+    <tr><td>한지우</td><td>5</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>3. Revenue by month</h3>
+
+<p>Dates stored as ISO strings need no casting: take the first seven characters and group on them.</p>
+
+<pre><code>SELECT SUBSTR(order_date, 1, 7)         AS month,
+       COUNT(*)                          AS orders,
+       ROUND(SUM(units * unit_price), 2) AS revenue
+FROM orders
+WHERE status = 'completed'
+GROUP BY month
+ORDER BY month;</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>month</th><th>orders</th><th>revenue</th></tr></thead>
+  <tbody>
+    <tr><td>2026-01</td><td>8</td><td>387.8</td></tr>
+    <tr><td>2026-02</td><td>9</td><td>514.8</td></tr>
+    <tr><td>2026-03</td><td>4</td><td>218.5</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>4. Duplicate IDs</h3>
+
+<pre><code>SELECT order_id, COUNT(*) AS copies
+FROM orders
+GROUP BY order_id
+HAVING COUNT(*) &gt; 1;</code></pre>
+
+<p>No rows means the file has one row per order. That is worth confirming before any total: an export that was appended twice shows up here as every ID with two copies, and the revenue from the first query is then double what it should be.</p>
+
+<h3>5. The control total</h3>
+
+<pre><code>SELECT COUNT(*)                                                  AS rows,
+       COUNT(DISTINCT order_id)                                   AS distinct_ids,
+       SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END)      AS completed
+FROM orders;</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>rows</th><th>distinct_ids</th><th>completed</th></tr></thead>
+  <tbody><tr><td>24</td><td>24</td><td>21</td></tr></tbody>
+</table>
+</div>
+
+<p>Twenty-four rows, twenty-one completed orders, three that are cancelled or refunded. Run this before and after every analysis; if the row count does not match what the export screen told you, stop and fix the file. The <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/clean-csv-before-import/">CSV checks</a> cover the usual causes.</p>
+
+<h2 id="traps">Why the numbers can still be wrong</h2>
+
+<p>SQL is exact about what you ask and silent about what the file actually contains. The failures below are in the data, not in the query.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Symptom</th><th>Cause</th><th>Check</th></tr></thead>
+  <tbody>
+    <tr><td>One column is <code>NULL</code> for every row</td><td>Delimiter is not a comma (semicolon exports are common), so the whole line was read as one column</td><td>Open the first line in a text editor and count separators</td></tr>
+    <tr><td>The first column name will not match, and may show a stray character in front of it</td><td>A UTF-8 byte-order mark at the start of the file</td><td>Look for bytes <code>EF BB BF</code>; strip the BOM before loading</td></tr>
+    <tr><td>Product codes lost their leading zeros</td><td>The file was opened and re-saved by a spreadsheet that treated them as numbers</td><td>Format the column as text on export, or keep the original file</td></tr>
+    <tr><td>Dates fall outside the range you asked for</td><td><code>03/04/2026</code> is 3 April in one country and 4 March in another</td><td>Convert to ISO 8601 (<code>2026-04-03</code>) before querying</td></tr>
+    <tr><td>Amounts sum to something absurd</td><td><code>"1,290.50"</code> was read as text, or <code>1 020,00</code> only partly as a number</td><td>Profile the column: count non-null values against row count</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Sieve infers each column's type once, from up to 5,000 sampled values. A number column accepts thousands separators and a leading currency symbol, which covers most exports. It will not guess that <code>03/04/2026</code> is April; that is a decision only you can make. Dates that are already ISO sort and compare as text, which is why the month query above works without a date function.</p>
+
+<h2 id="limits">When a tab is the wrong tool</h2>
+
+<p>The browser approach has a real limit: the file has to fit in memory, and the free tier of Sieve loads the first 50,000 rows of a larger file (it tells you how many it skipped; the Pro tier raises that to 500,000). If your export is bigger than that, or the job has to run every night, use something built for it.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Tool</th><th>Good for</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td>Sieve in the browser</td><td>One-off questions on a file up to 50,000 rows, on a machine where you cannot install anything</td><td>Free; Pro for 500,000 rows</td></tr>
+    <tr><td>DuckDB CLI</td><td>Files of hundreds of megabytes, Parquet, repeatable scripts</td><td>Free, open source</td></tr>
+    <tr><td>Python + pandas</td><td>Cleaning and reshaping as well as querying, charts, scheduled jobs</td><td>Free, needs a Python install</td></tr>
+    <tr><td>SQLite</td><td>A small local database you will query many times</td><td>Free, one binary</td></tr>
+    <tr><td>Spreadsheet pivot table</td><td>Two or three questions, visual exploration, sharing with people who will not read SQL</td><td>The tool you already have</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="keep">Keep the query with the file</h2>
+
+<p>A result you cannot reproduce is a rumour. Save the SQL in a file next to the data, with the date and the row count in a comment:</p>
+
+<pre><code>-- orders.csv, 24 rows, exported 2026-04-02
+-- completed revenue by region; see report 2026-04
+SELECT region,
+       COUNT(*)                AS orders,
+       SUM(units * unit_price) AS revenue
+FROM orders
+WHERE status = 'completed'
+GROUP BY region
+ORDER BY revenue DESC;</code></pre>
+
+<p>Next quarter, the same query against a new export takes a paste and a keystroke, and the difference between the two results is the actual finding. That is the part spreadsheets make expensive and SQL makes cheap.</p>
+<aside class="affiliate" data-affiliate="article-end"><!-- Affiliate links go here when a programme is approved. Empty boxes are hidden by CSS. --></aside></div></div>
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">The tool in this guide</p>
+  <h2>Sieve</h2>
+  <p>Open a CSV or JSON file and query it with SQL. Nothing uploaded. Free, no account, and the file stays in the tab.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/">Open Sieve →</a>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/">How to remove GPS location and other metadata from a photo<span>6 min</span></a></li>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/merge-split-pdf-without-upload/">How to merge and split PDFs without uploading them<span>5 min</span></a></li>
+  </ul>
+</nav>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send: photos, spreadsheets, PDFs and print campaigns.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub — Remove GPS and camera data from photos, then shrink them.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve — Open a CSV or JSON file and query it with SQL. Nothing uploaded.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire — Merge, split, rotate and reorder PDF pages in the browser.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost — Print-ready QR codes plus a UTM builder with CSV export.</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <p class="colophon">Written and built by hand. The pages are static HTML and CSS: no cookies, no analytics, no third-party scripts. Tools linked here run on your own device.</p>
+  </div>
+</footer>
+</body>
+</html>

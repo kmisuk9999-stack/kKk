@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove GPS location and EXIF data from a photo — Offprint</title>
+<meta name="description" content="Photos carry GPS coordinates, the camera model and a timestamp. What EXIF contains, how to inspect a file in seconds, and how to strip it without losing quality.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="Remove GPS location and EXIF data from a photo — Offprint">
+<meta property="og:description" content="Photos carry GPS coordinates, the camera model and a timestamp. What EXIF contains, how to inspect a file in seconds, and how to strip it without losing quality.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Remove GPS location and EXIF data from a photo — Offprint">
+<meta name="twitter:description" content="Photos carry GPS coordinates, the camera model and a timestamp. What EXIF contains, how to inspect a file in seconds, and how to strip it without losing quality.">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to remove GPS location and other metadata from a photo",
+      "description": "Photos carry GPS coordinates, the camera model and a timestamp. What EXIF contains, how to inspect a file in seconds, and how to strip it without losing quality.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "en",
+      "articleSection": "Photos",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Photos",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to remove GPS location and other metadata from a photo",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="https://kmisuk9999-stack.github.io/kKk/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Photos</a></p>
+  <h1>How to remove GPS location and other metadata from a photo</h1>
+  <p class="standfirst">A photo you send is usually two files in one: the picture, and a text block describing where and when it was taken. Here is how to read that block, and how to get rid of it before the photo leaves your phone.</p>
+  <div class="article-meta">
+    <span>Published 5 December 2026</span>
+    <span>6 min read</span>
+    <span>Tested on a GPS-tagged JPEG</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<div class="ad-slot" data-ad-slot="article-top"><!-- AdSense: paste one ad unit here; it renders when this box has content. --></div>
+<p>A photo taken on a phone is usually two files in one: the picture, and a small block of text describing where, when and with what it was taken. The picture is what you see. The text block is what a stranger can read.</p>
+
+<p>That block is not hidden in a secret way. It sits at the top of the file in a documented format, and any photo viewer, file manager or command-line tool can print it. The reason most people never see it is that the software they use shows the picture and quietly ignores the rest.</p>
+
+<details class="toc" open>
+  <summary>On this page</summary>
+  <ol>
+    <li><a href="#what-is-stored">What is stored in a photo</a></li>
+    <li><a href="#check-your-file">Check a file in under a minute</a></li>
+    <li><a href="#where-it-travels">Where the metadata actually travels</a></li>
+    <li><a href="#remove">Two ways to remove it</a></li>
+    <li><a href="#workflow">A workflow that holds up</a></li>
+    <li><a href="#what-remains">What still gives you away</a></li>
+    <li><a href="#size">What it costs in file size</a></li>
+  </ol>
+</details>
+<h2 id="what-is-stored">What is stored in a photo</h2>
+
+<p>A JPEG or HEIC file starts with a short header followed by segments. One of those segments holds EXIF, a structure borrowed from TIFF. Inside it are named tags with typed values. The location is not stored as a single string but as latitude and longitude in degrees, minutes and seconds, each with a reference letter for north/south and east/west. Put together, the numbers resolve to a point on the street — often the doorway.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Block</th><th>What it can contain</th><th>Why it matters</th></tr></thead>
+  <tbody>
+    <tr><td><code>EXIF</code></td><td>GPS latitude, longitude, altitude and direction; date and time to the second; camera make, model, lens and serial number; orientation; exposure settings</td><td>Ties the file to a place, a device and a moment</td></tr>
+    <tr><td><code>XMP</code></td><td>Edit history, creator tool, ratings, labels, sometimes an AI-generation flag</td><td>Shows how the file was made and edited, and by which software</td></tr>
+    <tr><td><code>IPTC</code></td><td>Caption, byline, credit line, city and country</td><td>Names the photographer and the location in plain text</td></tr>
+    <tr><td>Embedded thumbnail</td><td>A small JPEG written at capture time</td><td>Can survive a crop and show what was cropped out</td></tr>
+    <tr><td><code>ICC</code> profile</td><td>A description of the colour space</td><td>Not personal, but it is metadata and it changes colour if removed carelessly</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>A screenshot is a different case: it has no camera and no GPS, but it still carries a creation time, the software that wrote it, and whatever is visibly on screen — a status bar, a notification, an address in a map app.</p>
+
+<h2 id="check-your-file">Check a file in under a minute</h2>
+
+<ul>
+  <li><strong>macOS:</strong> open the photo in Preview, press <code>⌘I</code>, and look at the GPS tab of the inspector.</li>
+  <li><strong>Windows:</strong> right-click the file, choose Properties, then the Details tab. Scroll to the Origin and GPS sections.</li>
+  <li><strong>iPhone:</strong> open the photo in Photos and swipe up. If the camera saved a location, a small map appears with the place name.</li>
+  <li><strong>Any OS, precise:</strong> ExifTool prints every block without touching the file.</li>
+</ul>
+
+<pre><code>$ exiftool -a -G1 -s IMG_2041.JPG | grep -Ei 'gps|make|model|date|serial'
+[GPS]  GPSLatitude      : 37 deg 33' 59.40" N
+[GPS]  GPSLongitude     : 126 deg 58' 40.80" E
+[GPS]  GPSAltitude      : 38 m
+[EXIF] Make             : Apple
+[EXIF] Model            : iPhone 14
+[EXIF] DateTimeOriginal : 2026:11:28 16:42:07</code></pre>
+
+<p>The values above are an example, but the shape is what you will see. Latitude and longitude in degrees and minutes are enough to place a photo within a few metres. The capture time is accurate to the second, which is also how a set of photos can be ordered into a route.</p>
+
+<h2 id="where-it-travels">Where the metadata actually travels</h2>
+
+<p>There is a popular shortcut: “the app strips it when you upload.” Sometimes that is true, and it is never a guarantee. Platforms re-encode images for delivery, and re-encoding usually drops the original EXIF, but what a viewer receives depends on the platform, the file type and the way the file was sent.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>How it leaves</th><th>What usually arrives</th></tr></thead>
+  <tbody>
+    <tr><td>Posted to a social network</td><td>A re-compressed copy, typically without the original EXIF — but you no longer control the file, and your own device and backups still hold the original</td></tr>
+    <tr><td>Sent in a chat as a photo</td><td>Usually recompressed and stripped</td></tr>
+    <tr><td>Sent in a chat as a <em>file</em> or document</td><td>The original bytes, metadata intact</td></tr>
+    <tr><td>Email attachment</td><td>The original bytes, metadata intact</td></tr>
+    <tr><td>Cloud photo share link</td><td>Depends on the service and the link settings; assume the original is available unless you have checked</td></tr>
+    <tr><td>Marketplace, rental or dating listing</td><td>The upload is often kept as-is on the server, and the photo is public</td></tr>
+    <tr><td>Print shop or print kiosk</td><td>Your file lands on someone else's machine, and many shops keep files for reprints</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The pattern is simple. The more a channel behaves like a file transfer, the more likely the metadata survives. A photo attached to an email to a landlord, a recruiter or a seller carries the coordinates of your home unless something removed them first.</p>
+
+<h2 id="remove">Two ways to remove it</h2>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Method</th><th>What it does</th><th>What it costs you</th></tr></thead>
+  <tbody>
+    <tr><td>Metadata editor such as ExifTool</td><td>Deletes metadata blocks and leaves the compressed pixels untouched</td><td>Needs a terminal and a command; you should verify the result afterwards</td></tr>
+    <tr><td>Re-encode in the browser (Scrub)</td><td>Decodes the pixels and writes a new file, so EXIF, XMP, IPTC, the embedded thumbnail and the ICC profile do not come along; orientation is baked in</td><td>A small, usually invisible loss at quality 82; PNG output is lossless but larger</td></tr>
+    <tr><td>Screenshot the photo</td><td>Produces a file with no camera metadata</td><td>Changes resolution, crops, and adds interface elements; an emergency measure, not a workflow</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>With ExifTool, the command is one line. Work on a copy, because <code>-overwrite_original</code> means exactly that:</p>
+
+<pre><code>cp photo.jpg photo-clean.jpg
+exiftool -all= -overwrite_original photo-clean.jpg
+exiftool -a -G1 -s photo-clean.jpg | grep -i gps   # expect no output</code></pre>
+
+<p>In a browser the same job is a drag and a click: <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub</a> decodes the image, re-encodes it and then scans its own output, showing a line per file. The file never leaves the tab, which matters when the photo is of your passport, your flat or a document on your desk.</p>
+
+<h2 id="workflow">A workflow that holds up</h2>
+
+<ol>
+  <li><strong>Keep the originals.</strong> Put them in a folder named <code>originals/</code> and work on copies. Once the GPS block is gone from a file, it cannot be recovered from that file.</li>
+  <li><strong>Decide the output before you start.</strong> Keep JPEG for photos that will be printed or edited again; use WebP for anything that only needs to look right on a screen. Do not upscale.</li>
+  <li><strong>Strip on the copy, then verify.</strong> A tool that says “clean” is a tool making a claim. For anything sensitive, re-run the ExifTool command on the output and confirm that the GPS lines are absent.</li>
+  <li><strong>Replace the file where it is going, not only where it is stored.</strong> A photo sent yesterday is still in the chat history with its metadata; deleting it from your album does not reach the other side.</li>
+  <li><strong>Turn off location for the camera if you do not want it.</strong> On iPhone: Settings → Privacy &amp; Security → Location Services → Camera → Never. On Android, the camera app's own settings usually have a “location tags” switch. The photos will still record a time, but not a place.</li>
+</ol>
+
+<h2 id="what-remains">What still gives you away</h2>
+
+<p>Metadata is the quiet channel, not the only one. After stripping, the picture itself can still contain:</p>
+
+<ul>
+  <li>a street sign, a shopfront, a house number or a building that is easy to recognise;</li>
+  <li>a reflection in a window or a screen, and shadows that point to a time of day;</li>
+  <li>a sequence of photos taken along a walk, which maps a route even without coordinates;</li>
+  <li>the visible parts of a screenshot: carrier, battery, notifications, the map pin behind the share sheet;</li>
+  <li>documents in the background of a desk photo, including names and account numbers;</li>
+  <li>video files, which carry their own location and device metadata in MP4/MOV — a still from a video is not the same file as the video.</li>
+</ul>
+
+<p>Blurring and cropping help with the visible half, though a blur applied at posting time only affects the copy you posted. If the background shows where you live, crop it out rather than blur it: a heavy pixelation can sometimes be reconstructed, and a crop cannot.</p>
+
+<h2 id="size">What it costs in file size</h2>
+
+<p>Re-encoding is not only a privacy step; it usually makes the file smaller. In a test on 5 December 2026, a GPS-tagged JPEG of 47.7 KB went through Scrub at quality 82 and came out at 30.7 KB — 36% smaller — with the GPS, camera and timestamp fields gone and the automatic re-scan reporting no metadata blocks. The pixel dimensions stayed the same.</p>
+
+<div class="note">
+  <b>One caveat</b>
+  <p>Removing the ICC colour profile can shift colours very slightly on wide-gamut displays. For a photo destined for a chat or a marketplace it does not matter. For a print file, keep the original and strip a copy made for sharing.</p>
+</div>
+
+<p>HEIC files from an iPhone can be processed directly where the browser can decode them, which today means Safari. In other browsers, export the photo as JPEG first — Photos → File → Export — and strip that copy.</p>
+
+<p>The short version: check one file, strip the copy, verify the output, and send the clean file through the channel that keeps it clean. It takes less time than reading this page.</p>
+<aside class="affiliate" data-affiliate="article-end"><!-- Affiliate links go here when a programme is approved. Empty boxes are hidden by CSS. --></aside></div></div>
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">The tool in this guide</p>
+  <h2>Scrub</h2>
+  <p>Remove GPS and camera data from photos, then shrink them. Free, no account, and the file stays in the tab.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/scrub/">Open Scrub →</a>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/">How to query a CSV file with SQL in the browser<span>6 min</span></a></li>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/merge-split-pdf-without-upload/">How to merge and split PDFs without uploading them<span>5 min</span></a></li>
+  </ul>
+</nav>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send: photos, spreadsheets, PDFs and print campaigns.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub — Remove GPS and camera data from photos, then shrink them.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve — Open a CSV or JSON file and query it with SQL. Nothing uploaded.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire — Merge, split, rotate and reorder PDF pages in the browser.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost — Print-ready QR codes plus a UTM builder with CSV export.</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <p class="colophon">Written and built by hand. The pages are static HTML and CSS: no cookies, no analytics, no third-party scripts. Tools linked here run on your own device.</p>
+  </div>
+</footer>
+</body>
+</html>

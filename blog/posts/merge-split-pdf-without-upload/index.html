@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge and split PDFs without uploading them — Offprint</title>
+<meta name="description" content="Page ranges, mixed page sizes, form fields and what a merge really does to a file — plus the checks to run before you send the result.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/merge-split-pdf-without-upload/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="Merge and split PDFs without uploading them — Offprint">
+<meta property="og:description" content="Page ranges, mixed page sizes, form fields and what a merge really does to a file — plus the checks to run before you send the result.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/merge-split-pdf-without-upload/">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Merge and split PDFs without uploading them — Offprint">
+<meta name="twitter:description" content="Page ranges, mixed page sizes, form fields and what a merge really does to a file — plus the checks to run before you send the result.">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to merge and split PDFs without uploading them",
+      "description": "Page ranges, mixed page sizes, form fields and what a merge really does to a file — plus the checks to run before you send the result.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "en",
+      "articleSection": "PDF",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/merge-split-pdf-without-upload/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/merge-split-pdf-without-upload/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to merge and split PDFs without uploading them",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/merge-split-pdf-without-upload/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="https://kmisuk9999-stack.github.io/kKk/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">PDF</a></p>
+  <h1>How to merge and split PDFs without uploading them</h1>
+  <p class="standfirst">Combining three PDFs takes about twenty seconds. Knowing which twenty seconds are safe to spend on a free website that wants your file is the harder part.</p>
+  <div class="article-meta">
+    <span>Published 5 December 2026</span>
+    <span>5 min read</span>
+    <span>Page counts checked with pdfinfo</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<div class="ad-slot" data-ad-slot="article-top"><!-- AdSense: paste one ad unit here; it renders when this box has content. --></div>
+<p>The request usually arrives as a single sentence: “Can you combine these into one PDF?” Three attachments, a deadline, and a browser full of sites offering to do it for free. Most of them will, and most of them will also keep a copy of whatever you upload.</p>
+
+<p>A contract, a passport scan, a medical report and a signed offer letter are the files people merge. They are also the files you would least like sitting in a stranger's storage bucket with an unclear deletion policy. The work itself is mechanical, and it can be done on your own machine in the time it takes to find a website.</p>
+
+<details class="toc" open>
+  <summary>On this page</summary>
+  <ol>
+    <li><a href="#what-a-merge-does">What a merge actually does</a></li>
+    <li><a href="#ranges">Page ranges are simpler than they look</a></li>
+    <li><a href="#survives">What survives a merge, and what does not</a></li>
+    <li><a href="#sizes">Mixed page sizes</a></li>
+    <li><a href="#images">Images into a PDF</a></li>
+    <li><a href="#split">Splitting: three different jobs</a></li>
+    <li><a href="#check">Check before you send</a></li>
+    <li><a href="#limits">When the browser is the wrong place</a></li>
+  </ol>
+</details>
+<h2 id="what-a-merge-does">What a merge actually does</h2>
+
+<p>A PDF is a container. It holds page objects, and each page points to the content streams, fonts and images it needs. Merging does not take screenshots of your pages or re-render them. It copies the page objects into a new document and rebuilds the cross-reference table that tells a reader where everything is.</p>
+
+<p>Two consequences follow. Images are not recompressed, so the output is roughly the sum of the inputs rather than a smaller file. And anything that lives outside the page — bookmarks, form fields, comments, the document outline — is not part of the copy, because it belongs to the old document, not to the page.</p>
+
+<h2 id="ranges">Page ranges are simpler than they look</h2>
+
+<p>Every page number you type is 1-based and inclusive, the same as a print dialog. The separators are the only part people get wrong.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Expression</th><th>Pages taken</th><th>Count</th></tr></thead>
+  <tbody>
+    <tr><td><code>3-7</code></td><td>3, 4, 5, 6, 7</td><td>5</td></tr>
+    <tr><td><code>2,5,9-12</code></td><td>2, 5, 9, 10, 11, 12</td><td>6</td></tr>
+    <tr><td><code>1-3,8</code></td><td>1, 2, 3, 8</td><td>4</td></tr>
+    <tr><td><code>4-</code></td><td>Page 4 to the end</td><td>depends on the file</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>A range that starts at 1 and ends at the last page is not the same request as “merge this file”. The first produces a copy of those pages; the second keeps the document's own structure. For a signed contract, that difference matters.</p>
+
+<h2 id="survives">What survives a merge, and what does not</h2>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Carried into the new file</th><th>Left behind</th></tr></thead>
+  <tbody>
+    <tr><td>Page content, images, vector art</td><td>Form fields and their values</td></tr>
+    <tr><td>Page size and page rotation</td><td>Comments, highlights and sticky notes</td></tr>
+    <tr><td>Embedded fonts</td><td>Bookmarks and the document outline</td></tr>
+    <tr><td>Text layer of a searchable PDF</td><td>Digital signatures (the new file is a different document)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The signature point deserves its own sentence. A digital signature is calculated over the document's bytes. Merge, split, rotate or delete a page and you have written a new file; a reader will correctly report that the original signature does not cover it. If the signature has to remain valid, send the original file untouched. If you need several signed documents together, send several files, or ask the sender for a combined copy made by the system that signed it.</p>
+
+<div class="note">
+  <b>Form fields</b>
+  <p>A filled-in government form is usually a PDF with form fields. Copy its pages into a new document and the field values can disappear while the printed appearance stays. If the form must remain editable, keep the original and merge a flattened copy instead.</p>
+</div>
+
+<h2 id="sizes">Mixed page sizes</h2>
+
+<p>A4 is 210 × 297 mm. US Letter is 215.9 × 279.4 mm — wider and shorter. When pages of both sizes are merged, nothing is rescaled: each page keeps its own dimensions, and a reader shows them side by side. Printing the result with “fit to page” scales each sheet to the paper, which is usually fine, but the pages will not line up in a side-by-side view.</p>
+
+<p>If the document has to look uniform — a report, a portfolio, something going to print — decide before merging whether to convert the odd pages, and do that as a separate step. Most tools that claim to “normalise” page size do it by scaling the content, which can make small text harder to read.</p>
+
+<h2 id="images">Images into a PDF</h2>
+
+<p>Scanning apps already produce PDFs, but a folder of phone photos often needs to become one. Three settings decide whether the result is usable:</p>
+
+<ul>
+  <li><strong>Resolution.</strong> 300 dpi at the final page size is the print standard. One A4 page at 300 dpi is 2,480 × 3,508 pixels, about 8.7 megapixels — a normal phone photo, cropped to the page, is close.</li>
+  <li><strong>Page size.</strong> A4 or Letter. Choose the one the recipient prints on; a Letter-sized PDF printed on A4 loses a few millimetres at the edge.</li>
+  <li><strong>Compression.</strong> JPEG at high quality keeps photos small. A 2 MB photo per page across 20 pages is a 40 MB file that many email systems will refuse; check the output size before sending.</li>
+</ul>
+
+<p>Text photographed at an angle stays text photographed at an angle. A PDF made from photos is not searchable and not accessible; if the recipient needs to copy text or a screen reader has to read it, run OCR first and keep both versions.</p>
+
+<h2 id="split">Splitting: three different jobs</h2>
+
+<ol>
+  <li><strong>Extract a range.</strong> Pages 3–7 of a 40-page report for one client. The output should be named for the content, not the source: <code>acme-report-2026-03-p03-07.pdf</code> survives an email thread better than <code>document (4).pdf</code>.</li>
+  <li><strong>Split every page.</strong> A stack of invoices scanned in one file, one invoice per page. This produces one file per page; check the count against the stack before you file them.</li>
+  <li><strong>Remove pages.</strong> Blank backs from a duplex scan, or the terms page nobody needs. Deleting pages is the same operation as extracting the ones you keep, done from the other side.</li>
+</ol>
+
+<h2 id="check">Check before you send</h2>
+
+<ul>
+  <li><strong>Page count.</strong> <code>pdfinfo out.pdf | grep Pages</code> takes a second and catches the missing last page. On a Mac, Preview shows the count in the sidebar.</li>
+  <li><strong>First and last page.</strong> Open the file, not just the preview. Cover pages and signature pages are the two that get dropped.</li>
+  <li><strong>Rotation.</strong> A sideways scan is obvious in the first second and embarrassing in the third. Rotate the page, not the viewer.</li>
+  <li><strong>Text.</strong> Try to select a paragraph. If nothing selects, the page is an image and the recipient cannot search it.</li>
+  <li><strong>Size.</strong> Most mail servers reject attachments over 20–25 MB. A 17-page merge of three generated test documents (5, 3 and 9 pages; 0.78 MB, 0.45 MB and 1.52 MB) came out at 2.74 MB — the sum of the inputs, because copying pages does not recompress them. A 12 MB scan will still be 12 MB after merging.</li>
+  <li><strong>One phone.</strong> Open the result on a phone before sending. If it renders there, it will render anywhere.</li>
+</ul>
+
+<h2 id="limits">When the browser is the wrong place</h2>
+
+<p>Browser tools decode the file in the tab's memory. That is fine for a 40-page report and uncomfortable for a 600 MB scanned archive; at some size the tab will stall or crash. Two other cases are worth knowing:</p>
+
+<ul>
+  <li><strong>Password-protected PDFs.</strong> Merging needs the pages, and the tool cannot guess the password. Open the file with the password in a reader and export a copy through the app that created it, rather than trying to strip the protection.</li>
+  <li><strong>PDF/A or archival requirements.</strong> Converting between PDF flavours is a different job with its own validation step. A merge will not preserve a conformance claim it never checked.</li>
+</ul>
+
+<p><a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire</a> does merge, split, reorder, rotate and images-to-PDF in the tab, with a thumbnail per page and no upload. It is free and has no watermark. For a file that must stay off the network entirely — a signed contract, an ID scan, a medical record — that is the property that matters, more than the twenty seconds it saves.</p>
+<aside class="affiliate" data-affiliate="article-end"><!-- Affiliate links go here when a programme is approved. Empty boxes are hidden by CSS. --></aside></div></div>
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">The tool in this guide</p>
+  <h2>Quire</h2>
+  <p>Merge, split, rotate and reorder PDF pages in the browser. Free, no account, and the file stays in the tab.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/pdf/">Open Quire →</a>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/">How to remove GPS location and other metadata from a photo<span>6 min</span></a></li>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/">How to query a CSV file with SQL in the browser<span>6 min</span></a></li>
+  </ul>
+</nav>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send: photos, spreadsheets, PDFs and print campaigns.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub — Remove GPS and camera data from photos, then shrink them.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve — Open a CSV or JSON file and query it with SQL. Nothing uploaded.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire — Merge, split, rotate and reorder PDF pages in the browser.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost — Print-ready QR codes plus a UTM builder with CSV export.</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <p class="colophon">Written and built by hand. The pages are static HTML and CSS: no cookies, no analytics, no third-party scripts. Tools linked here run on your own device.</p>
+  </div>
+</footer>
+</body>
+</html>

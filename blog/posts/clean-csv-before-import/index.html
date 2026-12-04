@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine CSV checks before you import it — Offprint</title>
+<meta name="description" content="BOMs, semicolons, leading zeros and ambiguous dates: the nine failures that turn a clean-looking CSV into a broken import, with a check for each one.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/clean-csv-before-import/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="Nine CSV checks before you import it — Offprint">
+<meta property="og:description" content="BOMs, semicolons, leading zeros and ambiguous dates: the nine failures that turn a clean-looking CSV into a broken import, with a check for each one.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/clean-csv-before-import/">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Nine CSV checks before you import it — Offprint">
+<meta name="twitter:description" content="BOMs, semicolons, leading zeros and ambiguous dates: the nine failures that turn a clean-looking CSV into a broken import, with a check for each one.">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Nine checks to run on a CSV before you import it",
+      "description": "BOMs, semicolons, leading zeros and ambiguous dates: the nine failures that turn a clean-looking CSV into a broken import, with a check for each one.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "en",
+      "articleSection": "Data",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/clean-csv-before-import/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/clean-csv-before-import/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Data",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Nine checks to run on a CSV before you import it",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/clean-csv-before-import/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="https://kmisuk9999-stack.github.io/kKk/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Data</a></p>
+  <h1>Nine checks to run on a CSV before you import it</h1>
+  <p class="standfirst">Most import errors are not import errors. The file was already wrong when it arrived, and the first row of the preview is the only place it shows.</p>
+  <div class="article-meta">
+    <span>Published 5 December 2026</span>
+    <span>7 min read</span>
+    <span>Messy sample file included</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<div class="ad-slot" data-ad-slot="article-top"><!-- AdSense: paste one ad unit here; it renders when this box has content. --></div>
+<p>An import fails and the error message blames the importer. Almost every time, the file was already broken: a byte-order mark on the first header, a semicolon where a comma was expected, a product code that lost its leading zero somewhere between two systems. The preview shows ten rows and looks fine. The ten-thousandth row is where the damage lives.</p>
+
+<p>These nine checks take a few minutes and catch the failures that survive a visual inspection. The sample file used below is a deliberately messy export — <a href="https://kmisuk9999-stack.github.io/kKk/blog/assets/messy-orders.csv">messy-orders.csv</a>, 13 lines, 12 data rows — and each check catches something in it.</p>
+
+<details class="toc" open>
+  <summary>On this page</summary>
+  <ol>
+    <li><a href="#count">Start with a copy and a real row count</a></li>
+    <li><a href="#checks">The nine checks</a></li>
+    <li><a href="#script">A validation pass in twenty lines</a></li>
+    <li><a href="#sql">The same checks in SQL, after loading</a></li>
+    <li><a href="#clean">Clean, and keep the evidence</a></li>
+    <li><a href="#after">After the import</a></li>
+  </ol>
+</details>
+<h2 id="count">Start with a copy and a real row count</h2>
+
+<p>Work on a copy, keep the original untouched, and count before you change anything. <code>wc -l</code> is the quick check, with two caveats: it counts newlines rather than records, and a file that ends without a final newline is one short.</p>
+
+<pre><code>$ wc -l messy-orders.csv
+13 messy-orders.csv</code></pre>
+
+<p>Thirteen lines, one of which is the header, so twelve data rows — except the twelfth is a repeated header and one line is short a column. The real count is nine usable rows. That is the gap these checks exist to close.</p>
+
+<h2 id="checks">The nine checks</h2>
+
+<h3>1. Byte-order mark</h3>
+
+<p>Excel's “CSV UTF-8” export starts the file with three bytes, <code>EF BB BF</code>, that tell a reader the encoding. Many parsers keep them, so the first column is called <code>\ufefforder_id</code> and never matches anything you write.</p>
+
+<pre><code>$ head -c 3 messy-orders.csv | xxd
+00000000: efbb bf                                  ...</code></pre>
+
+<p>Read with <code>encoding="utf-8-sig"</code> in Python, or strip the bytes before import. In a spreadsheet, saving as plain CSV rather than “CSV UTF-8” removes it, at the cost of non-ASCII characters.</p>
+
+<h3>2. Delimiter</h3>
+
+<p>This file separates fields with semicolons. A parser expecting commas reads whole lines as one column, and every downstream field is <code>NULL</code>. Count the separators on the first few lines: they should be identical to the column count minus one, and stable across the file.</p>
+
+<pre><code>$ head -3 messy-orders.csv
+order_id;order_date;sku;customer;email;amount;status
+2001;03/04/2026;00123;Hana Lee;hana@example.com;1,290.50;paid</code></pre>
+
+<p>Note the comma inside <code>1,290.50</code>. It is safe here only because the delimiter is a semicolon. The same file read as comma-separated has eight fields on that line and seven on the next.</p>
+
+<h3>3. Quoted fields and embedded newlines</h3>
+
+<p>Commas inside quotes are legal, and so are line breaks inside quotes — a delivery note or a product description can span two lines while remaining one record. That is why a line count is not a record count, and why the parser must be a real CSV parser rather than <code>split(",")</code>.</p>
+
+<h3>4. Repeated headers</h3>
+
+<p>When two exports are concatenated, the second header lands in the middle of the data. It becomes a row with the literal text <code>order_id</code> in the ID column. Filter rows whose first cell equals the header, and log how many you removed.</p>
+
+<h3>5. Duplicate rows</h3>
+
+<p>Two kinds: the exact same line twice (a re-run export), and two rows with the same business key but different values (an update that was appended instead of replacing). Decide which one you have before deleting anything.</p>
+
+<pre><code>order_id,order_date,sku,customer,email,amount,status
+2002,04/04/2026,00457,Jonas Weber,jonas@example.com,89.00,paid
+2002,04/04/2026,00457,Jonas Weber,jonas@example.com,89.00,paid</code></pre>
+
+<p>Here the two rows are identical, so one is safe to drop. If the amounts differed, the newer row would win and the older one would go to a reject file, not to the bin.</p>
+
+<h3>6. Leading zeros</h3>
+
+<p><code>00123</code> is a SKU, not the number 123. A spreadsheet opens the CSV, decides the column is numeric, and saves it back without the zeros. The damage is silent: the file still imports, the keys just stop matching.</p>
+
+<p>Keep such columns as text at every step. In Excel, import the column as Text rather than double-clicking the file; in Python, read everything as a string and convert the columns you actually want as numbers.</p>
+
+<h3>7. Ambiguous dates</h3>
+
+<p><code>03/04/2026</code> is 3 April in the UK and 4 March in the US. Nothing in the file says which. One column of dates in two conventions will sort correctly and still be wrong.</p>
+
+<p>Convert to ISO 8601 (<code>2026-04-03</code>) as early as possible and record the assumption in the change log. Watch for Excel serial numbers too: a date cell exported as <code>46114</code> is a number that means nothing outside Excel.</p>
+
+<h3>8. Numbers that are not numbers</h3>
+
+<p>Thousands separators, currency symbols, a decimal comma, a non-breaking space between groups. <code>1 020,00</code> is not a number in any parser until you say what it means; here the space is a normal space and the comma is a decimal separator, so the value is 1020.00.</p>
+
+<p>If amounts arrive in two conventions in the same column — <code>1,290.50</code> and <code>1 020,00</code> — do not write a clever regex. Split the file into two groups, decide the convention per group, convert, and reconcile the totals before importing.</p>
+
+<h3>9. Invisible characters and short rows</h3>
+
+<p>A non-breaking space (<code>U+00A0</code>) looks exactly like a space in every viewer. In <code>Noah Kim</code> it survives a trim, breaks an email match and creates a duplicate customer. Zero-width spaces and carriage returns do the same.</p>
+
+<p>The same pass catches rows with the wrong field count. In the sample, order 2005 has six fields instead of seven because the status is missing:</p>
+
+<pre><code>2005;07/04/2026;00777;Ava Patel;ava@example.com;31.50</code></pre>
+
+<p>A short row is not automatically an error — some exporters omit trailing empty fields — but it needs a decision before import, not a default value invented by the loader.</p>
+
+<h2 id="script">A validation pass in twenty lines</h2>
+
+<p>This script reads the file without changing it and prints what it found. It assumes the encoding and delimiter are known; the point is to confirm the rest.</p>
+
+<pre><code>import csv, collections
+
+path = "messy-orders.csv"
+with open(path, newline="", encoding="utf-8-sig") as f:
+    rows = list(csv.reader(f, delimiter=";"))
+
+header = rows[0]
+data = rows[1:]
+widths = collections.Counter(len(r) for r in data)
+ids = [r[0].strip() for r in data if r and r[0].strip() and r[0].strip() != header[0]]
+dupes = [k for k, n in collections.Counter(ids).items() if n &gt; 1]
+nbsp = sum(1 for r in data for cell in r if "\u00a0" in cell)
+
+print("header:", header)
+print("data rows:", len(data))
+print("field counts:", dict(widths))
+print("repeated header rows:", sum(1 for r in data if r and r[0].strip() == header[0]))
+print("duplicate ids:", dupes)
+print("cells with a non-breaking space:", nbsp)</code></pre>
+
+<pre><code>header: ['order_id', 'order_date', 'sku', 'customer', 'email', 'amount', 'status']
+data rows: 12
+field counts: {7: 11, 6: 1}
+repeated header rows: 1
+duplicate ids: ['2002']
+cells with a non-breaking space: 1</code></pre>
+
+<h2 id="sql">The same checks in SQL, after loading</h2>
+
+<p>If you are querying the file in <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve</a> or a database, the checks become five short queries. Run them before any analysis:</p>
+
+<pre><code>-- duplicates by business key
+SELECT order_id, COUNT(*) AS copies
+FROM messy
+GROUP BY order_id
+HAVING COUNT(*) &gt; 1;
+
+-- missing contact details
+SELECT COUNT(*) AS missing_email
+FROM messy
+WHERE email IS NULL OR TRIM(email) = '';
+
+-- keys that lost their leading zeros
+SELECT sku FROM messy
+WHERE LENGTH(sku) != 5 OR sku NOT LIKE '0%';
+
+-- dates outside the expected window
+SELECT MIN(order_date), MAX(order_date) FROM messy;
+
+-- amounts that are not positive numbers
+SELECT order_id, amount FROM messy
+WHERE CAST(amount AS REAL) &lt;= 0;
+</code></pre>
+
+<p>The last query only works if the amount column was imported as a number. If it was imported as text because of the separators, it will return nothing and look healthy — check the column type before trusting an empty result.</p>
+
+<h2 id="clean">Clean, and keep the evidence</h2>
+
+<p>The cleanup for this file is short: strip the BOM, keep the semicolon delimiter while reading, convert dates from DD/MM/YYYY to ISO, normalise the two amount formats, replace the non-breaking space, drop the repeated header and the exact duplicate, and send order 2005 to a reject file with the reason “missing status”. The result is nine clean rows in a UTF-8 file with no BOM, comma-separated, quoted where needed.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Stage</th><th>Rows</th><th>What happened</th></tr></thead>
+  <tbody>
+    <tr><td>File as received</td><td>12 data rows</td><td>Includes a repeated header and one short row</td></tr>
+    <tr><td>Header rows removed</td><td>11</td><td>One row was a second header</td></tr>
+    <tr><td>Exact duplicates removed</td><td>10</td><td>Order 2002 appeared twice</td></tr>
+    <tr><td>Short rows quarantined</td><td>9</td><td>Order 2005 rejected: missing status</td></tr>
+    <tr><td>Cleaned and imported</td><td>9</td><td>Dates ISO, amounts decimal point, spaces normalised</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Keep the reject file. “Nine rows imported” is a claim; “nine imported, three rejected, here are the three” is an audit. When someone asks next month why order 2005 is missing from the report, the answer is one file away.</p>
+
+<h2 id="after">After the import</h2>
+
+<ul>
+  <li><strong>Control totals.</strong> Row count, sum of the amount column, earliest and latest date. Compare with the source system's own totals, not with the cleaned file.</li>
+  <li><strong>First and last record.</strong> Sort by date and check the edges; truncated exports usually lose the tail.</li>
+  <li><strong>Five random rows.</strong> Open them in the source and compare field by field, including the ones you did not clean.</li>
+  <li><strong>Unique key.</strong> The import should enforce it. If it does not, the next export will reintroduce the duplicates you just removed.</li>
+  <li><strong>Nulls.</strong> Count empty values per column after import. A column that is empty for every row usually means a renamed header, not missing data.</li>
+</ul>
+
+<p>None of this is specific to one tool. A CSV is a text file with a thin convention on top, and the convention is broken more often than the software reading it. Check the file first; the import tends to work once the file does.</p>
+<aside class="affiliate" data-affiliate="article-end"><!-- Affiliate links go here when a programme is approved. Empty boxes are hidden by CSS. --></aside></div></div>
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">The tool in this guide</p>
+  <h2>Sieve</h2>
+  <p>Open a CSV or JSON file and query it with SQL. Nothing uploaded. Free, no account, and the file stays in the tab.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/">Open Sieve →</a>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/">How to remove GPS location and other metadata from a photo<span>6 min</span></a></li>
+      <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/">How to query a CSV file with SQL in the browser<span>6 min</span></a></li>
+  </ul>
+</nav>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send: photos, spreadsheets, PDFs and print campaigns.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub — Remove GPS and camera data from photos, then shrink them.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve — Open a CSV or JSON file and query it with SQL. Nothing uploaded.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire — Merge, split, rotate and reorder PDF pages in the browser.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/qr/">Waypost — Print-ready QR codes plus a UTM builder with CSV export.</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <p class="colophon">Written and built by hand. The pages are static HTML and CSS: no cookies, no analytics, no third-party scripts. Tools linked here run on your own device.</p>
+  </div>
+</footer>
+</body>
+</html>

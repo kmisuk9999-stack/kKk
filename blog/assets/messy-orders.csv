@@ -1,0 +1,13 @@
+﻿order_id;order_date;sku;customer;email;amount;status
+2001;03/04/2026;00123;Hana Lee;hana@example.com;1,290.50;paid
+2002;04/04/2026;00457;Jonas Weber;jonas@example.com;89.00;paid
+2002;04/04/2026;00457;Jonas Weber;jonas@example.com;89.00;paid
+order_id;order_date;sku;customer;email;amount;status
+2003;05/04/2026;00981;Mia Chen;mia@example.com; 240.00 ;paid
+2004;06/04/2026;00120;Noah Kim;noah@example.com;75.00;paid
+2005;07/04/2026;00777;Ava Patel;ava@example.com;31.50
+2006;08/04/2026;00045;Liam O'Neil;liam@example.com;54.20;refunded
+2007;09/04/2026;00310;Emma Sato;emma@example.com;1 020,00;paid
+2008;10/04/2026;00200;Olivia Brown;olivia@example.com;15.00;paid
+2009;11/04/2026;00640;Ethan Park;ethan@example.com;320.00;paid
+2010;12/04/2026;00123;Hana Lee;hana@example.com;1,290.50;paid

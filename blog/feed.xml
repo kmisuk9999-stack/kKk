@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Offprint</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
+    <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How to remove GPS location and other metadata from a photo</title>
+      <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/</link>
+      <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Photos</category>
+      <description>Photos carry GPS coordinates, the camera model and a timestamp. What EXIF contains, how to inspect a file in seconds, and how to strip it without losing quality.</description>
+    </item>
+    <item>
+      <title>How to query a CSV file with SQL in the browser</title>
+      <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/</link>
+      <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/query-csv-with-sql/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Data</category>
+      <description>Turn a spreadsheet into something you can question. Real SQL over a local CSV, five queries worth keeping, and the formatting traps that quietly break your totals.</description>
+    </item>
+    <item>
+      <title>How to merge and split PDFs without uploading them</title>
+      <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/merge-split-pdf-without-upload/</link>
+      <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/merge-split-pdf-without-upload/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>PDF</category>
+      <description>Page ranges, mixed page sizes, form fields and what a merge really does to a file — plus the checks to run before you send the result.</description>
+    </item>
+    <item>
+      <title>QR codes with UTM tags: measuring a print campaign</title>
+      <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/qr-code-utm-tracking/</link>
+      <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/qr-code-utm-tracking/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Print</category>
+      <description>A printed QR code only tells you it was scanned. Add UTM parameters and every poster, menu and flyer reports its own traffic, with one link per placement.</description>
+    </item>
+    <item>
+      <title>Nine checks to run on a CSV before you import it</title>
+      <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/clean-csv-before-import/</link>
+      <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/clean-csv-before-import/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Data</category>
+      <description>BOMs, semicolons, leading zeros and ambiguous dates: the nine failures that turn a clean-looking CSV into a broken import, with a check for each one.</description>
+    </item>
+  </channel>
+</rss>
