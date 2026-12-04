@@ -128,7 +128,7 @@
 <pre><code>$ wc -l messy-orders.csv
 13 messy-orders.csv</code></pre>
 
-<p>Thirteen lines, one of which is the header, so twelve data rows — except the twelfth is a repeated header and one line is short a column. The real count is nine usable rows. That is the gap these checks exist to close.</p>
+<p>Thirteen lines, one of which is the header, so twelve rows of data — and of those twelve, one is a second header, one repeats an order, and one is a column short. The real count is nine usable rows. That is the gap these checks exist to close.</p>
 
 <h2 id="checks">The nine checks</h2>
 
@@ -189,7 +189,7 @@ order_id;order_date;sku;customer;email;amount;status
 
 <h3>9. Invisible characters and short rows</h3>
 
-<p>A non-breaking space (<code>U+00A0</code>) looks exactly like a space in every viewer. In <code>Noah Kim</code> it survives a trim, breaks an email match and creates a duplicate customer. Zero-width spaces and carriage returns do the same.</p>
+<p>A non-breaking space (<code>U+00A0</code>) looks exactly like a space in every viewer. In <code>Noah&nbsp;Kim</code> it survives a trim, breaks an email match and creates a duplicate customer. Zero-width spaces and carriage returns do the same.</p>
 
 <p>The same pass catches rows with the wrong field count. In the sample, order 2005 has six fields instead of seven because the status is missing:</p>
 
@@ -259,7 +259,7 @@ WHERE CAST(amount AS REAL) &lt;= 0;
 
 <h2 id="clean">Clean, and keep the evidence</h2>
 
-<p>The cleanup for this file is short: strip the BOM, keep the semicolon delimiter while reading, convert dates from DD/MM/YYYY to ISO, normalise the two amount formats, replace the non-breaking space, drop the repeated header and the exact duplicate, and send order 2005 to a reject file with the reason “missing status”. The result is nine clean rows in a UTF-8 file with no BOM, comma-separated, quoted where needed.</p>
+<p>The cleanup for this file is short: strip the BOM, keep the semicolon delimiter while reading, convert dates from DD/MM/YYYY to ISO, normalise the two amount formats, replace the non-breaking space, drop the repeated header and the exact duplicate, and send order 2005 to a reject file with the reason “missing status”. The result is nine clean rows in a UTF-8 file with no BOM, comma-separated, quoted where needed — the <a href="https://kmisuk9999-stack.github.io/kKk/blog/assets/cleaned-orders.csv">cleaned file</a> is here.</p>
 
 <div class="table-wrap">
 <table>
