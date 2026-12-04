@@ -285,18 +285,35 @@ function orgResetOrder() {
   org.selected.clear();
 }
 
+function rotatedCopy(source, angle) {
+  if (!angle) return source;
+  const rad = (angle * Math.PI) / 180;
+  const swap = angle % 180 !== 0;
+  const canvas = document.createElement('canvas');
+  canvas.width = swap ? source.height : source.width;
+  canvas.height = swap ? source.width : source.height;
+  const ctx = canvas.getContext('2d');
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(rad);
+  ctx.drawImage(source, -source.width / 2, -source.height / 2);
+  return canvas;
+}
+
 function paintOrgThumb(index) {
   const source = org.cache.get(index);
   if (!source) return;
   $$(`#organize-grid [data-page="${index}"]`).forEach((slot) => {
-    if (slot.dataset.ready === '1') return;
+    if (slot.dataset.ready === '1' && slot.dataset.painted === String(slot.dataset.rotate)) return;
+    const angle = Number(slot.dataset.rotate || 0);
+    const view = rotatedCopy(source, angle);
     slot.innerHTML = '';
     const canvas = document.createElement('canvas');
-    canvas.width = source.width;
-    canvas.height = source.height;
-    canvas.getContext('2d').drawImage(source, 0, 0);
+    canvas.width = view.width;
+    canvas.height = view.height;
+    canvas.getContext('2d').drawImage(view, 0, 0);
     slot.append(canvas);
     slot.dataset.ready = '1';
+    slot.dataset.painted = String(angle);
   });
 }
 

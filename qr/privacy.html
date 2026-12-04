@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy — Waypost</title>
+<meta name="description" content="What Waypost stores, what stays in your browser, and what ends up inside a QR code you print." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/qr/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./assets/styles.css" />
+<style>
+  .doc { max-width: 720px; margin: 0 auto; padding: 52px 24px 80px; }
+  .doc h1 { font-size: clamp(32px, 5vw, 46px); letter-spacing: -.035em; margin-bottom: 8px; }
+  .doc .stamp { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .doc h2 { font-size: 20px; margin: 32px 0 8px; }
+  .doc p, .doc li { font-size: 14.5px; color: var(--text-2); line-height: 1.7; }
+  .doc p + p { margin-top: 10px; }
+  .doc ul { list-style: disc; padding-left: 20px; margin-top: 8px; }
+  .doc li { margin-bottom: 5px; }
+  .doc hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+  .doc a { color: var(--accent); }
+  .back { display: inline-block; margin-bottom: 24px; font-size: 13px; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar__inner">
+    <a class="brand" href="./" aria-label="Waypost home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="19.5" y="3.5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="3.5" y="19.5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M19.5 19.5h3.2v3.2h-3.2zM25.2 19.5h3.3v3.2h-3.3zM19.5 25.2h3.2v3.3h-3.2zM25.2 25.2h3.3v3.3h-3.3z" fill="currentColor"/>
+      </svg>
+      <span class="brand__word">Waypost</span>
+    </a>
+  </div>
+</header>
+
+<main class="doc">
+  <a class="back" href="./">← Back to the studio</a>
+  <h1>Privacy</h1>
+  <p class="stamp">Last updated 5 December 2026</p>
+
+  <h2>No server, no upload</h2>
+  <p>Waypost is a static page. The QR image is drawn on a canvas in your tab, the tagged links are assembled in memory, and the CSV is generated from the list stored in your browser. Nothing you type or drag in is transmitted, because there is no endpoint to transmit it to, and the page makes no third-party request while you work.</p>
+
+  <h2>What is stored in your browser</h2>
+  <ul>
+    <li><code>waypost-theme</code> — whether you chose light or dark.</li>
+    <li><code>waypost-links</code> — the campaign links you saved, including their labels and URLs, so the list survives a reload.</li>
+  </ul>
+  <p>Both live in this browser's local storage. They never leave the device. Clearing site data removes them, which is why the list can be exported as a CSV any time.</p>
+
+  <h2>What ends up inside a QR code</h2>
+  <p>Everything you encode is stored in the pattern itself, in the open, with no encryption. Anyone who scans the code or photographs it can decode the content: a URL, a Wi-Fi password, a phone number, a contact card. Treat a printed code like writing on the poster. For a Wi-Fi code on a public wall, use the guest network, not the admin one.</p>
+
+  <h2>Links you build</h2>
+  <p>UTM parameters are just query parameters added to the destination you choose. They are sent to that destination when someone clicks, and the page's analytics may record them. Waypost itself never sees a click, and keeps no statistics.</p>
+
+  <h2>Hosting</h2>
+  <p>The page is served by GitHub Pages, which receives ordinary request data (IP address, user agent, time) when the page loads. That belongs to the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub Privacy Statement</a> and covers the page request only, never your links or codes.</p>
+
+  <h2>Advertising and support links</h2>
+  <p>This build shows no advertising and no payment button. If an ad slot is enabled later, the network will be named here and its script will be the only third-party request on the page; blocking it takes nothing away from the studio. Support links, when present, open an external page you choose to visit.</p>
+
+  <h2>Third-party links</h2>
+  <p>Links to GitHub and to the QR encoder's source open other sites under their own policies. The encoder (<code>qrcode-generator</code> by Kazuhiko Arase, MIT) is served from this same site, unmodified.</p>
+
+  <hr />
+  <p>Questions can go to the repository: <a href="https://github.com/kmisuk9999-stack/kKk" rel="noopener" target="_blank">kmisuk9999-stack/kKk</a>.</p>
+</main>
+
+<footer class="foot">
+  <p class="foot__legal">Waypost — free to use, no account. <a href="./">Back to the studio</a></p>
+</footer>
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('waypost-theme'); } catch (e) {}
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+  })();
+</script>
+</body>
+</html>

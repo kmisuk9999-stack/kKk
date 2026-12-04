@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Waypost — QR Code Generator with Logo &amp; Colours + UTM Link Builder</title>
+<meta name="description" content="Make high-resolution QR codes (SVG and PNG) with your own colours, rounded modules and a centre logo, then build matching UTM campaign links and export them as CSV. Free, no account, everything runs in your browser." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/qr/" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Waypost" />
+<meta property="og:title" content="Waypost — QR codes and UTM links for campaigns" />
+<meta property="og:description" content="Design a QR code that matches the artwork, then tag every channel with clean UTM parameters. SVG and PNG export, CSV bulk export, no sign-up." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/qr/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/qr/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Waypost — QR codes and UTM links" />
+<meta name="twitter:description" content="Colour, logo, error correction, vector export. Plus a UTM builder with CSV export." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/qr/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./assets/styles.css" />
+<link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Waypost",
+      "url": "https://kmisuk9999-stack.github.io/kKk/qr/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "browserRequirements": "Requires JavaScript",
+      "description": "QR code generator with custom colours, logo, module shapes and error correction, plus a UTM campaign link builder with CSV export. Runs entirely in the browser.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "High-resolution QR codes up to 4096 px",
+        "Vector SVG export for print",
+        "Custom foreground and background colours",
+        "Centre logo with automatic error-correction boost",
+        "Wi-Fi, email, SMS, vCard and plain text codes",
+        "UTM builder with channel presets",
+        "Bulk CSV import and export of campaign links"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What error correction level should I use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use Q or H for anything printed on a surface that might get scratched, curved or lit badly: posters, packaging, stickers, menus, T-shirts. H (30% recovery) is the right choice when a logo covers the middle. L is only safe for clean on-screen use with a lot of data." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a QR code with a logo still scan?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, if the logo stays inside the middle area and the error correction is high enough. Waypost raises the level to H automatically when a logo is added and warns you if the logo is larger than a fifth of the code. Always test the printed size with two phones before a print run." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is utm_source and what should I put in it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "utm_source names the platform or publication the click came from: instagram, youtube, newsletter, qr, partner-name. Use lowercase and hyphens, and keep one spelling per platform so reports do not split into two rows." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do UTM parameters work on every website?",
+          "acceptedAnswer": { "@type": "Answer", "text": "They work as long as the destination page or its analytics tool reads them. Google Analytics 4, Matomo, Plausible, Fathom and most ad platforms do. A link that redirects through a shortener can lose the parameters if the redirect is not configured to pass them through." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my links or QR codes uploaded anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The QR image is drawn on a canvas in your browser, the links are assembled in memory, and the saved list lives in this browser's local storage. There is no server, no analytics and no third-party request." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my QR code so dense?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Density comes from the amount of data, not the design. Every character adds modules. A long URL with several UTM parameters can push a code to version 8 or higher, which needs a bigger printed size to stay readable. Shortening the destination or dropping unused parameters keeps the grid coarse." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#studio">Skip to the studio</a>
+
+<header class="bar">
+  <div class="bar__inner">
+    <a class="brand" href="./" aria-label="Waypost home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="19.5" y="3.5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="3.5" y="19.5" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M19.5 19.5h3.2v3.2h-3.2zM25.2 19.5h3.3v3.2h-3.3zM19.5 25.2h3.2v3.3h-3.2zM25.2 25.2h3.3v3.3h-3.3z" fill="currentColor"/>
+      </svg>
+      <span class="brand__word">Waypost</span>
+      <span class="brand__tag">QR &amp; UTM studio</span>
+    </a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#studio">Studio</a>
+      <a href="#guide">Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">QR codes · campaign links</p>
+      <h1>Codes that scan.<br>Links you can <span class="u">read back</span>.</h1>
+      <p class="lede">
+        Design a QR code that fits the print job, then tag every channel with UTM
+        parameters you will still understand in six months. Export the artwork as
+        SVG or PNG, and the whole campaign as CSV.
+      </p>
+      <ul class="chips" role="list">
+        <li>No sign-up</li>
+        <li>Runs in the tab</li>
+        <li>SVG for print</li>
+        <li>Dark mode</li>
+      </ul>
+    </div>
+    <figure class="hero__qr">
+      <div class="hero__qr-frame">
+        <canvas id="hero-qr" width="420" height="420" aria-label="Example QR code pointing at this page"></canvas>
+      </div>
+      <figcaption>
+        <span class="mono">FIG. 1</span>
+        This code points at this page. Same engine as the studio below.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="studio" id="studio">
+    <div class="studio__head">
+      <div class="tabs" role="tablist" aria-label="Studio tools">
+        <button class="tab is-active" type="button" role="tab" id="tab-qr" aria-selected="true" aria-controls="panel-qr" data-panel="qr">
+          <span class="tab__num">01</span> QR code
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-utm" aria-selected="false" aria-controls="panel-utm" data-panel="utm">
+          <span class="tab__num">02</span> Campaign link
+        </button>
+      </div>
+      <p class="studio__hint" id="studio-hint">Everything is drawn locally. Nothing is uploaded.</p>
+    </div>
+
+    <div class="studio__grid">
+      <!-- ============================ QR CONTROLS ============================ -->
+      <div class="panel is-active" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr">
+        <div class="group">
+          <label class="field">
+            <span class="field__label">Content</span>
+            <select id="qr-type">
+              <option value="link" selected>Website link</option>
+              <option value="text">Plain text</option>
+              <option value="wifi">Wi-Fi network</option>
+              <option value="email">Email message</option>
+              <option value="sms">SMS message</option>
+              <option value="vcard">Contact card (vCard)</option>
+            </select>
+          </label>
+          <div id="qr-fields" class="fields"></div>
+          <p class="field__hint" id="qr-payload-hint"></p>
+        </div>
+
+        <div class="group">
+          <h3 class="group__title">Artwork</h3>
+          <div class="swatches" id="qr-swatches" role="group" aria-label="Colour presets">
+            <button type="button" class="swatch is-active" data-fg="#101114" data-bg="#ffffff" style="--s-fg:#101114;--s-bg:#ffffff" aria-label="Ink on white"></button>
+            <button type="button" class="swatch" data-fg="#0b2a4a" data-bg="#f5f8fc" style="--s-fg:#0b2a4a;--s-bg:#f5f8fc" aria-label="Navy on paper"></button>
+            <button type="button" class="swatch" data-fg="#123d2e" data-bg="#f4f8f3" style="--s-fg:#123d2e;--s-bg:#f4f8f3" aria-label="Forest on mint"></button>
+            <button type="button" class="swatch" data-fg="#4a0f22" data-bg="#fdf5f2" style="--s-fg:#4a0f22;--s-bg:#fdf5f2" aria-label="Wine on blush"></button>
+            <button type="button" class="swatch" data-fg="#ffffff" data-bg="#101114" style="--s-fg:#ffffff;--s-bg:#101114" aria-label="White on black"></button>
+            <button type="button" class="swatch" data-fg="#1f3fd1" data-bg="#f7f7f5" style="--s-fg:#1f3fd1;--s-bg:#f7f7f5" aria-label="Cobalt on off-white"></button>
+          </div>
+
+          <div class="colors">
+            <label class="colorfield">
+              <span class="field__label">Dark modules</span>
+              <span class="colorfield__row">
+                <input type="color" id="qr-fg" value="#101114" />
+                <input type="text" id="qr-fg-hex" value="#101114" spellcheck="false" aria-label="Dark module hex value" />
+              </span>
+            </label>
+            <label class="colorfield">
+              <span class="field__label">Background</span>
+              <span class="colorfield__row">
+                <input type="color" id="qr-bg" value="#ffffff" />
+                <input type="text" id="qr-bg-hex" value="#ffffff" spellcheck="false" aria-label="Background hex value" />
+              </span>
+            </label>
+          </div>
+
+          <div class="row3">
+            <label class="field">
+              <span class="field__label">Modules</span>
+              <select id="qr-module">
+                <option value="square" selected>Squares</option>
+                <option value="rounded">Rounded</option>
+                <option value="dots">Dots</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Corner eyes</span>
+              <select id="qr-eye">
+                <option value="square" selected>Square</option>
+                <option value="rounded">Rounded</option>
+                <option value="circle">Circles</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Quiet zone</span>
+              <select id="qr-quiet">
+                <option value="2">2 modules</option>
+                <option value="4" selected>4 modules</option>
+                <option value="6">6 modules</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row3">
+            <label class="field">
+              <span class="field__label">Error correction</span>
+              <select id="qr-ecc">
+                <option value="L">L — 7%</option>
+                <option value="M" selected>M — 15%</option>
+                <option value="Q">Q — 25%</option>
+                <option value="H">H — 30%</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">PNG size</span>
+              <select id="qr-size">
+                <option value="512">512 px</option>
+                <option value="1024" selected>1024 px</option>
+                <option value="2048">2048 px</option>
+                <option value="4096">4096 px</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Logo</span>
+              <span class="filefield">
+                <input type="file" id="qr-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden />
+                <button type="button" class="btn btn--small" id="qr-logo-btn">Choose logo</button>
+                <button type="button" class="btn btn--small btn--quiet" id="qr-logo-clear" hidden>Remove</button>
+              </span>
+            </label>
+          </div>
+          <label class="field" id="qr-logo-size-field" hidden>
+            <span class="field__label">Logo size <output id="qr-logo-size-out">18%</output></span>
+            <input type="range" id="qr-logo-size" min="12" max="26" step="1" value="18" />
+          </label>
+        </div>
+      </div>
+
+      <!-- ============================ UTM CONTROLS ============================ -->
+      <div class="panel" id="panel-utm" role="tabpanel" aria-labelledby="tab-utm" hidden>
+        <div class="group">
+          <div class="row2">
+            <label class="field">
+              <span class="field__label">Destination URL</span>
+              <input type="url" id="utm-base" placeholder="https://example.com/spring-sale" spellcheck="false" autocomplete="url" />
+            </label>
+            <label class="field">
+              <span class="field__label">Channel preset</span>
+              <select id="utm-preset">
+                <option value="">Custom</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row3">
+            <label class="field">
+              <span class="field__label">Source <b title="Required">*</b></span>
+              <input type="text" id="utm-source" placeholder="instagram" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span class="field__label">Medium</span>
+              <input type="text" id="utm-medium" placeholder="social" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span class="field__label">Campaign</span>
+              <input type="text" id="utm-campaign" placeholder="spring-2027" spellcheck="false" />
+            </label>
+          </div>
+          <div class="row3">
+            <label class="field">
+              <span class="field__label">Content</span>
+              <input type="text" id="utm-content" placeholder="story-cta" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span class="field__label">Term</span>
+              <input type="text" id="utm-term" placeholder="running shoes" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span class="field__label">Campaign id</span>
+              <input type="text" id="utm-id" placeholder="cmp_4021" spellcheck="false" />
+            </label>
+          </div>
+
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="utm-norm-lower" checked /> Lowercase values</label>
+            <label class="check"><input type="checkbox" id="utm-norm-dash" checked /> Spaces to hyphens</label>
+            <label class="check"><input type="checkbox" id="utm-replace" checked /> Replace existing utm_* parameters</label>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group__head">
+            <h3 class="group__title">Extra parameters</h3>
+            <button type="button" class="btn btn--small" id="utm-custom-add">Add row</button>
+          </div>
+          <div id="utm-custom" class="custom-list"></div>
+          <p class="field__hint">Anything a platform adds besides the five standard parameters: <code>ref</code>, <code>placement</code>, <code>coupon</code>.</p>
+        </div>
+      </div>
+
+      <!-- ============================== PREVIEW ============================== -->
+      <aside class="preview" id="preview">
+        <div class="preview__qr" id="qr-preview">
+          <div class="preview__frame">
+            <canvas id="qr-canvas" width="600" height="600" aria-label="QR code preview"></canvas>
+          </div>
+          <div class="preview__stats">
+            <span><b id="qr-version">—</b> version</span>
+            <span><b id="qr-modules">—</b> modules</span>
+            <span><b id="qr-bytes">—</b> bytes</span>
+          </div>
+          <ul class="warnings" id="qr-warnings" hidden></ul>
+          <div class="preview__actions">
+            <button type="button" class="btn btn--primary" id="qr-download-png">Download PNG</button>
+            <button type="button" class="btn" id="qr-download-svg">Download SVG</button>
+          </div>
+          <details class="payload">
+            <summary>Encoded content</summary>
+            <pre id="qr-payload"></pre>
+            <button type="button" class="btn btn--small" id="qr-copy-content">Copy</button>
+          </details>
+        </div>
+
+        <div class="preview__utm" id="utm-preview" hidden>
+          <p class="preview__label">Tagged link</p>
+          <div class="urlbox"><code id="utm-url">Fill the form to build a link…</code></div>
+          <p class="preview__len"><span id="utm-len">0</span> characters</p>
+          <ul class="warnings" id="utm-warn" hidden></ul>
+          <div class="preview__actions preview__actions--stack">
+            <button type="button" class="btn btn--primary" id="utm-copy">Copy link</button>
+            <button type="button" class="btn" id="utm-open">Open in new tab</button>
+            <button type="button" class="btn" id="utm-qr">Make a QR code</button>
+            <button type="button" class="btn" id="utm-save">Save to list</button>
+          </div>
+          <label class="field field--tight">
+            <span class="field__label">Label for saved links</span>
+            <input type="text" id="utm-label" placeholder="Spring sale · Instagram story" />
+          </label>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ============================ SAVED LINKS ============================ -->
+    <section class="saved" id="saved">
+      <header class="saved__head">
+        <div>
+          <h2>Saved links</h2>
+          <p>Kept in this browser. Export the list to a spreadsheet when the campaign is done.</p>
+        </div>
+        <div class="saved__tools">
+          <button type="button" class="btn btn--small" id="csv-export" disabled>Export CSV</button>
+          <button type="button" class="btn btn--small" id="csv-import-btn">Import CSV</button>
+          <input type="file" id="csv-import" accept=".csv,text/csv" hidden />
+        </div>
+      </header>
+      <div class="tablewrap">
+        <table class="table" id="saved-table">
+          <thead>
+            <tr>
+              <th scope="col">Label</th>
+              <th scope="col">Campaign</th>
+              <th scope="col">Source / medium</th>
+              <th scope="col">Link</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="saved-body"></tbody>
+        </table>
+        <p class="empty" id="saved-empty">Nothing saved yet. Build a link, then use “Save to list” to keep it here.</p>
+      </div>
+    </section>
+  </section>
+
+  <div class="ad-slot" data-ad="inline" hidden><div class="ad-slot__inner"></div></div>
+
+  <section class="guide" id="guide">
+    <header class="guide__head">
+      <p class="eyebrow">Field notes</p>
+      <h2>What actually makes a code scan, and a link readable.</h2>
+    </header>
+    <div class="guide__cols">
+      <article>
+        <h3>1. Size follows density</h3>
+        <p>A version 3 code (29 modules) stays readable at 2 cm when printed. A version 8 code with a long tagged URL needs roughly 1 cm more per side for the same phone camera. If the code will end up small, shorten the content before shrinking the print.</p>
+      </article>
+      <article>
+        <h3>2. Contrast beats colour</h3>
+        <p>Dark modules on a light background. The reverse can work, but many older Android scanners fail on inverted codes. Keep at least 4.5:1 contrast, and never put a code on a photo or a gradient.</p>
+      </article>
+      <article>
+        <h3>3. Quiet zone is part of the code</h3>
+        <p>The empty margin around the modules is what lets a scanner find the edges. Four modules is the standard; cutting it to zero to fit a design is the most common reason a printed code “stops working”.</p>
+      </article>
+      <article>
+        <h3>4. Tag once, per channel</h3>
+        <p>One campaign, one spelling of <code>utm_source</code>. If Instagram is sometimes <code>instagram</code> and sometimes <code>Instagram</code>, your reports split. The builder lowercases by default for that reason.</p>
+      </article>
+    </div>
+    <div class="cheat">
+      <h3>UTM cheat sheet</h3>
+      <table class="table table--plain">
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Answers</th><th scope="col">Typical values</th></tr></thead>
+        <tbody>
+          <tr><td><code>utm_source</code></td><td>Where the click came from</td><td>instagram, youtube, newsletter, qr, partner-a</td></tr>
+          <tr><td><code>utm_medium</code></td><td>What kind of traffic it is</td><td>social, email, paid-social, print, referral</td></tr>
+          <tr><td><code>utm_campaign</code></td><td>Which campaign it belongs to</td><td>spring-2027, launch-eu, black-friday</td></tr>
+          <tr><td><code>utm_content</code></td><td>Which creative or placement</td><td>story-cta, header-button, qr-poster</td></tr>
+          <tr><td><code>utm_term</code></td><td>Paid keyword, when relevant</td><td>running shoes</td></tr>
+          <tr><td><code>utm_id</code></td><td>Your internal campaign id</td><td>cmp_4021</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <header class="faq__head">
+      <p class="eyebrow">Questions</p>
+      <h2>Small details that decide whether it works.</h2>
+    </header>
+    <div class="faq__list">
+      <details>
+        <summary>What error correction level should I use?</summary>
+        <p>Q or H for anything printed on a surface that might get scratched, curved or badly lit: posters, packaging, stickers, menus. H is the right choice when a logo sits in the middle, because it recovers up to 30% of the code. L only makes sense for clean on-screen codes that carry a lot of data.</p>
+      </details>
+      <details>
+        <summary>Will a QR code with a logo still scan?</summary>
+        <p>Yes, within limits. The logo has to sit inside the middle area, leave the three corner eyes clear, and the error correction has to be high. Waypost raises the level to H automatically when you add a logo and warns you above roughly a fifth of the width. Test at the final printed size with two different phones before a print run.</p>
+      </details>
+      <details>
+        <summary>PNG or SVG?</summary>
+        <p>SVG for print, embroidery, laser cutting and anything a designer will scale. PNG for social posts, email, slide decks and app icons. Both are generated at the exact module grid, so the SVG has no interpolation blur at any size.</p>
+      </details>
+      <details>
+        <summary>What is utm_source, and what belongs in it?</summary>
+        <p>The platform or publication the click came from: <code>instagram</code>, <code>youtube</code>, <code>newsletter</code>, <code>qr</code>, or a partner's name. Lowercase, no spaces, one spelling per platform. The medium describes the channel type, the campaign groups the activity, and content names the individual creative.</p>
+      </details>
+      <details>
+        <summary>Do UTM parameters survive a link shortener?</summary>
+        <p>Only if the shortener forwards the full query string. Some do not, and some strip parameters they do not recognise. If a campaign depends on a shortener, test one link end to end before sending traffic to it.</p>
+      </details>
+      <details>
+        <summary>Where are my saved links stored?</summary>
+        <p>In this browser's local storage, under the key <code>waypost-links</code>. Nothing is sent anywhere. Export the CSV if you want a copy you can keep, and remember that clearing site data removes the list.</p>
+      </details>
+      <details>
+        <summary>Can I use the output commercially?</summary>
+        <p>Yes. The codes and links are yours, with no watermark and no attribution requirement. The QR encoder is MIT licensed; the generated artwork belongs to whoever made it.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <span class="brand__word">Waypost</span>
+      <p>A small studio for the two things every campaign needs: a code people can scan and a link you can measure.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#studio">QR studio</a>
+      <a href="#studio">UTM builder</a>
+      <a href="#guide">Guide</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="https://github.com/kmisuk9999-stack/kKk/tree/gh-pages/qr" rel="noopener" target="_blank">Source</a>
+    </nav>
+  </div>
+  <p class="foot__legal">Free to use, no account. Codes are drawn in your browser; links never leave it.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="./assets/vendor/qrcode-generator.js"></script>
+<script src="./assets/site-config.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
