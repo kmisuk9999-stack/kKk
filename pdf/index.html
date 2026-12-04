@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Quire — Merge, Split &amp; Reorder PDFs in Your Browser (No Upload)</title>
+<meta name="description" content="A free PDF workshop that runs entirely in your browser: merge PDFs, reorder or delete pages, split by ranges, and turn images into a PDF. No uploads, no sign-up, no watermark." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/pdf/" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#f2f1ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Quire" />
+<meta property="og:title" content="Quire — merge, split and reorder PDFs without uploading them" />
+<meta property="og:description" content="Join PDFs, fix page order, cut a document into parts, or build a PDF from images. Everything is processed in your browser; the files never leave your device." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/pdf/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/pdf/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Quire — a PDF tool that never uploads your files" />
+<meta name="twitter:description" content="Merge, reorder, split and convert PDFs in the browser. Free, private, no account." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/pdf/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./assets/styles.css" />
+<link rel="preload" href="./assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Quire",
+      "url": "https://kmisuk9999-stack.github.io/kKk/pdf/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any browser",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Merge PDF files, reorder or delete pages, split a PDF into ranges, and convert images to PDF. All processing happens locally in the browser.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Merge several PDFs into one file",
+        "Reorder, rotate and delete pages visually",
+        "Split a PDF by page ranges, every N pages, or single pages",
+        "Convert JPG, PNG and WebP images to a PDF",
+        "No upload, no account, no watermark"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my PDFs uploaded to a server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Quire has no backend. Each file is read with the File API, edited in memory with a copy of pdf-lib inside the page, and handed back to you as a download. Open the Network panel of your browser's developer tools while you work: no request carries your document." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a file size limit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No fixed limit. The practical ceiling is your device's memory. Documents of a few hundred megabytes usually work on a desktop; very large scans may need to be split first. Quire reports a clear error instead of failing silently." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Quire open password-protected PDFs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not yet. Encrypted files are detected and named, and the rest of the batch continues. Remove the password in your PDF reader first, then bring the file back." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does splitting keep links, forms and bookmarks?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Page content, sizes, rotation and embedded fonts are preserved. Interactive form fields, annotations that span pages, and the document outline are not carried over, because pages are copied into a new document. For text-heavy reading copies this makes no difference." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work offline?",
+          "acceptedAnswer": { "@type": "Answer", "text": "After the page has loaded once in a browser tab it keeps working if the network drops, since every library is served from the same origin and no request is made during processing. A full offline install via a service worker is not included." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a watermark or page limit on the free version?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No watermark, no page limit, no account. Every tool on this page is free to use for personal and commercial documents." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#workshop">Skip to the tools</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="brand" href="./" aria-label="Quire home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M7 4.5h13.2L25 9.3v18.2H7z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M20 4.8v4.7h4.7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M10.4 15.2h8.6M10.4 19.4h8.6M10.4 23.6h5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__word">Quire</span>
+    </a>
+    <nav class="masthead__nav" aria-label="Sections">
+      <a href="#workshop">Tools</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">A PDF workshop that runs in your tab</p>
+      <h1>Merge, reorder and split PDFs <span class="hero__em">without sending them anywhere.</span></h1>
+      <p class="lede">
+        Four small tools for the paperwork you would rather not hand to a stranger:
+        join files together, fix the page order, cut a document into the parts you
+        need, or turn a folder of scans into one clean PDF.
+      </p>
+      <ul class="trust" role="list">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8 4 5v4.6c0 3.4 2.4 6.1 6 7.6 3.6-1.5 6-4.2 6-7.6V5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m7.4 10 1.9 1.9 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Files never leave the device</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.6h12M4 5.4h12M4 15.8h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>No account, no watermark</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.2m0 0 3.4-3.4M10 12.2 6.6 8.8M4.2 15.6h11.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Unlimited file size, no page fees</li>
+      </ul>
+    </div>
+    <figure class="hero__figure" aria-hidden="true">
+      <div class="sheet sheet--back"><span>draft.pdf</span></div>
+      <div class="sheet sheet--mid"><span>signed.pdf</span></div>
+      <div class="sheet sheet--front">
+        <div class="sheet__head"><span class="sheet__stamp">A–</span><span class="sheet__meta">3 pages · 218 KB</span></div>
+        <div class="sheet__lines"><i></i><i></i><i></i><i class="short"></i></div>
+        <div class="sheet__foot"><span>quire</span><span>local only</span></div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="workshop" id="workshop" aria-labelledby="workshop-title">
+    <h2 class="sr-only" id="workshop-title">PDF tools</h2>
+    <div class="workshop__rail" role="tablist" aria-label="Choose a tool">
+      <button class="rail-btn is-active" type="button" role="tab" id="tab-merge" aria-selected="true" aria-controls="panel-merge" data-tool="merge">
+        <span class="rail-btn__num">01</span>
+        <span class="rail-btn__label">Merge</span>
+        <span class="rail-btn__hint">many files → one</span>
+      </button>
+      <button class="rail-btn" type="button" role="tab" id="tab-organize" aria-selected="false" aria-controls="panel-organize" data-tool="organize">
+        <span class="rail-btn__num">02</span>
+        <span class="rail-btn__label">Organize</span>
+        <span class="rail-btn__hint">reorder &amp; delete pages</span>
+      </button>
+      <button class="rail-btn" type="button" role="tab" id="tab-split" aria-selected="false" aria-controls="panel-split" data-tool="split">
+        <span class="rail-btn__num">03</span>
+        <span class="rail-btn__label">Split</span>
+        <span class="rail-btn__hint">one file → parts</span>
+      </button>
+      <button class="rail-btn" type="button" role="tab" id="tab-images" aria-selected="false" aria-controls="panel-images" data-tool="images">
+        <span class="rail-btn__num">04</span>
+        <span class="rail-btn__label">Images</span>
+        <span class="rail-btn__hint">photos → PDF</span>
+      </button>
+    </div>
+
+    <div class="workshop__body">
+      <div class="ad-slot" data-ad="top" hidden></div>
+
+      <!-- ============ MERGE ============ -->
+      <section class="panel is-active" id="panel-merge" role="tabpanel" aria-labelledby="tab-merge">
+        <header class="panel__head">
+          <div>
+            <h3>Merge PDFs</h3>
+            <p>Drop the files in the order you want them. The first file on the list becomes the first pages of the result.</p>
+          </div>
+          <span class="panel__tag">tool 01</span>
+        </header>
+
+        <div class="drop" id="merge-drop" tabindex="0" role="button" aria-controls="merge-input">
+          <svg class="drop__icon" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="7" y="9" width="22" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M14 16h8M14 21h8M14 26h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="21" y="15" width="20" height="26" rx="2" fill="var(--drop-card)" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M31 33V23m0 0-4 4m4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <p class="drop__title">Drop PDFs here, or <span class="drop__link">choose files</span></p>
+          <p class="drop__sub">Everything stays in this tab. Read the <a href="#privacy">network note</a>.</p>
+          <input id="merge-input" type="file" accept="application/pdf,.pdf" multiple hidden />
+        </div>
+
+        <ol class="filelist" id="merge-list" aria-label="Files to merge"></ol>
+        <p class="empty-note" id="merge-empty">No files yet. Two or more PDFs work best; a single file is passed through untouched.</p>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="merge-run" type="button" disabled>Merge files</button>
+          <button class="btn btn--quiet" id="merge-clear" type="button" disabled>Clear</button>
+          <span class="actions__hint" id="merge-count" role="status"></span>
+        </div>
+
+        <div class="result" id="merge-result" hidden>
+          <div class="result__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v12.5H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14.5 3.7V8H19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="result__text">
+            <strong id="merge-out-name">—</strong>
+            <span id="merge-out-meta">—</span>
+          </div>
+          <a class="btn btn--dark" id="merge-download" download>Save file</a>
+        </div>
+
+        <details class="note">
+          <summary>What merge keeps, and what it drops</summary>
+          <p>Pages are copied as they are: sizes, rotation, fonts, images and vector art. The document outline (bookmarks), form fields and comments from the source files are not carried into the new file. If you need those, merge in the desktop app that created them.</p>
+        </details>
+      </section>
+
+      <!-- ============ ORGANIZE ============ -->
+      <section class="panel" id="panel-organize" role="tabpanel" aria-labelledby="tab-organize" hidden>
+        <header class="panel__head">
+          <div>
+            <h3>Organize pages</h3>
+            <p>Drag a page to move it, use the arrows on a card, or select several pages and act on them together.</p>
+          </div>
+          <span class="panel__tag">tool 02</span>
+        </header>
+
+        <div class="drop drop--slim" id="organize-drop" tabindex="0" role="button" aria-controls="organize-input">
+          <p class="drop__title">Drop one PDF here, or <span class="drop__link">choose a file</span></p>
+          <input id="organize-input" type="file" accept="application/pdf,.pdf" hidden />
+        </div>
+
+        <div class="docbar" id="organize-bar" hidden>
+          <div class="docbar__file">
+            <strong id="organize-name">—</strong>
+            <span id="organize-meta">—</span>
+          </div>
+          <div class="docbar__tools">
+            <button class="btn btn--small" id="organize-selectall" type="button">Select all</button>
+            <button class="btn btn--small" id="organize-rotate" type="button" disabled>Rotate 90°</button>
+            <button class="btn btn--small btn--danger" id="organize-delete" type="button" disabled>Delete</button>
+            <button class="btn btn--small btn--quiet" id="organize-reset" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="pagegrid" id="organize-grid" aria-live="polite"></div>
+        <p class="empty-note" id="organize-empty">Thumbnails appear here once a PDF is loaded. Large documents render as you scroll.</p>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="organize-run" type="button" disabled>Save reordered PDF</button>
+          <span class="actions__hint" id="organize-count" role="status"></span>
+        </div>
+
+        <div class="result" id="organize-result" hidden>
+          <div class="result__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v12.5H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14.5 3.7V8H19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="result__text">
+            <strong id="organize-out-name">—</strong>
+            <span id="organize-out-meta">—</span>
+          </div>
+          <a class="btn btn--dark" id="organize-download" download>Save file</a>
+        </div>
+      </section>
+
+      <!-- ============ SPLIT ============ -->
+      <section class="panel" id="panel-split" role="tabpanel" aria-labelledby="tab-split" hidden>
+        <header class="panel__head">
+          <div>
+            <h3>Split a PDF</h3>
+            <p>Cut a long document into the pieces you actually need to send, print or file.</p>
+          </div>
+          <span class="panel__tag">tool 03</span>
+        </header>
+
+        <div class="drop drop--slim" id="split-drop" tabindex="0" role="button" aria-controls="split-input">
+          <p class="drop__title">Drop one PDF here, or <span class="drop__link">choose a file</span></p>
+          <input id="split-input" type="file" accept="application/pdf,.pdf" hidden />
+        </div>
+
+        <div id="split-body" hidden>
+          <p class="docline"><strong id="split-name">—</strong><span id="split-meta">—</span></p>
+
+          <fieldset class="modes">
+            <legend>How should it be cut?</legend>
+            <label class="mode">
+              <input type="radio" name="split-mode" value="ranges" checked />
+              <span class="mode__body">
+                <span class="mode__title">By ranges</span>
+                <span class="mode__desc">One PDF per range, e.g. <code>1-3, 4-8, 12</code></span>
+              </span>
+            </label>
+            <label class="mode">
+              <input type="radio" name="split-mode" value="every" />
+              <span class="mode__body">
+                <span class="mode__title">Every N pages</span>
+                <span class="mode__desc">Chapters, chapters, chapters — equal batches.</span>
+              </span>
+            </label>
+            <label class="mode">
+              <input type="radio" name="split-mode" value="single" />
+              <span class="mode__body">
+                <span class="mode__title">Each page separately</span>
+                <span class="mode__desc">One PDF per page, delivered as a ZIP.</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="field-row" id="split-range-row">
+            <label class="field">
+              <span class="field__label">Ranges</span>
+              <input id="split-ranges" type="text" inputmode="numeric" placeholder="1-3, 5, 8-12" value="1-3" autocomplete="off" />
+              <span class="field__help" id="split-range-help">Give each range its own part. Open-ended ranges like <code>9-</code> are allowed.</span>
+            </label>
+          </div>
+
+          <div class="field-row" id="split-every-row" hidden>
+            <label class="field field--narrow">
+              <span class="field__label">Pages per file</span>
+              <input id="split-size" type="number" min="1" max="5000" value="10" inputmode="numeric" />
+            </label>
+          </div>
+
+          <div class="preview" id="split-preview" aria-live="polite"></div>
+
+          <div class="actions">
+            <button class="btn btn--primary" id="split-run" type="button">Split &amp; download</button>
+            <span class="actions__hint" id="split-count" role="status"></span>
+          </div>
+        </div>
+
+        <div class="result" id="split-result" hidden>
+          <div class="result__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v12.5H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14.5 3.7V8H19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="result__text">
+            <strong id="split-out-name">—</strong>
+            <span id="split-out-meta">—</span>
+          </div>
+          <a class="btn btn--dark" id="split-download" download>Save file</a>
+        </div>
+      </section>
+
+      <!-- ============ IMAGES ============ -->
+      <section class="panel" id="panel-images" role="tabpanel" aria-labelledby="tab-images" hidden>
+        <header class="panel__head">
+          <div>
+            <h3>Images to PDF</h3>
+            <p>Scans, receipts, whiteboard photos: one page per image, in the order you choose.</p>
+          </div>
+          <span class="panel__tag">tool 04</span>
+        </header>
+
+        <div class="drop drop--slim" id="images-drop" tabindex="0" role="button" aria-controls="images-input">
+          <p class="drop__title">Drop JPG, PNG, WebP or HEIC images, or <span class="drop__link">choose files</span></p>
+          <input id="images-input" type="file" accept="image/*" multiple hidden />
+        </div>
+
+        <ol class="filelist filelist--images" id="images-list" aria-label="Images"></ol>
+        <p class="empty-note" id="images-empty">Images are re-encoded at print resolution when needed; JPEG files that are already upright are embedded untouched.</p>
+
+        <fieldset class="options">
+          <legend>Page setup</legend>
+          <label class="field">
+            <span class="field__label">Page size</span>
+            <select id="images-page">
+              <option value="a4">A4 (210 × 297 mm)</option>
+              <option value="letter">Letter (8.5 × 11 in)</option>
+              <option value="auto" selected>Fit the image</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Orientation</span>
+            <select id="images-orient">
+              <option value="auto" selected>Auto</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Margin</span>
+            <select id="images-margin">
+              <option value="0">None</option>
+              <option value="18" selected>Small (6 mm)</option>
+              <option value="36">Wide (12 mm)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Image quality</span>
+            <select id="images-quality">
+              <option value="0.82">Smaller file</option>
+              <option value="0.92" selected>Balanced</option>
+              <option value="0.98">Best</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="images-run" type="button" disabled>Create PDF</button>
+          <button class="btn btn--quiet" id="images-clear" type="button" disabled>Clear</button>
+          <span class="actions__hint" id="images-count" role="status"></span>
+        </div>
+
+        <div class="result" id="images-result" hidden>
+          <div class="result__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v12.5H7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14.5 3.7V8H19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="result__text">
+            <strong id="images-out-name">—</strong>
+            <span id="images-out-meta">—</span>
+          </div>
+          <a class="btn btn--dark" id="images-download" download>Save file</a>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad="bottom" hidden></div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <header class="section-head">
+      <p class="eyebrow">Three steps, no account</p>
+      <h2>The file goes in, the file comes out.</h2>
+    </header>
+    <ol class="how__steps">
+      <li>
+        <span class="how__num">1</span>
+        <h3>Pick a tool and a file</h3>
+        <p>Drag a PDF onto the panel, or use the file picker. Nothing is uploaded: your browser reads the file from disk into this page.</p>
+      </li>
+      <li>
+        <span class="how__num">2</span>
+        <h3>Rearrange until it looks right</h3>
+        <p>Reorder files, move pages, rotate a scan that arrived sideways, or type the ranges you want. The preview updates as you go.</p>
+      </li>
+      <li>
+        <span class="how__num">3</span>
+        <h3>Save the result</h3>
+        <p>The new document is assembled in memory and offered as a normal download. Close the tab and nothing is left behind.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="features">
+    <header class="section-head">
+      <p class="eyebrow">Why this one is different</p>
+      <h2>Built for documents you cannot upload.</h2>
+    </header>
+    <div class="features__grid">
+      <article>
+        <h3>No server, so no retention</h3>
+        <p>Most free PDF sites upload your file to a machine you will never see, and their privacy policy decides how long it stays. Here the file is opened by your own browser and never serialised into a request.</p>
+      </article>
+      <article>
+        <h3>No account, no queue</h3>
+        <p>No email address, no "wait 30 seconds", no job queue on a shared server. The work happens on the CPU in front of you, at the speed of your own machine.</p>
+      </article>
+      <article>
+        <h3>Real page control</h3>
+        <p>Thumbnails of every page, drag to reorder, rotate individual pages, delete the receipts you do not need — before anything is assembled.</p>
+      </article>
+      <article>
+        <h3>Split without guesswork</h3>
+        <p>Ranges, equal batches, or one file per page. The part list is shown before you commit, with the exact page numbers in each file.</p>
+      </article>
+      <article>
+        <h3>Scans that stay readable</h3>
+        <p>JPEGs that are already upright are embedded without recompression. Only images that need rotating, resizing or converting go through the canvas, at a quality you choose.</p>
+      </article>
+      <article>
+        <h3>Nothing to install</h3>
+        <p>No extension, no desktop download, no admin rights. It runs in Safari, Chrome, Firefox and Edge, on a laptop or a phone.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <header class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you hand over a document.</h2>
+    </header>
+    <div class="faq__list">
+      <details>
+        <summary>Are my PDFs uploaded to a server?</summary>
+        <p>No. Quire has no backend. Each file is read with the browser's File API, edited in memory by a copy of <a href="https://pdf-lib.js.org/" rel="noopener" target="_blank">pdf-lib</a> that ships with this page, and handed back to you as a download. If you want proof, open your browser's developer tools, switch to the Network tab and watch while you merge: no request carries your document.</p>
+      </details>
+      <details>
+        <summary>Is there a file size limit?</summary>
+        <p>No fixed one; the ceiling is your device's memory. A few hundred megabytes usually work on a desktop. On a phone, very large scans can run out of memory — Quire catches that and tells you, rather than freezing silently. Splitting a huge file before merging it back together is often the easiest workaround.</p>
+      </details>
+      <details>
+        <summary>Can it open password-protected PDFs?</summary>
+        <p>Not yet. Encrypted files are recognised, named in the list, and skipped while the rest of the batch continues. Remove the password in your PDF reader first, then bring the file back.</p>
+      </details>
+      <details>
+        <summary>What happens to form fields and bookmarks?</summary>
+        <p>When pages are copied into a new document, the page content, page size, rotation and fonts come along. Form fields, comments and the outline (bookmarks) do not. If a signed form must keep its signature field, keep the original file intact and send a copy made by the app that created it.</p>
+      </details>
+      <details>
+        <summary>Does it work offline?</summary>
+        <p>Once the page has loaded in a tab, yes — every library is served from the same origin and processing makes no network request. A full install-from-the-start service worker is not included, so a cold reload without a connection will not open.</p>
+      </details>
+      <details>
+        <summary>Can I use it for client work?</summary>
+        <p>Yes. There is no watermark, no page limit and no licence fee. The tools are yours to use on personal and commercial documents.</p>
+      </details>
+      <details>
+        <summary>Which browser should I use?</summary>
+        <p>Any current one. Chrome and Edge are the fastest for very large files; Safari on macOS and iOS works well for ordinary documents. Internet Explorer is not supported.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="privacy-note" id="privacy">
+    <div class="privacy-note__inner">
+      <h2>How to check the privacy claim yourself</h2>
+      <p>This page is a set of static files. There is no analytics script, no cookie, no third-party request at runtime; the fonts and the two PDF libraries are served from this same GitHub Pages site. During processing, the only thing that touches your document is JavaScript already running in the tab.</p>
+      <ol>
+        <li>Open developer tools (F12 or ⌥⌘I) and select <em>Network</em>.</li>
+        <li>Drop a PDF in and run any tool.</li>
+        <li>Watch the request list: it stays empty until you download the result, which is a local file, not a request.</li>
+      </ol>
+      <p class="privacy-note__fine">Quire is open source. The libraries used are <a href="https://github.com/Hopding/pdf-lib" rel="noopener" target="_blank">pdf-lib</a> (MIT) and <a href="https://mozilla.github.io/pdf.js/" rel="noopener" target="_blank">PDF.js</a> (Apache-2.0), both unmodified and served locally.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="brand__word">Quire</span>
+      <p>A quiet PDF workshop. Everything runs in the browser, so there is nothing to trust but the tab you are looking at.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <div>
+        <h4>Tools</h4>
+        <a href="#workshop" data-jump="merge">Merge PDFs</a>
+        <a href="#workshop" data-jump="organize">Reorder pages</a>
+        <a href="#workshop" data-jump="split">Split a PDF</a>
+        <a href="#workshop" data-jump="images">Images to PDF</a>
+      </div>
+      <div>
+        <h4>About</h4>
+        <a href="#how">How it works</a>
+        <a href="#faq">Questions</a>
+        <a href="./privacy.html">Privacy</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/kmisuk9999-stack/kKk/tree/gh-pages/pdf" rel="noopener" target="_blank">Source on GitHub</a>
+        <a href="https://kmisuk9999-stack.github.io/scrub/" rel="noopener">Scrub — photo metadata</a>
+      </div>
+    </nav>
+  </div>
+  <p class="footer__legal">Free to use, no account needed. Quire does not collect documents, filenames or usage data.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="busy" id="busy" hidden role="status" aria-live="polite">
+  <div class="busy__box">
+    <div class="busy__bars" aria-hidden="true"><i></i><i></i><i></i></div>
+    <strong id="busy-title">Working…</strong>
+    <span id="busy-sub">This happens on your device; keep the tab open.</span>
+  </div>
+</div>
+
+<script src="./assets/vendor/pdf-lib.min.js"></script>
+<script src="./assets/site-config.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
