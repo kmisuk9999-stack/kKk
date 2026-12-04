@@ -1,0 +1,11 @@
+{
+  "_readme": "Optional money links. Leave a value empty and nothing is rendered: Scrub never shows a broken or placeholder button. Fill a URL and it appears automatically.",
+  "support": {
+    "label": "Buy me a coffee",
+    "url": ""
+  },
+  "adsense": {
+    "client": "",
+    "slot": ""
+  }
+}

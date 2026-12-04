@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Remove Photo Metadata — Free EXIF &amp; GPS Remover | Scrub</title>
+<meta name="description" content="Strip GPS location, camera details and timestamps from your photos, then shrink or convert them. Free, no sign-up, nothing uploaded — everything runs in your browser." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/scrub/" />
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Scrub" />
+<meta property="og:title" content="Scrub — remove photo metadata, shrink the file" />
+<meta property="og:description" content="GPS coordinates, camera model, timestamps: gone in one pass. Re-encoded in your browser, then re-scanned to prove it." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/scrub/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/scrub/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Scrub — remove photo metadata, shrink the file" />
+<meta name="twitter:description" content="Strip EXIF and GPS from photos in your browser. Free, private, no upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/scrub/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./assets/styles.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Scrub",
+      "url": "https://kmisuk9999-stack.github.io/kKk/scrub/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any browser",
+      "description": "Removes EXIF, GPS, XMP and other metadata from photos and re-encodes them as JPEG, PNG, WebP or AVIF. Runs entirely in the browser.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Remove GPS location from photos",
+        "Remove camera make, model and serial number",
+        "Remove capture date and time",
+        "Remove XMP, IPTC and JPEG comment blocks",
+        "Compress and resize images",
+        "Convert JPEG to WebP",
+        "Batch download as ZIP"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Scrub upload my photos?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Scrub has no server and makes no network request with your files. Each image is decoded by your browser, drawn onto a canvas, and re-encoded locally. You can confirm this in your browser's Network panel." }
+        },
+        {
+          "@type": "Question",
+          "name": "What metadata is removed from my photos?",
+          "acceptedAnswer": { "@type": "Answer", "text": "EXIF (GPS coordinates, camera make and model, lens, serial numbers, capture date and time), XMP (edit history, ratings, AI generation tags), IPTC and Photoshop blocks, JPEG comments, PNG text chunks, and the embedded ICC colour profile. The re-encoded file is scanned again before you download it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does removing metadata reduce image quality?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The pixels are decoded and re-encoded once, so lossy formats lose a very small amount of detail. At the default quality of 82 the difference is not visible in normal viewing. Choose PNG output or the Keep format option for lossless output." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Scrub free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The whole tool is free with no account, no watermark and no file limit beyond your device's memory. It keeps working offline after the first load." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which formats are supported?",
+          "acceptedAnswer": { "@type": "Answer", "text": "JPEG, PNG, WebP and AVIF, in any combination of input and output your browser can decode. HEIC files from an iPhone are supported where the browser can decode them, which currently means Safari." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get the location back after removing it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The GPS block is not hidden or blurred, it is dropped when the pixels are re-encoded. Keep a copy of the original if you may need the location later." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="./">
+    <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M8.5 10.2h7M8.5 13.8h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
+      <path d="m14.6 16.9 2.2 2.2 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Scrub</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#studio">Studio</a>
+    <a href="#what">What it removes</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <a class="btn btn-primary btn-sm" href="#studio">Clean a photo</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ─────────────── HERO ─────────────── -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="badge"><span class="dot" aria-hidden="true"></span> No upload · no account · no server</span>
+      <h1>Your photos are<br />carrying more than<br /><em>you think.</em></h1>
+      <p class="lede">
+        Every phone photo can hold the exact place you stood, the model and serial number
+        of your camera, and the second you pressed the shutter. Scrub takes all of that out
+        and hands back a clean file — on your own device, in one pass.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="#studio">
+          Choose photos
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#privacy">How it stays private</a>
+      </div>
+      <ul class="hero-points">
+        <li><b>0</b> bytes uploaded</li>
+        <li><b>0</b> accounts</li>
+        <li><b>0</b> watermarks</li>
+        <li>Works offline</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="photo-card">
+        <div class="photo-scene">
+          <div class="scene-sun"></div>
+          <div class="scene-ridge r1"></div>
+          <div class="scene-ridge r2"></div>
+          <div class="scene-grain"></div>
+        </div>
+        <div class="photo-tag">
+          <span class="tag-title">IMG_4821.HEIC</span>
+          <ul class="tag-list">
+            <li class="leak"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg> 37.56650° N, 126.97800° E</li>
+            <li class="leak">iPhone 15 Pro · serial F2LX…9K</li>
+            <li class="leak">2026-11-30 18:42:07</li>
+            <li class="leak">Software 18.2 · XMP history</li>
+          </ul>
+          <div class="tag-result"><span class="tick">✓</span> 0 metadata blocks · 1.2 MB</div>
+        </div>
+      </div>
+      <p class="visual-note">GPS, device and time — removed on this device.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────── STUDIO ─────────────── -->
+  <section class="studio-wrap" id="studio">
+    <div class="section-head">
+      <span class="kicker">The studio</span>
+      <h2>Drop them in. Take them back clean.</h2>
+      <p class="section-sub">Nothing is sent anywhere. Close the tab and the photos are gone from memory.</p>
+    </div>
+
+    <div class="studio" id="studio-panel">
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose photos to clean, or drop them here">
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" multiple hidden />
+        <div class="drop-art" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="7" y="13" width="50" height="38" rx="5"/>
+            <circle cx="22" cy="26" r="4"/>
+            <path d="m13 45 12-13 9 10 7-7 10 10"/>
+            <path d="M46 21.5h.01"/>
+          </svg>
+        </div>
+        <p class="drop-title">Drop photos here</p>
+        <p class="drop-sub">or <span class="underline">choose files</span> · paste with ⌘V · JPEG, PNG, WebP, AVIF</p>
+        <p class="drop-note"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> decoded and re-encoded inside this tab</p>
+      </div>
+
+      <div class="workspace" id="workspace" hidden>
+        <div class="studio-bar">
+          <div class="studio-summary" id="summary" aria-live="polite">Ready</div>
+          <div class="studio-actions">
+            <button class="btn btn-ghost btn-sm" id="add-more" type="button">Add photos</button>
+            <button class="btn btn-ghost btn-sm" id="clear-all" type="button">Clear</button>
+            <button class="btn btn-primary btn-sm" id="download-all" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+              Download all (.zip)
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-body">
+          <aside class="settings" aria-label="Output settings">
+            <h3>Output</h3>
+
+            <label class="field">
+              <span class="field-label">Format</span>
+              <select id="opt-format">
+                <option value="keep">Keep original</option>
+                <option value="webp">WebP — smaller</option>
+                <option value="jpeg">JPEG</option>
+                <option value="png">PNG — lossless</option>
+                <option value="avif">AVIF — smallest</option>
+              </select>
+            </label>
+
+            <label class="field" id="quality-field">
+              <span class="field-label">Quality <output id="opt-quality-val">82</output></span>
+              <input type="range" id="opt-quality" min="40" max="100" step="1" value="82" />
+              <span class="field-hint">Lower = smaller file. 78–86 is invisible on screen.</span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Longest side</span>
+              <select id="opt-size">
+                <option value="0">Original size</option>
+                <option value="2560">2560 px</option>
+                <option value="2048">2048 px</option>
+                <option value="1600">1600 px</option>
+                <option value="1200">1200 px</option>
+                <option value="800">800 px</option>
+              </select>
+            </label>
+
+            <div class="field readout">
+              <span class="field-label">Result</span>
+              <div class="readout-row"><span>Before</span><b id="stat-before">—</b></div>
+              <div class="readout-row"><span>After</span><b id="stat-after">—</b></div>
+              <div class="readout-row"><span>Saved</span><b id="stat-saved">—</b></div>
+              <div class="readout-clean" id="stat-clean">—</div>
+            </div>
+
+            <p class="settings-note">
+              Colour is converted to sRGB and the camera profile is dropped with the rest of
+              the metadata. That is what makes the file clean; the colour you see stays the same.
+            </p>
+          </aside>
+
+          <div class="filepane">
+            <ol class="filelist" id="filelist" aria-live="polite"></ol>
+            <div class="all-clean" id="all-clean" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+              Every file re-scanned after encoding: zero metadata blocks.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="studio-foot">
+      Large batches are limited only by your device's memory. Photos never leave the tab,
+      not even to a font server.
+    </p>
+  </section>
+
+  <div class="ad-slot" id="ad-studio" hidden aria-hidden="true"></div>
+
+  <!-- ─────────────── WHAT IT REMOVES ─────────────── -->
+  <section class="what" id="what">
+    <div class="section-head">
+      <span class="kicker">What a photo tells people</span>
+      <h2>The picture is the smallest part of the file.</h2>
+      <p class="section-sub">A JPEG straight off a phone is full of text. Here is the kind of thing Scrub takes out.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        </div>
+        <h3>Where you were</h3>
+        <p>GPS latitude and longitude, altitude and the GPS timestamp. Accurate to a few metres — often to the doorstep.</p>
+        <code class="sample">GPS 37.56650, 126.97800 · 38 m</code>
+      </article>
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8 7l1.4-2.5h5.2L16 7"/></svg>
+        </div>
+        <h3>Which device</h3>
+        <p>Make, model, lens, firmware, and sometimes body and lens serial numbers — enough to tie two photos to the same person.</p>
+        <code class="sample">iPhone 15 Pro · 24 mm f/1.78 · ISO 64</code>
+      </article>
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        </div>
+        <h3>When, and in what order</h3>
+        <p>The exact second of capture, timezone, edit history and software versions. Post three photos and the gaps between them are readable.</p>
+        <code class="sample">2026-11-30 18:42:07 · XMP edit history</code>
+      </article>
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
+        </div>
+        <h3>Hidden text blocks</h3>
+        <p>XMP, IPTC and Photoshop blocks carry captions, credits, keywords and names; JPEG comments are a free-text field.</p>
+        <code class="sample">Artist · Copyright · UserComment</code>
+      </article>
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 17 9 7l4 6 2.5-4L20 17z"/><path d="M4 21h16"/></svg>
+        </div>
+        <h3>Edited or AI-made?</h3>
+        <p>XMP records whether a file passed through an editor or an image generator, and which one. Many platforms keep that block.</p>
+        <code class="sample">xmp:CreatorTool · digiKam · C2PA</code>
+      </article>
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.6"/></svg>
+        </div>
+        <h3>Nothing left behind</h3>
+        <p>After encoding, Scrub reads its own output byte by byte. If a single metadata block survived, it says so instead of quietly handing it over.</p>
+        <code class="sample">re-scan: 0 blocks ✓</code>
+      </article>
+    </div>
+  </section>
+
+  <!-- ─────────────── HOW ─────────────── -->
+  <section class="how" id="how">
+    <div class="section-head">
+      <span class="kicker">Three steps</span>
+      <h2>Under a second per photo, on a five-year-old laptop.</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-n">01</span>
+        <h3>Choose or drop</h3>
+        <p>One photo or forty. Drag them onto the panel, pick them from your files, or paste from the clipboard.</p>
+      </li>
+      <li>
+        <span class="step-n">02</span>
+        <h3>Pick the output</h3>
+        <p>Keep the format to change nothing but the metadata, or move to WebP to cut the file in half for the web.</p>
+      </li>
+      <li>
+        <span class="step-n">03</span>
+        <h3>Save, or take the ZIP</h3>
+        <p>Each row shows what was removed and how much smaller the file got. Download one file or all of them at once.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ─────────────── PRIVACY ─────────────── -->
+  <section class="privacy" id="privacy">
+    <div class="privacy-copy">
+      <span class="kicker">Privacy, literally</span>
+      <h2>There is no server to trust.</h2>
+      <p>
+        Scrub is a folder of HTML and JavaScript. There is no backend, no upload endpoint, no
+        account system and no analytics on your files. The photos are decoded by the browser's
+        own image decoder and re-encoded on a canvas — the same mechanism a screenshot tool uses.
+      </p>
+      <p>Don't take my word for it. Open Developer Tools, switch to Network, and clean a photo:</p>
+      <pre class="code"><code>F12 → Network → clear → drop a photo
+No request carries the file.
+Only the page itself was fetched.</code></pre>
+      <p class="privacy-foot">
+        You can also load the page once and then switch off Wi-Fi. It keeps working.
+      </p>
+    </div>
+    <div class="privacy-side">
+      <div class="pledge">
+        <h3>What Scrub will never do</h3>
+        <ul class="pledge-list">
+          <li>Upload, log or store a photo</li>
+          <li>Require an account or an email</li>
+          <li>Stamp a watermark on your file</li>
+          <li>Sell a "Pro" tier for the features above</li>
+        </ul>
+      </div>
+      <div class="pledge soft">
+        <h3>What it does cost</h3>
+        <p>Nothing to you. Hosting is free static hosting, and the optional tip link in the footer pays for a coffee now and then.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── FAQ ─────────────── -->
+  <section class="faq" id="faq">
+    <div class="section-head">
+      <span class="kicker">Questions</span>
+      <h2>The things people ask before trusting a photo tool.</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Does Scrub upload my photos?</summary>
+        <p>No. There is no server. Every image is decoded and re-encoded inside the tab, and the page never sends a request that carries a file. The only network traffic is loading the page itself — and after the first visit, the browser can serve it from cache with the network off.</p>
+      </details>
+      <details>
+        <summary>What exactly gets removed?</summary>
+        <p>EXIF (GPS, camera make and model, lens, serial numbers, capture date and time, orientation), XMP (edit history, ratings, creator tool, some AI tags), IPTC and Photoshop blocks, JPEG comments, PNG text chunks and timestamps, and the embedded ICC colour profile. The file is re-scanned after encoding, and the result is shown on each row.</p>
+      </details>
+      <details>
+        <summary>Will the photo look different?</summary>
+        <p>Pixels are decoded once and encoded once, so a lossy output loses a very small amount of detail. At the default quality the difference is not visible at normal size. For lossless output choose PNG, or keep the original format with quality at 100 — the metadata still goes.</p>
+      </details>
+      <details>
+        <summary>Is the original file changed?</summary>
+        <p>Never. Scrub works on a copy in memory and produces a new file. Keep the original if you might want the location later — once it is removed, it cannot be recovered from the clean file.</p>
+      </details>
+      <details>
+        <summary>Which formats can I use?</summary>
+        <p>JPEG, PNG, WebP and AVIF in any input and output combination your browser supports. HEIC files from an iPhone work where the browser can decode them, which today means Safari. If a file cannot be decoded, the row says so instead of failing silently.</p>
+      </details>
+      <details>
+        <summary>Does it remove the location on Instagram, WhatsApp or X?</summary>
+        <p>Those apps usually strip some metadata when you upload, but not always, not all of it, and not in direct file shares. Cleaning the file before it leaves your phone or laptop is the only version you control. Scrub gives you a file that is clean everywhere, including email attachments and cloud links.</p>
+      </details>
+      <details>
+        <summary>Can I use it commercially, or in a product?</summary>
+        <p>Yes. Photos you clean are yours with no attribution or licence attached to the output. The Scrub name and logo belong to this site — don't present a fork as Scrub.</p>
+      </details>
+      <details>
+        <summary>Why is it free?</summary>
+        <p>Because it costs almost nothing to run: static files on free hosting and no compute on my side; your device does the work. If you want to support it, there is an optional tip link in the footer.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Clean one photo. It takes ten seconds.</h2>
+    <a class="btn btn-primary btn-lg" href="#studio">Open the studio</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-brand">
+    <span class="brand-name">Scrub</span>
+    <p>A free, local photo metadata remover. No account, no upload, no watermark.</p>
+  </div>
+  <div class="foot-links">
+    <a href="#studio">Studio</a>
+    <a href="#what">What it removes</a>
+    <a href="#privacy">Privacy</a>
+    <a href="./docs/privacy.html">Privacy policy</a>
+    <a href="https://kmisuk9999-stack.github.io/kKk/">Sieve — SQL for local files</a>
+    <a id="support-link" href="#" hidden rel="noopener">Support this tool</a>
+  </div>
+  <p class="foot-fine"><span id="year">2026</span> Scrub · Runs entirely in your browser.</p>
+</footer>
+
+<script src="./src/main.js" type="module"></script>
+</body>
+</html>
