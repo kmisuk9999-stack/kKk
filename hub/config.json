@@ -1,7 +1,7 @@
 {
   "_readme": "One line in \"links\" publishes one card. Leave \"url\" empty or set \"status\" to anything other than \"live\" and the card is not rendered at all — no placeholder, no dead link. Icons: shield, table, bag, pdf, qr, tag, link.",
   "_planned": [
-    "Web app 4 (QR + UTM) — pending at /kKk/qr/  → { \"group\": \"apps\", \"status\": \"live\", \"url\": \"https://kmisuk9999-stack.github.io/kKk/qr/\", \"title\": \"\", \"title_ko\": \"\", \"desc\": \"\", \"desc_ko\": \"\", \"tag\": \"Free · no upload\", \"tag_ko\": \"무료 · 업로드 없음\", \"icon\": \"qr\" }",
+    "Web app 4 (QR + UTM, Waypost) — live at /kKk/qr/ (card added 2026-12-05)",
     "Digital store — pending at /kKk/store/    → { \"group\": \"store\", \"status\": \"live\", \"url\": \"https://kmisuk9999-stack.github.io/kKk/store/\", \"title\": \"Store\", \"title_ko\": \"스토어\", \"desc\": \"\", \"desc_ko\": \"\", \"tag\": \"\", \"tag_ko\": \"\", \"icon\": \"bag\" }",
     "Affiliate links (Coupang Partners, Amazon, Gumroad) go in the \"store\" or \"picks\" group with \"status\": \"live\" once the link exists."
   ],
@@ -26,7 +26,8 @@
   "links": [
     { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/scrub/", "title": "Scrub", "title_ko": "Scrub", "desc": "Removes the location, camera and timestamp data hidden in your photos, then shrinks the file.", "desc_ko": "사진에 숨어 있는 위치·카메라·촬영 시각 정보를 지우고 용량도 줄입니다.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "shield" },
     { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/pdf/", "title": "Quire", "title_ko": "Quire", "desc": "Merge, split and reorder PDF pages, or turn images into a PDF. No watermark.", "desc_ko": "PDF 병합·분할·페이지 순서 바꾸기, 이미지를 PDF로. 워터마크 없음.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "pdf" },
-    { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/", "title": "Sieve", "title_ko": "Sieve", "desc": "Open a CSV or JSON file and query it with real SQL. Joins, aggregates, charts, clean exports.", "desc_ko": "CSV·JSON 파일에 진짜 SQL을 씁니다. 조인, 집계, 차트, 내보내기까지.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "table" }
+    { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/", "title": "Sieve", "title_ko": "Sieve", "desc": "Open a CSV or JSON file and query it with real SQL. Joins, aggregates, charts, clean exports.", "desc_ko": "CSV·JSON 파일에 진짜 SQL을 씁니다. 조인, 집계, 차트, 내보내기까지.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "table" },
+    { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/qr/", "title": "Waypost", "title_ko": "Waypost", "desc": "Make print-ready QR codes with your own colours and logo, and tag campaign links with UTM parameters. SVG, PNG and CSV export.", "desc_ko": "색과 로고를 넣은 인쇄용 QR 코드를 만들고, 캠페인 링크에 UTM을 붙여 CSV로 내보냅니다.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "qr" }
   ],
 
   "socials": [
