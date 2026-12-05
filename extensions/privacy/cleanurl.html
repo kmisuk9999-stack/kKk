@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CleanURL — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f8fafc; color: #0f172a;
+           font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+    h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 6px; }
+    h2 { font-size: 17px; margin: 34px 0 8px; }
+    .meta { color: #64748b; font-size: 13px; margin: 0 0 28px; }
+    .lead { background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid #4f46e5;
+            border-radius: 10px; padding: 16px 18px; font-size: 15px; }
+    ul { padding-left: 20px; }
+    li { margin: 4px 0; }
+    code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { color: #475569; font-weight: 600; background: #f8fafc; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 13px; }
+    a { color: #4338ca; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>CleanURL — Privacy Policy</h1>
+  <p class="meta">Effective 5 December 2026 · applies to the Chrome extension “CleanURL — Tracker Stripper”</p>
+
+  <p class="lead"><strong>Short version:</strong> CleanURL collects nothing. It has no server, no account, no analytics and no
+  host permissions. Everything it does happens inside your browser, and the only things it saves are your own settings and two
+  counters.</p>
+
+  <h2>1. What the extension reads</h2>
+  <ul>
+    <li><strong>The URL of a navigation.</strong> When a page starts loading, Chrome passes the address to the extension so it can
+      remove tracking parameters. The address is processed in memory, then discarded. It is not stored, logged or transmitted.</li>
+    <li><strong>The URL of the tab you are on</strong>, when you open the popup or use the <code>Alt+Shift+C</code> shortcut, so the
+      clean link can be shown and copied.</li>
+    <li><strong>Page content is never read.</strong> The extension requests no host permissions and injects no content scripts.</li>
+  </ul>
+
+  <h2>2. What is stored</h2>
+  <table>
+    <tr><th>Where</th><th>What</th><th>Why</th></tr>
+    <tr><td><code>chrome.storage.sync</code></td><td>Your switches (auto-clean on/off, keep affiliate tags, clean the part after #,
+      badge), your custom “always remove” and “always keep” parameter lists.</td>
+      <td>So your preferences survive a restart. If you have Chrome Sync enabled, Chrome syncs this data to your Google account under
+      Google’s own terms; the extension has no access to it.</td></tr>
+    <tr><td><code>chrome.storage.local</code></td><td>Two integers: how many pages were cleaned and how many parameters were removed.</td>
+      <td>To show the counter in the popup and settings page. Never leaves the device.</td></tr>
+  </table>
+  <p>No URLs, page titles, browsing history, keystrokes, clipboard contents or personal details are stored.</p>
+
+  <h2>3. What is shared</h2>
+  <p>Nothing. The extension contains no networking code: no <code>fetch</code>, no <code>XMLHttpRequest</code>, no remote scripts, no
+  third-party libraries loaded at runtime. It does not sell, rent or transfer data to anyone, and does not use data for advertising,
+  creditworthiness or any purpose other than the single purpose described above.</p>
+  <p>The only outbound action is one you trigger yourself: “Open clean” opens the cleaned address in a new tab, which is an ordinary
+  web request made by Chrome, not by the extension.</p>
+
+  <h2>4. Permissions and why they exist</h2>
+  <table>
+    <tr><th>Permission</th><th>Use</th></tr>
+    <tr><td><code>webNavigation</code></td><td>See a navigation’s URL at the moment it starts so it can be replaced before the page commits.</td></tr>
+    <tr><td><code>tabs</code></td><td>Read the current tab’s URL for the popup; open the clean link in a new tab.</td></tr>
+    <tr><td><code>storage</code></td><td>Keep your settings and the two counters.</td></tr>
+    <tr><td><code>contextMenus</code></td><td>The right-click “Copy clean link” and “Open clean link” items.</td></tr>
+    <tr><td><code>clipboardWrite</code> + <code>offscreen</code></td><td>Copy the cleaned URL when you use the shortcut or the context menu.</td></tr>
+    <tr><td>Host permissions</td><td><strong>None.</strong> The extension cannot read any website.</td></tr>
+  </table>
+
+  <h2>5. Children</h2>
+  <p>The extension is not directed at children and collects no data from anyone, including children under 13.</p>
+
+  <h2>6. Your control</h2>
+  <p>Turning off “Auto-clean links I open” stops all automatic rewriting. Removing the extension deletes its local storage; settings
+  synced through Chrome Sync can be cleared from your Google account’s sync settings.</p>
+
+  <h2>7. Changes</h2>
+  <p>If a future version ever changes what is accessed or stored, this page will be updated before that version is published, and the
+  “Effective” date above will change.</p>
+
+  <h2>8. Contact</h2>
+  <p>Questions about this policy: <a href="mailto:kmisuk9999@gmail.com">kmisuk9999@gmail.com</a>.</p>
+
+  <footer>CleanURL is published as an independent Chrome extension. This page is the privacy policy referenced by its Chrome Web Store listing.</footer>
+</main>
+</body>
+</html>

@@ -15,6 +15,7 @@
     qr: '<rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><path d="M14.4 14.4h2v2M19 14.4v2.2M14.4 19H17M19.4 19h.2"/>',
     tag: '<path d="M4 11.4V5.2A1.2 1.2 0 0 1 5.2 4h6.2c.3 0 .6.1.8.3l7 7a1.2 1.2 0 0 1 0 1.7l-6.2 6.2a1.2 1.2 0 0 1-1.7 0l-7-7a1.2 1.2 0 0 1-.3-.8z"/><circle cx="8.4" cy="8.4" r="1.3"/>',
     link: '<path d="M10.4 13.6 13.6 10.4"/><path d="M9.2 15.6 7.8 17a3.4 3.4 0 0 1-4.8-4.8l2.6-2.6a3.4 3.4 0 0 1 4.8 0"/><path d="m14.8 8.4 1.4-1.4a3.4 3.4 0 0 1 4.8 4.8l-2.6 2.6a3.4 3.4 0 0 1-4.8 0"/>',
+    book: '<path d="M6 3.6h9l3.6 3.6v13.2H6z"/><path d="M14.8 3.8v3.8h3.8"/><path d="M9 12h6M9 15.6h4"/>',
     instagram: '<rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="0.9" fill="currentColor" stroke="none"/>',
     youtube: '<rect x="3" y="6" width="18" height="12" rx="3.4"/><path d="m10.4 9.6 4.6 2.4-4.6 2.4z"/>',
     clip: '<circle cx="12" cy="12" r="8.4"/><path d="m10.4 8.8 5 3.2-5 3.2z"/>'

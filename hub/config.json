@@ -2,7 +2,8 @@
   "_readme": "One line in \"links\" publishes one card. Leave \"url\" empty or set \"status\" to anything other than \"live\" and the card is not rendered at all — no placeholder, no dead link. Icons: shield, table, bag, pdf, qr, tag, link.",
   "_planned": [
     "Web app 4 (QR + UTM, Waypost) — live at /kKk/qr/ (card added 2026-12-05)",
-    "Digital store — pending at /kKk/store/    → { \"group\": \"store\", \"status\": \"live\", \"url\": \"https://kmisuk9999-stack.github.io/kKk/store/\", \"title\": \"Store\", \"title_ko\": \"스토어\", \"desc\": \"\", \"desc_ko\": \"\", \"tag\": \"\", \"tag_ko\": \"\", \"icon\": \"bag\" }",
+    "Digital store (Halftone Studio) — live at /kKk/store/ (card added 2026-12-05)",
+    "Blog (Offprint) — live at /kKk/blog/ (card added 2026-12-05, 5 guides)",
     "Affiliate links (Coupang Partners, Amazon, Gumroad) go in the \"store\" or \"picks\" group with \"status\": \"live\" once the link exists."
   ],
 
@@ -19,6 +20,7 @@
 
   "groups": [
     { "id": "apps", "label": "Apps", "label_ko": "앱" },
+    { "id": "notes", "label": "Notes", "label_ko": "읽을거리" },
     { "id": "store", "label": "Store", "label_ko": "스토어" },
     { "id": "picks", "label": "Worth a look", "label_ko": "함께 보면 좋은 것" }
   ],
@@ -27,7 +29,9 @@
     { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/scrub/", "title": "Scrub", "title_ko": "Scrub", "desc": "Removes the location, camera and timestamp data hidden in your photos, then shrinks the file.", "desc_ko": "사진에 숨어 있는 위치·카메라·촬영 시각 정보를 지우고 용량도 줄입니다.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "shield" },
     { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/pdf/", "title": "Quire", "title_ko": "Quire", "desc": "Merge, split and reorder PDF pages, or turn images into a PDF. No watermark.", "desc_ko": "PDF 병합·분할·페이지 순서 바꾸기, 이미지를 PDF로. 워터마크 없음.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "pdf" },
     { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/", "title": "Sieve", "title_ko": "Sieve", "desc": "Open a CSV or JSON file and query it with real SQL. Joins, aggregates, charts, clean exports.", "desc_ko": "CSV·JSON 파일에 진짜 SQL을 씁니다. 조인, 집계, 차트, 내보내기까지.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "table" },
-    { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/qr/", "title": "Waypost", "title_ko": "Waypost", "desc": "Make print-ready QR codes with your own colours and logo, and tag campaign links with UTM parameters. SVG, PNG and CSV export.", "desc_ko": "색과 로고를 넣은 인쇄용 QR 코드를 만들고, 캠페인 링크에 UTM을 붙여 CSV로 내보냅니다.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "qr" }
+    { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/qr/", "title": "Waypost", "title_ko": "Waypost", "desc": "Make print-ready QR codes with your own colours and logo, and tag campaign links with UTM parameters. SVG, PNG and CSV export.", "desc_ko": "색과 로고를 넣은 인쇄용 QR 코드를 만들고, 캠페인 링크에 UTM을 붙여 CSV로 내보냅니다.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "qr" },
+    { "group": "notes", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/blog/", "title": "Offprint", "title_ko": "Offprint", "desc": "Plain guides to what the tools actually do: photo metadata, CSV and SQL, PDF pages, QR campaigns. Five pieces, no filler.", "desc_ko": "도구로 실제로 하는 일을 정리한 글 — 사진 메타데이터, CSV와 SQL, PDF 페이지, QR 캠페인. 5편.", "tag": "Blog · 5 guides", "tag_ko": "블로그 · 5편", "icon": "book" },
+    { "group": "store", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/store/", "title": "Halftone Studio", "title_ko": "Halftone Studio", "desc": "Three working PDFs for one-person teams: a SQL and CSV playbook, a silent short-form system, a creator revenue ledger.", "desc_ko": "1인 팀을 위한 실전 PDF 세 가지 — SQL·CSV 플레이북, 무언(無言) 숏폼 시스템, 크리에이터 수익 장부.", "tag": "Store · PDF", "tag_ko": "스토어 · PDF", "icon": "bag" }
   ],
 
   "socials": [
