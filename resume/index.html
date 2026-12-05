@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Free ATS Resume Builder — One-Column CV, DOCX &amp; PDF | Folio</title>
+<meta name="description" content="Build an ATS-friendly resume in your browser: one column, standard headings, real text, quantified bullets. Check it against a job description, then export DOCX, PDF or plain text. No account, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/resume/" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0d100e" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Folio" />
+<meta property="og:title" content="Folio — an ATS-safe resume that still reads well" />
+<meta property="og:description" content="One column, standard headings, real text and a keyword check against the job you are applying for. Export DOCX, PDF or TXT in the browser." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/resume/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/resume/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Folio — ATS resume builder" />
+<meta name="twitter:description" content="Beat the parser without looking like a template. DOCX, PDF and TXT from one page, no account." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/resume/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./assets/styles.css" />
+<link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Folio",
+      "url": "https://kmisuk9999-stack.github.io/kKk/resume/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "browserRequirements": "Requires JavaScript",
+      "description": "ATS-friendly resume builder with a live score, job-description keyword matching, and DOCX, PDF and plain-text export. Single column, standard headings, no server.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Single-column ATS-safe layout",
+        "Live ATS score and fixes",
+        "Keyword match against a job description",
+        "Quantified-bullet and action-verb checks",
+        "Word, DOCX and plain-text export",
+        "A4 or US Letter, one or two pages",
+        "Saved versions stored in the browser"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What makes a resume ATS-friendly?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A single column read left to right, standard section headings such as Experience and Education, real text instead of text boxes or images, dates in a consistent month-and-year format, and the job's own vocabulary used naturally. Tables, columns, headers and footers are where most parsers lose information." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I send PDF or DOCX?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Send what the posting asks for. When it says nothing, a text-based PDF exported from the browser is safe for most systems, and DOCX is the safer choice for older Taleo, Workday and iCIMS setups that read Word directly. Never send a scanned or image-only PDF — there is no text for a parser to read." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a two-column template really get rejected?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Often it will not be rejected so much as scrambled: the parser reads across columns, so a job title can end up attached to the wrong dates or company. Recruiters then see a resume that looks wrong, even though the original looked fine. A single column avoids the entire class of problem." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many keywords should match the job description?",
+          "acceptedAnswer": { "@type": "Answer", "text": "There is no magic number, and stuffing is easy to spot. Aim for the specific skills, tools and domain terms the posting repeats, used in real sentences. This tool lists the terms you are missing so you can decide which ones you genuinely have — leave out the ones you do not." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the score decide whether I get an interview?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The score is a checklist of things that commonly break parsing or weaken a resume, not a prediction. A human still reads it. Use the score to remove avoidable problems, then judge the writing yourself." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my resume stored?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In this browser's local storage only. There is no account and no upload. Clearing site data removes the draft and every saved version, so export the DOCX or the JSON if you want a copy." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep more than one resume?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Save a version per job with a label such as the company name, and load it back later. Versions live in this browser; they are not synced to any account." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to the résumé builder</a>
+
+<header class="bar">
+  <div class="bar__inner">
+    <a class="brand" href="./" aria-label="Folio home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="6" y="3.6" width="20" height="24.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <circle cx="16" cy="11.4" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M10.4 21.6c.6-2.7 2.8-4.2 5.6-4.2s5 1.5 5.6 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__word">Folio</span>
+      <span class="brand__tag">resume builder</span>
+    </a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#workspace">Editor</a>
+      <a href="#check">ATS check</a>
+      <a href="#guide">Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">Résumé · CV · applicant tracking</p>
+      <h1>Read by the machine.<br>Kept by the <span class="u">human</span>.</h1>
+      <p class="lede">
+        One column, standard headings, real text, dates a parser can find. Write it here,
+        check it against the job you actually want, and send a PDF or a Word file that
+        survives the trip.
+      </p>
+      <ul class="chips" role="list">
+        <li>No sign-up</li>
+        <li>Nothing uploaded</li>
+        <li>DOCX · PDF · TXT</li>
+        <li>A4 or Letter</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#workspace">Start a résumé</a>
+        <button class="btn btn--ghost" id="hero-sample" type="button">Load a sample</button>
+      </div>
+      <p class="hero__note">Saved drafts and versions stay in this browser.</p>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="paper">
+        <p class="paper__name">Maya Chen</p>
+        <p class="paper__role">Mechanical Design Engineer</p>
+        <p class="paper__contact">maya.chen@mail.com · Berlin · linkedin.com/in/mayachen</p>
+        <div class="paper__rule"></div>
+        <p class="paper__head">EXPERIENCE</p>
+        <p class="paper__line"><span>Senior Design Engineer · Helio Robotics</span><span>2023 — now</span></p>
+        <p class="paper__bullet">Cut enclosure mass 18% and tooling cost €40k by moving to a stamped frame.</p>
+        <p class="paper__bullet">Led a 4-person DFM review across three suppliers.</p>
+        <p class="paper__head">SKILLS</p>
+        <p class="paper__line"><span>SolidWorks · GD&amp;T · tolerance stack-up</span></p>
+        <div class="paper__score"><span>ATS</span><strong>96</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace" id="workspace">
+    <div class="workspace__head">
+      <div>
+        <p class="eyebrow">The workspace</p>
+        <h2>Write once. Export twice.</h2>
+      </div>
+      <p class="workspace__hint" id="save-state">Draft saves as you type.</p>
+    </div>
+
+    <div class="work">
+      <!-- ============================== EDITOR ============================== -->
+      <form class="editor" id="editor" autocomplete="off" novalidate>
+        <div class="notice" id="sample-notice" hidden>
+          <p><strong>A sample résumé is loaded</strong> so you can see the layout and the check. Replace it with your own details.</p>
+          <div class="notice__actions">
+            <button class="btn btn--small" type="button" id="clear-sample">Start blank</button>
+            <button class="btn btn--small btn--quiet" type="button" id="dismiss-sample">Keep the sample</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <header class="card__head"><span class="card__num">01</span><h3>Header</h3><span class="card__hint">What the parser reads first</span></header>
+          <div class="card__body">
+            <div class="grid grid--2">
+              <label class="field field--wide"><span class="field__label">Full name</span><input type="text" id="name" placeholder="Maya Chen" maxlength="60" /></label>
+              <label class="field field--wide"><span class="field__label">Headline</span><input type="text" id="headline" placeholder="Mechanical Design Engineer" maxlength="90" /></label>
+              <label class="field"><span class="field__label">Email</span><input type="email" id="email" placeholder="maya.chen@mail.com" maxlength="90" /></label>
+              <label class="field"><span class="field__label">Phone</span><input type="tel" id="phone" placeholder="+49 30 1234 5678" maxlength="40" /></label>
+              <label class="field field--wide"><span class="field__label">Location</span><input type="text" id="location" placeholder="Berlin, Germany" maxlength="80" /></label>
+              <label class="field"><span class="field__label">LinkedIn <span class="opt">optional</span></span><input type="text" id="linkedin" placeholder="linkedin.com/in/mayachen" maxlength="90" /></label>
+              <label class="field"><span class="field__label">GitHub / portfolio <span class="opt">optional</span></span><input type="text" id="website" placeholder="mayachen.dev" maxlength="90" /></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head"><span class="card__num">02</span><h3>Summary</h3><span class="card__hint" id="summary-count">0 words</span></header>
+          <div class="card__body">
+            <label class="field">
+              <span class="field__label">Three lines, no adjectives you cannot prove</span>
+              <textarea id="summary" rows="4" placeholder="Mechanical engineer with six years in consumer robotics, from concept to production. Owns tolerance stack-ups, DFM reviews and supplier ramp-up. Shipped three products to mass production." maxlength="900"></textarea>
+            </label>
+            <p class="field__hint">Aim for 30–70 words. Put the role, the years and the domain in the first line.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head"><span class="card__num">03</span><h3>Experience</h3><span class="card__hint" id="exp-count">0 roles</span></header>
+          <div class="card__body">
+            <div class="entries" id="exp-list"></div>
+            <button class="btn btn--dashed" type="button" id="exp-add">+ Add a role</button>
+            <p class="field__hint">One bullet per line. Start with a verb, put a number in most of them.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head"><span class="card__num">04</span><h3>Education</h3><span class="card__hint" id="edu-count">0 entries</span></header>
+          <div class="card__body">
+            <div class="entries" id="edu-list"></div>
+            <button class="btn btn--dashed" type="button" id="edu-add">+ Add education</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head"><span class="card__num">05</span><h3>Skills</h3><span class="card__hint" id="skill-count">0 groups</span></header>
+          <div class="card__body">
+            <div class="entries" id="skill-list"></div>
+            <button class="btn btn--dashed" type="button" id="skill-add">+ Add a skill group</button>
+            <p class="field__hint">Group by kind: <em>Design</em>, <em>Software</em>, <em>Languages</em>. Seven to fifteen real skills beats a wall of nouns.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head"><span class="card__num">06</span><h3>Projects <span class="opt">optional</span></h3><span class="card__hint" id="proj-count">0 projects</span></header>
+          <div class="card__body">
+            <div class="entries" id="proj-list"></div>
+            <button class="btn btn--dashed" type="button" id="proj-add">+ Add a project</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head"><span class="card__num">07</span><h3>Certifications <span class="opt">optional</span></h3><span class="card__hint" id="cert-count">0 entries</span></header>
+          <div class="card__body">
+            <div class="entries" id="cert-list"></div>
+            <button class="btn btn--dashed" type="button" id="cert-add">+ Add certification</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head"><span class="card__num">08</span><h3>Style</h3><span class="card__hint">All three stay single-column</span></header>
+          <div class="card__body">
+            <div class="grid grid--2">
+              <label class="field"><span class="field__label">Template</span>
+                <select id="template">
+                  <option value="modern">Modern</option>
+                  <option value="classic">Classic</option>
+                  <option value="compact">Compact</option>
+                </select>
+              </label>
+              <label class="field"><span class="field__label">Page size</span>
+                <select id="pagesize">
+                  <option value="a4">A4 (210 × 297 mm)</option>
+                  <option value="letter">US Letter (8.5 × 11 in)</option>
+                </select>
+              </label>
+              <label class="field field--wide"><span class="field__label">Body size — <span id="size-label">10 pt</span></span>
+                <input type="range" id="fontsize" min="9" max="11.5" step="0.25" value="10" />
+              </label>
+            </div>
+            <div class="accent-row">
+              <span class="field__label">Accent</span>
+              <div class="swatches" id="accent-swatches" role="group" aria-label="Accent colour">
+                <button type="button" class="swatch is-active" data-accent="#0f5647" style="--s:#0f5647" aria-label="Forest"></button>
+                <button type="button" class="swatch" data-accent="#1f3fd1" style="--s:#1f3fd1" aria-label="Cobalt"></button>
+                <button type="button" class="swatch" data-accent="#7a2f2f" style="--s:#7a2f2f" aria-label="Oxblood"></button>
+                <button type="button" class="swatch" data-accent="#2b2b2b" style="--s:#2b2b2b" aria-label="Graphite"></button>
+                <button type="button" class="swatch" data-accent="#6b4a1f" style="--s:#6b4a1f" aria-label="Bronze"></button>
+              </div>
+            </div>
+            <p class="field__hint">Colour is for the rule under your name and the section labels. Parsers ignore it; humans notice it.</p>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="btn" type="button" id="btn-save-version">Save a version</button>
+          <button class="btn btn--quiet" type="button" id="btn-sample">Load sample</button>
+          <button class="btn btn--quiet" type="button" id="btn-clear">Clear all</button>
+        </div>
+      </form>
+
+      <!-- ============================== PREVIEW ============================== -->
+      <div class="preview" aria-label="Résumé preview">
+        <div class="preview__bar">
+          <div class="preview__title"><span class="dot" aria-hidden="true"></span><span id="preview-name">Maya Chen — Mechanical Design Engineer</span></div>
+          <div class="preview__tools">
+            <label class="zoom"><span class="sr-only">Zoom</span>
+              <select id="zoom-select">
+                <option value="fit">Fit</option>
+                <option value="0.6">60%</option>
+                <option value="0.75">75%</option>
+                <option value="1">100%</option>
+              </select>
+            </label>
+            <button class="btn btn--small btn--primary" type="button" id="btn-pdf">PDF</button>
+            <button class="btn btn--small" type="button" id="btn-docx">DOCX</button>
+            <button class="btn btn--small" type="button" id="btn-txt">TXT</button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="stage__fit" id="stage-fit"><div class="stage__inner" id="pages"></div></div>
+        </div>
+        <div class="preview__foot">
+          <p id="page-count">1 page</p>
+          <p class="preview__hint" id="format-hint">PDF keeps the text selectable — that is what a parser needs.</p>
+        </div>
+      </div>
+
+      <!-- ============================== ATS PANEL ============================== -->
+      <aside class="check" id="check" aria-label="ATS check">
+        <div class="check__head">
+          <div class="score" id="score-ring">
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="4"/>
+              <circle id="score-arc" cx="22" cy="22" r="18" fill="none" stroke="var(--good)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+            </svg>
+            <span id="score-value">—</span>
+          </div>
+          <div class="check__title">
+            <p class="eyebrow">ATS check</p>
+            <p class="check__verdict" id="score-verdict">Reading your résumé…</p>
+            <p class="check__meta" id="score-meta">0 checks</p>
+          </div>
+        </div>
+
+        <div class="cats" id="cats"></div>
+
+        <div class="check__section">
+          <h3 class="check__label">What to fix</h3>
+          <ul class="issues" id="ats-issues"></ul>
+          <button class="btn btn--small btn--quiet" type="button" id="issues-more" hidden>Show all</button>
+        </div>
+
+        <div class="check__section">
+          <h3 class="check__label">Match a job description</h3>
+          <textarea id="jd" rows="5" aria-label="Job description to match the résumé against" placeholder="Paste the posting here. The check pulls the terms it repeats and tells you which ones your résumé never mentions."></textarea>
+          <div class="jd__actions">
+            <button class="btn btn--small" type="button" id="jd-run">Check match</button>
+            <button class="btn btn--small btn--quiet" type="button" id="jd-sample">Sample posting</button>
+            <button class="btn btn--small btn--quiet" type="button" id="jd-clear" hidden>Clear</button>
+          </div>
+          <div class="match" id="match" hidden>
+            <div class="match__top">
+              <span class="match__value" id="match-value">—</span>
+              <span class="match__label" id="match-label">coverage of the posting's key terms</span>
+            </div>
+            <div class="bar"><span id="match-bar"></span></div>
+            <p class="check__label check__label--sub">Missing from your résumé</p>
+            <div class="chips chips--small" id="missing-terms"></div>
+            <p class="check__label check__label--sub">Already there</p>
+            <div class="chips chips--small chips--muted" id="matched-terms"></div>
+          </div>
+        </div>
+
+        <div class="check__section">
+          <h3 class="check__label">Numbers</h3>
+          <dl class="stats" id="ats-stats"></dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="inline" hidden><div class="ad-slot__inner"></div></div>
+
+  <section class="versions" id="versions">
+    <div class="versions__head">
+      <div>
+        <p class="eyebrow">Saved versions</p>
+        <h2>One résumé per job, kept apart.</h2>
+      </div>
+      <p class="versions__hint">Stored in this browser. Load one, change it, export, move on.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="table" id="versions-table">
+        <thead><tr><th scope="col">Label</th><th scope="col">Updated</th><th scope="col">Pages</th><th scope="col">ATS</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody id="versions-body"></tbody>
+      </table>
+      <p class="empty" id="versions-empty">No saved versions yet. Use <strong>Save a version</strong> to keep one for a specific application.</p>
+    </div>
+  </section>
+
+  <section class="guide" id="guide">
+    <header class="guide__head">
+      <p class="eyebrow">Field notes</p>
+      <h2>What the parser does with your résumé.</h2>
+    </header>
+    <div class="guide__cols">
+      <article>
+        <h3>1. It reads in lines, not in layers</h3>
+        <p>An applicant tracking system converts your file to plain text and then looks for headings, dates and job titles. Two columns become one long run of mixed lines; a text box can disappear entirely. One column, top to bottom, is the only layout every parser handles.</p>
+      </article>
+      <article>
+        <h3>2. Standard headings are landmarks</h3>
+        <p>Use <em>Experience</em>, <em>Education</em>, <em>Skills</em>. Creative headings like “Where I've Been” give the parser nothing to attach your dates to, so the roles land in the wrong section of the profile it builds.</p>
+      </article>
+      <article>
+        <h3>3. Dates need a shape</h3>
+        <p>“Mar 2023 — Present” or “2023-03 — Present” both parse. “Spring 2023” and “3 years” do not. Keep one format across the whole document; a parser that finds two formats tends to keep only one.</p>
+      </article>
+      <article>
+        <h3>4. Keywords should be used, not listed</h3>
+        <p>Mirror the posting's own nouns — the tool names, the methods, the domain — inside real bullets. A keyword block at the bottom is easy to add and easy to ignore, and some systems score context, not just presence.</p>
+      </article>
+      <article>
+        <h3>5. Numbers survive the filter</h3>
+        <p>“Improved performance” is a claim. “Cut cycle time 23% across 11 stations” is evidence, and it is the sentence a recruiter forwards. Put a number in most bullets, not in a separate achievements section.</p>
+      </article>
+      <article>
+        <h3>6. The file format is part of the résumé</h3>
+        <p>DOCX is read natively by most systems; a text-based PDF is fine for the rest. A scanned PDF, a Pages export or a link to a portfolio page may never be opened by the parser at all. When the posting names a format, use exactly that.</p>
+      </article>
+    </div>
+    <div class="cheat">
+      <h3>The four things that break a parse</h3>
+      <div class="tablewrap">
+        <table class="table table--plain">
+          <thead><tr><th scope="col">What people do</th><th scope="col">What the parser sees</th><th scope="col">Instead</th></tr></thead>
+          <tbody>
+            <tr><td>Two columns of text</td><td>Lines interleaved by x-position</td><td>One column, 1.5–2 cm margins</td></tr>
+            <tr><td>Name and contact in the page header</td><td>Nothing — headers are often skipped</td><td>Put them in the body at the top</td></tr>
+            <tr><td>Skills as icons or bars</td><td>No text, no score</td><td>Plain words, comma separated</td></tr>
+            <tr><td>A photo and a coloured sidebar</td><td>An image block and lost text</td><td>No photo; colour on rules and labels only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <header class="faq__head">
+      <p class="eyebrow">Questions</p>
+      <h2>Details that decide whether it survives.</h2>
+    </header>
+    <div class="faq__list">
+      <details>
+        <summary>Is the ATS score a real prediction?</summary>
+        <p>No. It is a checklist of the things that most often break a parse or weaken a bullet, weighted and summed. A human still decides. Treat a low score as a list of edits, not a verdict on you.</p>
+      </details>
+      <details>
+        <summary>Should I send PDF or DOCX?</summary>
+        <p>Whatever the posting asks for. If it asks for nothing, DOCX is the safest across older systems (Taleo, iCIMS, some Workday setups), and a text-based PDF is fine everywhere else. Avoid image-only PDFs and Pages files.</p>
+      </details>
+      <details>
+        <summary>How does the keyword check work?</summary>
+        <p>It strips the posting's stop words, counts the remaining terms, and keeps the ones it repeats. Your résumé is searched for the same terms, including simple plurals. It is a reading aid — add the terms you can honestly defend, leave the rest.</p>
+      </details>
+      <details>
+        <summary>Does the DOCX keep my formatting?</summary>
+        <p>It keeps the structure that matters: name, headline, contact line, section headings, roles, dates, bullets. It deliberately avoids tables, columns and text boxes, because those are what break parsers. The PDF looks closer to the preview.</p>
+      </details>
+      <details>
+        <summary>One page or two?</summary>
+        <p>One page under roughly eight years of experience; two pages once the work genuinely needs it. Cut the oldest roles to a single line before you shrink the type below 10 pt.</p>
+      </details>
+      <details>
+        <summary>Where is my data?</summary>
+        <p>In this browser's local storage: the draft under <code>folio-draft-v1</code>, saved versions under <code>folio-versions-v1</code>, preferences under <code>folio-prefs-v1</code>. Nothing is uploaded, and clearing site data deletes everything.</p>
+      </details>
+      <details>
+        <summary>Can I use it commercially?</summary>
+        <p>Yes. The document is yours, with no watermark and no attribution. The fonts are IBM Plex under the SIL Open Font License.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <span class="brand__word">Folio</span>
+      <p>A résumé builder that keeps the parsing boring and the writing yours.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#workspace">Editor</a>
+      <a href="#check">ATS check</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+      <a href="https://github.com/kmisuk9999-stack/kKk/tree/gh-pages/resume" rel="noopener" target="_blank">Source</a>
+    </nav>
+  </div>
+  <p class="foot__legal">Free to use, no account. Your résumé is drawn in your browser and never leaves it.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="print-root" id="print-root" aria-hidden="true"></div>
+
+<script src="./assets/site-config.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

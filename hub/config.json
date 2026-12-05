@@ -4,6 +4,8 @@
     "Web app 4 (QR + UTM, Waypost) — live at /kKk/qr/ (card added 2026-12-05)",
     "Digital store (Halftone Studio) — live at /kKk/store/ (card added 2026-12-05)",
     "Blog (Offprint) — live at /kKk/blog/ (card added 2026-12-05, 5 guides)",
+    "Web app 5 (Ledger, invoice maker) — live at /kKk/invoice/ (card added 2026-12-05)",
+    "Web app 6 (Folio, ATS resume builder) — live at /kKk/resume/ (card added 2026-12-05)",
     "Affiliate links (Coupang Partners, Amazon, Gumroad) go in the \"store\" or \"picks\" group with \"status\": \"live\" once the link exists."
   ],
 
@@ -30,6 +32,8 @@
     { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/pdf/", "title": "Quire", "title_ko": "Quire", "desc": "Merge, split and reorder PDF pages, or turn images into a PDF. No watermark.", "desc_ko": "PDF 병합·분할·페이지 순서 바꾸기, 이미지를 PDF로. 워터마크 없음.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "pdf" },
     { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/", "title": "Sieve", "title_ko": "Sieve", "desc": "Open a CSV or JSON file and query it with real SQL. Joins, aggregates, charts, clean exports.", "desc_ko": "CSV·JSON 파일에 진짜 SQL을 씁니다. 조인, 집계, 차트, 내보내기까지.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "table" },
     { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/qr/", "title": "Waypost", "title_ko": "Waypost", "desc": "Make print-ready QR codes with your own colours and logo, and tag campaign links with UTM parameters. SVG, PNG and CSV export.", "desc_ko": "색과 로고를 넣은 인쇄용 QR 코드를 만들고, 캠페인 링크에 UTM을 붙여 CSV로 내보냅니다.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "qr" },
+    { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/invoice/", "title": "Ledger", "title_ko": "Ledger", "desc": "Freelancer invoices and quotes with real tax lines, deposits, 21 currencies and your own logo. Print or save as a clean A4 PDF.", "desc_ko": "프리랜서·소상공인용 영문 인보이스·견적서. 세금, 할인, 계약금, 21개 통화, 로고까지 넣고 A4 PDF로 인쇄합니다.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "receipt" },
+    { "group": "apps", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/resume/", "title": "Folio", "title_ko": "Folio", "desc": "A single-column résumé an ATS can parse, with a live score and a keyword check against the job posting. DOCX, PDF and plain text.", "desc_ko": "ATS가 읽어내는 한 단 영문 이력서. 실시간 점수와 공고 키워드 대조, DOCX·PDF·텍스트 내보내기까지.", "tag": "Free · no upload", "tag_ko": "무료 · 업로드 없음", "icon": "person" },
     { "group": "notes", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/blog/", "title": "Offprint", "title_ko": "Offprint", "desc": "Plain guides to what the tools actually do: photo metadata, CSV and SQL, PDF pages, QR campaigns. Five pieces, no filler.", "desc_ko": "도구로 실제로 하는 일을 정리한 글 — 사진 메타데이터, CSV와 SQL, PDF 페이지, QR 캠페인. 5편.", "tag": "Blog · 5 guides", "tag_ko": "블로그 · 5편", "icon": "book" },
     { "group": "store", "status": "live", "url": "https://kmisuk9999-stack.github.io/kKk/store/", "title": "Halftone Studio", "title_ko": "Halftone Studio", "desc": "Three working PDFs for one-person teams: a SQL and CSV playbook, a silent short-form system, a creator revenue ledger.", "desc_ko": "1인 팀을 위한 실전 PDF 세 가지 — SQL·CSV 플레이북, 무언(無言) 숏폼 시스템, 크리에이터 수익 장부.", "tag": "Store · PDF", "tag_ko": "스토어 · PDF", "icon": "bag" }
   ],

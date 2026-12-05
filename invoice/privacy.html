@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy — Ledger</title>
+<meta name="description" content="What Ledger stores, what it never sends, and how to remove everything it keeps. No accounts, no uploads, no analytics." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/invoice/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./assets/styles.css" />
+<style>
+  .prose { max-width: 760px; margin: 0 auto; padding: 46px 24px 20px; }
+  .prose h1 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 12px; }
+  .prose h2 { font-size: 19px; margin: 34px 0 10px; }
+  .prose p, .prose li { font-size: 14.5px; color: var(--text-2); line-height: 1.65; }
+  .prose p + p { margin-top: 10px; }
+  .prose ul { list-style: disc; padding-left: 20px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .prose code { font-family: var(--mono); }
+  .prose .lede { font-size: 17px; color: var(--text); margin-bottom: 6px; }
+  .prose table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+  .prose th, .prose td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose th { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 400; }
+  .callout { border-left: 2px solid var(--accent); background: var(--panel); padding: 12px 16px; margin-top: 18px; border-radius: 0 var(--r) var(--r) 0; }
+  .callout p { color: var(--text); font-size: 13.5px; }
+  .updated { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: .05em; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar__inner">
+    <a class="brand" href="./" aria-label="Ledger home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="5" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M9 11h14M9 16h9M9 21h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M21.5 19.2v3.6M19.7 21h3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__word">Ledger</span>
+      <span class="brand__tag">invoice &amp; quote maker</span>
+    </a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="./">Open the editor</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="prose">
+  <p class="eyebrow">Privacy</p>
+  <h1>Your invoices stay in your browser.</h1>
+  <p class="lede">Ledger has no server, no account and no analytics. The page is a set of static files; every sum is calculated and every page is drawn on your own device.</p>
+  <p class="updated">Last updated 5 December 2026</p>
+
+  <h2>What is stored</h2>
+  <p>Only in this browser's local storage, under these keys:</p>
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">What it holds</th></tr></thead>
+    <tbody>
+      <tr><td><code>ledger-draft-v1</code></td><td>The document you are editing, so a refresh does not lose it.</td></tr>
+      <tr><td><code>ledger-docs-v1</code></td><td>Every copy you pressed <strong>Save to register</strong> on.</td></tr>
+      <tr><td><code>ledger-clients-v1</code></td><td>Client names and addresses you chose to save for reuse.</td></tr>
+      <tr><td><code>ledger-logo-v1</code></td><td>Your logo, shrunk to at most 400 pixels, as a data URL.</td></tr>
+      <tr><td><code>ledger-prefs-v1</code>, <code>ledger-theme</code></td><td>Zoom level and light/dark theme.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What is never sent</h2>
+  <p>No document, client name, address, tax number or logo is uploaded anywhere. The page makes no request with your data — open your browser's Network panel and watch it while you type. There are no cookies, no tracking pixels and no third-party scripts in this build.</p>
+
+  <div class="callout">
+    <p><strong>Printing.</strong> “Print / Save PDF” uses your browser's own print dialog. The PDF is produced by the browser and saved to your device; it is not sent to a conversion service.</p>
+  </div>
+
+  <h2>How to remove everything</h2>
+  <p>Use your browser's “clear site data” for this page, or run <code>localStorage.clear()</code> in the console. Deleting the saved data removes the draft, the register, saved clients and the logo at once. Export <strong>Backup JSON</strong> first if you need a copy; the backup file is written to your downloads folder, not to us.</p>
+
+  <h2>Advertising and support links</h2>
+  <p>This build shows no advertising. The page has an optional ad frame that only appears if the site operator fills in an AdSense client and slot in <code>assets/site-config.js</code>; in that case Google's own advertising and cookie policy applies to the ad itself, and nothing about your documents is passed to it. The optional support link in the footer opens an external page chosen by the operator.</p>
+
+  <h2>Third parties</h2>
+  <p>Fonts are self-hosted IBM Plex files served from this site (SIL Open Font License). Icons are inline SVG. There is no CDN, no font service and no external library loaded at runtime.</p>
+
+  <h2>Questions</h2>
+  <p>The source of this page is public: <a href="https://github.com/kmisuk9999-stack/kKk/tree/gh-pages/invoice" rel="noopener">github.com/kmisuk9999-stack/kKk — invoice</a>. Open an issue there if something here does not match what the page does.</p>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <span class="brand__word">Ledger</span>
+      <p>Free invoices, no account, nothing uploaded.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="./">Editor</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+      <a href="https://github.com/kmisuk9999-stack/kKk/tree/gh-pages/invoice" rel="noopener">Source</a>
+    </nav>
+  </div>
+  <p class="foot__legal">No cookies, no analytics, no trackers.</p>
+</footer>
+</body>
+</html>

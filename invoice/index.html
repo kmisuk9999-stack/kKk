@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Free Invoice Generator — Invoice &amp; Quote PDF, No Sign-Up | Ledger</title>
+<meta name="description" content="Make a clean, professional invoice or quote in your browser. Line items, tax, discounts, deposits, 21 currencies and your own logo. Print or save as PDF with no account, no watermark and nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/invoice/" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ledger" />
+<meta property="og:title" content="Ledger — invoice and quote maker that prints to PDF" />
+<meta property="og:description" content="A4 invoices with real tax lines, deposits and your logo. Everything stays in the tab; print or save as PDF in one click." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/invoice/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/invoice/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ledger — free invoice and quote maker" />
+<meta name="twitter:description" content="Professional invoices and quotes in the browser. Tax, discounts, deposits, 21 currencies. No account, no upload, no watermark." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/invoice/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./assets/styles.css" />
+<link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Ledger",
+      "url": "https://kmisuk9999-stack.github.io/kKk/invoice/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free invoice and quote generator for freelancers and small businesses. Line items, tax and discount handling, deposits, 21 currencies, optional logo, A4 print and PDF output. Runs entirely in the browser with no account and no upload.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Invoice, quote and estimate documents",
+        "Tax-inclusive or tax-added pricing",
+        "Percentage or fixed-amount discounts",
+        "Deposits and balance due",
+        "21 currencies with correct decimal places",
+        "Logo upload that never leaves the browser",
+        "A4 pagination for long invoices",
+        "Saved document register with CSV and JSON export"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to write an invoice that gets paid",
+      "step": [
+        { "@type": "HowToStep", "name": "Name both parties", "text": "Put your business name, address and tax number at the top, and the client's legal entity name under Bill to. A purchase order number, when the client uses them, avoids a month in accounts payable." },
+        { "@type": "HowToStep", "name": "Number every document", "text": "Use one sequence per document type with the year in it, such as INV-2026-014, and never reuse or skip a number. The register here keeps the next number for you." },
+        { "@type": "HowToStep", "name": "State the terms", "text": "Show the issue date, the due date and what happens after it. Net 14 or Net 30 with a late fee clause is clearer than an empty due date." },
+        { "@type": "HowToStep", "name": "Show the arithmetic", "text": "Each line needs a quantity, a rate and an amount, then subtotal, discount, tax and total. Clients pay faster when they do not have to recompute anything." },
+        { "@type": "HowToStep", "name": "Send a PDF, keep a copy", "text": "Print to PDF, attach it to the email, and keep the saved copy here or in your own accounting system." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this invoice generator really free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no account, no trial, no watermark on the printed page and no limit on how many invoices you make. The page runs on static files, so there is nothing to subscribe to." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do my invoices go when I type them?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nowhere. The document is rendered by your browser and the saved copies live in this browser's local storage. There is no server to receive them, no analytics and no third-party request. Clearing site data deletes the saved copies, so export the JSON backup for anything you need to keep." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get a PDF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Press Print / Save PDF, or use your browser's print command. Choose \"Save as PDF\" as the destination, A4 paper, margins set to none, and background graphics on if you use the accent colour. The print stylesheet hides the editor and prints only the document pages." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should the invoice show tax included or added?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the market you sell into. Most B2B invoices in the US and Canada add sales tax on top of the subtotal; UK, EU and Australian consumer prices usually include VAT or GST. With \"prices include tax\" on, the rate is extracted from each line and shown as the tax component instead of being added again." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between an invoice and a quote?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A quote (or estimate) proposes a price before the work, has a validity date rather than a payment due date, and does not ask for money. An invoice follows delivered work and creates a payment obligation. Switching the document type here changes the heading, the number prefix and the date label." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I bill in a currency with no cents?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The currency list carries the correct number of decimal places, so JPY and KRW round to whole units while USD and EUR keep two. Amounts are rounded per line, then summed, which is how accounting software does it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the invoice number have to be sequential?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tax authorities in most countries expect a unique, consecutive series with no gaps, and auditors read gaps as missing invoices. Ledger proposes the next number from your saved register; you can still overwrite it, but keep the series intact." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to the invoice maker</a>
+
+<header class="bar">
+  <div class="bar__inner">
+    <a class="brand" href="./" aria-label="Ledger home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="5" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M9 11h14M9 16h9M9 21h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M21.5 19.2v3.6M19.7 21h3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__word">Ledger</span>
+      <span class="brand__tag">invoice &amp; quote maker</span>
+    </a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#workspace">Editor</a>
+      <a href="#register">Register</a>
+      <a href="#guide">Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">Invoices · quotes · A4 PDF</p>
+      <h1>An invoice that looks<br>like you <span class="u">meant it</span>.</h1>
+      <p class="lede">
+        Fill in the fields, watch the page build itself, and print. Real tax lines,
+        deposits, discounts, 21 currencies and your own logo — without an account,
+        a watermark or a file leaving this tab.
+      </p>
+      <ul class="chips" role="list">
+        <li>No sign-up</li>
+        <li>Nothing uploaded</li>
+        <li>Print → PDF</li>
+        <li>21 currencies</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#workspace">Make an invoice</a>
+        <button class="btn btn--ghost" id="hero-example" type="button">Load example</button>
+      </div>
+      <p class="hero__note">Works offline once loaded. Saved drafts stay in this browser.</p>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="stack">
+        <div class="stack__sheet stack__sheet--back"></div>
+        <div class="stack__sheet stack__sheet--mid"></div>
+        <div class="stack__sheet stack__sheet--front">
+          <span class="stack__kind">INVOICE</span>
+          <span class="stack__num">INV-2026-014</span>
+          <span class="stack__rule"></span>
+          <span class="stack__line stack__line--w70"></span>
+          <span class="stack__line stack__line--w45"></span>
+          <span class="stack__line stack__line--w60"></span>
+          <span class="stack__total">$4,250.00</span>
+          <span class="stack__stamp">PAID</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace" id="workspace">
+    <div class="workspace__head">
+      <div>
+        <p class="eyebrow">The workspace</p>
+        <h2>Write once. Print once.</h2>
+      </div>
+      <p class="workspace__hint" id="save-state">Draft saves as you type.</p>
+    </div>
+
+    <div class="work">
+      <!-- ============================== EDITOR ============================== -->
+      <form class="editor" id="editor" autocomplete="off" novalidate>
+        <div class="notice" id="example-notice" hidden>
+          <p><strong>Example data is loaded</strong> so you can see the layout. Clear it before you send a real invoice.</p>
+          <div class="notice__actions">
+            <button class="btn btn--small" type="button" id="clear-example">Start with a blank invoice</button>
+            <button class="btn btn--small btn--quiet" type="button" id="dismiss-example">Keep the example</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <header class="card__head">
+            <span class="card__num">01</span>
+            <h3>Your business</h3>
+            <span class="card__hint">Appears top-left</span>
+          </header>
+          <div class="card__body">
+            <div class="logo-row">
+              <div class="logo-preview" id="logo-preview">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m5 16.4 4.2-4 3.1 3 2.4-2.2L19 16.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                <img id="logo-img" alt="" hidden />
+              </div>
+              <div class="logo-actions">
+                <label class="btn btn--small" for="biz-logo">Upload logo</label>
+                <input type="file" id="biz-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden />
+                <button class="btn btn--small btn--quiet" type="button" id="logo-clear" hidden>Remove</button>
+                <p class="field__hint">PNG or SVG, kept under 400&nbsp;px. Stays in the browser.</p>
+              </div>
+            </div>
+            <div class="grid grid--2">
+              <label class="field">
+                <span class="field__label">Business name</span>
+                <input type="text" id="biz-name" placeholder="Northline Studio" maxlength="80" />
+              </label>
+              <label class="field">
+                <span class="field__label">What you do <span class="opt">optional</span></span>
+                <input type="text" id="biz-tagline" placeholder="Brand &amp; packaging design" maxlength="80" />
+              </label>
+              <label class="field">
+                <span class="field__label">Email</span>
+                <input type="email" id="biz-email" placeholder="hello@northline.studio" maxlength="120" />
+              </label>
+              <label class="field">
+                <span class="field__label">Phone <span class="opt">optional</span></span>
+                <input type="tel" id="biz-phone" placeholder="+1 415 555 0142" maxlength="40" />
+              </label>
+              <label class="field field--wide">
+                <span class="field__label">Website <span class="opt">optional</span></span>
+                <input type="text" id="biz-web" placeholder="northline.studio" maxlength="120" />
+              </label>
+              <label class="field field--wide">
+                <span class="field__label">Address</span>
+                <textarea id="biz-address" rows="3" placeholder="2140 Bryant Street, Studio 4&#10;San Francisco, CA 94110&#10;United States" maxlength="300"></textarea>
+              </label>
+              <label class="field field--wide">
+                <span class="field__label">Tax ID / VAT / ABN <span class="opt">optional</span></span>
+                <input type="text" id="biz-taxid" placeholder="EIN 92-1844720" maxlength="60" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head">
+            <span class="card__num">02</span>
+            <h3>Bill to</h3>
+            <span class="card__hint">Your client</span>
+          </header>
+          <div class="card__body">
+            <div class="client-row">
+              <label class="field field--grow">
+                <span class="field__label">Saved clients</span>
+                <select id="client-select">
+                  <option value="">Load a saved client…</option>
+                </select>
+              </label>
+              <button class="btn btn--small" type="button" id="client-save">Save client</button>
+              <button class="btn btn--small btn--quiet" type="button" id="client-delete" hidden>Delete</button>
+            </div>
+            <div class="grid grid--2">
+              <label class="field">
+                <span class="field__label">Client name</span>
+                <input type="text" id="to-name" placeholder="Harbor &amp; Co." maxlength="80" />
+              </label>
+              <label class="field">
+                <span class="field__label">Contact person <span class="opt">optional</span></span>
+                <input type="text" id="to-contact" placeholder="Dana Whitfield" maxlength="80" />
+              </label>
+              <label class="field">
+                <span class="field__label">Email <span class="opt">optional</span></span>
+                <input type="email" id="to-email" placeholder="ap@harbor.co" maxlength="120" />
+              </label>
+              <label class="field">
+                <span class="field__label">Purchase order <span class="opt">optional</span></span>
+                <input type="text" id="doc-po" placeholder="PO-8814" maxlength="40" />
+              </label>
+              <label class="field field--wide">
+                <span class="field__label">Billing address</span>
+                <textarea id="to-address" rows="3" placeholder="500 Terry Francois Blvd&#10;San Francisco, CA 94158&#10;United States" maxlength="300"></textarea>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head">
+            <span class="card__num">03</span>
+            <h3>The document</h3>
+            <span class="card__hint">Type, number, dates</span>
+          </header>
+          <div class="card__body">
+            <div class="grid grid--2">
+              <label class="field">
+                <span class="field__label">Document type</span>
+                <select id="doc-type">
+                  <option value="invoice">Invoice</option>
+                  <option value="quote">Quote / estimate</option>
+                  <option value="credit">Credit note</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Number</span>
+                <span class="field__inline">
+                  <input type="text" id="doc-number" maxlength="30" spellcheck="false" />
+                  <button class="icon-btn icon-btn--inline" type="button" id="number-next" title="Use the next number" aria-label="Use the next number">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field__label" id="issue-label">Issue date</span>
+                <input type="date" id="doc-issue" />
+              </label>
+              <label class="field">
+                <span class="field__label" id="due-label">Due date</span>
+                <input type="date" id="doc-due" />
+              </label>
+              <label class="field">
+                <span class="field__label">Terms</span>
+                <select id="due-preset">
+                  <option value="custom">Custom date</option>
+                  <option value="0">Due on receipt</option>
+                  <option value="7">Net 7</option>
+                  <option value="14">Net 14</option>
+                  <option value="30" selected>Net 30</option>
+                  <option value="45">Net 45</option>
+                  <option value="60">Net 60</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Currency</span>
+                <select id="doc-currency"></select>
+              </label>
+              <label class="field">
+                <span class="field__label">Status</span>
+                <select id="doc-status">
+                  <option value="draft">Draft</option>
+                  <option value="sent">Sent</option>
+                  <option value="paid">Paid</option>
+                  <option value="void">Void</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Look</span>
+                <select id="doc-template">
+                  <option value="modern">Modern</option>
+                  <option value="classic">Classic</option>
+                  <option value="compact">Compact</option>
+                </select>
+              </label>
+            </div>
+            <div class="accent-row">
+              <span class="field__label">Accent</span>
+              <div class="swatches" id="accent-swatches" role="group" aria-label="Accent colour">
+                <button type="button" class="swatch is-active" data-accent="#1f3fd1" style="--s:#1f3fd1" aria-label="Cobalt"></button>
+                <button type="button" class="swatch" data-accent="#14533c" style="--s:#14533c" aria-label="Forest"></button>
+                <button type="button" class="swatch" data-accent="#8a2c2c" style="--s:#8a2c2c" aria-label="Brick"></button>
+                <button type="button" class="swatch" data-accent="#2b2b2b" style="--s:#2b2b2b" aria-label="Graphite"></button>
+                <button type="button" class="swatch" data-accent="#7a4a12" style="--s:#7a4a12" aria-label="Ochre"></button>
+                <button type="button" class="swatch" data-accent="#3d2c6b" style="--s:#3d2c6b" aria-label="Plum"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head">
+            <span class="card__num">04</span>
+            <h3>Line items</h3>
+            <span class="card__hint" id="item-count">0 lines</span>
+          </header>
+          <div class="card__body">
+            <div class="items" id="items">
+              <div class="items__head" aria-hidden="true">
+                <span>Description</span><span>Qty</span><span>Rate</span><span>Amount</span><span></span>
+              </div>
+              <div class="items__body" id="items-body"></div>
+            </div>
+            <button class="btn btn--dashed" type="button" id="item-add">+ Add line</button>
+            <p class="field__hint">Enter rates as numbers. Quantities can be fractional — 2.5 hours is fine.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head">
+            <span class="card__num">05</span>
+            <h3>Totals</h3>
+            <span class="card__hint">Tax, discount, deposit</span>
+          </header>
+          <div class="card__body">
+            <div class="grid grid--2">
+              <label class="field">
+                <span class="field__label">Discount</span>
+                <span class="field__inline">
+                  <select id="discount-mode" aria-label="Discount type">
+                    <option value="none">None</option>
+                    <option value="percent">Percent</option>
+                    <option value="amount">Amount</option>
+                  </select>
+                  <input type="number" id="discount-value" value="0" min="0" step="0.01" inputmode="decimal" aria-label="Discount value" />
+                </span>
+              </label>
+              <label class="field">
+                <span class="field__label">Shipping / fee <span class="opt">optional</span></span>
+                <input type="number" id="fee" value="0" min="0" step="0.01" inputmode="decimal" />
+              </label>
+              <label class="field">
+                <span class="field__label">Tax label</span>
+                <select id="tax-label">
+                  <option value="VAT">VAT</option>
+                  <option value="GST">GST</option>
+                  <option value="Sales tax">Sales tax</option>
+                  <option value="IVA">IVA</option>
+                  <option value="Tax">Tax</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Tax rate (%)</span>
+                <input type="number" id="tax-rate" value="0" min="0" max="100" step="0.01" inputmode="decimal" />
+              </label>
+              <label class="check check--wide">
+                <input type="checkbox" id="tax-inclusive" />
+                <span>
+                  <strong>Prices already include tax</strong>
+                  <small>Extracts the tax from each line instead of adding it on top. Use this for UK, EU and Australian consumer pricing.</small>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field__label">Deposit / amount paid</span>
+                <input type="number" id="paid" value="0" min="0" step="0.01" inputmode="decimal" />
+              </label>
+              <label class="field">
+                <span class="field__label">Project <span class="opt">optional</span></span>
+                <input type="text" id="doc-project" placeholder="Spring catalogue" maxlength="60" />
+              </label>
+            </div>
+            <div class="calc" id="calc" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card__head">
+            <span class="card__num">06</span>
+            <h3>Payment &amp; notes</h3>
+            <span class="card__hint">How to pay you</span>
+          </header>
+          <div class="card__body">
+            <label class="field">
+              <span class="field__label">Payment details</span>
+              <textarea id="payment" rows="3" placeholder="Bank transfer — Northline Studio&#10;IBAN GB29 NWBK 6016 1331 9268 19&#10;Reference: the invoice number" maxlength="600"></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label">Notes <span class="opt">optional</span></span>
+              <textarea id="notes" rows="2" placeholder="Thanks for the quick rounds on the label artwork." maxlength="600"></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label">Terms <span class="opt">optional</span></span>
+              <textarea id="terms" rows="2" placeholder="Payment due within 30 days. Late payments carry 1.5% interest per month." maxlength="600"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="btn btn--primary" type="button" id="btn-save">Save to register</button>
+          <button class="btn" type="button" id="btn-print">Print / Save PDF</button>
+          <button class="btn btn--quiet" type="button" id="btn-new">New document</button>
+          <button class="btn btn--quiet" type="button" id="btn-example">Load example</button>
+        </div>
+      </form>
+
+      <!-- ============================== PREVIEW ============================== -->
+      <aside class="preview" aria-label="Document preview">
+        <div class="preview__bar">
+          <div class="preview__title">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="preview-name">Invoice INV-2026-014</span>
+          </div>
+          <div class="preview__tools">
+            <label class="zoom">
+              <span class="sr-only">Zoom</span>
+              <select id="zoom-select">
+                <option value="fit">Fit</option>
+                <option value="0.6">60%</option>
+                <option value="0.75">75%</option>
+                <option value="1">100%</option>
+                <option value="1.25">125%</option>
+              </select>
+            </label>
+            <button class="btn btn--small btn--primary" type="button" id="btn-print-2">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              Print / PDF
+            </button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="stage__fit" id="stage-fit">
+            <div class="stage__inner" id="pages"></div>
+          </div>
+        </div>
+        <div class="preview__foot">
+          <p class="issue-list" id="issues" aria-live="polite"></p>
+          <p class="preview__pages" id="page-count">1 page</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="inline" hidden><div class="ad-slot__inner"></div></div>
+
+  <section class="register" id="register">
+    <div class="register__head">
+      <div>
+        <p class="eyebrow">Register</p>
+        <h2>Every document in one place.</h2>
+      </div>
+      <div class="register__tools">
+        <button class="btn btn--small" type="button" id="csv-export">Export CSV</button>
+        <button class="btn btn--small" type="button" id="json-export">Backup JSON</button>
+        <button class="btn btn--small" type="button" id="json-import-btn">Restore</button>
+        <input type="file" id="json-import" accept="application/json,.json" aria-label="Restore a JSON backup" hidden />
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat__label">Outstanding</span><span class="stat__value" id="stat-outstanding">—</span><span class="stat__meta" id="stat-outstanding-meta">sent, unpaid</span></div>
+      <div class="stat"><span class="stat__label">Overdue</span><span class="stat__value" id="stat-overdue">—</span><span class="stat__meta" id="stat-overdue-meta">past the due date</span></div>
+      <div class="stat"><span class="stat__label">Paid</span><span class="stat__value" id="stat-paid">—</span><span class="stat__meta">all time, in each invoice's currency</span></div>
+    </div>
+    <p class="register__note" id="multi-currency-note" hidden>Amounts in different currencies are listed separately rather than converted.</p>
+    <div class="tablewrap">
+      <table class="table" id="docs-table">
+        <thead>
+          <tr>
+            <th scope="col">Number</th>
+            <th scope="col">Client</th>
+            <th scope="col">Issued</th>
+            <th scope="col">Due</th>
+            <th scope="col" class="num">Total</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="docs-body"></tbody>
+      </table>
+      <p class="empty" id="docs-empty">Nothing saved yet. Make an invoice and press <strong>Save to register</strong> to keep it here.</p>
+    </div>
+  </section>
+
+  <section class="guide" id="guide">
+    <header class="guide__head">
+      <p class="eyebrow">Field notes</p>
+      <h2>What makes an invoice get paid on time.</h2>
+    </header>
+    <div class="guide__cols">
+      <article>
+        <h3>1. One number, one sequence</h3>
+        <p>Tax authorities expect unique, consecutive invoice numbers with no gaps. Gaps read as missing invoices. Pick a pattern with the year inside it — <code>INV-2026-014</code> — and let the register propose the next one.</p>
+      </article>
+      <article>
+        <h3>2. A due date beats “on receipt”</h3>
+        <p>“Due on receipt” is an opinion; a date is an instruction. Net 14 or Net 30, written on the page, gives accounts payable something to schedule. Add what happens late: a flat fee, or 1–2% interest per month.</p>
+      </article>
+      <article>
+        <h3>3. Name the legal entity</h3>
+        <p>Bill the entity that pays, not the person you email. Put the company name and its billing address under <em>Bill to</em>, and add their purchase order number when they use one. A missing PO is the most common reason a correct invoice sits unpaid.</p>
+      </article>
+      <article>
+        <h3>4. Show every step</h3>
+        <p>Quantity, rate, line amount, subtotal, discount, tax, total, deposit, balance. When the client can check the arithmetic in ten seconds, they stop emailing you questions and start paying.</p>
+      </article>
+      <article>
+        <h3>5. Quote, then invoice, never both</h3>
+        <p>A quote holds a price for a period and asks for approval; an invoice records delivered work and asks for money. Put the quote number in the invoice's project field so the client can match them without a phone call.</p>
+      </article>
+      <article>
+        <h3>6. Keep the copy</h3>
+        <p>The saved copy is your record of what you sent, on which date, at which price. Export the JSON backup monthly and store it with your bookkeeping; browsers can clear local data without asking.</p>
+      </article>
+    </div>
+    <div class="cheat">
+      <h3>Which tax setting?</h3>
+      <div class="tablewrap">
+        <table class="table table--plain">
+          <thead><tr><th scope="col">Situation</th><th scope="col">Setting</th></tr></thead>
+          <tbody>
+            <tr><td>US or Canadian B2B sale</td><td>Tax rate on top of the subtotal; prices exclude tax</td></tr>
+            <tr><td>UK / EU consumer pricing</td><td>“Prices already include tax” with the VAT rate that is inside the price</td></tr>
+            <tr><td>Australian GST on a quote</td><td>10% GST, tax excluded; show “GST included” in the notes if you quote inclusive</td></tr>
+            <tr><td>Freelancer under a VAT threshold</td><td>Tax rate 0; add “Not VAT registered” to the notes</td></tr>
+            <tr><td>Deposit taken up front</td><td>Put the amount in “Deposit / amount paid”; the balance carries into the total</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <header class="faq__head">
+      <p class="eyebrow">Questions</p>
+      <h2>Small details that decide whether it holds up.</h2>
+    </header>
+    <div class="faq__list">
+      <details>
+        <summary>Is it really free, with no watermark?</summary>
+        <p>Yes. No account, no trial, no page limit and nothing printed across the page. The site is static files on GitHub Pages; there is nothing to subscribe to and no server holding your documents.</p>
+      </details>
+      <details>
+        <summary>Where are my invoices stored?</summary>
+        <p>In this browser's local storage: the working draft under <code>ledger-draft-v1</code>, the register under <code>ledger-docs-v1</code>, saved clients under <code>ledger-clients-v1</code>. Nothing is transmitted. Clearing site data deletes them, so use <strong>Backup JSON</strong> for copies you want to keep.</p>
+      </details>
+      <details>
+        <summary>How do I save a PDF?</summary>
+        <p>Press <strong>Print / Save PDF</strong>. In the print dialog choose “Save as PDF”, A4, margins <em>None</em>, and turn on background graphics. Only the document pages print — the editor and this text are hidden by the print stylesheet.</p>
+      </details>
+      <details>
+        <summary>Does it handle long invoices across pages?</summary>
+        <p>Yes. Items are measured as they are laid out and move to a second page with the column headings repeated; totals and notes follow without splitting a line. The page count sits under the preview.</p>
+      </details>
+      <details>
+        <summary>Are tax-inclusive prices handled correctly?</summary>
+        <p>With “Prices already include tax” on, the rate is taken out of each line: at 20% VAT a line of £120 shows £100 net and £20 tax, and the total stays £120. With it off, the tax is added on top of the discounted subtotal.</p>
+      </details>
+      <details>
+        <summary>Can I use my own logo?</summary>
+        <p>Upload a PNG, JPEG, WebP or SVG. It is drawn down to at most 400&nbsp;px in the browser and stored as a data URL in local storage — no upload, no image host. Remove it any time with one click.</p>
+      </details>
+      <details>
+        <summary>What about currencies without cents?</summary>
+        <p>JPY and KRW round to whole units, most others keep two decimals. Line amounts are rounded in the document currency first, then summed — the same order accounting software uses, so your totals match to the cent.</p>
+      </details>
+      <details>
+        <summary>Can I use the output commercially?</summary>
+        <p>Yes. The document is yours, with no attribution and no licence fee. Fonts are IBM Plex under the SIL Open Font License; everything else on the page is part of this tool.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div>
+      <span class="brand__word">Ledger</span>
+      <p>An invoice maker that does not need an account, a cloud or your client list.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#workspace">Editor</a>
+      <a href="#register">Register</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+      <a href="https://github.com/kmisuk9999-stack/kKk/tree/gh-pages/invoice" rel="noopener" target="_blank">Source</a>
+    </nav>
+  </div>
+  <p class="foot__legal">Free to use, no account. Documents are drawn in your browser and never leave it.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="print-root" id="print-root" aria-hidden="true"></div>
+
+<script src="./assets/site-config.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
