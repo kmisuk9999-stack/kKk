@@ -19,20 +19,9 @@
 <p>Silence. A filter that matches nothing returns zero, not an error. A sum over a column containing "N/A" ignores those rows. Both look like answers.</p>
 <h2>The queries</h2>
 <p>Assume orders.csv has order_id, customer_email, region, amount, status and order_date, and customers.csv has email, name and country. First the totals, with no join at all:</p>
-<pre><code>SELECT region, COUNT(*) AS orders, ROUND(SUM(amount), 2) AS revenue
-FROM orders
-WHERE status &lt;&gt; &#x27;test&#x27;
-  AND order_date &gt;= &#x27;2026-07-01&#x27;
-  AND order_date &lt; &#x27;2026-10-01&#x27;
-GROUP BY region
-ORDER BY revenue DESC;</code></pre>
+<pre><code>SELECT region, COUNT(*) AS orders, ROUND(SUM(amount), 2) AS revenue<br>FROM orders<br>WHERE status &lt;&gt; &#x27;test&#x27;<br>  AND order_date &gt;= &#x27;2026-07-01&#x27;<br>  AND order_date &lt; &#x27;2026-10-01&#x27;<br>GROUP BY region<br>ORDER BY revenue DESC;</code></pre>
 <p>Then the join, with both keys normalised and a filter for accounts worth looking at:</p>
-<pre><code>SELECT TRIM(LOWER(o.customer_email)) AS email, c.name, SUM(o.amount) AS revenue
-FROM orders o
-LEFT JOIN customers c ON TRIM(LOWER(c.email)) = TRIM(LOWER(o.customer_email))
-GROUP BY 1, 2
-HAVING SUM(o.amount) &gt; 1000
-ORDER BY revenue DESC;</code></pre>
+<pre><code>SELECT TRIM(LOWER(o.customer_email)) AS email, c.name, SUM(o.amount) AS revenue<br>FROM orders o<br>LEFT JOIN customers c ON TRIM(LOWER(c.email)) = TRIM(LOWER(o.customer_email))<br>GROUP BY 1, 2<br>HAVING SUM(o.amount) &gt; 1000<br>ORDER BY revenue DESC;</code></pre>
 <p>A left join plus WHERE c.name IS NULL lists the orders that a plain inner join would have dropped. That list is usually the most useful output of the day: misspelled addresses, customers created after the export ran, and the one test account nobody mentioned.</p>
 <p>Then check that the join did not invent rows. Count the orders, count the joined result, and explain any difference. If the second number is larger, the key is not unique. Find out why before the total goes anywhere near a slide.</p>
 <h2>Why a browser tab</h2>
