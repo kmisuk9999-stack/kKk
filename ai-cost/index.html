@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenCalc — LLM API Cost &amp; AI Agent Margin Calculator</title>
+  <meta name="description" content="Compare real-time API costs across Claude, GPT, Gemini, and DeepSeek. Calculate monthly token spend, prompt caching savings, and AI SaaS gross margins in your browser." />
+  <link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/ai-cost/" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --ink: #171717;
+      --muted: #666660;
+      --line: #e6e4de;
+      --accent: #0f62fe;
+      --accent-soft: #eef4ff;
+      --good: #198038;
+      --warn: #b28600;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+    h1 { font-size: 1.65rem; margin: 0; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0; }
+    .nav { display: flex; gap: 14px; font-size: 0.9rem; }
+    .nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .nav a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 { font-size: 1.05rem; margin: 0 0 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .field label span { font-family: var(--mono); color: var(--accent); font-weight: 500; }
+    input[type="number"], input[type="range"] { width: 100%; }
+    input[type="number"] {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .kpi-row { grid-template-columns: 1fr; } }
+    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .kpi .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .v { font-family: var(--mono); font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+    .kpi .v.good { color: var(--good); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    tr.best { background: var(--accent-soft); }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; background: #e8f5e9; color: var(--good); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ad-slot {
+      margin-top: 20px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .ad-slot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>TokenCalc</h1>
+        <p class="sub">LLM API Cost, Prompt Caching &amp; AI SaaS Margin Calculator — 100% client-side, zero upload.</p>
+      </div>
+      <nav class="nav">
+        <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All Tools</a>
+        <a href="https://kmisuk9999-stack.github.io/kKk/store/">Templates</a>
+        <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Guides</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Workload &amp; SaaS Assumptions</h2>
+        <div class="field">
+          <label>Input tokens / request <span id="lbl-in">2,500</span></label>
+          <input type="number" id="inTok" value="2500" min="1" step="100" />
+        </div>
+        <div class="field">
+          <label>Output tokens / request <span id="lbl-out">600</span></label>
+          <input type="number" id="outTok" value="600" min="1" step="50" />
+        </div>
+        <div class="field">
+          <label>Prompt cache hit rate (%) <span id="lbl-cache">50%</span></label>
+          <input type="range" id="cachePct" value="50" min="0" max="95" step="5" />
+        </div>
+        <div class="field">
+          <label>Requests / user / month <span id="lbl-req">300</span></label>
+          <input type="number" id="reqUser" value="300" min="1" step="10" />
+        </div>
+        <div class="field">
+          <label>Active paying users <span id="lbl-users">100</span></label>
+          <input type="number" id="users" value="100" min="1" step="10" />
+        </div>
+        <div class="field">
+          <label>Your SaaS price / user / mo ($) <span id="lbl-price">$19</span></label>
+          <input type="number" id="saasPrice" value="19" min="0" step="1" />
+        </div>
+        <div class="actions">
+          <button class="primary" id="btnCsv">Export CSV</button>
+          <button id="btnReset">Reset</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="k">Monthly Revenue</div>
+            <div class="v" id="kpiRev">$1,900</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Lowest Model Cost</div>
+            <div class="v good" id="kpiMin">$0.00</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Best Gross Margin</div>
+            <div class="v good" id="kpiMargin">99%</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Model Cost Comparison (USD per 1M tokens)</h2>
+          <div style="overflow-x:auto;">
+            <table id="tbl">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num">In / 1M</th>
+                  <th class="num">Out / 1M</th>
+                  <th class="num">Per User / Mo</th>
+                  <th class="num">Total / Mo</th>
+                  <th class="num">Margin</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ad-slot">
+          Running an AI automation or micro-SaaS? Grab the <a href="https://kmisuk9999-stack.github.io/kKk/store/">1-Person Studio Playbooks &amp; Revenue Ledger</a> or build invoices with <a href="https://kmisuk9999-stack.github.io/kKk/invoice/">Ledger</a>.
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Pricing rates are editable reference estimates (USD / 1M tokens). Verify provider rate cards before billing.</span>
+      <span>No cookies · No trackers · Runs offline in your browser</span>
+    </footer>
+  </div>
+
+  <script>
+    const MODELS = [
+      { name: "DeepSeek V3 / Chat", in1m: 0.27, cache1m: 0.07, out1m: 1.10 },
+      { name: "Gemini 2.5 Flash", in1m: 0.15, cache1m: 0.0375, out1m: 0.60 },
+      { name: "GPT-4o mini", in1m: 0.15, cache1m: 0.075, out1m: 0.60 },
+      { name: "Claude 3.5 Haiku", in1m: 0.80, cache1m: 0.08, out1m: 4.00 },
+      { name: "GPT-4o", in1m: 2.50, cache1m: 1.25, out1m: 10.00 },
+      { name: "Gemini 2.5 Pro", in1m: 1.25, cache1m: 0.31, out1m: 10.00 },
+      { name: "Claude Sonnet 4", in1m: 3.00, cache1m: 0.30, out1m: 15.00 },
+      { name: "Claude Opus 4", in1m: 15.00, cache1m: 1.50, out1m: 75.00 }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function calc() {
+      const inTok = Math.max(1, Number($("inTok").value) || 0);
+      const outTok = Math.max(1, Number($("outTok").value) || 0);
+      const cache = (Number($("cachePct").value) || 0) / 100;
+      const req = Math.max(1, Number($("reqUser").value) || 0);
+      const users = Math.max(1, Number($("users").value) || 0);
+      const price = Math.max(0, Number($("saasPrice").value) || 0);
+
+      $("lbl-in").textContent = inTok.toLocaleString();
+      $("lbl-out").textContent = outTok.toLocaleString();
+      $("lbl-cache").textContent = Math.round(cache * 100) + "%";
+      $("lbl-req").textContent = req.toLocaleString();
+      $("lbl-users").textContent = users.toLocaleString();
+      $("lbl-price").textContent = "$" + price.toLocaleString();
+
+      const rev = users * price;
+      $("kpiRev").textContent = "$" + rev.toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+      const rows = MODELS.map((m) => {
+        const effIn = ((1 - cache) * m.in1m + cache * m.cache1m);
+        const perReq = (inTok / 1e6) * effIn + (outTok / 1e6) * m.out1m;
+        const perUser = perReq * req;
+        const total = perUser * users;
+        const margin = rev > 0 ? ((rev - total) / rev) * 100 : 0;
+        return { ...m, perUser, total, margin };
+      }).sort((a, b) => a.total - b.total);
+
+      $("kpiMin").textContent = fmt(rows[0].total);
+      $("kpiMargin").textContent = rev > 0 ? rows[0].margin.toFixed(1) + "%" : "—";
+
+      const tbody = document.querySelector("#tbl tbody");
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr class="${i === 0 ? "best" : ""}">
+          <td>${r.name} ${i === 0 ? '<span class="badge">Lowest</span>' : ""}</td>
+          <td class="num">$${r.in1m.toFixed(2)}</td>
+          <td class="num">$${r.out1m.toFixed(2)}</td>
+          <td class="num">${fmt(r.perUser)}</td>
+          <td class="num">${fmt(r.total)}</td>
+          <td class="num">${rev > 0 ? r.margin.toFixed(1) + "%" : "—"}</td>
+        </tr>
+      `).join("");
+      return rows;
+    }
+
+    ["inTok", "outTok", "cachePct", "reqUser", "users", "saasPrice"].forEach((id) => {
+      $(id).addEventListener("input", calc);
+    });
+
+    $("btnReset").addEventListener("click", () => {
+      $("inTok").value = 2500;
+      $("outTok").value = 600;
+      $("cachePct").value = 50;
+      $("reqUser").value = 300;
+      $("users").value = 100;
+      $("saasPrice").value = 19;
+      calc();
+    });
+
+    $("btnCsv").addEventListener("click", () => {
+      const rows = calc();
+      const lines = ["Model,Input_per_1M,Output_per_1M,Per_User_Mo,Total_Mo,Gross_Margin_Pct"];
+      rows.forEach((r) => lines.push(`"${r.name}",${r.in1m},${r.out1m},${r.perUser.toFixed(4)},${r.total.toFixed(2)},${r.margin.toFixed(2)}`));
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tokencalc-llm-costs.csv";
+      a.click();
+    });
+
+    calc();
+  </script>
+</body>
+</html>
