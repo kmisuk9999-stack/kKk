@@ -176,6 +176,10 @@ def main():
         page.fill("#salary", "40,000,000")
         page.dispatch_event("#salary", "input")
         page.wait_for_timeout(150)
+        check("mode B labels the big number as 부업 income",
+              "부업" in page.text_content("#kpi-scope"), page.text_content("#kpi-scope"))
+        check("mode B keeps the gross line intact",
+              page.text_content("#kpi-gross-month").strip() != "", page.text_content("#kpi-gross-month"))
         s4 = money(page.text_content("#kpi-may"))
         check("mode B May bill 6,063,750", s4 == 6063750, s4)
         check("mode B still shows a monthly net", money(page.text_content("#kpi-net-month")) == 2901000)
@@ -222,6 +226,15 @@ def main():
         check("CSV has a header row", text.splitlines()[0].startswith("항목,금액"), text.splitlines()[:1])
         check("CSV has the settlement row", "5월 정산" in text, text[:120])
         download.save_as(os.path.join(ROOT, "..", "browser", "netto-export.csv"))
+
+        # ── 11b. print opens the collapsed sections ─────────────
+        page.evaluate("() => { window.print = () => { window.__printed = true; }; }")
+        page.click("#print")
+        page.wait_for_timeout(200)
+        opened = page.evaluate("() => [...document.querySelectorAll('details')].every(d => d.open)")
+        check("print opens every details block", opened)
+        check("print handler runs", page.evaluate("() => window.__printed === true"))
+        check("print note has a date", page.text_content("#print-date").strip() != "", page.text_content("#print-date"))
 
         # ── 12. labels for every control ───────────────────────
         unlabelled = page.evaluate("""() => [...document.querySelectorAll('input, select, textarea')]

@@ -392,12 +392,19 @@
   footer.foot .row { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
   footer.foot a { color: var(--ink-2); display: inline-block; padding: 4px 0; }
 
+  .print-only { display: none; }
   @media print {
-    .top nav, .inputs, .mbar, .btn-row, .kkk-ad, .kkk-band { display: none !important; }
-    body { background: #fff; color: #000; padding: 0; }
+    .top nav, .mbar, .btn-row, .presets, .saved, .kkk-ad, .kkk-band,
+    details.advanced > summary, #print-note { display: none !important; }
+    body { background: #fff; color: #000; padding: 0; font-size: 12px; }
+    .hero { padding: 0 0 8px; }
+    h1 { font-size: 20px; }
     .layout { display: block; }
-    .panel, .card, .hero-kpi, .table-wrap { border-color: #ccc; break-inside: avoid; }
+    .inputs { position: static; border: 0; padding: 0 0 10px; background: none; }
+    input[type="text"], input[type="number"] { border: 0; border-bottom: 1px dotted #999; border-radius: 0; background: none; padding: 1px 0; }
+    .panel, .card, .hero-kpi, .table-wrap, .chart-box { border-color: #bbb; break-inside: avoid; }
     .section-title { break-after: avoid; }
+    .print-only { display: block; font-size: 11px; color: #555; margin: 0 0 10px; }
   }
 </style>
 </head>
@@ -434,6 +441,8 @@
       <span class="chip">회원가입 없음</span>
     </div>
   </section>
+
+  <p class="print-only" id="print-note">Netto — 프리랜서 실수령·세금 계산 결과 · 2026년 귀속 기준 · 계산일 <span id="print-date"></span></p>
 
   <div class="layout">
     <!-- ─────────── inputs ─────────── -->
@@ -570,7 +579,7 @@
       <div class="hero-kpi">
         <span class="k">3.3% 떼고 실제로 받는 돈</span>
         <span class="v" id="kpi-net-month">2,901,000원</span>
-        <span class="sub">월 기준 · 세전 <b id="kpi-gross-month">3,000,000원</b> 에서 <b id="kpi-wh-month">99,000원</b> 원천징수</span>
+        <span class="sub"><span id="kpi-scope">월 기준</span> · 세전 <b id="kpi-gross-month">3,000,000원</b> 에서 <b id="kpi-wh-month">99,000원</b> 원천징수</span>
       </div>
 
       <div class="cards">
@@ -991,6 +1000,7 @@
     $("kpi-net-month").textContent = won(c.monthlyNet);
     $("kpi-gross-month").textContent = won(c.monthlyGross);
     $("kpi-wh-month").textContent = won(c.monthlyWithheld);
+    $("kpi-scope").textContent = s.mode === "B" ? "부업 수입 기준" : "월 기준";
     $("mbar-net").textContent = won(c.monthlyNet);
 
     var may = c.settle;
@@ -1285,7 +1295,12 @@
   $("csv").addEventListener("click", function () {
     download("netto-" + new Date().toISOString().slice(0, 10) + ".csv", "\ufeff" + toCsv());
   });
-  $("print").addEventListener("click", function () { window.print(); });
+  $("print").addEventListener("click", function () {
+    var d = new Date();
+    $("print-date").textContent = d.getFullYear() + ". " + (d.getMonth() + 1) + ". " + d.getDate() + ".";
+    document.querySelectorAll("details").forEach(function (el) { el.open = true; });
+    window.print();
+  });
   $("reset").addEventListener("click", function () {
     document.querySelector('input[name="mode"][value="A"]').checked = true;
     document.querySelector('input[name="unit"][value="month"]').checked = true;
