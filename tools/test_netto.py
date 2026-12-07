@@ -182,6 +182,10 @@ def main():
               page.text_content("#kpi-gross-month").strip() != "", page.text_content("#kpi-gross-month"))
         s4 = money(page.text_content("#kpi-may"))
         check("mode B May bill 6,063,750", s4 == 6063750, s4)
+        rows_txt = page.inner_text("#steps")
+        check("mode B shows the combined tax 8,760,000", "8,760,000" in rows_txt)
+        check("mode B shows the side-job increment 6,592,500", "6,592,500" in rows_txt)
+        check("mode B has no duplicate total row", rows_txt.count("5월 정산") == 1)
         check("mode B still shows a monthly net", money(page.text_content("#kpi-net-month")) == 2901000)
         # 건보: 보수외소득 36,000,000 − 20,000,000 = 16,000,000 /12 = 1,333,333 × 7.19% = 95,866.6
         #      → 95,860 + LTC 12,597 → 12,590 = 108,450

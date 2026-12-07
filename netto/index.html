@@ -917,16 +917,20 @@
     var withheldIncomeTax = Math.floor(s.revenue * WITHHOLD);
     var withheldLocal = Math.floor(withheldIncomeTax * LOCAL_RATE);
 
-    var addedTax, addedLocal, settle;
+    var addedTax, addedLocal, settle, baseDecided, baseLocal;
     if (s.mode === "B") {
       var baseBase = Math.max(0, laborIncome - deductionsBase);
       var calcBase = calcTax(baseBase);
       var decidedBase = Math.max(0, calcBase - (laborTaxCredit(calcBase, s.salary) + retirementCredit + donationCredit));
       var localBase = Math.floor(decidedBase * LOCAL_RATE);
+      baseDecided = decidedBase;
+      baseLocal = localBase;
       addedTax = Math.max(0, decided - decidedBase);
       addedLocal = Math.max(0, localTax - localBase);
       settle = (addedTax + addedLocal) - (withheldIncomeTax + withheldLocal);
     } else {
+      baseDecided = 0;
+      baseLocal = 0;
       addedTax = decided;
       addedLocal = localTax;
       settle = (decided + localTax) - (withheldIncomeTax + withheldLocal);
@@ -958,7 +962,9 @@
     var reserve = (taxTotal + healthMonthly * 12) / 12;
 
     return {
+      mode: s.mode,
       bizIncome: bizIncome, laborIncome: laborIncome, people: people,
+      baseDecided: baseDecided, baseLocal: baseLocal,
       basic: basic, extra: extra, yellowUsed: yellowUsed,
       deductions: deductions, totalIncome: totalIncome, taxBase: taxBase,
       rate: taxBase > 0 ? rateFor(taxBase) : 0,
@@ -1074,8 +1080,14 @@
     if (c.laborCredit > 0) rows += row("근로소득세액공제", -c.laborCredit, "급여 " + won(s.salary) + " 기준 한도");
     if (c.retirementCredit > 0) rows += row("연금계좌 세액공제", -c.retirementCredit, pct(c.lowBracket ? 0.15 : 0.12) + " × " + won(c.retirementBase));
     if (c.donationCredit > 0) rows += row("기부금 세액공제", -c.donationCredit, "1,000만원까지 15%, 초과 30%");
-    rows += row("결정세액", c.mode === "B" ? c.addedTax : c.decided, s.mode === "B" ? "급여만 냈을 때보다 늘어난 소득세" : "산출세액 − 세액공제", "total");
-    rows += row("지방소득세", c.mode === "B" ? c.addedLocal : c.localTax, "결정세액 × 10%");
+    rows += row("결정세액", c.decided, "산출세액 − 세액공제", "total");
+    if (s.mode === "B") {
+      rows += row("급여만 냈을 때", c.baseDecided, "같은 공제로 계산한 기준선");
+      rows += row("부업 때문에 늘어난 소득세", c.addedTax, "합산 결정세액 − 기준선", "total");
+      rows += row("늘어난 지방소득세", c.addedLocal, "늘어난 소득세 × 10%");
+    } else {
+      rows += row("지방소득세", c.localTax, "결정세액 × 10%");
+    }
     rows += row("기납부 (3.3%)", -(c.withheldIncomeTax + c.withheldLocal), "소득세 " + won(c.withheldIncomeTax) + " + 지방 " + won(c.withheldLocal));
     rows += row("5월 정산", c.settle, c.settle > 0 ? "추가 납부" : "환급 예상", "total");
     if (s.health) {
@@ -1124,7 +1136,8 @@
     var xl = "";
     [0.25, 0.5, 0.75, 1].forEach(function (f) {
       var rev = maxRev * f;
-      xl += '<text x="' + x(rev) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity=".55">' +
+      var anchor = f === 1 ? "end" : "middle";
+      xl += '<text x="' + x(rev) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="9.5" fill="currentColor" fill-opacity=".55">' +
         (rev >= 100000000 ? (rev / 100000000) + "억" : (rev / 10000) + "만") + "</text>";
     });
 
