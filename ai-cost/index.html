@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TokenCalc — LLM API Cost &amp; AI Agent Margin Calculator</title>
   <meta name="description" content="Compare real-time API costs across Claude, GPT, Gemini, and DeepSeek. Calculate monthly token spend, prompt caching savings, and AI SaaS gross margins in your browser." />
-  <link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/ai-cost/" />
+  <meta property="og:type" content="website" />
+<meta property="og:site_name" content="TokenCalc" />
+<meta property="og:title" content="TokenCalc — LLM API cost &amp; AI product margin calculator" />
+<meta property="og:description" content="Compare Claude, GPT, Gemini and DeepSeek API costs with prompt caching, then check the gross margin of the AI product you are pricing. No upload." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TokenCalc — LLM API cost calculator" />
+<meta name="twitter:description" content="Eight models, prompt caching, gross margin. All in the tab." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/ai-cost/assets/og.png" />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/ai-cost/" />
   <style>
     :root {
       --bg: #faf9f6;
@@ -91,6 +99,71 @@
     .ad-slot a { color: var(--accent); font-weight: 600; text-decoration: none; }
     footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
   </style>
+<link rel="stylesheet" href="../shared/kkk.css" />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/ai-cost/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/ai-cost/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TokenCalc",
+  "url": "https://kmisuk9999-stack.github.io/kKk/ai-cost/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any browser",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "description": "Compare LLM API costs across Claude, GPT, Gemini and DeepSeek with prompt caching, then check the gross margin of the AI product being priced.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these LLM prices official?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are editable reference rates compiled from public provider pricing pages in USD per 1M tokens. Providers change rate cards and add tiers that this table does not model, so verify the current card before committing to a price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the cache price differ between providers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each vendor bills cached input differently: some charge a write premium and a deep read discount, others a flat reduced rate. The cached column is the read price after a hit, which is what reuses the system prompt on every request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many requests per user is realistic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "300 a month suits a chat-shaped product used daily by a light user. Automation such as a summary per email runs into thousands of requests and needs a cheaper model or a cache, otherwise the margin goes negative."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is not included in the calculation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Embeddings, vector storage, image and audio tokens, fine-tuning and per-seat platform fees. For a RAG product, add embedding and storage costs separately."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <div class="wrap">
@@ -106,7 +179,7 @@
       </nav>
     </header>
 
-    <div class="grid">
+    <div class="grid" role="main">
       <section class="card">
         <h2>Workload &amp; SaaS Assumptions</h2>
         <div class="field">
@@ -180,7 +253,102 @@
       </section>
     </div>
 
-    <footer>
+    
+    <section style="margin-top:22px">
+      <div class="card">
+        <h2>How the numbers are built</h2>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:.93rem;line-height:1.65">
+          Per request = (input tokens ÷ 1,000,000 × effective input price) + (output tokens ÷ 1,000,000 × output price).
+          The <b>effective input price</b> is the cache-weighted mix: <code>hit&nbsp;rate × cached&nbsp;price + (1 − hit&nbsp;rate) × full&nbsp;price</code>.
+          That single line explains most of the difference between a demo that costs pennies and a product that loses money on every user.
+        </p>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:.93rem;line-height:1.65">
+          Output tokens cost 3–5× the input price at every provider, because generation is sequential.
+          A prompt that grows by 2,000 tokens of retrieved context costs far less than an answer that grows by 400 tokens of prose.
+          If a feature is expensive, cut what the model <i>writes</i> before you cut what it reads.
+        </p>
+        <p style="margin:0;color:var(--muted);font-size:.93rem;line-height:1.65">
+          Gross margin = (revenue − model cost) ÷ revenue. It excludes hosting, payment fees (~3%), support and your own time,
+          so treat a 90% model margin as roughly a 70–80% product margin. Anything under 50% here will not survive a support queue.
+        </p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h2>What actually moves the bill</h2>
+        <table style="margin-top:4px">
+          <thead><tr><th>Lever</th><th>Typical effect</th><th>How to pull it</th></tr></thead>
+          <tbody>
+            <tr><td>Cache hit rate</td><td>20–80% off the input side</td><td>Keep the stable block — system prompt, documents, examples — first and unchanged; vary only the tail.</td></tr>
+            <tr><td>Output length</td><td>The single biggest lever</td><td>Ask for short structured answers, cap <code>max_tokens</code>, summarise in code rather than in the prompt.</td></tr>
+            <tr><td>Model tier</td><td>10–50× between cheapest and dearest</td><td>Route: small model first, escalate only on low confidence.</td></tr>
+            <tr><td>Retries and agent loops</td><td>2–10× hidden multiplier</td><td>Count tokens per finished task, not per call. A six-step agent is six bills.</td></tr>
+            <tr><td>Free-tier usage</td><td>Unbounded</td><td>Cap per account and per day, and put the cap into the cost of acquisition.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h2>Questions</h2>
+        <details style="border-top:1px solid var(--line);padding:12px 0">
+          <summary style="cursor:pointer;font-weight:600">Are these prices official?</summary>
+          <p style="color:var(--muted);font-size:.92rem;line-height:1.65;margin:8px 0 0">
+            They are editable reference rates compiled from public provider pricing pages, in USD per 1M tokens. Providers change rate cards and
+            add tiers — long context, batch, off-peak — that this table does not model. Verify the current card before committing to a price.
+          </p>
+        </details>
+        <details style="border-top:1px solid var(--line);padding:12px 0">
+          <summary style="cursor:pointer;font-weight:600">Why does the cache price differ between providers?</summary>
+          <p style="color:var(--muted);font-size:.92rem;line-height:1.65;margin:8px 0 0">
+            Each vendor bills cached input differently: some charge a write premium and a deep read discount, others a flat reduced rate.
+            The cached column here is the read price after a hit, which is what reuses your system prompt on every request.
+          </p>
+        </details>
+        <details style="border-top:1px solid var(--line);padding:12px 0">
+          <summary style="cursor:pointer;font-weight:600">How many requests per user is realistic?</summary>
+          <p style="color:var(--muted);font-size:.92rem;line-height:1.65;margin:8px 0 0">
+            300 a month is a chat-shaped product used daily by a light user. Automation — a summary per email, a reply per ticket — runs into
+            thousands, and those products need a cheaper model or a cache, or the margin goes negative before anyone notices.
+          </p>
+        </details>
+        <details style="border-top:1px solid var(--line);padding:12px 0">
+          <summary style="cursor:pointer;font-weight:600">What is not included?</summary>
+          <p style="color:var(--muted);font-size:.92rem;line-height:1.65;margin:8px 0 0">
+            Embeddings, vector storage, image and audio tokens, fine-tuning and per-seat platform fees. For a RAG product, add the embedding
+            and storage line separately — it is usually small next to generation, until it is not.
+          </p>
+        </details>
+      </div>
+    </section>
+
+<aside class="kkk-ad" data-kkk-ad="inline" aria-label="From the studio">
+  <div class="kkk-ad__box">
+    <span class="kkk-ad__label">From the studio</span>
+    <a class="kkk-ad__house" href="https://kmisuk9999-stack.github.io/kKk/store/">
+      <strong>Halftone Studio — three working documents</strong>
+      <em>For the one-person team that ships. From $7.</em>
+    </a>
+  </div>
+</aside>
+<!-- studio band: cross-links to the hub and the paid store -->
+<section class="kkk-band" aria-labelledby="kkk-band-title">
+  <div class="kkk-band__inner">
+    <div>
+      <p class="kkk-band__label">More from the studio</p>
+      <h2 class="kkk-band__title" id="kkk-band-title">Eight tools, one static site</h2>
+      <p class="kkk-band__pitch">Every app here runs in the tab, costs nothing, and keeps your files where they already are.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All eight tools</a> <span>a line on each, and what it is for</span></li>
+        <li><a href="https://kmisuk9999-stack.github.io/kKk/store/">Halftone Studio</a> <span>paid PDFs and sheets for one-person teams</span></li>
+        <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/">Offprint</a> <span>free guides to the same work</span></li>
+      </ul>
+      <p class="kkk-band__paid">Pricing an AI product? <a href="https://kmisuk9999-stack.github.io/kKk/store/#p1">The Local Analyst</a> covers the data work behind it — $9</p>
+    </div>
+  </div>
+</section>
+<script src="../shared/kkk.js" defer></script>
+<footer>
       <span>Pricing rates are editable reference estimates (USD / 1M tokens). Verify provider rate cards before billing.</span>
       <span>No cookies · No trackers · Runs offline in your browser</span>
     </footer>
