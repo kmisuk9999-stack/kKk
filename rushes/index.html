@@ -1038,11 +1038,6 @@
       return seekTo(t).then(function () {
         ctx.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, w, h);
         var img = ctx.getImageData(0, 0, w, h);
-        if (window.__R && window.__R.log.length < 60) {
-          var sum = 0, dd = img.data;
-          for (var z = 0; z < dd.length; z += 997) sum = (sum + dd[z] * 31 + dd[z + 1] * 7) % 1000003;
-          window.__R.log.push({ i: i, t: +t.toFixed(3), ct: +video.currentTime.toFixed(3), sum: sum });
-        }
         frames.push(img);
         var data = img.data, px = w * h, step = Math.max(1, Math.floor(px / Math.ceil(sampleBudget / n)));
         for (var p = 0; p < px; p += step) {
@@ -1230,7 +1225,6 @@
   });
 
   window.addEventListener("resize", drawOverlay);
-  window.__R = { S: S, seekTo: seekTo, log: [] };
 })();
 </script>
 </body>
