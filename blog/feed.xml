@@ -5,8 +5,16 @@
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
     <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The payment term is a loan: what Net 30 costs a freelancer</title>
+      <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/payment-term-cost/</link>
+      <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/payment-term-cost/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Money</category>
+      <description>A 30-day term is working capital you lend for free. The arithmetic of Net 14 to Net 75, the interest EU law lets you claim, and the five lines that make an invoice collectable.</description>
+    </item>
     <item>
       <title>How to remove GPS location and other metadata from a photo</title>
       <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/remove-gps-location-from-photos/</link>

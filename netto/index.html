@@ -541,7 +541,7 @@
               <input type="text" id="yellow" data-money inputmode="numeric" value="0" />
               <span class="unit">원</span>
             </div>
-            <small class="hint">소득금액에 따라 연 200만~500만원까지 소득공제됩니다.</small>
+            <small class="hint">소득금액에 따라 연 200만~600만원까지 소득공제됩니다(4천만 이하 600만·6천만 이하 500만·1억 이하 400만·초과 200만).</small>
           </div>
           <div class="field">
             <label for="retirement">연금계좌 납입 <span style="font-weight:400;color:var(--dim)">연금저축+IRP</span></label>
@@ -838,8 +838,10 @@
   }
 
   function yellowCap(bizIncome) {
-    if (bizIncome <= 40000000) return 5000000;
-    if (bizIncome <= 100000000) return 3000000;
+    // 조세특례제한법 제86조의3 (2025.1.1 이후 납입분부터 4단계)
+    if (bizIncome <= 40000000) return 6000000;
+    if (bizIncome <= 60000000) return 5000000;
+    if (bizIncome <= 100000000) return 4000000;
     return 2000000;
   }
 
