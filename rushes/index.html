@@ -853,7 +853,8 @@
     var d = outDims();
     $("estSize").textContent = d.w + " × " + d.h;
     $("estLen").textContent = fmt(len) + " s";
-    $("estFrames").textContent = S.format === "gif" ? Math.max(1, Math.round(len * S.fps)) + "장" : "—";
+    $("estFrames").textContent = S.format === "gif" ? Math.max(1, Math.round(len * S.fps)) + "장"
+      : S.format === "webm" ? Math.max(1, Math.round(len * 30)) + "장 · 30 fps" : "—";
     $("go").textContent = S.format === "gif" ? "GIF 만들기" : S.format === "webm" ? "WebM 만들기" : "PNG 저장";
   }
 
