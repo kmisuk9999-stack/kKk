@@ -979,6 +979,7 @@
     $("gifOpts").hidden = S.format !== "gif";
     $("webmOpts").hidden = S.format !== "webm";
     $("pngOpts").hidden = S.format !== "png";
+    $("result").classList.remove("on");
     drawOverlay(); updateEstimate();
   });
   $("gifW").addEventListener("change", function (e) { S.outW = parseInt(e.target.value, 10); updateEstimate(); });
