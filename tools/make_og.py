@@ -110,6 +110,13 @@ def main():
          ["Netto — 실수령·세금", "무료 · 업로드 없음"],
          ko=True, serif_size=64,
          caption="NO UPLOAD  ·  NO ACCOUNT  ·  NO COOKIES")
+    card(f"{ROOT}/rushes/assets/og.png", "Rushes",
+         "영상에서 필요한 6초만 남깁니다.",
+         "MP4·MOV·WebM 클립을 잘라 GIF·WebM·포스터 PNG로. 9:16 크롭까지, "
+         "업로드 없이 브라우저 안에서만 처리합니다.",
+         ["Rushes — 영상 → GIF", "무료 · 업로드 없음"],
+         ko=True, serif_size=64,
+         caption="NO UPLOAD  ·  NO ACCOUNT  ·  NO COOKIES")
     card(f"{ROOT}/store/img/og.png", "Halftone Studio",
          "Working documents for one-person teams.",
          "A SQL and CSV playbook, a silent short-form system and a creator "

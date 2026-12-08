@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>영상 자르기 · GIF 변환 · 포스터 프레임 — 업로드 없이 | Rushes</title>
+<meta name="description" content="MP4·MOV·WebM 클립에서 필요한 구간만 잘라 GIF·WebM·포스터 PNG로 만듭니다. 9:16·1:1·16:9 크롭, 프레임레이트·색상 수·디더링 조절. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/rushes/" />
+<meta name="theme-color" content="#0e100e" />
+<meta name="robots" content="index,follow" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Rushes" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="영상에서 필요한 6초만 남깁니다 — Rushes" />
+<meta property="og:description" content="클립을 잘라 GIF·WebM·포스터로. 9:16 크롭까지. 업로드 없이 브라우저 안에서만 처리." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/rushes/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/rushes/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="영상에서 필요한 6초만 남깁니다 — Rushes" />
+<meta name="twitter:description" content="클립을 잘라 GIF·WebM·포스터로. 9:16 크롭까지. 업로드 없이 브라우저 안에서만." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/rushes/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../shared/kkk.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rushes — 영상 자르기·GIF 변환",
+  "url": "https://kmisuk9999-stack.github.io/kKk/rushes/",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Video to GIF converter",
+  "operatingSystem": "Any browser",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "description": "브라우저에서 영상을 잘라 GIF·WebM·포스터 PNG로 내보냅니다. 업로드도 회원가입도 없습니다.",
+  "featureList": [
+    "프레임 단위 구간 자르기",
+    "9:16·1:1·4:5·16:9 크롭",
+    "GIF 인코딩 (팔레트·디더링·프레임레이트 조절)",
+    "WebM 내보내기",
+    "포스터 프레임 PNG 저장",
+    "서버 업로드 없음"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Halftone Studio", "url": "https://kmisuk9999-stack.github.io/kKk/hub/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://kmisuk9999-stack.github.io/kKk/hub/" },
+    { "@type": "ListItem", "position": 2, "name": "Rushes", "item": "https://kmisuk9999-stack.github.io/kKk/rushes/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "영상이 서버로 올라가나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 파일은 브라우저 메모리에서만 열리고, 프레임을 읽어 GIF로 다시 인코딩하는 일까지 전부 이 탭 안에서 자바스크립트로 처리됩니다. 네트워크 창을 열어 두고 확인해 보세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "GIF가 원본보다 무거운 이유는 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "GIF는 프레임 사이의 변화만 저장하지 못하고 매 프레임을 256색 이하로 다시 그립니다. 폭을 줄이고(480 이하), 프레임레이트를 낮추고(12 이하), 색상 수를 128로 두면 대부분의 경우 1~3MB 안으로 들어옵니다. 같은 클립을 소리 없이 공유하려면 WebM이 훨씬 가볍습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 영상 형식을 열 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "브라우저가 재생할 수 있는 형식이면 됩니다. MP4(H.264), WebM, 그리고 기기에 따라 MOV가 열립니다. HEVC(H.265)로 찍은 아이폰 영상은 브라우저에 따라 열리지 않을 수 있어, 그때는 기기에서 H.264로 내보낸 뒤 사용하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "잘라 낸 GIF에 소리는 들어가나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "들어가지 않습니다. GIF에는 소리가 없고, 이 도구의 WebM 내보내기도 무음입니다. 소리는 편집기에서 따로 얹는 편이 결과가 좋습니다." }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #0e100e;
+    --panel: #151814;
+    --panel-2: #1a1e19;
+    --ink: #f1efe7;
+    --ink-2: #c9c7bb;
+    --dim: #8d9084;
+    --line: #2a2f27;
+    --line-2: #343a30;
+    --accent: #f0b64d;
+    --accent-ink: #1a1408;
+    --ok: #9bd97a;
+    --warn: #f0906b;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    --r: 14px;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  header.top {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 22px 10px; max-width: var(--max); margin: 0 auto;
+  }
+  .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--ink); color: var(--bg); text-decoration: none;
+  }
+  .wordmark { font-family: var(--mono); font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+  header.top nav { margin-left: auto; display: flex; gap: 16px; font-size: 13px; }
+  header.top nav a { color: var(--dim); text-decoration: none; }
+  header.top nav a:hover { color: var(--ink); }
+
+  .hero { padding: 26px 0 20px; max-width: 720px; }
+  .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 12px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 400; letter-spacing: -.02em;
+    font-size: clamp(30px, 5.2vw, 46px); line-height: 1.14; margin: 0 0 14px;
+  }
+  .lede { margin: 0; color: var(--ink-2); font-size: 16px; }
+  .lede b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- workbench ---------- */
+  .bench {
+    border: 1px solid var(--line); border-radius: 18px; background: var(--panel);
+    margin: 22px 0 10px; overflow: hidden;
+  }
+  .drop {
+    padding: 46px 24px; text-align: center;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(240,182,77,.07), transparent 60%);
+  }
+  body.dragging .drop { background: rgba(240,182,77,.09); outline: 2px dashed var(--accent); outline-offset: -12px; }
+  .drop svg { color: var(--accent); opacity: .9; }
+  .drop h2 { margin: 14px 0 6px; font-size: 18px; font-weight: 600; }
+  .drop p { margin: 0 0 18px; color: var(--dim); font-size: 13.5px; }
+  .btn {
+    appearance: none; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink);
+    font: inherit; font-size: 14px; padding: 11px 18px; border-radius: 10px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--dim); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
+  .btn--primary:hover { background: #f6c469; border-color: #f6c469; }
+  .btn--ghost { background: transparent; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+  .editor { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 26px; padding: 22px; }
+  @media (max-width: 840px) { .editor { grid-template-columns: 1fr; gap: 18px; } }
+
+  .stage {
+    position: relative; background: #000; border-radius: 12px; overflow: hidden;
+    aspect-ratio: 9 / 16; max-height: 62vh; margin: 0 auto; width: 100%;
+  }
+  .stage video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cropbox { position: absolute; border: 1.5px solid rgba(240,182,77,.95); box-shadow: 0 0 0 9999px rgba(0,0,0,.58); pointer-events: none; }
+  .badge {
+    position: absolute; left: 10px; bottom: 10px; font-family: var(--mono); font-size: 11px;
+    background: rgba(0,0,0,.62); padding: 4px 8px; border-radius: 6px; color: var(--ink);
+    letter-spacing: .04em; backdrop-filter: blur(4px);
+  }
+  .stage--poster .cropbox { border-style: dashed; }
+
+  .transport { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .iconbtn {
+    width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 10px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); cursor: pointer;
+  }
+  .iconbtn:hover { border-color: var(--dim); }
+  .iconbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tc { font-family: var(--mono); font-size: 12px; color: var(--dim); margin-left: auto; letter-spacing: .02em; }
+  .tc b { color: var(--ink); font-weight: 500; }
+
+  .tl { position: relative; height: 54px; margin-top: 10px; touch-action: none; }
+  .tl-track {
+    position: absolute; left: 0; right: 0; top: 22px; height: 8px; border-radius: 4px;
+    background: var(--line); overflow: hidden;
+  }
+  .tl-sel { position: absolute; top: 0; bottom: 0; background: rgba(240,182,77,.35); }
+  .tl-play { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--accent); left: 0; }
+  .tl-h {
+    position: absolute; top: 13px; width: 16px; height: 26px; margin-left: -8px; border-radius: 4px;
+    background: var(--accent); border: none; cursor: ew-resize; padding: 0;
+  }
+  .tl-h::after { content: ""; position: absolute; left: 6px; top: 8px; width: 4px; height: 10px; border-left: 1px solid rgba(26,20,8,.55); border-right: 1px solid rgba(26,20,8,.55); }
+  .tl-h:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .tl-lbl { position: absolute; top: 0; font-family: var(--mono); font-size: 10.5px; color: var(--dim); }
+  .tl-lbl--in { left: 0; }
+  .tl-lbl--out { right: 0; }
+
+  .fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  .fieldset > legend, .label {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--dim); padding: 0; margin-bottom: 8px;
+  }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button {
+    font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    background: transparent; border: 1px solid var(--line-2); color: var(--ink-2);
+  }
+  .seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .row2, .row3 { grid-template-columns: 1fr; } }
+  select, input[type="number"] {
+    width: 100%; font: inherit; font-size: 13.5px; color: var(--ink);
+    background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 9px; padding: 9px 10px;
+  }
+  select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .slider { display: flex; align-items: center; gap: 10px; }
+  .slider input[type="range"] { flex: 1; accent-color: var(--accent); }
+  .slider output { font-family: var(--mono); font-size: 11.5px; color: var(--dim); width: 38px; text-align: right; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); }
+  .check input { accent-color: var(--accent); width: 16px; height: 16px; }
+  .hint { font-size: 12.5px; color: var(--dim); margin: 6px 0 0; }
+  .est {
+    display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--mono); font-size: 11.5px;
+    color: var(--dim); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px;
+  }
+  .est b { color: var(--ink-2); font-weight: 500; }
+
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  .progress { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 14px; display: none; }
+  .progress.on { display: block; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .12s linear; }
+  .status { font-size: 12.5px; color: var(--dim); margin-top: 8px; min-height: 1.2em; font-variant-numeric: tabular-nums; }
+
+  .result { display: none; border-top: 1px solid var(--line); padding: 18px 22px 22px; background: var(--panel-2); }
+  .result.on { display: block; }
+  .result-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .result-head h3 { margin: 0; font-size: 15px; font-weight: 650; }
+  .result-meta { font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
+  .result-body { display: grid; grid-template-columns: 180px minmax(0,1fr); gap: 18px; align-items: start; margin-top: 12px; }
+  @media (max-width: 640px) { .result-body { grid-template-columns: 1fr; } }
+  .result-body img, .result-body video {
+    width: 100%; border-radius: 8px; background: #000; display: block; border: 1px solid var(--line);
+  }
+  .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .err { color: var(--warn); font-size: 13px; margin-top: 10px; }
+
+  /* ---------- notes ---------- */
+  section.notes { margin: 44px 0 0; }
+  section.notes h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 0 0 16px; letter-spacing: -.01em; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .three article { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--panel); }
+  .three h3 { margin: 0 0 6px; font-size: 14px; font-weight: 650; }
+  .three p { margin: 0; font-size: 13.5px; color: var(--dim); }
+  .three code { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+
+  details.faq { border-top: 1px solid var(--line); padding: 14px 0; }
+  details.faq summary { cursor: pointer; font-size: 14.5px; font-weight: 600; list-style: none; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::before { content: "+"; font-family: var(--mono); color: var(--accent); margin-right: 10px; }
+  details.faq[open] summary::before { content: "–"; }
+  details.faq p { margin: 10px 0 0 24px; color: var(--dim); font-size: 13.5px; }
+
+  footer.foot {
+    border-top: 1px solid var(--line); margin-top: 44px; padding: 20px 0 40px;
+    font-size: 12.5px; color: var(--dim); display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  footer.foot a { color: var(--dim); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="../hub/" aria-label="도구 전체">
+    <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+      <path d="M6 22.5 16 3l10 19.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M10.5 28h11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+  </a>
+  <span class="wordmark">rushes</span>
+  <nav>
+    <a href="../hub/">도구 전체</a>
+    <a href="../store/">템플릿</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">Video → GIF · WebM · Poster</p>
+    <h1>영상에서 필요한 6초만 남깁니다.</h1>
+    <p class="lede">MP4·MOV·WebM을 잘라 <b>GIF·WebM·포스터 PNG</b>로. 9:16 세로 크롭까지. 파일은 서버로 가지 않고 이 탭 안에서만 처리됩니다.</p>
+  </section>
+
+  <section class="bench" id="bench">
+    <div class="drop" id="drop">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+        <path d="m9.5 9.5 5 2.9-5 2.9z"/>
+        <path d="M2.5 17.2h19"/>
+      </svg>
+      <h2>영상을 여기에 끌어 놓으세요</h2>
+      <p>MP4 · WebM · MOV — 브라우저가 재생할 수 있는 형식 · 최대 길이 제한 없음</p>
+      <button class="btn btn--primary" id="pick" type="button">파일 선택</button>
+      <input type="file" id="file" accept="video/*" class="sr" />
+    </div>
+
+    <div class="editor" id="editor" hidden>
+      <div>
+        <div class="stage" id="stage">
+          <video id="video" playsinline muted preload="auto"></video>
+          <div class="cropbox" id="cropbox" hidden></div>
+          <span class="badge" id="badge">—</span>
+        </div>
+        <div class="transport">
+          <button class="iconbtn" id="play" type="button" aria-label="재생">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <button class="iconbtn" id="setIn" type="button" aria-label="현재 위치를 시작으로" title="현재 위치를 시작으로">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 5v14M18 5 9 12l9 7z"/></svg>
+          </button>
+          <button class="iconbtn" id="setOut" type="button" aria-label="현재 위치를 끝으로" title="현재 위치를 끝으로">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg>
+          </button>
+          <span class="tc"><b id="tcNow">0.00</b> / <span id="tcDur">0.00</span> s</span>
+        </div>
+        <div class="tl" id="tl">
+          <span class="tl-lbl tl-lbl--in">IN <b id="lblIn">0.00</b></span>
+          <span class="tl-lbl tl-lbl--out">OUT <b id="lblOut">0.00</b></span>
+          <div class="tl-track"><div class="tl-sel" id="tlSel"></div></div>
+          <div class="tl-play" id="tlPlay"></div>
+          <button class="tl-h" id="hIn" type="button" aria-label="시작 지점"></button>
+          <button class="tl-h" id="hOut" type="button" aria-label="끝 지점"></button>
+        </div>
+        <p class="hint" id="fileHint">—</p>
+      </div>
+
+      <div>
+        <fieldset class="fieldset">
+          <legend>자르기 구간</legend>
+          <div class="row2">
+            <label>
+              <span class="label" style="display:block">시작 (초)</span>
+              <input type="number" id="inNum" min="0" step="0.05" value="0" />
+            </label>
+            <label>
+              <span class="label" style="display:block">끝 (초)</span>
+              <input type="number" id="outNum" min="0" step="0.05" value="0" />
+            </label>
+          </div>
+          <p class="hint">구간 <b id="lenHint">0.00</b>초 · 타임라인의 노란 손잡이를 끌어도 됩니다.</p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>화면비</legend>
+          <div class="seg" id="aspectSeg">
+            <button type="button" data-a="9:16" aria-pressed="true">9:16 세로</button>
+            <button type="button" data-a="1:1" aria-pressed="false">1:1</button>
+            <button type="button" data-a="4:5" aria-pressed="false">4:5</button>
+            <button type="button" data-a="16:9" aria-pressed="false">16:9</button>
+            <button type="button" data-a="source" aria-pressed="false">원본</button>
+          </div>
+          <div class="slider" style="margin-top:10px">
+            <span class="label" style="margin:0;min-width:44px">가로</span>
+            <input type="range" id="focalX" min="0" max="100" value="50" aria-label="크롭 가로 위치" />
+            <output id="focalXOut">50</output>
+          </div>
+          <div class="slider">
+            <span class="label" style="margin:0;min-width:44px">세로</span>
+            <input type="range" id="focalY" min="0" max="100" value="50" aria-label="크롭 세로 위치" />
+            <output id="focalYOut">50</output>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>내보내기</legend>
+          <div class="seg" id="formatSeg">
+            <button type="button" data-f="gif" aria-pressed="true">GIF</button>
+            <button type="button" data-f="webm" aria-pressed="false">WebM</button>
+            <button type="button" data-f="png" aria-pressed="false">포스터 PNG</button>
+          </div>
+
+          <div id="gifOpts" style="margin-top:14px">
+            <div class="row3">
+              <label>
+                <span class="label" style="display:block">폭 (px)</span>
+                <select id="gifW">
+                  <option value="240">240</option>
+                  <option value="320">320</option>
+                  <option value="400">400</option>
+                  <option value="480" selected>480</option>
+                  <option value="560">560</option>
+                  <option value="640">640</option>
+                </select>
+              </label>
+              <label>
+                <span class="label" style="display:block">프레임 (fps)</span>
+                <select id="gifFps">
+                  <option value="8">8</option>
+                  <option value="10">10</option>
+                  <option value="12" selected>12</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                  <option value="24">24</option>
+                </select>
+              </label>
+              <label>
+                <span class="label" style="display:block">색상 수</span>
+                <select id="gifColors">
+                  <option value="64">64</option>
+                  <option value="128" selected>128</option>
+                  <option value="256">256</option>
+                </select>
+              </label>
+            </div>
+            <div style="display:flex;gap:18px;margin-top:12px;flex-wrap:wrap">
+              <label class="check"><input type="checkbox" id="gifDither" checked /> 디더링</label>
+              <label class="check"><input type="checkbox" id="gifLoop" checked /> 무한 반복</label>
+            </div>
+          </div>
+
+          <div id="webmOpts" style="margin-top:14px" hidden>
+            <label>
+              <span class="label" style="display:block">비트레이트</span>
+              <select id="webmRate">
+                <option value="2000000">2 Mbps</option>
+                <option value="4000000" selected>4 Mbps</option>
+                <option value="8000000">8 Mbps</option>
+              </select>
+            </label>
+            <p class="hint">무음 WebM(VP9/VP8). 같은 화질이면 GIF보다 5~20배 가볍습니다. 인코딩은 재생 시간만큼 걸립니다.</p>
+          </div>
+
+          <div id="pngOpts" style="margin-top:14px" hidden>
+            <p class="hint" style="margin-top:0">재생 위치의 프레임 한 장을 원본 해상도(크롭 적용)로 저장합니다. 썸네일·커버용.</p>
+          </div>
+
+          <div class="est">
+            <span>출력 <b id="estSize">—</b></span>
+            <span>프레임 <b id="estFrames">—</b></span>
+            <span>길이 <b id="estLen">—</b></span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn--primary" id="go" type="button">GIF 만들기</button>
+            <button class="btn btn--ghost" id="reset" type="button">다른 영상</button>
+          </div>
+          <div class="progress" id="progress"><i id="bar"></i></div>
+          <p class="status" id="status"></p>
+          <p class="err" id="err" hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" id="result">
+    <div class="result-head">
+      <h3 id="resTitle">완성</h3>
+      <span class="result-meta" id="resMeta"></span>
+    </div>
+    <div class="result-body">
+      <div id="resPreview"></div>
+      <div>
+        <div class="result-actions">
+          <a class="btn btn--primary" id="resDownload" download>파일 저장</a>
+          <button class="btn btn--ghost" id="resAgain" type="button">설정 바꿔 다시</button>
+        </div>
+        <p class="hint" id="resNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>어떻게 처리하나</h2>
+    <div class="three">
+      <article>
+        <h3>프레임을 직접 읽습니다</h3>
+        <p>브라우저가 디코딩한 영상에서 <code>0.083s</code> 간격으로 한 장씩 꺼내 캔버스에 다시 그립니다. 재생을 녹화하는 방식이 아니라서 프레임이 밀리지 않습니다.</p>
+      </article>
+      <article>
+        <h3>팔레트를 한 번만 만듭니다</h3>
+        <p>모든 프레임에서 색을 표본으로 뽑아 median-cut으로 256색 이하 팔레트를 만들고, 프레임마다 Floyd–Steinberg 디더링으로 매핑합니다. 프레임마다 팔레트가 바뀌어 색이 깜빡이는 일이 없습니다.</p>
+      </article>
+      <article>
+        <h3>업로드가 없습니다</h3>
+        <p>요청은 페이지 파일을 받는 것뿐입니다. 영상·프레임·결과물은 이 탭의 메모리에만 있고, 닫으면 사라집니다. 쿠키도 분석 도구도 없습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>자주 묻는 것</h2>
+    <details class="faq"><summary>GIF가 원본 MP4보다 무거운데 정상인가요?</summary>
+      <p>정상입니다. GIF는 프레임 간 차이를 저장하지 못하고 매 프레임을 256색으로 다시 그립니다. 폭 480 이하, 12fps, 128색이면 6초 클립이 대개 1~3MB에 들어옵니다. 더 가볍게 공유하려면 WebM을 쓰세요.</p>
+    </details>
+    <details class="faq"><summary>아이폰 MOV가 열리지 않습니다.</summary>
+      <p>HEVC(H.265)로 찍은 파일은 브라우저에 따라 디코딩되지 않습니다. 아이폰 사진 앱에서 공유 → 옵션 → ‘호환성 우선’으로 내보내면 H.264 MP4가 되고, 그 파일은 열립니다.</p>
+    </details>
+    <details class="faq"><summary>긴 영상도 되나요?</summary>
+      <p>구간 길이 × fps가 400프레임을 넘으면 자동으로 막습니다(예: 12fps에서 33초). 그 이상이 필요하면 구간을 나눠 여러 번 만드는 편이 안전합니다. 브라우저 탭 메모리를 지키기 위한 제한입니다.</p>
+    </details>
+    <details class="faq"><summary>소리는 넣을 수 없나요?</summary>
+      <p>GIF에는 소리가 없습니다. WebM 내보내기도 무음입니다. 소리는 편집기에서 따로 얹는 쪽이 결과가 좋습니다.</p>
+    </details>
+  </section>
+
+  <aside class="kkk-ad" data-kkk-ad="inline" aria-label="From the studio">
+    <div class="kkk-ad__box">
+      <span class="kkk-ad__label">From the studio</span>
+      <a class="kkk-ad__house" href="../store/">
+        <strong>Halftone Studio — 「No Words, All Views」</strong>
+        <em>무언(無言) 숏폼 시스템: 훅·컷 길이·루프 설계를 표로. PDF + 시트, $12.</em>
+      </a>
+    </div>
+  </aside>
+
+  <section class="kkk-band" aria-labelledby="band-title">
+    <div class="kkk-band__inner">
+      <div>
+        <p class="kkk-band__label">More from the studio</p>
+        <h2 class="kkk-band__title" id="band-title">아홉 개의 도구, 하나의 정적 사이트</h2>
+        <p class="kkk-band__pitch">전부 브라우저 안에서 돌아갑니다. 업로드도, 회원가입도, 결제도 없습니다.</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="../hub/">전체 도구</a> <span>한 줄 설명과 함께 보기</span></li>
+          <li><a href="../scrub/">Scrub</a> <span>사진에서 위치·기기 정보 지우기</span></li>
+          <li><a href="../pdf/">Quire</a> <span>PDF 병합·분할·페이지 순서</span></li>
+        </ul>
+        <p class="kkk-band__paid">영상과 함께 쓰는 유료 문서: <a href="../store/#p2">No Words, All Views — $12</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <span>© 2026 Rushes · Halftone Studio</span>
+  <span><a href="../hub/">도구 전체</a> · <a href="../store/">템플릿</a></span>
+  <span>쿠키 없음 · 서버 요청 없음</span>
+</footer>
+
+<script src="../shared/kkk.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     Rushes — trim a clip and re-encode it locally.
+     GIF: own LZW encoder + one global median-cut palette.
+     ============================================================ */
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- byte writer ---------- */
+  function Writer() { this.a = new Uint8Array(1 << 16); this.n = 0; }
+  Writer.prototype.need = function (k) {
+    if (this.n + k <= this.a.length) return;
+    var len = this.a.length;
+    while (len < this.n + k) len *= 2;
+    var b = new Uint8Array(len); b.set(this.a.subarray(0, this.n)); this.a = b;
+  };
+  Writer.prototype.u8 = function (v) { this.need(1); this.a[this.n++] = v & 255; };
+  Writer.prototype.u16 = function (v) { this.u8(v & 255); this.u8((v >> 8) & 255); };
+  Writer.prototype.str = function (s) { for (var i = 0; i < s.length; i++) this.u8(s.charCodeAt(i)); };
+  Writer.prototype.bytes = function (arr) { this.need(arr.length); this.a.set(arr, this.n); this.n += arr.length; };
+  Writer.prototype.done = function () { return this.a.slice(0, this.n); };
+
+  /* ---------- LZW (GIF variant) ---------- */
+  function lzw(indices, minCode) {
+    var clear = 1 << minCode, eoi = clear + 1;
+    var codeSize = minCode + 1, next = eoi + 1;
+    var out = new Writer(), cur = 0, bits = 0;
+    var dict = new Map();
+
+    function emit(code) {
+      cur |= code << bits; bits += codeSize;
+      while (bits >= 8) { out.u8(cur & 255); cur >>>= 8; bits -= 8; }
+    }
+
+    emit(clear);
+    var prefix = indices[0];
+    for (var i = 1; i < indices.length; i++) {
+      var k = indices[i];
+      var key = (prefix << 8) | k;
+      var hit = dict.get(key);
+      if (hit !== undefined) { prefix = hit; continue; }
+      emit(prefix);
+      if (next < 4096) {
+        dict.set(key, next++);
+        if (next > (1 << codeSize) - 1 && codeSize < 12) codeSize++;
+      } else {
+        emit(clear);
+        dict.clear(); next = eoi + 1; codeSize = minCode + 1;
+      }
+      prefix = k;
+    }
+    emit(prefix);
+    emit(eoi);
+    if (bits > 0) out.u8(cur & 255);
+    return out.done();
+  }
+
+  /* ---------- median cut ---------- */
+  function medianCut(samples, maxColors) {
+    var n = samples.length / 3;
+    var idx = new Uint32Array(n);
+    for (var i = 0; i < n; i++) idx[i] = i;
+
+    function stats(box) {
+      var rmin = 255, rmax = 0, gmin = 255, gmax = 0, bmin = 255, bmax = 0;
+      for (var i = box.s; i < box.e; i++) {
+        var p = idx[i] * 3, r = samples[p], g = samples[p + 1], b = samples[p + 2];
+        if (r < rmin) rmin = r; if (r > rmax) rmax = r;
+        if (g < gmin) gmin = g; if (g > gmax) gmax = g;
+        if (b < bmin) bmin = b; if (b > bmax) bmax = b;
+      }
+      var dr = rmax - rmin, dg = gmax - gmin, db = bmax - bmin;
+      var ch = dr >= dg && dr >= db ? 0 : (dg >= db ? 1 : 2);
+      box.range = ch === 0 ? dr : ch === 1 ? dg : db;
+      box.ch = ch;
+      return box;
+    }
+
+    var boxes = [stats({ s: 0, e: n })];
+    while (boxes.length < maxColors) {
+      var pick = -1, best = 0;
+      for (var j = 0; j < boxes.length; j++) {
+        var score = boxes[j].range * Math.sqrt(boxes[j].e - boxes[j].s);
+        if (boxes[j].range > 0 && boxes[j].e - boxes[j].s > 1 && score > best) { best = score; pick = j; }
+      }
+      if (pick < 0) break;
+      var box = boxes[pick], ch = box.ch;
+      var sub = Array.prototype.slice.call(idx.subarray(box.s, box.e));
+      sub.sort(function (a, b) { return samples[a * 3 + ch] - samples[b * 3 + ch]; });
+      for (var t = 0; t < sub.length; t++) idx[box.s + t] = sub[t];
+      var mid = box.s + (sub.length >> 1);
+      boxes.splice(pick, 1, stats({ s: box.s, e: mid }), stats({ s: mid, e: box.e }));
+    }
+
+    var pal = new Uint8Array(maxColors * 3);
+    for (var bi = 0; bi < boxes.length; bi++) {
+      var bx = boxes[bi], rs = 0, gs = 0, bs = 0, cnt = 0;
+      for (var s = bx.s; s < bx.e; s++) {
+        var q = idx[s] * 3; rs += samples[q]; gs += samples[q + 1]; bs += samples[q + 2]; cnt++;
+      }
+      if (!cnt) cnt = 1;
+      pal[bi * 3] = Math.round(rs / cnt);
+      pal[bi * 3 + 1] = Math.round(gs / cnt);
+      pal[bi * 3 + 2] = Math.round(bs / cnt);
+    }
+    // pad any unused entries with the last colour so the table stays a power of two
+    for (var bi2 = boxes.length; bi2 < maxColors; bi2++) {
+      pal[bi2 * 3] = pal[(boxes.length - 1) * 3];
+      pal[bi2 * 3 + 1] = pal[(boxes.length - 1) * 3 + 1];
+      pal[bi2 * 3 + 2] = pal[(boxes.length - 1) * 3 + 2];
+    }
+    return pal;
+  }
+
+  /* ---------- nearest-colour lookup (5 bits per channel) ---------- */
+  function buildLUT(pal, count) {
+    var lut = new Uint8Array(32768);
+    for (var i = 0; i < 32768; i++) {
+      var r = ((i >> 10) & 31) * 8.226, g = ((i >> 5) & 31) * 8.226, b = (i & 31) * 8.226;
+      var best = 0, bd = 1e12;
+      for (var j = 0; j < count; j++) {
+        var dr = r - pal[j * 3], dg = g - pal[j * 3 + 1], db = b - pal[j * 3 + 2];
+        var d = 3 * dr * dr + 6 * dg * dg + db * db;
+        if (d < bd) { bd = d; best = j; }
+      }
+      lut[i] = best;
+    }
+    return lut;
+  }
+
+  function clamp(v) { return v < 0 ? 0 : v > 255 ? 255 : v; }
+
+  function quantize(data, w, h, pal, lut, dither) {
+    var out = new Uint8Array(w * h), i, p;
+    if (!dither) {
+      for (i = 0, p = 0; i < out.length; i++, p += 4) {
+        out[i] = lut[(((data[p] >> 3) << 10) | ((data[p + 1] >> 3) << 5) | (data[p + 2] >> 3))];
+      }
+      return out;
+    }
+    var curE = new Float32Array(w * 3 + 8), nextE = new Float32Array(w * 3 + 8);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        p = (y * w + x) * 4;
+        var e = (x + 1) * 3;
+        var r = clamp(data[p] + curE[e]), g = clamp(data[p + 1] + curE[e + 1]), b = clamp(data[p + 2] + curE[e + 2]);
+        var ci = lut[(((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3))];
+        out[y * w + x] = ci;
+        var er = r - pal[ci * 3], eg = g - pal[ci * 3 + 1], eb = b - pal[ci * 3 + 2];
+        curE[e + 3] += er * 0.4375; curE[e + 4] += eg * 0.4375; curE[e + 5] += eb * 0.4375;
+        nextE[e - 3] += er * 0.1875; nextE[e - 2] += eg * 0.1875; nextE[e - 1] += eb * 0.1875;
+        nextE[e] += er * 0.3125; nextE[e + 1] += eg * 0.3125; nextE[e + 2] += eb * 0.3125;
+        nextE[e + 3] += er * 0.0625; nextE[e + 4] += eg * 0.0625; nextE[e + 5] += eb * 0.0625;
+      }
+      curE.set(nextE); nextE.fill(0);
+    }
+    return out;
+  }
+
+  /* ---------- GIF assembly ---------- */
+  function buildGif(w, h, frames, delays, pal, loop) {
+    var count = pal.length / 3;
+    var bits = Math.round(Math.log(count) / Math.LN2) - 1; // table size exponent
+    var wtr = new Writer();
+    wtr.str("GIF89a");
+    wtr.u16(w); wtr.u16(h);
+    wtr.u8(0x80 | (0x07 << 4) | bits);
+    wtr.u8(0); wtr.u8(0);
+    wtr.bytes(pal);
+    if (loop) {
+      wtr.u8(0x21); wtr.u8(0xFF); wtr.u8(11); wtr.str("NETSCAPE2.0");
+      wtr.u8(3); wtr.u8(1); wtr.u16(0); wtr.u8(0);
+    }
+    for (var f = 0; f < frames.length; f++) {
+      wtr.u8(0x21); wtr.u8(0xF9); wtr.u8(4); wtr.u8(0x04);
+      wtr.u16(delays[f]); wtr.u8(0); wtr.u8(0);
+      wtr.u8(0x2C); wtr.u16(0); wtr.u16(0); wtr.u16(w); wtr.u16(h); wtr.u8(0);
+      wtr.u8(8);
+      var data = lzw(frames[f], 8);
+      for (var i = 0; i < data.length; i += 255) {
+        var len = Math.min(255, data.length - i);
+        wtr.u8(len); wtr.bytes(data.subarray(i, i + len));
+      }
+      wtr.u8(0);
+    }
+    wtr.u8(0x3B);
+    return wtr.done();
+  }
+
+  /* ---------- state ---------- */
+  var S = {
+    url: null, name: "clip", w: 0, h: 0, dur: 0,
+    inT: 0, outT: 0, aspect: "9:16", fx: 0.5, fy: 0.5,
+    format: "gif", fps: 12, outW: 480, colors: 128, dither: true, loop: true,
+    busy: false, cancel: false, resultURL: null, vw: 0, vh: 0
+  };
+  var video = $("video"), stage = $("stage"), cropbox = $("cropbox");
+
+  function fmt(n, d) { return (isFinite(n) ? n : 0).toFixed(d === undefined ? 2 : d); }
+  function bytes(n) {
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+    return (n / 1048576).toFixed(2) + " MB";
+  }
+
+  /* ---------- crop geometry ---------- */
+  function ratio() {
+    if (S.aspect === "source") return S.vw / S.vh || 1;
+    var p = S.aspect.split(":");
+    return parseFloat(p[0]) / parseFloat(p[1]);
+  }
+  function cropRect(vw, vh) {
+    var r = ratio();
+    var cw, ch, x, y;
+    if (vw / vh > r) { ch = vh; cw = vh * r; x = (vw - cw) * S.fx; y = 0; }
+    else { cw = vw; ch = vw / r; x = 0; y = (vh - ch) * S.fy; }
+    return { x: Math.round(x), y: Math.round(y), w: Math.round(cw), h: Math.round(ch) };
+  }
+  function outDims() {
+    var r = ratio();
+    if (S.format === "png") {
+      var c = cropRect(S.vw, S.vh);
+      var maxW = 2160, k = c.w > maxW ? maxW / c.w : 1;
+      return { w: Math.round(c.w * k), h: Math.round(c.h * k) };
+    }
+    if (S.format === "webm") {
+      var c2 = cropRect(S.vw, S.vh);
+      var maxW2 = 1080, k2 = c2.w > maxW2 ? maxW2 / c2.w : 1;
+      return { w: Math.round((c2.w * k2) / 2) * 2, h: Math.round((c2.h * k2) / 2) * 2 };
+    }
+    var w = Math.min(S.outW, S.vw);
+    return { w: w, h: Math.max(2, Math.round(w / r)) };
+  }
+  function drawOverlay() {
+    if (!S.vw) return;
+    if (S.aspect === "source") { cropbox.hidden = true; return; }
+    cropbox.hidden = false;
+    var c = cropRect(S.vw, S.vh);
+    cropbox.style.left = (c.x / S.vw * 100) + "%";
+    cropbox.style.top = (c.y / S.vh * 100) + "%";
+    cropbox.style.width = (c.w / S.vw * 100) + "%";
+    cropbox.style.height = (c.h / S.vh * 100) + "%";
+    stage.style.aspectRatio = S.aspect.replace(":", " / ");
+  }
+
+  /* ---------- timeline ---------- */
+  function pct(t) { return S.dur ? Math.max(0, Math.min(1, t / S.dur)) * 100 : 0; }
+  function paintTimeline() {
+    $("tlSel").style.left = pct(S.inT) + "%";
+    $("tlSel").style.width = Math.max(0, pct(S.outT) - pct(S.inT)) + "%";
+    $("hIn").style.left = pct(S.inT) + "%";
+    $("hOut").style.left = pct(S.outT) + "%";
+    $("lblIn").textContent = fmt(S.inT);
+    $("lblOut").textContent = fmt(S.outT);
+    $("inNum").value = fmt(S.inT, 2);
+    $("outNum").value = fmt(S.outT, 2);
+    $("lenHint").textContent = fmt(Math.max(0, S.outT - S.inT));
+    paintPlayhead();
+    updateEstimate();
+  }
+  function paintPlayhead() {
+    $("tlPlay").style.left = pct(video.currentTime) + "%";
+    $("tcNow").textContent = fmt(video.currentTime, 2);
+  }
+  function setIn(t) {
+    S.inT = Math.max(0, Math.min(t, S.outT - 0.05));
+    if (S.inT < 0) S.inT = 0;
+    paintTimeline();
+  }
+  function setOut(t) {
+    S.outT = Math.min(S.dur, Math.max(t, S.inT + 0.05));
+    paintTimeline();
+  }
+
+  function updateEstimate() {
+    var len = Math.max(0, S.outT - S.inT);
+    var d = outDims();
+    $("estSize").textContent = d.w + " × " + d.h;
+    $("estLen").textContent = fmt(len) + " s";
+    $("estFrames").textContent = S.format === "gif" ? Math.max(1, Math.round(len * S.fps)) + "장" : "—";
+    $("go").textContent = S.format === "gif" ? "GIF 만들기" : S.format === "webm" ? "WebM 만들기" : "PNG 저장";
+  }
+
+  /* ---------- file load ---------- */
+  function loadFile(file) {
+    if (!file) return;
+    if (file.type && file.type.indexOf("video") !== 0) { alert("영상 파일이 아닙니다: " + file.name); return; }
+    if (S.url) URL.revokeObjectURL(S.url);
+    S.url = URL.createObjectURL(file);
+    S.name = (file.name || "clip").replace(/\.[^.]+$/, "");
+    video.src = S.url;
+    video.load();
+    $("drop").hidden = true;
+    $("editor").hidden = false;
+    $("fileHint").textContent = file.name + " · " + bytes(file.size);
+    $("err").hidden = true;
+    $("status").textContent = "";
+    $("result").classList.remove("on");
+  }
+
+  video.addEventListener("loadedmetadata", function () {
+    S.vw = video.videoWidth || 1280;
+    S.vh = video.videoHeight || 720;
+    S.dur = isFinite(video.duration) ? video.duration : 0;
+    S.inT = 0;
+    S.outT = S.dur;
+    $("inNum").max = fmt(S.dur, 2);
+    $("outNum").max = fmt(S.dur, 2);
+    $("tcDur").textContent = fmt(S.dur, 2);
+    drawOverlay();
+    paintTimeline();
+    video.currentTime = 0;
+  });
+
+  video.addEventListener("timeupdate", paintPlayhead);
+  video.addEventListener("seeked", paintPlayhead);
+  video.addEventListener("play", function () { $("play").setAttribute("aria-label", "일시정지"); $("play").innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'; });
+  video.addEventListener("pause", function () { $("play").setAttribute("aria-label", "재생"); $("play").innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'; });
+  video.addEventListener("error", function () {
+    showErr("이 영상을 브라우저가 열지 못했습니다. HEVC(H.265) MOV라면 ‘호환성 우선’으로 다시 내보낸 MP4를 써 보세요.");
+  });
+
+  function showErr(msg) { var e = $("err"); e.textContent = msg; e.hidden = false; }
+
+  /* ---------- controls ---------- */
+  $("pick").addEventListener("click", function () { $("file").click(); });
+  $("file").addEventListener("change", function (e) { loadFile(e.target.files[0]); });
+
+  ["dragenter", "dragover"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); document.body.classList.add("dragging"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      e.preventDefault();
+      if (ev === "dragleave" && e.relatedTarget) return;
+      document.body.classList.remove("dragging");
+    });
+  });
+  document.addEventListener("drop", function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+
+  $("play").addEventListener("click", function () {
+    if (video.paused) {
+      if (video.currentTime < S.inT || video.currentTime >= S.outT - 0.01) video.currentTime = S.inT;
+      video.play().catch(function () { });
+    } else video.pause();
+  });
+  $("setIn").addEventListener("click", function () { setIn(video.currentTime); });
+  $("setOut").addEventListener("click", function () { setOut(video.currentTime); });
+
+  $("inNum").addEventListener("change", function (e) { setIn(parseFloat(e.target.value) || 0); });
+  $("outNum").addEventListener("change", function (e) { setOut(parseFloat(e.target.value) || 0); });
+
+  /* timeline drag */
+  (function () {
+    var tl = $("tl"), drag = null;
+    function at(clientX) {
+      var r = tl.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+      return p * S.dur;
+    }
+    tl.addEventListener("pointerdown", function (e) {
+      var t = at(e.clientX);
+      if (e.target === $("hIn")) drag = "in";
+      else if (e.target === $("hOut")) drag = "out";
+      else { video.currentTime = t; drag = null; return; }
+      tl.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    tl.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var t = at(e.clientX);
+      if (drag === "in") setIn(t); else setOut(t);
+    });
+    tl.addEventListener("pointerup", function (e) { drag = null; });
+    tl.addEventListener("pointercancel", function () { drag = null; });
+    tl.addEventListener("keydown", function (e) {
+      var step = e.shiftKey ? 1 : 0.05;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        var d = e.key === "ArrowRight" ? step : -step;
+        video.currentTime = Math.max(0, Math.min(S.dur, video.currentTime + d));
+        e.preventDefault();
+      }
+    });
+  })();
+
+  $("aspectSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    S.aspect = b.dataset.a;
+    [].forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    drawOverlay(); updateEstimate();
+  });
+  $("focalX").addEventListener("input", function (e) { S.fx = e.target.value / 100; $("focalXOut").textContent = e.target.value; drawOverlay(); });
+  $("focalY").addEventListener("input", function (e) { S.fy = e.target.value / 100; $("focalYOut").textContent = e.target.value; drawOverlay(); });
+
+  $("formatSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    S.format = b.dataset.f;
+    [].forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    $("gifOpts").hidden = S.format !== "gif";
+    $("webmOpts").hidden = S.format !== "webm";
+    $("pngOpts").hidden = S.format !== "png";
+    drawOverlay(); updateEstimate();
+  });
+  $("gifW").addEventListener("change", function (e) { S.outW = parseInt(e.target.value, 10); updateEstimate(); });
+  $("gifFps").addEventListener("change", function (e) { S.fps = parseInt(e.target.value, 10); updateEstimate(); });
+  $("gifColors").addEventListener("change", function (e) { S.colors = parseInt(e.target.value, 10); updateEstimate(); });
+  $("gifDither").addEventListener("change", function (e) { S.dither = e.target.checked; });
+  $("gifLoop").addEventListener("change", function (e) { S.loop = e.target.checked; });
+  $("webmRate").addEventListener("change", function () { });
+
+  $("reset").addEventListener("click", function () {
+    video.pause();
+    video.removeAttribute("src");
+    if (S.resultURL) { URL.revokeObjectURL(S.resultURL); S.resultURL = null; }
+    $("result").classList.remove("on");
+    $("editor").hidden = true;
+    $("drop").hidden = false;
+    $("file").value = "";
+    S.vw = S.vh = S.dur = 0;
+  });
+
+  /* ---------- frame grabbing ---------- */
+  function seekTo(t) {
+    return new Promise(function (resolve) {
+      var done = false;
+      function fin() { if (done) return; done = true; video.removeEventListener("seeked", fin); resolve(); }
+      video.addEventListener("seeked", fin);
+      try { video.currentTime = Math.max(0, Math.min(S.dur - 0.001, t)); } catch (err) { fin(); }
+      setTimeout(fin, 2000);
+    });
+  }
+
+  function makeCanvas(w, h) {
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    return c;
+  }
+
+  function tickUI(p, msg) {
+    $("bar").style.width = Math.round(p * 100) + "%";
+    if (msg) $("status").textContent = msg;
+  }
+
+  /* ---------- exports ---------- */
+  function exportGIF() {
+    var len = Math.max(0.05, S.outT - S.inT);
+    var n = Math.max(1, Math.round(len * S.fps));
+    if (n > 400) { showErr("프레임이 " + n + "장입니다. 400장을 넘으면 만들 수 없습니다. 구간을 줄이거나 fps를 낮춰 주세요."); return; }
+    var d = outDims(), w = d.w, h = d.h;
+    var c = cropRect(S.vw, S.vh);
+    var canvas = makeCanvas(w, h), ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    var frames = [], samples = [], sampleBudget = 60000;
+
+    function grab(i) {
+      var t = S.inT + (i * len) / n;
+      return seekTo(t).then(function () {
+        ctx.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, w, h);
+        var img = ctx.getImageData(0, 0, w, h);
+        frames.push(img);
+        var data = img.data, px = w * h, step = Math.max(1, Math.floor(px / Math.ceil(sampleBudget / n)));
+        for (var p = 0; p < px; p += step) {
+          var q = p * 4;
+          samples.push(data[q], data[q + 1], data[q + 2]);
+        }
+      });
+    }
+
+    S.cancel = false;
+    var i = 0;
+    function next() {
+      if (S.cancel) { finishAbort(); return; }
+      if (i >= n) { encode(); return; }
+      tickUI(0.05 + 0.55 * (i / n), "프레임 읽는 중 " + (i + 1) + " / " + n);
+      grab(i).then(function () { i++; setTimeout(next, 0); }).catch(function (e) {
+        showErr("프레임을 읽지 못했습니다: " + e.message); endBusy();
+      });
+    }
+
+    function encode() {
+      tickUI(0.62, "팔레트 만드는 중");
+      setTimeout(function () {
+        var pal = medianCut(new Uint8Array(samples), S.colors);
+        tickUI(0.72, "색 대응표 계산 중");
+        setTimeout(function () {
+          var lut = buildLUT(pal, S.colors);
+          var indexed = [];
+          for (var f = 0; f < frames.length; f++) {
+            indexed.push(quantize(frames[f].data, w, h, pal, lut, S.dither));
+            if (f % 6 === 0) tickUI(0.72 + 0.2 * (f / frames.length), "색 변환 " + (f + 1) + " / " + frames.length);
+          }
+          var delays = [];
+          var total = 100 / S.fps;
+          for (var k = 0; k < frames.length; k++) {
+            delays.push(Math.max(2, Math.round((k + 1) * total) - Math.round(k * total)));
+          }
+          tickUI(0.94, "GIF 쓰는 중");
+          setTimeout(function () {
+            var bytesOut;
+            try { bytesOut = buildGif(w, h, indexed, delays, pal, S.loop); }
+            catch (e) { showErr("GIF 인코딩 실패: " + e.message); endBusy(); return; }
+            var blob = new Blob([bytesOut], { type: "image/gif" });
+            showResult(blob, "gif", { w: w, h: h, frames: frames.length, fps: S.fps, colors: S.colors });
+          }, 20);
+        }, 20);
+      }, 20);
+    }
+
+    function finishAbort() { $("status").textContent = "취소했습니다."; endBusy(); }
+
+    startBusy();
+    next();
+  }
+
+  function exportWebM() {
+    var len = Math.max(0.1, S.outT - S.inT);
+    var d = outDims();
+    var c = cropRect(S.vw, S.vh);
+    var canvas = makeCanvas(d.w, d.h), ctx = canvas.getContext("2d");
+    var mime = "";
+    ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].forEach(function (m) {
+      if (!mime && window.MediaRecorder && MediaRecorder.isTypeSupported(m)) mime = m;
+    });
+    if (!mime) { showErr("이 브라우저는 WebM 녹화(MediaRecorder)를 지원하지 않습니다. GIF로 만들어 주세요."); return; }
+
+    var rate = parseInt($("webmRate").value, 10);
+    var stream = canvas.captureStream(30);
+    var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: rate });
+    var chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function () {
+      var blob = new Blob(chunks, { type: "video/webm" });
+      showResult(blob, "webm", { w: d.w, h: d.h, frames: 0, fps: 30 });
+    };
+
+    startBusy();
+    $("status").textContent = "WebM으로 녹화하는 중 — 재생 시간만큼 걸립니다";
+    seekTo(S.inT).then(function () {
+      video.muted = true;
+      var stopAt = S.outT;
+      var raf = null;
+      function paint() {
+        var t = video.currentTime;
+        ctx.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, d.w, d.h);
+        tickUI(Math.min(0.98, (t - S.inT) / len), "WebM 녹화 중 " + fmt(Math.max(0, t - S.inT), 1) + " / " + fmt(len, 1) + " s");
+        if (t >= stopAt - 0.02 || video.ended) { finish(); return; }
+        raf = requestAnimationFrame(paint);
+      }
+      function finish() {
+        if (raf) cancelAnimationFrame(raf);
+        video.pause();
+        setTimeout(function () { rec.stop(); }, 250);
+      }
+      rec.start(200);
+      video.play().then(function () { paint(); }).catch(function () {
+        rec.stop(); showErr("영상을 재생할 수 없어 녹화를 시작하지 못했습니다."); endBusy();
+      });
+    });
+  }
+
+  function exportPNG() {
+    var c = cropRect(S.vw, S.vh);
+    var d = outDims();
+    var canvas = makeCanvas(d.w, d.h), ctx = canvas.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    startBusy();
+    $("status").textContent = "포스터 프레임 저장 중";
+    seekTo(video.currentTime).then(function () {
+      ctx.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, d.w, d.h);
+      canvas.toBlob(function (blob) {
+        if (!blob) { showErr("PNG를 만들지 못했습니다."); endBusy(); return; }
+        showResult(blob, "png", { w: d.w, h: d.h, frames: 1, fps: 0 });
+      }, "image/png");
+    });
+  }
+
+  var origGo;
+  function startBusy() {
+    S.busy = true;
+    $("go").disabled = true;
+    $("reset").disabled = true;
+    $("progress").classList.add("on");
+    $("err").hidden = true;
+    $("result").classList.remove("on");
+    tickUI(0.02, "");
+  }
+  function endBusy() {
+    S.busy = false;
+    $("go").disabled = false;
+    $("reset").disabled = false;
+    $("progress").classList.remove("on");
+  }
+
+  function showResult(blob, kind, meta) {
+    endBusy();
+    tickUI(1, "");
+    if (S.resultURL) URL.revokeObjectURL(S.resultURL);
+    S.resultURL = URL.createObjectURL(blob);
+    var ext = kind === "gif" ? "gif" : kind === "webm" ? "webm" : "png";
+    var name = S.name.replace(/[^\w가-힣.-]+/g, "-").slice(0, 40) + "-" + fmt(S.inT, 1).replace(".", "p") + "s." + ext;
+    var a = $("resDownload");
+    a.href = S.resultURL;
+    a.download = name;
+    a.textContent = ext.toUpperCase() + " 저장 (" + bytes(blob.size) + ")";
+
+    var prev = $("resPreview");
+    prev.innerHTML = "";
+    if (kind === "webm") {
+      var v = document.createElement("video");
+      v.src = S.resultURL; v.controls = true; v.muted = true; v.playsInline = true; v.loop = true;
+      prev.appendChild(v);
+    } else {
+      var img = document.createElement("img");
+      img.src = S.resultURL; img.alt = "결과 미리보기";
+      prev.appendChild(img);
+    }
+
+    $("resTitle").textContent = kind === "png" ? "포스터 프레임" : kind === "gif" ? "GIF 완성" : "WebM 완성";
+    var parts = [meta.w + " × " + meta.h, bytes(blob.size)];
+    if (meta.frames > 1) parts.push(meta.frames + "프레임");
+    if (meta.fps) parts.push(meta.fps + " fps");
+    if (meta.colors) parts.push(meta.colors + "색");
+    $("resMeta").textContent = parts.join(" · ");
+    $("resNote").textContent = kind === "gif"
+      ? "GIF는 소리가 없고, 밝은 단색 배경에서 색이 살짝 뭉칠 수 있습니다. 디더링을 켜 두면 덜 보입니다."
+      : kind === "webm" ? "무음 WebM입니다. 업로드하는 플랫폼이 WebM을 받지 않으면 GIF나 MP4로 다시 내보내세요."
+        : "현재 재생 위치의 프레임을 크롭 비율로 저장했습니다.";
+    $("result").classList.add("on");
+    $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  $("go").addEventListener("click", function () {
+    if (S.busy || !S.vw) return;
+    if (S.outT - S.inT < 0.05) { showErr("구간이 너무 짧습니다. 끝 지점을 뒤로 옮겨 주세요."); return; }
+    if (S.format === "gif") exportGIF();
+    else if (S.format === "webm") exportWebM();
+    else exportPNG();
+  });
+
+  $("resAgain").addEventListener("click", function () {
+    $("result").classList.remove("on");
+    $("go").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  window.addEventListener("resize", drawOverlay);
+})();
+</script>
+</body>
+</html>
