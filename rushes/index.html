@@ -456,7 +456,7 @@
                 <option value="8000000">8 Mbps</option>
               </select>
             </label>
-            <p class="hint">무음 WebM(VP9/VP8). 같은 화질이면 GIF보다 5~20배 가볍습니다. 인코딩은 재생 시간만큼 걸립니다.</p>
+            <p class="hint">무음 WebM(VP9/VP8). 같은 화질이면 GIF보다 5~20배 가볍습니다. 프레임을 하나씩 인코딩하므로 구간 길이와 상관없이 몇 초 안에 끝납니다.</p>
           </div>
 
           <div id="pngOpts" style="margin-top:14px" hidden>
@@ -525,7 +525,7 @@
       <p>HEVC(H.265)로 찍은 파일은 브라우저에 따라 디코딩되지 않습니다. 아이폰 사진 앱에서 공유 → 옵션 → ‘호환성 우선’으로 내보내면 H.264 MP4가 되고, 그 파일은 열립니다.</p>
     </details>
     <details class="faq"><summary>긴 영상도 되나요?</summary>
-      <p>구간 길이 × fps가 400프레임을 넘으면 자동으로 막습니다(예: 12fps에서 33초). 그 이상이 필요하면 구간을 나눠 여러 번 만드는 편이 안전합니다. 브라우저 탭 메모리를 지키기 위한 제한입니다.</p>
+      <p>GIF는 구간 길이 × fps가 400프레임을 넘으면 자동으로 막습니다(예: 12fps에서 33초). WebM은 30초까지 한 번에 만들고, 그보다 길면 구간을 나눠 여러 번 만드는 편이 안전합니다. 브라우저 탭 메모리를 지키기 위한 제한입니다.</p>
     </details>
     <details class="faq"><summary>소리는 넣을 수 없나요?</summary>
       <p>GIF에는 소리가 없습니다. WebM 내보내기도 무음입니다. 소리는 편집기에서 따로 얹는 쪽이 결과가 좋습니다.</p>
@@ -1020,6 +1020,113 @@
     if (msg) $("status").textContent = msg;
   }
 
+  /* ---------- WebM muxing (own writer, so the file carries a real duration) ---------- */
+  var EB = {
+    EBML: [0x1a, 0x45, 0xdf, 0xa3], EBMLVersion: [0x42, 0x86], EBMLReadVersion: [0x42, 0xf7],
+    EBMLMaxIDLength: [0x42, 0xf2], EBMLMaxSizeLength: [0x42, 0xf3], DocType: [0x42, 0x82],
+    DocTypeVersion: [0x42, 0x87], DocTypeReadVersion: [0x42, 0x85],
+    Segment: [0x18, 0x53, 0x80, 0x67], Info: [0x15, 0x49, 0xa9, 0x66], TimestampScale: [0x2a, 0xd7, 0xb1],
+    MuxingApp: [0x4d, 0x80], WritingApp: [0x57, 0x41], Duration: [0x44, 0x89],
+    Tracks: [0x16, 0x54, 0xae, 0x6b], TrackEntry: [0xae], TrackNumber: [0xd7], TrackUID: [0x73, 0xc5],
+    TrackType: [0x83], FlagLacing: [0x9c], CodecID: [0x86], DefaultDuration: [0x23, 0xe3, 0x83],
+    Video: [0xe0], PixelWidth: [0xb0], PixelHeight: [0xba],
+    Cluster: [0x1f, 0x43, 0xb6, 0x75], Timestamp: [0xe7], SimpleBlock: [0xa3],
+    Cues: [0x1c, 0x53, 0xbb, 0x6b], CuePoint: [0xbb], CueTime: [0xb3],
+    CueTrackPositions: [0xb7], CueTrack: [0xf7], CueClusterPosition: [0xf1]
+  };
+
+  function catArr(list) {
+    var total = 0, i;
+    for (i = 0; i < list.length; i++) total += list[i].length;
+    var out = new Uint8Array(total), at = 0;
+    for (i = 0; i < list.length; i++) { out.set(list[i], at); at += list[i].length; }
+    return out;
+  }
+  function ebmlSize(n) {
+    var len = 1;
+    while (n >= Math.pow(2, 7 * len) - 1) len++;
+    var out = new Uint8Array(len), v = n;
+    for (var i = len - 1; i >= 0; i--) { out[i] = v % 256; v = Math.floor(v / 256); }
+    out[0] |= 1 << (8 - len);
+    return out;
+  }
+  function el(id, payload) {
+    var size = ebmlSize(payload.length);
+    var out = new Uint8Array(id.length + size.length + payload.length);
+    out.set(id, 0); out.set(size, id.length); out.set(payload, id.length + size.length);
+    return out;
+  }
+  function uEl(id, value) {
+    var bytes = [], v = value;
+    do { bytes.unshift(v % 256); v = Math.floor(v / 256); } while (v > 0);
+    return el(id, new Uint8Array(bytes));
+  }
+  function fEl(id, value) {
+    var b = new Uint8Array(8);
+    new DataView(b.buffer).setFloat64(0, value, false);
+    return el(id, b);
+  }
+  function sEl(id, s) {
+    var b = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255;
+    return el(id, b);
+  }
+
+  function muxWebM(chunks, dims, codecId, fps, durationMs) {
+    var header = el(EB.EBML, catArr([
+      uEl(EB.EBMLVersion, 1), uEl(EB.EBMLReadVersion, 1), uEl(EB.EBMLMaxIDLength, 4),
+      uEl(EB.EBMLMaxSizeLength, 8), sEl(EB.DocType, "webm"),
+      uEl(EB.DocTypeVersion, 4), uEl(EB.DocTypeReadVersion, 2)
+    ]));
+    var info = el(EB.Info, catArr([
+      uEl(EB.TimestampScale, 1000000),
+      sEl(EB.MuxingApp, "Rushes"), sEl(EB.WritingApp, "Rushes / Halftone Studio"),
+      fEl(EB.Duration, durationMs)
+    ]));
+    var tracks = el(EB.Tracks, el(EB.TrackEntry, catArr([
+      uEl(EB.TrackNumber, 1), uEl(EB.TrackUID, 1), uEl(EB.TrackType, 1), uEl(EB.FlagLacing, 0),
+      sEl(EB.CodecID, codecId), uEl(EB.DefaultDuration, Math.round(1e9 / fps)),
+      el(EB.Video, catArr([uEl(EB.PixelWidth, dims.w), uEl(EB.PixelHeight, dims.h)]))
+    ])));
+
+    var clusters = [], blocks = null, base = 0, i, j;
+    for (i = 0; i < chunks.length; i++) {
+      var chunk = chunks[i], tms = Math.round(chunk.timestamp / 1000);
+      if (!blocks || chunk.type === "key") {
+        if (blocks && blocks.length) {
+          clusters.push({ time: base, data: el(EB.Cluster, catArr([uEl(EB.Timestamp, base)].concat(blocks))) });
+        }
+        blocks = []; base = tms;
+      }
+      var data = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(data);
+      var rel = tms - base;
+      var block = new Uint8Array(4 + data.length);
+      block[0] = 0x81;
+      block[1] = (rel >> 8) & 255; block[2] = rel & 255;
+      block[3] = chunk.type === "key" ? 0x80 : 0x00;
+      block.set(data, 4);
+      blocks.push(el(EB.SimpleBlock, block));
+    }
+    if (blocks && blocks.length) {
+      clusters.push({ time: base, data: el(EB.Cluster, catArr([uEl(EB.Timestamp, base)].concat(blocks))) });
+    }
+
+    var offset = info.length + tracks.length, cues = [];
+    for (j = 0; j < clusters.length; j++) {
+      cues.push(el(EB.CuePoint, catArr([
+        uEl(EB.CueTime, clusters[j].time),
+        el(EB.CueTrackPositions, catArr([uEl(EB.CueTrack, 1), uEl(EB.CueClusterPosition, offset)]))
+      ])));
+      offset += clusters[j].data.length;
+    }
+
+    var body = catArr([info, tracks]
+      .concat(clusters.map(function (cl) { return cl.data; }))
+      .concat([el(EB.Cues, catArr(cues))]));
+    return catArr([header, el(EB.Segment, body)]);
+  }
+
   /* ---------- exports ---------- */
   function exportGIF() {
     var len = Math.max(0.05, S.outT - S.inT);
@@ -1094,6 +1201,104 @@
   }
 
   function exportWebM() {
+    if (!window.VideoEncoder || !window.VideoFrame || !window.EncodedVideoChunk) { exportWebMRecorder(); return; }
+
+    var len = Math.max(0.1, S.outT - S.inT);
+    var fps = 30;
+    var n = Math.max(1, Math.round(len * fps));
+    if (n > 900) {
+      showErr("WebM은 한 번에 30초(900프레임)까지 만듭니다. 구간을 나눠 주세요.");
+      return;
+    }
+    var d = outDims();
+    var c = cropRect(S.vw, S.vh);
+    var rate = parseInt($("webmRate").value, 10);
+    var candidates = [["vp09.00.10.08", "V_VP9"], ["vp09.00.40.08", "V_VP9"], ["vp8", "V_VP8"]];
+    var chosen = null;
+
+    startBusy();
+    tickUI(0.02, "WebM 인코더를 확인하는 중");
+
+    (function () {
+      var probe = Promise.resolve(null);
+      candidates.forEach(function (cand) {
+        probe = probe.then(function (found) {
+          if (found) return found;
+          return VideoEncoder.isConfigSupported({
+            codec: cand[0], width: d.w, height: d.h, bitrate: rate, framerate: fps
+          }).then(function (r) { return r && r.supported ? cand : null; }).catch(function () { return null; });
+        });
+      });
+      return probe.then(function (found) {
+        chosen = found;
+        if (!chosen) { endBusy(); exportWebMRecorder(); return; }
+
+        var chunks = [], failure = null;
+        var encoder = new VideoEncoder({
+          output: function (chunk) { chunks.push(chunk); },
+          error: function (e) { failure = e; }
+        });
+        encoder.configure({
+          codec: chosen[0], width: d.w, height: d.h, bitrate: rate, framerate: fps,
+          latencyMode: "quality", alpha: "discard"
+        });
+
+        var canvas = makeCanvas(d.w, d.h);
+        var ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        var step = 1e6 / fps;
+        var keyEvery = fps;
+        var i = 0;
+
+        function nextFrame() {
+          if (failure) return Promise.reject(failure);
+          if (i >= n) return Promise.resolve();
+          var t = Math.min(S.outT - 0.001, S.inT + i / fps);
+          return seekTo(t).then(function () {
+            ctx.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, d.w, d.h);
+            var frame = new VideoFrame(canvas, {
+              timestamp: Math.round(i * step), duration: Math.round(step), alpha: "discard"
+            });
+            encoder.encode(frame, { keyFrame: i % keyEvery === 0 });
+            frame.close();
+            i++;
+            if (i % 5 === 0 || i === n) {
+              tickUI(0.04 + 0.82 * (i / n), "WebM 인코딩 중 " + i + " / " + n + " 프레임");
+            }
+            return waitQueue(encoder).then(nextFrame);
+          });
+        }
+
+        nextFrame().then(function () {
+          return encoder.flush();
+        }).then(function () {
+          try { encoder.close(); } catch (e) { }
+          if (!chunks.length) throw new Error("인코더가 프레임을 내보내지 않았습니다");
+          chunks.sort(function (a, b) { return a.timestamp - b.timestamp; });
+          tickUI(0.95, "WebM 파일 쓰는 중");
+          var durationMs = Math.round((n / fps) * 1000);
+          var blob = new Blob([muxWebM(chunks, d, chosen[1], fps, durationMs)], { type: "video/webm" });
+          showResult(blob, "webm", { w: d.w, h: d.h, frames: n, fps: fps });
+        }).catch(function (e) {
+          try { encoder.close(); } catch (e2) { }
+          endBusy();
+          showErr("WebM을 만들지 못했습니다: " + (e && e.message ? e.message : e) + ". GIF로 만들어 보세요.");
+        });
+      });
+    })();
+  }
+
+  function waitQueue(encoder) {
+    return new Promise(function (resolve) {
+      (function poll() {
+        if (encoder.encodeQueueSize <= 4) resolve();
+        else setTimeout(poll, 2);
+      })();
+    });
+  }
+
+  function exportWebMRecorder() {
     var len = Math.max(0.1, S.outT - S.inT);
     var d = outDims();
     var c = cropRect(S.vw, S.vh);
