@@ -616,7 +616,9 @@
       emit(prefix);
       if (next < 4096) {
         dict.set(key, next++);
-        if (next > (1 << codeSize) - 1 && codeSize < 12) codeSize++;
+        // giflib semantics: the encoder is one code ahead of the decoder, so the
+        // width grows only once the next code is past 2^codeSize.
+        if (next > (1 << codeSize) && codeSize < 12) codeSize++;
       } else {
         emit(clear);
         dict.clear(); next = eoi + 1; codeSize = minCode + 1;
@@ -1173,6 +1175,7 @@
   function showResult(blob, kind, meta) {
     endBusy();
     tickUI(1, "");
+    $("status").textContent = "";
     if (S.resultURL) URL.revokeObjectURL(S.resultURL);
     S.resultURL = URL.createObjectURL(blob);
     var ext = kind === "gif" ? "gif" : kind === "webm" ? "webm" : "png";
