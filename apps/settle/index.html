@@ -330,9 +330,13 @@
   }
 
   /* ── print ──────────────────────────────────────────────── */
+  .print-only { display: none; }
   @media print {
     body { background: #fff; }
-    header.top, .hero .clock, .form, .btns, .bar, ul.check, .couple, .rail .card.muted, .toast { display: none !important; }
+    header.top, .hero, #form, .btns, .bar, ul.check, .couple, .changes, .rail, .toast, .marg { display: none !important; }
+    .print-only { display: block !important; }
+    .card { border: 1px solid #cbc4b2; box-shadow: none; }
+    .act { break-inside: avoid; }
     .layout { display: block; }
     .card { border-color: #bbb; break-inside: avoid; }
     a { text-decoration: none; }
@@ -505,6 +509,14 @@
         </div>
       </section>
 
+      <section class="card print-only" id="printInputs" style="margin-top:22px">
+        <div class="pad">
+          <h2 data-k="piTitle">입력한 값</h2>
+          <p class="sub" data-k="piSub">이 종이 한 장으로 계산을 다시 확인할 수 있게 남깁니다.</p>
+          <table class="bd" id="piTable"></table>
+        </div>
+      </section>
+
       <!-- ── 액션 ─────────────────────────────────────────── -->
       <section class="card" id="actionsCard" style="margin-top:22px">
         <div class="pad">
@@ -672,6 +684,7 @@
     actKicker: "Before December 31",
     actTitle: "What changes if you decide now",
     actSub: "Amounts include local income tax. You trade spending for tax, so only pick what you actually need.",
+    piTitle: "What you entered", piSub: "Kept on one page so the arithmetic can be checked again.",
     chkKicker: "Easy to miss", chkTitle: "Check before you file",
     chkSub: "Not due on December 31, but you need the paperwork in February to get them.",
     cpKicker: "Two incomes", cpTitle: "Give the deduction to the higher earner",
@@ -730,6 +743,7 @@
 
   var KO = {
     stamp: "2026 귀속", langBtn: "EN",
+    piTitle: "입력한 값", piSub: "이 종이 한 장으로 계산을 다시 확인할 수 있게 남깁니다.",
     uMan: "만원", uCount: "명", uWon: "원",
     "t.gross": "총급여", "t.labor": "근로소득공제", "t.income": "근로소득금액",
     "t.personal": "인적공제", "t.np": "국민연금", "t.ins": "건강·고용보험료",
@@ -987,10 +1001,33 @@
 
     /* 필 요약 */
     fillSummary(inp, r);
+    fillPrint(inp, r);
     renderActions(inp, r);
     renderChecklist(inp);
     renderCouple(inp);
     saveState();
+  }
+
+  function fillPrint(inp, r) {
+    var host = $('#piTable');
+    if (!host) return;
+    host.innerHTML = '';
+    var ko = lang === 'ko';
+    var add = function (label, value) {
+      if (!value) return;
+      host.appendChild(row(label, value));
+    };
+    add(t('t.gross'), won(r.gross));
+    add(ko ? '4대보험료 (국민연금)' : 'National pension', inp.np ? won(inp.np) : '');
+    add(ko ? '4대보험료 (건강·요양·고용)' : 'Health, care, employment', (inp.health + inp.ltc + inp.emp) ? won(inp.health + inp.ltc + inp.emp) : '');
+    add(ko ? '부양가족' : 'Dependants', r.persons > 1 ? (r.persons - 1) + (ko ? '명' : '') : '');
+    add(ko ? '신용카드 등 사용액' : 'Card spending', r.card.total ? won(r.card.total) : '');
+    add(ko ? '의료비' : 'Medical', (inp.medGeneral + inp.medSelf + inp.medEarly + inp.medInfertility) ? won(inp.medGeneral + inp.medSelf + inp.medEarly + inp.medInfertility) : '');
+    add(ko ? '교육비' : 'Education', (inp.eduPreschool + inp.eduSchool + inp.eduCollege + inp.eduSelf) ? won(inp.eduPreschool + inp.eduSchool + inp.eduCollege + inp.eduSelf) : '');
+    add(ko ? '연금계좌·보장성 보험' : 'Pension & insurance', (inp.pensionSaving + inp.insurance) ? won(inp.pensionSaving + inp.insurance) : '');
+    add(ko ? '월세·청약·전세대출' : 'Rent, savings, loan', (inp.rent + inp.cheongyak + inp.jeoncha) ? won(inp.rent + inp.cheongyak + inp.jeoncha) : '');
+    add(ko ? '기부금' : 'Donations', (inp.donation + inp.donationHometown) ? won(inp.donation + inp.donationHometown) : '');
+    add(ko ? '원천징수된 소득세' : 'Tax withheld', r.withheld ? won(r.withheld) : '');
   }
 
   function setAutoLock(inp) {
