@@ -703,7 +703,7 @@
     "t.rent": "Rent credit", "t.standard": "Standard credit", "t.decided": "Final income tax",
     "t.local": "Local income tax (10%)", "t.total": "Total",
     "why.card0": "below the 25% threshold", "why.cardCap": "limit reached", "why.std": "better than itemising",
-    "marg1": "Every ₩1M of deduction saves", "marg2": "Every ₩1M of credit saves", "marg3": "Your rate band",
+    "marg1": "₩1M deduction → tax", "marg2": "₩1M credit → tax", "marg3": "Your rate band",
     "act.pension": "Top up your pension account", "act.pensionBody": "You have ₩{room} of the ₩9M allowance left. Add it and the tax falls by {save} (15% of the contribution).",
     "act.pensionBody12": "You have ₩{room} of the ₩9M allowance left. Add it and the tax falls by {save} (12% of the contribution).",
     "act.cardGap": "You are {gap} short of the card threshold", "act.cardGapBody": "Only spending above 25% of your salary counts. Once you pass it, debit-card spending is deducted at 30% from the first won.",
@@ -739,7 +739,7 @@
     "t.rent": "월세 세액공제", "t.standard": "표준세액공제", "t.decided": "결정세액",
     "t.local": "지방소득세 (10%)", "t.total": "총 부담",
     "why.card0": "총급여 25% 문턱 미달", "why.cardCap": "한도 도달", "why.std": "공제 항목보다 유리",
-    "marg1": "소득공제 100만원당", "marg2": "세액공제 100만원당", "marg3": "지금 구간",
+    "marg1": "소득공제 100만원 → 세금", "marg2": "세액공제 100만원 → 세금", "marg3": "지금 구간",
     "act.pension": "연금계좌에 더 넣기", "act.pensionBody": "900만원 중 {room}이 남아 있습니다. 채우면 세금이 {save} 줄어듭니다(납입액의 15%).",
     "act.pensionBody12": "900만원 중 {room}이 남아 있습니다. 채우면 세금이 {save} 줄어듭니다(납입액의 12%).",
     "act.cardGap": "카드 문턱까지 {gap}", "act.cardGapBody": "총급여의 25%를 넘는 사용분만 공제됩니다. 문턱을 넘기면 그다음 1원부터 체크카드 30%가 공제됩니다.",
@@ -957,7 +957,9 @@
     if (r.np) bd.appendChild(row(t('t.np'), '−' + won(r.np), 'dim'));
     if (r.insuranceDed) bd.appendChild(row(t('t.ins'), '−' + won(r.insuranceDed), 'dim'));
     if (r.card.amount) bd.appendChild(row(t('t.card'), '−' + won(r.card.amount), 'dim',
-      r.card.amount >= r.card.limit ? t('why.cardCap') : (lang === 'ko' ? '한도 ' + fmt(r.card.limit) + '원' : 'limit ' + fmt(r.card.limit))));
+      r.card.extra > 0
+        ? (lang === 'ko' ? '기본 ' + man(r.card.limit) + ' + 추가 ' + man(r.card.extra) : 'base ' + man(r.card.limit) + ' + extra ' + man(r.card.extra))
+        : (r.card.amount >= r.card.limit ? t('why.cardCap') : (lang === 'ko' ? '한도 ' + man(r.card.limit) : 'limit ' + man(r.card.limit)))));
     else if (r.card.total) bd.appendChild(row(t('t.card'), '0원', 'dim', t('why.card0')));
     if (r.cheongyak + r.jeoncha) bd.appendChild(row(t('t.housing'), '−' + won(r.cheongyak + r.jeoncha), 'dim'));
     bd.appendChild(row(t('t.base'), won(r.taxBase), 'sum'));
