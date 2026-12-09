@@ -977,7 +977,7 @@
     var m = $('#marg');
     m.innerHTML = '';
     var dIncome = C.delta(inp, { personalExtra: (inp.personalExtra || 0) + 1000000 });
-    var dCredit = C.delta(inp, { pensionSaving: inp.pensionSaving + 1000000 });
+    var dCredit = Math.min(1000000, r.decided) * 1.1;
     var rate = r.taxBase > 0 ? (C.calcTax(r.taxBase) - C.calcTax(Math.max(0, r.taxBase - 1000000))) / 1000000 : 0;
     m.appendChild(margBox(t('marg1'), won(Math.max(0, dIncome))));
     m.appendChild(margBox(t('marg2'), won(Math.max(0, dCredit))));
@@ -1048,8 +1048,12 @@
       acts.push({
         key: 'pension', amount: saveP, tag: 'dec',
         title: t('act.pension'),
-        body: t(inp.gross <= 55000000 ? 'act.pensionBody' : 'act.pensionBody12')
-          .replace('{room}', man(room)).replace('{save}', won(Math.max(0, saveP))),
+        body: (room >= 9000000
+            ? (lang === 'ko'
+                ? '900만원 한도가 비어 있습니다. 채우면 세금이 {save} 줄어듭니다(납입액의 ' + (inp.gross <= 55000000 ? '15' : '12') + '%).'
+                : 'Your full ₩9M allowance is unused. Filling it cuts the tax by {save}.')
+            : t(inp.gross <= 55000000 ? 'act.pensionBody' : 'act.pensionBody12').replace('{room}', man(room)))
+          .replace('{save}', won(Math.max(0, saveP))),
         sub: lang === 'ko' ? '넣는 돈 ' + man(room) + ' · 55세까지 묶입니다' : 'Costs ' + man(room) + ' · locked until 55'
       });
     }
