@@ -27,12 +27,12 @@ OG_HTML = """<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
   body {{
     background:#f5f2e9 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><radialGradient id="a" cx="14%" cy="-10%" r="70%"><stop offset="0" stop-color="%231e5b3f" stop-opacity=".10"/><stop offset="1" stop-color="%231e5b3f" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="630" fill="url(%23a)"/></svg>');
     font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:#1a231d;
-    display:grid; grid-template-columns: 700px 1fr; gap:40px; padding:64px 64px;
+    display:grid; grid-template-columns: 700px 1fr; gap:44px; padding:60px 60px; align-items:center;
   }}
   .k {{ font-family:ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:#1e5b3f; margin:0 0 18px; }}
-  h1 {{ font-family:"Iowan Old Style",Palatino,"Nanum Myeongjo",serif; font-weight:400; font-size:64px; line-height:1.06; letter-spacing:-.025em; margin:0 0 20px; }}
+  h1 {{ font-family:"Iowan Old Style",Palatino,"Nanum Myeongjo",serif; font-weight:400; font-size:60px; line-height:1.07; letter-spacing:-.025em; margin:0 0 20px; }}
   h1 em {{ font-style:normal; border-bottom:4px solid rgba(168,132,47,.5); }}
-  p {{ font-size:23px; line-height:1.5; color:#46524b; margin:0; max-width:640px; }}
+  p {{ font-size:21px; line-height:1.55; color:#46524b; margin:0; max-width:620px; }}
   .card {{ background:#fffdf6; border:1px solid #e0d9c7; border-radius:22px; padding:30px 32px; align-self:center; }}
   .lab {{ font-family:ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#7c867e; margin:0 0 8px; }}
   .big {{ font-family:"Iowan Old Style",Palatino,serif; font-size:58px; line-height:1; letter-spacing:-.02em; }}
@@ -63,6 +63,9 @@ OG_HTML = """<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
     </div>
   </div>
 </body></html>"""
+
+
+OG_HTML = OG_HTML.replace("{{", "{").replace("}}", "}")
 
 
 def main():
