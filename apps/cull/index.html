@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Cull — 스크린샷 정리, 3,000장을 200번의 결정으로</title>
+<meta name="description" content="쌓인 스크린샷을 한 장씩 보지 않아도 됩니다. 같은 화면·연속 캡처·스크롤 캡처를 자동으로 묶어 판단할 것만 보여주고, 남긴 캡처는 폴더별 보관함에 다시 찾을 수 있게 정리합니다. 사진은 기기 밖으로 나가지 않습니다." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/cull/" />
+<meta name="theme-color" content="#0f0e0c" />
+<meta name="robots" content="index,follow" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Cull" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="3,000장을, 200번의 결정으로 — Cull" />
+<meta property="og:description" content="스크린샷을 자동으로 묶어 판단만 남깁니다. 남긴 캡처는 보관함에. 업로드 없이 브라우저 안에서만." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/cull/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/cull/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="3,000장을, 200번의 결정으로 — Cull" />
+<meta name="twitter:description" content="같은 화면·연속 캡처를 먼저 묶습니다. 한 장씩 보지 않아도 되는 스크린샷 정리." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/cull/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cull — 스크린샷 정리",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/cull/",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Screenshot organizer",
+  "operatingSystem": "Any browser",
+  "inLanguage": ["ko", "en"],
+  "isAccessibleForFree": true,
+  "description": "쌓인 스크린샷을 같은 화면·연속 캡처·스크롤 캡처 단위로 자동으로 묶어, 사진 한 장씩 보지 않고 결정하게 합니다. 남긴 캡처는 폴더 보관함에 저장되고 ZIP으로 내려받을 수 있습니다. 모든 처리는 브라우저 안에서 이루어집니다.",
+  "featureList": [
+    "중복·연속 캡처 자동 묶음 (지각 해시, 기기 내 계산)",
+    "스와이프·키보드로 한 번에 한 묶음 결정",
+    "남긴 캡처를 폴더 보관함에 압축 저장·검색",
+    "지울 목록을 날짜 구간으로 인쇄 / CSV",
+    "보관본 ZIP 내려받기",
+    "업로드 없음, 계정 없음, 한국어·영어"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Halftone Studio", "url": "https://kmisuk9999-stack.github.io/kKk/hub/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "사진이 서버로 올라가나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 사진은 브라우저 안에서만 읽고 계산합니다. 네트워크 요청은 페이지 파일을 받는 것뿐이고, 사진은 어디로도 전송되지 않습니다. 와이파이를 끄고도 정리가 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "앱이 사진을 직접 지워 주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "웹 버전은 브라우저에서 사진 앱을 조작할 수 없어 직접 지우지는 않습니다. 대신 지울 사진을 날짜·시각 구간으로 묶어 목록을 만들고, 사진 앱에서 그 구간을 한 번에 선택해 지울 수 있게 합니다. 지운 목록은 인쇄하거나 CSV로 받을 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "중복은 어떻게 찾나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "각 사진을 9×8 회색조로 줄여 64비트 지각 해시를 만들고, 해시가 거의 같은 사진(4비트 이내)을 같은 화면으로 묶습니다. 3분 안에 찍힌 비슷한 캡처는 한 세션으로 묶어 한 번에 결정하게 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "보관한 캡처는 어디에 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 저장소(IndexedDB)에 원본보다 작은 사본으로 남습니다. 보관함에서 폴더·메모·날짜로 찾을 수 있고, ZIP으로 한 번에 내려받을 수 있습니다. 브라우저 데이터를 지우면 함께 사라지므로, 중요한 것은 ZIP으로 보관하세요." }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --bg-2: #14130f;
+    --panel: #191813;
+    --card: #201e18;
+    --ink: #f4eee3;
+    --ink-2: #c6bfb0;
+    --dim: #8b8478;
+    --line: #2c2a23;
+    --line-2: #3a372e;
+    --amber: #e7b45f;
+    --amber-soft: rgba(231,180,95,.12);
+    --red: #e06a52;
+    --green: #8cbf8b;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Nanum Myeongjo", "Noto Serif KR", Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); word-break: keep-all;
+    font-family: var(--sans); font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background-image:
+      radial-gradient(900px 500px at 15% -10%, rgba(231,180,95,.07), transparent 60%),
+      radial-gradient(700px 400px at 90% 0%, rgba(140,191,139,.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  a { color: inherit; }
+  button { font: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ── header ───────────────────────────────────────────── */
+  header.top {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1080px; margin: 0 auto; padding: 16px 20px 6px;
+  }
+  .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(160deg, #2a2620, #1a1814); color: var(--amber);
+    border: 1px solid var(--line-2); text-decoration: none; flex: none;
+  }
+  .wordmark { font-family: var(--mono); font-size: 11.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
+  header.top .spacer { margin-left: auto; }
+  .local {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em;
+    color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .local i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); display: inline-block; }
+  @media (max-width: 520px) { .local { display: none; } }
+  .ghost {
+    appearance: none; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2);
+    font-size: 12.5px; padding: 7px 12px; min-height: 34px; border-radius: 999px; cursor: pointer;
+  }
+  .ghost:hover { border-color: var(--ink-2); color: var(--ink); }
+  .badge { display: inline-block; margin-left: 6px; font-family: var(--mono); font-size: 10px; color: var(--amber); }
+  .badge[hidden] { display: none; }
+  .ghost:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--amber); outline-offset: 2px;
+  }
+
+  /* ── landing ──────────────────────────────────────────── */
+  .hero { padding: 34px 0 10px; max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: 44px; align-items: start; }
+  .hero-copy { max-width: 700px; min-width: 0; }
+  .hero-visual { display: none; }
+  @media (min-width: 900px) {
+    .hero-visual { display: block; position: relative; padding-top: 6px; }
+  }
+  .hv-frame {
+    position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-2);
+    background: #000; box-shadow: 0 30px 60px -28px rgba(0,0,0,.9);
+    transform: rotate(1.6deg);
+  }
+  .hv-frame img { display: block; width: 100%; height: auto; }
+  .hv-badge {
+    position: absolute; left: 10px; top: 10px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em;
+    color: var(--amber); background: rgba(12,11,9,.82); border: 1px solid rgba(231,180,95,.4);
+    border-radius: 999px; padding: 4px 8px; backdrop-filter: blur(6px);
+  }
+  .hv-strip { display: flex; gap: 5px; margin-top: 14px; justify-content: center; }
+  .hv-strip i { width: 26px; height: 42px; border-radius: 4px; background: linear-gradient(160deg, #2a2822, #1b1915); border: 1px solid var(--line); display: block; }
+  .hv-strip i:first-child { outline: 1px solid rgba(231,180,95,.5); }
+  .hv-note { display: block; text-align: center; margin-top: 10px; font-size: 11.5px; color: var(--dim); font-family: var(--mono); letter-spacing: .06em; }
+  .kicker {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--amber); margin: 0 0 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .kicker::before { content: ""; width: 26px; height: 1px; background: var(--amber); opacity: .6; }
+  h1 {
+    font-family: var(--serif); font-weight: 400; letter-spacing: -.025em;
+    font-size: clamp(34px, 6.4vw, 62px); line-height: 1.06; margin: 0 0 18px;
+  }
+  h1 em { font-style: normal; color: var(--amber); }
+  .lede { margin: 0 0 26px; color: var(--ink-2); font-size: 16.5px; max-width: 600px; }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn {
+    appearance: none; cursor: pointer; border-radius: 12px; border: 1px solid transparent;
+    padding: 0 20px; min-height: 52px; display: inline-flex; align-items: center; gap: 9px;
+    font-size: 15px; font-weight: 600; letter-spacing: -.01em; transition: transform .12s, background .12s, border-color .12s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--amber); color: #1a1408; }
+  .btn-primary:hover { background: #f0c176; }
+  .btn-ghost { background: transparent; border-color: var(--line-2); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+  .btn-soft { background: var(--card); border-color: var(--line); color: var(--ink-2); min-height: 44px; font-size: 13.5px; padding: 0 14px; }
+  .btn-soft:hover { border-color: var(--line-2); color: var(--ink); }
+  .hint { margin: 14px 0 0; font-size: 12.5px; color: var(--dim); line-height: 1.6; }
+  .hint b { color: var(--ink-2); font-weight: 600; }
+  .trust { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--dim); }
+  .trust li { display: inline-flex; align-items: center; gap: 6px; }
+  .trust svg { color: var(--green); flex: none; }
+
+  .section { margin-top: 64px; }
+  .section > h2 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 3.4vw, 30px);
+    margin: 0 0 8px; letter-spacing: -.015em;
+  }
+  .section > p.sub { margin: 0 0 22px; color: var(--dim); font-size: 14px; max-width: 620px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  .step { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--panel); }
+  .step .n { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--amber); }
+  .step h3 { margin: 8px 0 6px; font-size: 15.5px; font-weight: 650; letter-spacing: -.01em; }
+  .step p { margin: 0; font-size: 13.5px; color: var(--dim); line-height: 1.62; }
+
+  .compare { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .compare th, .compare td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .compare thead th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 500; }
+  .compare tbody th { font-weight: 500; color: var(--ink-2); width: 34%; }
+  .compare td { color: var(--dim); }
+  .compare .us { color: var(--ink); background: rgba(231,180,95,.05); }
+  .compare tr td:last-child { border-left: 1px solid var(--line); }
+  .compare thead th:last-child { color: var(--amber); border-left: 1px solid var(--line); }
+  .yes { color: var(--green); } .no { color: #7a7368; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  .proof { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 6px; }
+  @media (max-width: 760px) { .proof { grid-template-columns: 1fr; } }
+  .stat { border-left: 2px solid var(--line-2); padding: 2px 0 2px 14px; }
+  .stat b { display: block; font-family: var(--serif); font-size: 28px; font-weight: 400; letter-spacing: -.02em; }
+  .stat span { font-size: 13px; color: var(--dim); }
+  .quote { margin: 26px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .quote p { margin: 0 0 8px; font-family: var(--serif); font-size: 18px; line-height: 1.5; color: var(--ink); }
+  .quote cite { font-style: normal; font-size: 12px; color: var(--dim); }
+
+  details.faq { border-bottom: 1px solid var(--line); }
+  details.faq summary { cursor: pointer; list-style: none; padding: 15px 0; font-weight: 600; font-size: 14.5px; display: flex; gap: 10px; align-items: center; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; margin-left: auto; color: var(--dim); font-weight: 400; }
+  details.faq[open] summary::after { content: "–"; }
+  details.faq p { margin: 0 0 16px; color: var(--dim); font-size: 13.5px; line-height: 1.7; max-width: 70ch; }
+
+  footer.foot { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  footer.foot a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+  footer.foot a:hover { color: var(--amber); }
+
+  /* ── app screens ──────────────────────────────────────── */
+  .view { min-height: 60vh; }
+  .app-head { display: flex; align-items: center; gap: 12px; padding: 18px 0 10px; }
+  .app-head h2 { font-family: var(--serif); font-weight: 400; font-size: 20px; margin: 0; letter-spacing: -.01em; }
+  .app-head .spacer { margin-left: auto; }
+
+  /* loading */
+  #view-loading { padding: 14vh 0 0; text-align: center; }
+  .load-num { font-family: var(--serif); font-size: 64px; line-height: 1; letter-spacing: -.03em; }
+  .load-num span { font-size: 22px; color: var(--dim); }
+  .load-bar { height: 3px; background: var(--line); border-radius: 3px; margin: 26px auto 14px; max-width: 340px; overflow: hidden; }
+  .load-bar i { display: block; height: 100%; width: 0; background: var(--amber); transition: width .2s; }
+  .load-sub { font-size: 13px; color: var(--dim); }
+  .load-count { font-family: var(--mono); font-size: 12px; color: var(--dim); margin-top: 6px; }
+
+  /* review */
+  .rv-top { display: flex; align-items: center; gap: 14px; padding: 14px 0 8px; flex-wrap: wrap; }
+  .rv-progress { flex: 1 1 200px; min-width: 0; }
+  .rv-progress .line { display: flex; align-items: baseline; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--dim); letter-spacing: .02em; }
+  .rv-progress .line b { color: var(--ink); font-size: 15px; font-family: var(--sans); letter-spacing: -.01em; }
+  .rv-left { margin-left: auto; }
+  .track { height: 3px; background: var(--line); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .track i { display: block; height: 100%; background: var(--amber); transition: width .22s ease; }
+  .rv-top-actions { display: flex; gap: 8px; }
+  .rv-top-actions button { background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 9px; padding: 7px 11px; font-size: 12.5px; cursor: pointer; min-height: 34px; }
+  .rv-top-actions button:hover:not(:disabled) { color: var(--ink); border-color: var(--line-2); }
+  .rv-top-actions button:disabled { opacity: .35; cursor: default; }
+
+  .rv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  @media (min-width: 880px) {
+    .rv-grid { grid-template-columns: minmax(0, 560px) 330px; align-items: start; gap: 40px; justify-content: center; }
+    .rv-panel { position: sticky; top: 20px; }
+  }
+  .rv-stage-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative; }
+  .rv-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; }
+  #rv-kind {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--amber); border: 1px solid rgba(231,180,95,.35); background: var(--amber-soft);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  #rv-kind[data-kind="single"] { color: var(--dim); border-color: var(--line); background: none; }
+
+  .rv-frame {
+    --frame-h: min(58vh, 620px);
+    position: relative; width: min(100%, calc(var(--frame-h) * var(--ar, 0.5))); touch-action: pan-y;
+    border-radius: 26px; overflow: hidden; background: #000;
+    border: 1px solid var(--line-2);
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.03) inset;
+    transition: transform .22s cubic-bezier(.2,.8,.3,1);
+    cursor: grab; user-select: none; -webkit-user-select: none;
+  }
+  .rv-frame[data-dragging="1"] { transition: none; cursor: grabbing; }
+  .rv-frame { margin: 0 auto; }
+  .rv-frame img { display: block; width: 100%; height: auto; max-height: var(--frame-h); object-fit: contain; background: #000; pointer-events: none; }
+  .lean {
+    position: absolute; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 6px; opacity: 0; transition: opacity .12s; pointer-events: none; font-weight: 600;
+  }
+  .lean-left { left: 14px; top: 14px; color: var(--red); border: 2px solid var(--red); }
+  .lean-right { right: 14px; top: 14px; color: var(--green); border: 2px solid var(--green); }
+  .lean-up { left: 50%; transform: translateX(-50%); top: 14px; color: var(--amber); border: 2px solid var(--amber); }
+  .rv-frame[data-leaning="left"] .lean-left,
+  .rv-frame[data-leaning="right"] .lean-right,
+  .rv-frame[data-leaning="up"] .lean-up { opacity: 1; }
+
+  .rv-strip { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 100%; overflow: hidden; }
+  .rv-strip figure { margin: 0; width: 44px; height: 76px; border-radius: 7px; overflow: hidden; border: 1px solid var(--line-2); background: #000; }
+  .rv-strip figure img { width: 100%; height: 100%; object-fit: cover; }
+  .rv-strip .more { font-family: var(--mono); font-size: 12px; color: var(--dim); padding: 0 4px; }
+
+  .rv-panel { display: grid; gap: 12px; }
+  @media (max-width: 879px) {
+    .rv-grid { gap: 12px; }
+    .rv-panel .hint { display: none; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; }
+    .rv-frame { --frame-h: min(50vh, 470px); }
+    .rv-stage-wrap { width: 100%; order: 2; }
+    /* on a phone the folder row belongs above the card, not under the action bar */
+    .rv-panel { display: contents; }
+    .rv-select { order: 1; display: grid; gap: 6px; }
+    .rv-select .chips { padding: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .rv-select .chips::-webkit-scrollbar { display: none; }
+    .rv-select .rv-label { display: none; }
+    .rv-top { padding: 6px 0 4px; }
+    #rv-keepbest { order: 1; }
+    .rv-meta { order: 3; }
+    .rv-why { order: 4; }
+    .rv-why { font-size: 13px; line-height: 1.55; min-height: 0; }
+    .rv-strip figure { width: 34px; height: 58px; }
+    .rv-actions { margin-bottom: env(safe-area-inset-bottom); }
+  }
+  .rv-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--mono); font-size: 11.5px; color: var(--dim); letter-spacing: .02em; }
+  .rv-why { margin: 0; font-size: 14.5px; line-height: 1.62; color: var(--ink-2); min-height: 2.6em; }
+  .rv-why:empty { display: none; }
+  .rv-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: none; border: 1px solid var(--line-2); color: var(--ink-2); border-radius: 999px;
+    padding: 6px 12px; font-size: 12.5px; cursor: pointer; min-height: 32px;
+  }
+  .chip:hover { border-color: var(--ink-2); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #1a1408; font-weight: 600; }
+  .chip-add { font-size: 15px; line-height: 1; padding: 4px 11px; color: var(--dim); }
+  #rv-keepbest {
+    background: none; border: 1px dashed var(--line-2); color: var(--ink-2); border-radius: 11px;
+    padding: 11px 14px; font-size: 13px; cursor: pointer; text-align: left; line-height: 1.45;
+  }
+  #rv-keepbest:hover { border-color: var(--amber); color: var(--amber); }
+
+  .rv-actions {
+    position: sticky; bottom: 0; z-index: 5; margin-top: 18px; max-width: 760px; margin-inline: auto;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg) 55%, rgba(15,14,12,0));
+  }
+  .act {
+    appearance: none; cursor: pointer; border-radius: 13px; border: 1px solid var(--line-2);
+    min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    background: var(--card); color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: -.01em;
+    transition: background .12s, border-color .12s, transform .1s;
+  }
+  .act span { font-family: var(--mono); font-size: 13px; opacity: .7; line-height: 1; }
+  .act:active { transform: translateY(1px); }
+  .act-drop:hover { border-color: var(--red); color: var(--red); background: rgba(224,106,82,.08); }
+  .act-later:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+  .act-keep { background: var(--green); border-color: var(--green); color: #12180f; }
+  .act-keep span { opacity: .55; }
+  .act-keep:hover { background: #9ccd9b; }
+
+  /* done */
+  .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 18px 0 6px; }
+  .num { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--panel); }
+  .num b { display: block; font-family: var(--serif); font-size: 27px; font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
+  .num span { font-size: 12px; color: var(--dim); }
+  .num.hot b { color: var(--amber); }
+  .runs-wrap { margin-top: 26px; }
+  .runs-wrap h3 { font-size: 14px; margin: 0 0 4px; font-weight: 650; }
+  .runs-wrap p.runs-hint { margin: 0 0 12px; font-size: 12.5px; color: var(--dim); }
+  #runs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  #runs li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); font-size: 13px; align-items: baseline; }
+  .run-date { color: var(--ink-2); }
+  .run-span { font-family: var(--mono); font-size: 12px; color: var(--dim); font-weight: 400; margin-left: 4px; }
+  .run-count { font-family: var(--mono); font-size: 12px; color: var(--amber); white-space: nowrap; }
+  .done-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .later-note { margin: 14px 0 0; font-size: 13px; color: var(--amber); }
+
+  /* library */
+  .lib-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 6px; }
+  #lib-search {
+    flex: 1 1 220px; min-width: 0; background: var(--panel); border: 1px solid var(--line-2); color: var(--ink);
+    border-radius: 10px; padding: 10px 12px; font-size: 14px; min-height: 42px;
+  }
+  #lib-search::placeholder { color: var(--dim); }
+  .lib-stats { font-size: 12.5px; color: var(--dim); font-family: var(--mono); letter-spacing: .02em; }
+  #lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 16px; }
+  .tile { position: relative; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; aspect-ratio: 9 / 16; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile-folder { position: absolute; left: 6px; bottom: 6px; font-size: 10.5px; padding: 2px 6px; border-radius: 5px; background: rgba(10,9,7,.72); color: var(--ink-2); backdrop-filter: blur(4px); }
+  .empty { color: var(--dim); font-size: 14px; padding: 40px 0; text-align: center; }
+
+  /* item sheet */
+  #item-sheet { position: fixed; inset: 0; z-index: 40; background: rgba(8,7,6,.72); display: flex; align-items: flex-end; justify-content: center; padding: 0; backdrop-filter: blur(3px); }
+  @media (min-width: 720px) { #item-sheet { align-items: center; } }
+  .sheet-card { background: var(--panel); border: 1px solid var(--line-2); border-radius: 18px 18px 0 0; width: min(100%, 520px); max-height: 92vh; overflow: auto; padding: 16px; display: grid; gap: 12px; }
+  @media (min-width: 720px) { .sheet-card { border-radius: 18px; } }
+  .sheet-card img { width: 100%; max-height: 46vh; object-fit: contain; background: #000; border-radius: 10px; }
+  .sheet-row { display: flex; gap: 8px; align-items: center; }
+  .sheet-card select, .sheet-card textarea { background: var(--card); border: 1px solid var(--line-2); color: var(--ink); border-radius: 9px; padding: 9px 10px; font-size: 13.5px; width: 100%; }
+  .sheet-card textarea { min-height: 64px; resize: vertical; }
+  .sheet-meta { font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
+
+  #zoom { position: fixed; inset: 0; z-index: 60; background: #050504; display: flex; align-items: center; justify-content: center; padding: 12px; cursor: zoom-out; }
+  #zoom img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+  #live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* print */
+  #print-sheet { display: none; }
+  @media print {
+    body { background: #fff; color: #111; }
+    body > *:not(#print-sheet) { display: none !important; }
+    #print-sheet { display: block; padding: 0; font-family: -apple-system, "Noto Sans KR", sans-serif; color: #111; }
+    #print-sheet h1 { font-size: 18pt; margin: 0 0 4pt; letter-spacing: -.01em; }
+    #print-sheet p { font-size: 9.5pt; margin: 0 0 10pt; color: #333; }
+    #print-sheet table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    #print-sheet th, #print-sheet td { text-align: left; padding: 4pt 6pt; border-bottom: .5pt solid #ccc; }
+    #print-sheet th.r, #print-sheet td.r { text-align: right; }
+    #print-sheet td.n { color: #888; width: 18pt; }
+    #print-sheet .fine { margin-top: 12pt; font-size: 8pt; color: #888; }
+  }
+
+  .noscript { border: 1px solid var(--line-2); border-radius: 10px; padding: 14px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">본문으로</a>
+
+<header class="top">
+  <a class="mark" href="./" aria-label="Cull">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="7.5" y="3.5" width="12" height="15" rx="2.4" opacity=".45"/>
+      <rect x="4.5" y="6.5" width="12" height="15" rx="2.4"/>
+      <path d="m7.6 13.6 2.2 2.2 4-4.4"/>
+    </svg>
+  </a>
+  <span class="wordmark">cull</span>
+  <span class="spacer"></span>
+  <span class="local"><i></i><span data-ko="기기 안에서만" data-en="On-device only">기기 안에서만</span></span>
+  <button class="ghost" id="hdr-lib" type="button"><span data-ko="보관함" data-en="Library">보관함</span><span id="lib-badge" class="badge" hidden></span></button>
+  <button class="ghost" id="lang" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- ── landing ─────────────────────────────────────────── -->
+  <section id="view-intake" class="view">
+    <div class="hero">
+      <div class="hero-copy">
+      <p class="kicker"><span data-ko="스크린샷 정리 · 업로드 없음" data-en="Screenshot cleanup · nothing uploaded">스크린샷 정리 · 업로드 없음</span></p>
+      <h1 data-ko="3,000장을,<br><em>200번의 결정</em>으로." data-en="Three thousand shots.<br><em>Two hundred decisions.</em>" data-html="1">3,000장을,<br><em>200번의 결정</em>으로.</h1>
+      <p class="lede" data-ko="사진첩을 열고 한 장씩 지우는 일은 3,000번의 결정입니다. Cull은 <b>같은 화면·연속 캡처·스크롤 캡처</b>를 먼저 찾아 묶어, 판단이 필요한 것만 보여줍니다. 남긴 캡처는 폴더 보관함에 쌓여 다시 찾을 수 있습니다." data-en="Deleting one screenshot at a time is three thousand decisions. Cull finds the <b>same screens, the runs taken in one sitting, the long scroll captures</b> and puts them together, so you only look at what needs a judgement. What you keep lands in a folder library you can search later." data-html="1">사진첩을 열고 한 장씩 지우는 일은 3,000번의 결정입니다. Cull은 <b>같은 화면·연속 캡처·스크롤 캡처</b>를 먼저 찾아 묶어, 판단이 필요한 것만 보여줍니다. 남긴 캡처는 폴더 보관함에 쌓여 다시 찾을 수 있습니다.</p>
+      <div class="cta">
+        <button class="btn btn-primary" type="button" data-pick>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="14" rx="2.4"/><circle cx="8.6" cy="10" r="1.5"/><path d="m4.6 17.4 4.8-4.2 3.4 3 2.8-2.4 3.8 3.4"/></svg>
+          <span data-ko="스크린샷 고르기" data-en="Choose screenshots">스크린샷 고르기</span>
+        </button>
+        <button class="btn btn-ghost" type="button" id="btn-sample">
+          <span data-ko="예시 41장으로 해보기" data-en="Try the 41-shot demo">예시 41장으로 해보기</span>
+        </button>
+      </div>
+      <p class="hint" data-ko="iPhone은 <b>사진 앱 → 앨범 → 스크린샷 → 전체 선택</b> 순서로 고르면 됩니다. 파일은 열기만 하고, 어디로도 보내지 않습니다." data-en="On iPhone: <b>Photos → Albums → Screenshots → Select all</b>. The files are only read; they are never sent." data-html="1">iPhone은 <b>사진 앱 → 앨범 → 스크린샷 → 전체 선택</b> 순서로 고르면 됩니다. 파일은 열기만 하고, 어디로도 보내지 않습니다.</p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.4 3.2 3.2L13 4.6"/></svg><span data-ko="업로드 0건" data-en="Zero uploads">업로드 0건</span></li>
+        <li><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.4 3.2 3.2L13 4.6"/></svg><span data-ko="회원가입 없음" data-en="No account">회원가입 없음</span></li>
+        <li><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.4 3.2 3.2L13 4.6"/></svg><span data-ko="와이파이 꺼도 동작" data-en="Works offline">와이파이 꺼도 동작</span></li>
+      </ul>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-frame">
+          <img src="./assets/hero-shot.jpg" alt="" width="268" height="580" />
+          <span class="hv-badge" data-ko="같은 화면 8장" data-en="8 copies">같은 화면 8장</span>
+        </div>
+        <div class="hv-strip"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="hv-note" data-ko="한 번의 결정" data-en="one decision">한 번의 결정</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2 data-ko="한 장씩 보지 않아도 됩니다" data-en="You do not have to look at every one">한 장씩 보지 않아도 됩니다</h2>
+      <p class="sub" data-ko="정리가 미뤄지는 이유는 필요성을 몰라서가 아니라 시작이 귀찮아서입니다. 그래서 시작과 판단을 모두 줄였습니다." data-en="Cleanups get postponed because starting is tedious, not because people do not care. So Cull shrinks both the start and the decisions.">정리가 미뤄지는 이유는 필요성을 몰라서가 아니라 시작이 귀찮아서입니다. 그래서 시작과 판단을 모두 줄였습니다.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h3 data-ko="먼저 묶습니다" data-en="It groups first">먼저 묶습니다</h3>
+          <p data-ko="사진을 고르면 기기 안에서 지각 해시를 계산합니다. 같은 화면이 세 번 저장됐든, 3분 동안 여덟 장을 찍었든, 한 묶음으로 보여줍니다. 스크롤 캡처도 따로 표시합니다." data-en="Pick the photos and Cull hashes them on the device. A screen saved three times, eight captures in three minutes — each becomes one card. Long scroll captures are flagged too.">사진을 고르면 기기 안에서 지각 해시를 계산합니다. 같은 화면이 세 번 저장됐든, 3분 동안 여덟 장을 찍었든, 한 묶음으로 보여줍니다. 스크롤 캡처도 따로 표시합니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3 data-ko="묶음 단위로 결정합니다" data-en="One decision per group">묶음 단위로 결정합니다</h3>
+          <p data-ko="한 번의 스와이프로 여덟 장이 정리됩니다. 같은 화면이면 가장 선명한 한 장만 남기고 나머지를 한 번에 지웁니다. 보관은 지금 고른 폴더로 들어갑니다." data-en="One swipe clears eight files. For duplicates, keep the sharpest and drop the rest at once. Kept items go straight into the folder you picked.">한 번의 스와이프로 여덟 장이 정리됩니다. 같은 화면이면 가장 선명한 한 장만 남기고 나머지를 한 번에 지웁니다. 보관은 지금 고른 폴더로 들어갑니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3 data-ko="남은 것만 챙깁니다" data-en="Take only what you kept">남은 것만 챙깁니다</h3>
+          <p data-ko="지울 목록은 날짜·시각 구간으로 인쇄해 사진 앱에서 그 구간만 지우면 됩니다. 보관한 캡처는 폴더별 ZIP으로 내려받고, 보관함에서 다시 찾을 수 있습니다." data-en="The delete list prints as date-and-time runs, so you delete each run in Photos in one go. Kept captures download as a ZIP arranged by folder, and stay searchable in the library.">지울 목록은 날짜·시각 구간으로 인쇄해 사진 앱에서 그 구간만 지우면 됩니다. 보관한 캡처는 폴더별 ZIP으로 내려받고, 보관함에서 다시 찾을 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-ko="숫자로 보는 문제" data-en="The problem, in numbers">숫자로 보는 문제</h2>
+      <div class="proof">
+        <div class="stat"><b>430장</b><span data-ko="미국 직장인 1인당 평균 저장된 스크린샷 (Z세대 650장)" data-en="Average screenshots stored per US worker (650 for Gen Z)">미국 직장인 1인당 평균 저장된 스크린샷 (Z세대 650장)</span></div>
+        <div class="stat"><b>5장</b><span data-ko="하루 평균 캡처 수 — 1년이면 1,800장" data-en="Captures per day — 1,800 a year">하루 평균 캡처 수 — 1년이면 1,800장</span></div>
+        <div class="stat"><b>44%</b><span data-ko="캡처가 쌓여 정보를 잃거나 뒤섞인 경험 (Z세대 56%)" data-en="Have lost or mixed up information because of screenshot clutter (56% of Gen Z)">캡처가 쌓여 정보를 잃거나 뒤섞인 경험 (Z세대 56%)</span></div>
+      </div>
+      <blockquote class="quote">
+        <p data-ko="“사진은 3000장이 넘는데 50장씩만 검토할 수 있고 끝날 때마다 광고…”" data-en="“I have over 3,000 photos and it only lets me review fifty at a time, with an ad after each batch.”">“사진은 3000장이 넘는데 50장씩만 검토할 수 있고 끝날 때마다 광고…”</p>
+        <cite data-ko="스크린샷 정리 앱 Clutter의 앱스토어 리뷰, 2026-09-10" data-en="App Store review of the screenshot app Clutter, 2026-09-10">스크린샷 정리 앱 Clutter의 앱스토어 리뷰, 2026-09-10</cite>
+      </blockquote>
+      <p class="sub" style="margin-top:18px" data-ko="출처: Smallpdf 「Screenshotted to Death」 (2025-11, 미국 직장인 1,000명). 한 장씩 넘기는 앱은 3,000장에서 3,000번을 요구합니다. Cull은 그 횟수 자체를 줄이는 쪽을 택했습니다." data-en="Source: Smallpdf, “Screenshotted to Death” (Nov 2025, 1,000 US employees). A swipe-one-at-a-time app asks for 3,000 decisions at 3,000 screenshots. Cull cuts the number of decisions itself.">출처: Smallpdf 「Screenshotted to Death」 (2025-11, 미국 직장인 1,000명). 한 장씩 넘기는 앱은 3,000장에서 3,000번을 요구합니다. Cull은 그 횟수 자체를 줄이는 쪽을 택했습니다.</p>
+    </section>
+
+    <section class="section">
+      <h2 data-ko="사진 앱과 무엇이 다른가" data-en="How it differs">사진 앱과 무엇이 다른가</h2>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th></th>
+              <th data-ko="기본 사진 앱" data-en="Photos app">기본 사진 앱</th>
+              <th data-ko="스와이프형 정리 앱" data-en="Swipe cleaner">스와이프형 정리 앱</th>
+              <th>Cull</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th data-ko="한 장씩 다 봐야 함" data-en="See every shot">한 장씩 다 봐야 함</th>
+              <td class="yes" data-ko="아니오" data-en="No">아니오</td>
+              <td class="no" data-ko="예" data-en="Yes">예</td>
+              <td class="us" data-ko="아니오 — 묶음 단위" data-en="No — by group">아니오 — 묶음 단위</td>
+            </tr>
+            <tr>
+              <th data-ko="같은 화면 자동 묶기" data-en="Groups duplicates">같은 화면 자동 묶기</th>
+              <td data-ko="중복 앨범만" data-en="Duplicates album only">중복 앨범만</td>
+              <td class="no" data-ko="없음" data-en="None">없음</td>
+              <td class="us" data-ko="예 — 4비트 이내" data-en="Yes — within 4 bits">예 — 4비트 이내</td>
+            </tr>
+            <tr>
+              <th data-ko="3분 안 연속 캡처 묶기" data-en="Groups a capture session">3분 안 연속 캡처 묶기</th>
+              <td class="no" data-ko="없음" data-en="None">없음</td>
+              <td class="no" data-ko="없음" data-en="None">없음</td>
+              <td class="us" data-ko="예" data-en="Yes">예</td>
+            </tr>
+            <tr>
+              <th data-ko="스크롤 캡처 표시" data-en="Flags scroll captures">스크롤 캡처 표시</th>
+              <td class="no" data-ko="없음" data-en="None">없음</td>
+              <td class="no" data-ko="없음" data-en="None">없음</td>
+              <td class="us" data-ko="예" data-en="Yes">예</td>
+            </tr>
+            <tr>
+              <th data-ko="남긴 캡처 다시 찾기" data-en="Finding what you kept">남긴 캡처 다시 찾기</th>
+              <td data-ko="스크롤" data-en="Scrolling">스크롤</td>
+              <td data-ko="폴더" data-en="Folders">폴더</td>
+              <td class="us" data-ko="폴더 + 메모 검색 + ZIP" data-en="Folder, note search, ZIP">폴더 + 메모 검색 + ZIP</td>
+            </tr>
+            <tr>
+              <th data-ko="설치" data-en="Install">설치</th>
+              <td class="yes" data-ko="기본" data-en="Built in">기본</td>
+              <td class="no" data-ko="필요" data-en="Required">필요</td>
+              <td class="us" data-ko="불필요 — 브라우저" data-en="None — browser">불필요 — 브라우저</td>
+            </tr>
+            <tr>
+              <th data-ko="사진이 기기 밖으로" data-en="Photos leave the device">사진이 기기 밖으로</th>
+              <td data-ko="클라우드 동기화" data-en="Cloud sync">클라우드 동기화</td>
+              <td data-ko="앱에 따라" data-en="Varies">앱에 따라</td>
+              <td class="us" data-ko="나가지 않음" data-en="Never">나가지 않음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-ko="자주 묻는 것" data-en="Questions">자주 묻는 것</h2>
+      <details class="faq">
+        <summary data-ko="사진이 서버로 올라가나요?" data-en="Do my photos get uploaded?">사진이 서버로 올라가나요?</summary>
+        <p data-ko="아니요. 사진은 브라우저 안에서만 읽고 계산합니다. 페이지 파일을 받는 것 말고는 네트워크를 쓰지 않습니다. 개발자 도구의 네트워크 탭을 열어 두고 정리해 보세요 — 비어 있습니다." data-en="No. Photos are read and processed inside the browser. Apart from loading the page files, no network request is made. Open the network tab and clean up — it stays empty.">아니요. 사진은 브라우저 안에서만 읽고 계산합니다. 페이지 파일을 받는 것 말고는 네트워크를 쓰지 않습니다. 개발자 도구의 네트워크 탭을 열어 두고 정리해 보세요 — 비어 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary data-ko="앱이 사진을 직접 지워 주나요?" data-en="Does it delete the photos itself?">앱이 사진을 직접 지워 주나요?</summary>
+        <p data-ko="웹 브라우저는 사진 앱을 조작할 수 없어서 직접 지우지는 못합니다. 대신 지울 사진을 날짜·시각 구간으로 묶은 목록을 만들어 드립니다. 사진 앱에서 그 구간만 선택해 지우면 되고, 목록은 인쇄하거나 CSV로 받을 수 있습니다. 지우고 나면 보관함에 남긴 사본만 남습니다." data-en="A browser cannot drive the Photos app, so Cull does not delete for you. It builds the delete list as date-and-time runs instead — select each run in Photos and delete it. Print it or take the CSV. What stays is the smaller copy in the library.">웹 브라우저는 사진 앱을 조작할 수 없어서 직접 지우지는 못합니다. 대신 지울 사진을 날짜·시각 구간으로 묶은 목록을 만들어 드립니다. 사진 앱에서 그 구간만 선택해 지우면 되고, 목록은 인쇄하거나 CSV로 받을 수 있습니다. 지우고 나면 보관함에 남긴 사본만 남습니다.</p>
+      </details>
+      <details class="faq">
+        <summary data-ko="중복은 어떤 원리로 찾나요?" data-en="How does duplicate detection work?">중복은 어떤 원리로 찾나요?</summary>
+        <p data-ko="사진을 9×8 회색조로 줄여 64비트 지각 해시(dHash)를 만듭니다. 해시가 4비트 이내로 같으면 같은 화면, 3분 안에 찍힌 10비트 이내의 캡처는 한 세션으로 묶습니다. 크기·확장자·파일명은 보지 않으므로 이름이 달라도 같은 화면을 찾습니다." data-en="Each photo is reduced to a 9×8 greyscale grid and hashed into 64 bits (dHash). Within 4 bits is the same screen; within 10 bits and three minutes is one capture session. Names, sizes and formats are ignored, so renamed copies are still found.">사진을 9×8 회색조로 줄여 64비트 지각 해시(dHash)를 만듭니다. 해시가 4비트 이내로 같으면 같은 화면, 3분 안에 찍힌 10비트 이내의 캡처는 한 세션으로 묶습니다. 크기·확장자·파일명은 보지 않으므로 이름이 달라도 같은 화면을 찾습니다.</p>
+      </details>
+      <details class="faq">
+        <summary data-ko="보관한 캡처는 어디에 저장되나요?" data-en="Where do kept captures live?">보관한 캡처는 어디에 저장되나요?</summary>
+        <p data-ko="이 브라우저의 IndexedDB에 원본보다 작은 사본으로 남습니다(가로 1,600px, JPEG). 보관함에서 폴더·메모·날짜로 찾을 수 있고 ZIP으로 한 번에 내려받을 수 있습니다. 브라우저 데이터를 지우면 함께 사라지므로, 오래 보관할 것은 ZIP으로 빼 두세요." data-en="They stay in this browser's IndexedDB as a smaller copy (1,600px wide, JPEG). The library finds them by folder, note or date, and the ZIP takes them all at once. Clearing browser data removes them, so export anything you want to keep.">이 브라우저의 IndexedDB에 원본보다 작은 사본으로 남습니다(가로 1,600px, JPEG). 보관함에서 폴더·메모·날짜로 찾을 수 있고 ZIP으로 한 번에 내려받을 수 있습니다. 브라우저 데이터를 지우면 함께 사라지므로, 오래 보관할 것은 ZIP으로 빼 두세요.</p>
+      </details>
+      <details class="faq">
+        <summary data-ko="유료인가요?" data-en="Does it cost anything?">유료인가요?</summary>
+        <p data-ko="무료입니다. 계정도 결제도 없습니다. 폴더가 많아지고 사진이 수만 장이 되는 경우를 위한 대용량 정리권을 준비하고 있으며, 그때도 지금의 정리 기능은 그대로 무료로 둡니다." data-en="Free, with no account and no payment. A bulk pass for very large piles is planned; the cleanup you have now stays free.">무료입니다. 계정도 결제도 없습니다. 폴더가 많아지고 사진이 수만 장이 되는 경우를 위한 대용량 정리권을 준비하고 있으며, 그때도 지금의 정리 기능은 그대로 무료로 둡니다.</p>
+      </details>
+    </section>
+
+    <footer class="foot">
+      <span data-ko="Cull — 스크린샷 정리 · 사진은 기기 밖으로 나가지 않습니다" data-en="Cull — screenshot cleanup · your photos never leave the device">Cull — 스크린샷 정리 · 사진은 기기 밖으로 나가지 않습니다</span>
+      <a href="./privacy.html" data-ko="개인정보처리방침" data-en="Privacy">개인정보처리방침</a>
+      <a href="../../hub/" data-ko="다른 도구들" data-en="More tools">다른 도구들</a>
+      <a href="https://github.com/kmisuk9999-stack" rel="me noopener">GitHub</a>
+    </footer>
+  </section>
+
+  <!-- ── loading ─────────────────────────────────────────── -->
+  <section id="view-loading" class="view" hidden>
+    <div class="load-num"><span id="load-pct">0%</span></div>
+    <div class="load-bar"><i id="load-bar"></i></div>
+    <div class="load-count" id="load-count">0 / 0</div>
+    <p class="load-sub" data-ko="기기 안에서 읽고 묶는 중입니다. 사진은 보내지 않습니다." data-en="Reading and grouping on this device. Nothing is sent.">기기 안에서 읽고 묶는 중입니다. 사진은 보내지 않습니다.</p>
+  </section>
+
+  <!-- ── review ──────────────────────────────────────────── -->
+  <section id="view-review" class="view" hidden>
+    <div class="rv-top">
+      <div class="rv-progress">
+        <div class="line">
+          <b id="rv-index">1</b><span>/ <b id="rv-total">10</b></span>
+          <span class="rv-left"><span data-ko="남은" data-en="left">남은</span> <b id="rv-left">0</b></span>
+        </div>
+        <div class="track"><i id="rv-bar"></i></div>
+      </div>
+      <div class="rv-top-actions">
+        <button type="button" id="rv-undo" data-ko="되돌리기" data-en="Undo">되돌리기</button>
+        <button type="button" id="rv-stop" data-ko="여기서 마치기" data-en="Stop here">여기서 마치기</button>
+      </div>
+    </div>
+
+    <div class="rv-grid">
+      <div class="rv-stage-wrap">
+        <div class="rv-badge"><span id="rv-kind">—</span></div>
+        <div class="rv-frame" id="rv-frame">
+          <img id="rv-img" alt="" decoding="async" />
+          <span class="lean lean-left" data-ko="지우기" data-en="Delete">지우기</span>
+          <span class="lean lean-right" data-ko="보관" data-en="Keep">보관</span>
+          <span class="lean lean-up" data-ko="나중에" data-en="Later">나중에</span>
+        </div>
+        <div class="rv-strip" id="rv-strip" hidden></div>
+      </div>
+
+      <aside class="rv-panel">
+        <div class="rv-meta"><span id="rv-stamp"></span><span id="rv-size"></span></div>
+        <p class="rv-why" id="rv-why"></p>
+        <div class="rv-select">
+          <div class="rv-label" data-ko="보관 위치" data-en="Save to">보관 위치</div>
+          <div class="chips" id="rv-folders"></div>
+        </div>
+        <button type="button" id="rv-keepbest" hidden></button>
+        <p class="hint" data-ko="← 지우기 · → 보관 · ↑ 나중에 · Z 되돌리기" data-en="← delete · → keep · ↑ later · Z undo">← 지우기 · → 보관 · ↑ 나중에 · Z 되돌리기</p>
+      </aside>
+    </div>
+
+    <div class="rv-actions" id="rv-actions">
+      <button type="button" class="act act-drop" id="rv-drop"><span>←</span><b data-ko="지우기" data-en="Delete">지우기</b></button>
+      <button type="button" class="act act-later" id="rv-later"><span>↑</span><b data-ko="나중에" data-en="Later">나중에</b></button>
+      <button type="button" class="act act-keep" id="rv-keep"><span>→</span><b data-ko="보관" data-en="Keep">보관</b></button>
+    </div>
+  </section>
+
+  <!-- ── result ──────────────────────────────────────────── -->
+  <section id="view-done" class="view" hidden>
+    <div class="app-head"><h2 data-ko="정리 결과" data-en="Result">정리 결과</h2></div>
+
+    <div class="numbers">
+      <div class="num hot"><b id="done-freed">0 B</b><span data-ko="지우면 확보되는 용량" data-en="Freed once you delete">지우면 확보되는 용량</span></div>
+      <div class="num"><b id="done-deleted">0</b><span data-ko="지울 사진" data-en="To delete">지울 사진</span></div>
+      <div class="num"><b id="done-kept">0</b><span data-ko="보관한 사진" data-en="Kept">보관한 사진</span></div>
+      <div class="num"><b id="done-decisions">0</b><span data-ko="든 결정" data-en="Decisions made">든 결정</span></div>
+    </div>
+    <div class="rv-meta"><span data-ko="보관본 용량" data-en="Archived size">보관본 용량</span><span id="done-compressed">—</span></div>
+    <p class="later-note" id="done-later"></p>
+
+    <div class="done-actions">
+      <button class="btn btn-primary" type="button" id="btn-print">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.6h10V9"/><rect x="3.6" y="9" width="16.8" height="7.4" rx="1.8"/><path d="M7 16.4h10v4H7z"/></svg>
+        <span data-ko="지울 목록 인쇄" data-en="Print delete sheet">지울 목록 인쇄</span>
+      </button>
+      <button class="btn btn-ghost" type="button" id="btn-zip" data-ko="보관함 ZIP 내려받기" data-en="Download kept as ZIP">보관함 ZIP 내려받기</button>
+      <button class="btn btn-soft" type="button" id="btn-library" data-ko="보관함 열기" data-en="Open library">보관함 열기</button>
+      <button class="btn btn-soft" type="button" id="btn-csv" data-ko="CSV로 받기" data-en="Get CSV">CSV로 받기</button>
+      <button class="btn btn-soft" type="button" id="btn-resume" hidden data-ko="나중에로 미룬 것 마저 정리" data-en="Finish the postponed ones">나중에로 미룬 것 마저 정리</button>
+      <button class="btn btn-soft" type="button" id="btn-again" data-ko="새 사진으로 시작" data-en="Start with new photos">새 사진으로 시작</button>
+    </div>
+
+    <div class="runs-wrap" id="runs-wrap">
+      <h3 data-ko="사진 앱에서 지우는 순서" data-en="Where to delete in Photos">사진 앱에서 지우는 순서</h3>
+      <p class="runs-hint" data-ko="사진 앱 → 앨범 → 스크린샷에서 최신순으로 내려가며, 아래 구간을 한 번에 선택해 지우세요." data-en="Photos → Albums → Screenshots, newest first. Select each run below and delete it in one go.">사진 앱 → 앨범 → 스크린샷에서 최신순으로 내려가며, 아래 구간을 한 번에 선택해 지우세요.</p>
+      <ol id="runs"></ol>
+    </div>
+  </section>
+
+  <!-- ── library ─────────────────────────────────────────── -->
+  <section id="view-library" class="view" hidden>
+    <div class="app-head">
+      <h2 data-ko="보관함" data-en="Library">보관함</h2>
+      <span class="lib-stats" id="lib-stats"></span>
+      <span class="spacer"></span>
+      <button class="ghost" type="button" id="lib-close" data-ko="닫기" data-en="Close">닫기</button>
+    </div>
+    <div class="lib-tools">
+      <input id="lib-search" type="search" data-ko-placeholder="폴더·메모·날짜로 찾기" data-en-placeholder="Find by folder, note or date" placeholder="폴더·메모·날짜로 찾기" />
+      <button class="btn btn-soft" type="button" id="lib-zip" data-ko="ZIP" data-en="ZIP">ZIP</button>
+      <button class="btn btn-soft" type="button" id="lib-clear" data-ko="비우기" data-en="Empty">비우기</button>
+    </div>
+    <div class="chips" id="lib-folders"></div>
+    <p class="lib-stats" id="lib-count" style="margin-top:8px"></p>
+    <div id="lib-grid"></div>
+    <p class="empty" id="lib-empty" data-ko="보관함이 비어 있습니다. 정리하면서 남긴 캡처가 여기에 쌓입니다." data-en="The library is empty. Captures you keep while sorting land here.">보관함이 비어 있습니다. 정리하면서 남긴 캡처가 여기에 쌓입니다.</p>
+  </section>
+</main>
+
+<div id="item-sheet" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="보관한 캡처">
+  <div class="sheet-card">
+    <img id="item-img" alt="" />
+    <div class="sheet-meta" id="item-meta"></div>
+    <div class="sheet-row">
+      <select id="item-folder" aria-label="폴더"></select>
+      <button class="btn btn-soft" type="button" id="item-download" data-ko="내려받기" data-en="Download">내려받기</button>
+    </div>
+    <textarea id="item-note" maxlength="500" data-ko-placeholder="메모 (나중에 찾을 단서)" data-en-placeholder="Note — a clue for later" placeholder="메모 (나중에 찾을 단서)"></textarea>
+    <div class="sheet-row">
+      <button class="btn btn-soft" type="button" id="item-note-save" data-ko="메모 저장" data-en="Save note">메모 저장</button>
+      <button class="btn btn-soft" type="button" id="item-remove" data-ko="보관함에서 빼기" data-en="Remove">보관함에서 빼기</button>
+      <button class="btn btn-ghost" type="button" id="item-close" data-ko="닫기" data-en="Close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="zoom" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="크게 보기">
+  <img alt="" />
+</div>
+
+<section id="print-sheet" aria-hidden="true"></section>
+<div id="live" aria-live="polite"></div>
+<input id="file-input" type="file" accept="image/*" multiple hidden />
+<noscript><p class="noscript">Cull은 브라우저에서 사진을 읽고 계산합니다. JavaScript를 켜 주세요.</p></noscript>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

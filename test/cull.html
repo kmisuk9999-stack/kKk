@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cull — test suite</title>
+<meta name="robots" content="noindex" />
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 32px; background: #0f0e0c; color: #ece6db; font: 14px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-weight: 400; }
+  .summary { color: #8d877b; margin-bottom: 20px; }
+  h2 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin: 22px 0 6px; color: #8d877b; font-weight: 500; }
+  .case { display: flex; gap: 10px; padding: 7px 12px; border-top: 1px solid #23211d; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  .case .ok { color: #7fb981; } .case .bad { color: #e2644f; }
+  .case pre { margin: 0; color: #e2644f; white-space: pre-wrap; }
+  .pass { color: #7fb981; } .fail { color: #e2644f; font-weight: 600; }
+  #done { margin-top: 24px; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Cull test suite</h1>
+<div class="summary" id="summary">running…</div>
+<div id="results"></div>
+<div id="done"></div>
+<script type="module" src="./cull.js"></script>
+</body>
+</html>

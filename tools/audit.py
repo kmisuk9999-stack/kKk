@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
     "/", "/hub/", "/scrub/", "/pdf/", "/qr/", "/invoice/", "/resume/",
     "/ai-cost/", "/netto/", "/rushes/", "/apps/settle/", "/apps/settle/privacy.html",
+    "/apps/cull/", "/apps/cull/privacy.html",
     "/store/", "/blog/",
     "/blog/posts/remove-gps-location-from-photos/",
     "/blog/posts/query-csv-with-sql/",
