@@ -5,8 +5,16 @@
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
     <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 04:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:30:00 +0900</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>A 64-bit hash called nine different screens the same screenshot</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/screenshot-duplicate-hash/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/screenshot-duplicate-hash/</guid>
+    <pubDate>Fri, 11 Dec 2026 12:30:00 +0900</pubDate>
+    <category>Tools</category>
+    <description>Measured on 115 real screenshots: the classic 64-bit dHash merged nine different Gemini settings screens into one duplicate. What the numbers were, why a coarse hash cannot see text, and the two fingerprints that fixed it.</description>
+  </item>
   <item>
     <title>Your GIF is 333 times the video it came from</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/gif-vs-webm-size/</link>
