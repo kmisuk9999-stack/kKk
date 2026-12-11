@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Redline">
+  <rect width="512" height="512" rx="112" fill="#191713"/>
+  <g stroke="#faf7f0" stroke-width="26" stroke-linecap="round">
+    <path d="M132 168h248"/>
+    <path d="M132 232h248"/>
+    <path d="M132 296h152"/>
+  </g>
+  <path d="M300 296h80" stroke="#c8452f" stroke-width="34" stroke-linecap="round"/>
+  <path d="M132 372h248" stroke="#faf7f0" stroke-width="26" stroke-linecap="round" opacity=".35"/>
+</svg>
