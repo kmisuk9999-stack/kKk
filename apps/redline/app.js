@@ -154,7 +154,7 @@ function whereOf(change) {
       const name = (head && head.text) || (headOld && headOld.text) || '';
       if (name) return `${name} · ${m[2]}행 ${m[3]}열`;
     }
-    return b.label;
+    return b.label.replace(' ', ' · ');
   }
   if (b.n) return `${t('para')} ${b.n}`;
   return '';
@@ -547,7 +547,8 @@ function updateReviewHint() {
   if (!rejected) hint.textContent = T[state.lang].allAccepted;
   else if (rejected === total) hint.textContent = T[state.lang].allRejected;
   else hint.textContent = T[state.lang].someRejected(rejected);
-  $('#finalHint').textContent = rejected ? T[state.lang].finalDiff(rejected) : T[state.lang].finalSame;
+  $('#finalHint').textContent = (rejected ? T[state.lang].finalDiff(rejected) : T[state.lang].finalSame)
+    + ' ' + (state.lang === 'ko' ? '표는 행 순서대로 문단으로 펼쳐집니다.' : 'Table cells unfold into paragraphs in row order.');
 }
 
 function decide(id, accepted) {
