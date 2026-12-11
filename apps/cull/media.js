@@ -59,6 +59,26 @@ export async function analyzeFile(file, id) {
     for (let i = 0; i < 72; i++) {
       gray[i] = (data[i * 4] * 0.299 + data[i * 4 + 1] * 0.587 + data[i * 4 + 2] * 0.114);
     }
+    // a finer 256-bit hash: text-heavy screens that share a layout separate here
+    const fineCanvas = draw(source, 17, 16);
+    const fineData = fineCanvas.getContext('2d').getImageData(0, 0, 17, 16).data;
+    const fineGray = new Array(17 * 16);
+    for (let i = 0; i < 17 * 16; i++) {
+      fineGray[i] = fineData[i * 4] * 0.299 + fineData[i * 4 + 1] * 0.587 + fineData[i * 4 + 2] * 0.114;
+    }
+    fineCanvas.width = fineCanvas.height = 0;
+    // a 16x16 colour signature: two screens with the same layout but different
+    // colour or density do not read as the same picture here
+    const sigCanvas = draw(source, 16, 16);
+    const sigData = sigCanvas.getContext('2d').getImageData(0, 0, 16, 16).data;
+    const sig = new Array(768);
+    for (let i = 0; i < 256; i++) {
+      sig[i * 3] = sigData[i * 4];
+      sig[i * 3 + 1] = sigData[i * 4 + 1];
+      sig[i * 3 + 2] = sigData[i * 4 + 2];
+    }
+    sigCanvas.width = sigCanvas.height = 0;
+
     const size = fit(w, h, 200);
     const thumbCanvas = draw(source, size.w, size.h);
     const thumbBlob = await canvasToBlob(thumbCanvas, 'image/jpeg', 0.7);
@@ -70,6 +90,8 @@ export async function analyzeFile(file, id) {
       ts: file.lastModified || Date.now(),
       w, h,
       hash: hashFromGray(gray),
+      fine: hashFromGray(fineGray, 17, 16),
+      sig,
       thumb: thumbBlob,
     };
   } finally {

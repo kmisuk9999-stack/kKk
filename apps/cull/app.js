@@ -312,6 +312,20 @@ async function decide(action) {
   if (state.busy) return;
   const cluster = state.clusters[state.idx];
   if (!cluster) return;
+  // A keep writes each capture to IndexedDB before the card moves on. A second
+  // keypress in that window would read the same card again and file it twice
+  // (kept and deleted), so the whole decision holds the lock, not just the click.
+  state.busy = true;
+  try {
+    await applyDecision(action, cluster);
+  } finally {
+    state.busy = false;
+  }
+  if (!cluster || state.idx >= state.clusters.length) finish();
+  else renderReview();
+}
+
+async function applyDecision(action, cluster) {
   const items = cluster.items;
 
   if (action === 'drop') {
@@ -336,9 +350,6 @@ async function decide(action) {
       ? `${rest.length}장 지움 · 1장 ${t('announceKeep')}`
       : `${rest.length} deleted · 1 ${t('announceKeep')}`);
   }
-
-  if (state.idx >= state.clusters.length) finish();
-  else renderReview();
 }
 
 async function keepItems(items, folder) {
@@ -368,6 +379,7 @@ async function keepItems(items, folder) {
 }
 
 function undo() {
+  if (state.busy) return;
   const last = state.undo.pop();
   if (!last) return;
   const ids = new Set(last.moved.map((it) => it.id));

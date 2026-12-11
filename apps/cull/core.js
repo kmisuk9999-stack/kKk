@@ -13,19 +13,31 @@ export function formatBytes(n) {
 }
 
 /* ── perceptual hash (dHash, 64 bit, hex string) ───────────────── */
-/* gray: Uint8Array/array of 9*8 luminance values, row major.        */
-export function hashFromGray(gray) {
+/* gray: row-major luminance across (cols+1) x rows cells.
+   Default is the classic 9x8 dHash (64 bit); 17x16 gives 256 bits for finer work. */
+export function hashFromGray(gray, cols = 9, rows = 8) {
   let hex = '';
-  for (let row = 0; row < 8; row++) {
-    let byte = 0;
-    for (let col = 0; col < 8; col++) {
-      const left = gray[row * 9 + col];
-      const right = gray[row * 9 + col + 1];
-      byte = (byte << 1) | (left > right ? 1 : 0);
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols - 1; col += 4) {
+      let byte = 0;
+      for (let bit = 0; bit < 4; bit++) {
+        const index = row * cols + col + bit;
+        byte = (byte << 1) | (gray[index] > gray[index + 1] ? 1 : 0);
+      }
+      hex += byte.toString(16);
     }
-    hex += byte.toString(16).padStart(2, '0');
   }
   return hex;
+}
+
+/* hamming distance for arbitrary even-length hashes */
+export function hammingHex(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length || a.length % 8) return 999;
+  let total = 0;
+  for (let i = 0; i < a.length; i += 8) {
+    total += popcount32((parseInt(a.slice(i, i + 8), 16) ^ parseInt(b.slice(i, i + 8), 16)) >>> 0);
+  }
+  return total;
 }
 
 export function hashHalves(hex) {
@@ -48,10 +60,22 @@ export function hamming(a, b) {
 
 /* ── grouping ─────────────────────────────────────────────────── */
 export const GROUPING = {
-  dup: 4,          // ≤ this many bits apart → the same picture
-  series: 10,      // ≤ this, and taken within `gapMs` → one capture session
-  gapMs: 180000,   // 3 minutes
+  dup: 2,            // coarse hash bits apart
+  fineDup: 8,        // fine hash bits apart
+  madDup: 1.2,       // mean colour difference (0-255) across the 16x16 signature
+  series: 8,
+  fineSeries: 24,
+  madSeries: 2.5,    // one message added to a chat moves this by ~0.4, not 3
+  gapMs: 180000,     // 3 minutes
 };
+
+/* mean absolute difference over a colour signature */
+export function mad(a, b) {
+  if (!a || !b || a.length !== b.length) return 999;
+  let total = 0;
+  for (let i = 0; i < a.length; i++) total += Math.abs(a[i] - b[i]);
+  return total / a.length;
+}
 
 export function aspectOf(it) {
   return it.w && it.h ? it.w / it.h : 1;
@@ -76,8 +100,17 @@ export function clusterItems(items, opts = {}) {
   for (let i = 0; i < n; i++) {
     for (let j = i + 1; j < n; j++) {
       const dist = hamming(halves[i], halves[j]);
-      if (dist <= cfg.dup) { union(i, j); dupPairs.add(i); dupPairs.add(j); }
-      else if (dist <= cfg.series && Math.abs(items[i].ts - items[j].ts) <= cfg.gapMs) union(i, j);
+      if (dist > cfg.series) continue;
+      const fine = items[i].fine && items[j].fine ? hammingHex(items[i].fine, items[j].fine) : 0;
+      const colour = items[i].sig && items[j].sig ? mad(items[i].sig, items[j].sig) : 0;
+      if (dist <= cfg.dup && fine <= cfg.fineDup && colour <= cfg.madDup) {
+        union(i, j);
+        dupPairs.add(i);
+        dupPairs.add(j);
+      } else if (colour <= cfg.madSeries && fine <= cfg.fineSeries
+        && Math.abs(items[i].ts - items[j].ts) <= cfg.gapMs) {
+        union(i, j);
+      }
     }
   }
 

@@ -4,7 +4,7 @@
  * so the headless runner can check them with the real `unzip`.
  */
 import {
-  formatBytes, hashFromGray, hamming, clusterItems, pickBest, orderClusters,
+  formatBytes, hashFromGray, hamming, hammingHex, mad, clusterItems, pickBest, orderClusters,
   deleteRuns, dayKey, stamp, clock, toCSV, makeZip, crc32, archiveName,
   isScroll, clusterSavings, decisionCount, totalBytes,
 } from '../apps/cull/core.js';
@@ -68,6 +68,25 @@ test('cluster first, biggest first, newest single last', () => {
 });
 test('newest order puts the latest on top', () => eq(orderClusters(clusters, 'newest')[0].items[0].id, 'c'));
 test('pickBest breaks ties on recency', () => eq(pickBest([mk('p', T, '0', 10), mk('q', T + 5, '0', 10)]).id, 'q'));
+/* same layout, different words: a quote screenshot with another quote */
+const sigOf = (v) => new Array(768).fill(v);
+const quoteA = { ...mk('qa', T, '1f2e3d4c5b6a7980', 200000), fine: '1f2e3d4c5b6a79801f2e3d4c5b6a7980', sig: sigOf(60) };
+const quoteB = { ...mk('qb', T + 60000, '1f2e3d4c5b6a79bf', 200000), fine: '1f2e3d4c5b6a79b71f2e3d4c5b6a7980', sig: sigOf(63) };
+test('a different quote on the same layout stays on its own', () =>
+  eq(clusterItems([quoteA, quoteB]).length, 2));
+test('the same picture saved twice still groups', () => {
+  const again = { ...mk('qc', T + 86400000, '1f2e3d4c5b6a7980', 190000), fine: '1f2e3d4c5b6a79801f2e3d4c5b6a7980', sig: sigOf(60) };
+  const clusters2 = clusterItems([quoteA, again]);
+  eq(clusters2.length, 1);
+  eq(clusters2[0].kind, 'dup');
+});
+test('one message added to a chat stays one session', () => {
+  const a = { ...mk('ca', T, '1f2e3d4c5b6a7980', 200000), fine: '1f2e3d4c5b6a79801f2e3d4c5b6a7980', sig: sigOf(60) };
+  const b = { ...mk('cb', T + 90000, '1f2e3d4c5b6a7983', 200000), fine: '1f2e3d4c5b6a79831f2e3d4c5b6a7980', sig: sigOf(60.4) };
+  eq(clusterItems([a, b])[0].items.length, 2);
+});
+test('mad averages the colour signature', () => eq(mad([0, 10, 20], [0, 12, 16]), 2));
+test('hammingHex counts bits across a long hash', () => eq(hammingHex('00000000', '0000000f'), 4));
 test('tall capture is flagged as scroll', () => ok(isScroll({ w: 1170, h: 9000 })));
 test('normal capture is not a scroll', () => ok(!isScroll({ w: 1170, h: 2532 })));
 

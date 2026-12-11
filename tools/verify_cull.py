@@ -107,22 +107,27 @@ def main():
         page.wait_for_timeout(300)
         check("review: undo steps back one decision", page.inner_text("#rv-index") == "4", page.inner_text("#rv-index"))
 
-        # keyboard path for the rest, mixing directions
-        for i in range(total * 2):
+        # keyboard path for the rest, mixing directions, pressed faster than a
+        # keep finishes writing: a decision must be applied once, so no capture
+        # can land in both the kept list and the delete sheet
+        for i in range(total * 8):
             if page.is_hidden("#view-review"):
                 break
             key = "ArrowLeft" if i % 5 else ("ArrowRight" if i % 2 else "ArrowUp")
             page.keyboard.press(key)
-            page.wait_for_timeout(120)
-        page.wait_for_selector("#view-done:not([hidden])", timeout=20000)
+            page.wait_for_timeout(35)
+        page.wait_for_selector("#view-done:not([hidden])", timeout=30000)
         page.wait_for_timeout(700)
 
         deleted = int(page.inner_text("#done-deleted").replace(",", ""))
         kept = int(page.inner_text("#done-kept").replace(",", ""))
         decisions = int(page.inner_text("#done-decisions"))
-        check("result: every file accounted for", deleted + kept <= 41 and deleted + kept > 30,
-              f"deleted {deleted} + kept {kept} of 41 (decisions {decisions})")
-        check("result: decisions match the cards", decisions == total, f"{decisions} / {total}")
+        later_txt = page.inner_text("#done-later")
+        later = int("".join(c for c in later_txt.split("장")[0] if c.isdigit()) or 0) if later_txt else 0
+        check("result: every file accounted for", deleted + kept + later == 41 and decisions == total,
+              f"deleted {deleted} + kept {kept} + later {later} = {deleted + kept + later} of 41 (decisions {decisions}/{total})")
+        check("result: no capture filed twice", deleted + kept + later == 41,
+              f"{deleted + kept + later} entries for 41 shots")
         freed = page.inner_text("#done-freed")
         check("result: freed bytes shown", any(u in freed for u in ("KB", "MB")), freed)
         rows = page.locator("#runs li").count()
