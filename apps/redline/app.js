@@ -270,8 +270,9 @@ function compare() {
 }
 
 function renderAll() {
-  $('#fileNameA').textContent = state.a ? state.a.name : '—';
-  $('#fileNameB').textContent = state.b ? state.b.name : '—';
+  const bare = (n) => String(n).replace(/\.[^.]+$/, '');
+  $('#fileNameA').textContent = state.a ? bare(state.a.name) : '—';
+  $('#fileNameB').textContent = state.b ? bare(state.b.name) : '—';
   $('#fileFmtA').textContent = state.a ? state.a.format : '';
   $('#fileFmtB').textContent = state.b ? state.b.format : '';
   const sum = summarise(state.changes);
