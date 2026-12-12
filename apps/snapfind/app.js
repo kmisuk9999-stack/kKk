@@ -201,6 +201,7 @@
   let shown = PAGE;
   const urls = new Map();
   const readings = new Set();
+  const deletedIds = new Set();
   let ocrQueue = Promise.resolve();
   let pendingLabel = null;
 
@@ -212,8 +213,13 @@
     if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); }
   };
 
+  function metaText(r) {
+    const d = new Date(r.createdAt || 0);
+    const stamp = `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+    return `${stamp} ${fmtBytes(r.size)} ${r.type || ''}`;
+  }
   function textOf(r) {
-    return [r.text || '', r.memo || '', r.filename || '', catLabel(r.category)].join('\n').toLowerCase();
+    return [r.text || '', r.memo || '', r.filename || '', catLabel(r.category), metaText(r)].join('\n').toLowerCase();
   }
   function cleanName(name) {
     return (name || '').replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[_]+/g, ' ').trim() || (lang === 'ko' ? '캡처' : 'Capture');
@@ -463,6 +469,7 @@
   }
 
   async function recognizeRecord(rec) {
+    if (deletedIds.has(rec.id)) return;
     if (ocrBroken) { rec.status = rec.text ? 'ready' : 'manual'; rec.progress = 0; await dbPut(rec); return; }
     rec.status = 'reading'; rec.progress = 0; currentId = rec.id;
     await dbPut(rec); render();
@@ -478,6 +485,7 @@
       rec.progress = 0;
       rec.category = catOf(rec);
       rec.ocrAt = Date.now();
+      if (deletedIds.has(rec.id)) return;
       await dbPut(rec);
     } catch (err) {
       console.warn('snapfind ocr failed', err);
@@ -512,6 +520,7 @@
       }
       rec.thumb = thumb; rec.width = w; rec.height = h;
       rec.category = catOf(rec);
+      deletedIds.delete(rec.id);
       await dbPut(rec);
       records.unshift(rec);
       added.push(rec);
@@ -662,6 +671,7 @@
           categoryManual: !!raw.categoryManual, status: raw.text ? 'ready' : 'manual', progress: 0,
           width: raw.width, height: raw.height, source: 'import'
         };
+        deletedIds.delete(rec.id);
         await dbPut(rec); records.unshift(rec); added++;
       }
       records.sort((a, b) => b.createdAt - a.createdAt);
@@ -794,6 +804,7 @@
         clearTimeout(delTimer); delTimer = setTimeout(() => { delArmed = false; $('#sheet-del').textContent = t('delete'); $('#sheet-del').classList.remove('armed'); }, 4000);
         return;
       }
+      deletedIds.add(r.id);
       await dbDel(r.id); revoke(r.id);
       records = records.filter((x) => x.id !== r.id);
       closeSheet(false); render(); toast(t('deleted'), false, 1800);
@@ -817,7 +828,7 @@
       }
       wipeArmed = false;
       await dbClear();
-      records.forEach((r) => revoke(r.id)); records = [];
+      records.forEach((r) => { deletedIds.add(r.id); revoke(r.id); }); records = [];
       cat = 'all';
       $$('.tab').forEach((x) => { x.classList.toggle('is-on', x.dataset.cat === 'all'); x.setAttribute('aria-selected', x.dataset.cat === 'all' ? 'true' : 'false'); });
       render(); applyLang(); toast(t('cleared'), false, 2600);
