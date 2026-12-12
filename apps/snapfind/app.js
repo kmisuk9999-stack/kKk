@@ -102,6 +102,10 @@
     if (lb) lb.textContent = lang === 'ko' ? 'EN' : '한국어';
     const q = $('#q');
     if (q) q.setAttribute('aria-label', lang === 'ko' ? '캡처 검색' : 'Search captures');
+    const clr = $('#q-clear');
+    if (clr) clr.setAttribute('aria-label', lang === 'ko' ? '지우기' : 'Clear search');
+    const pill = document.querySelector('.privacy-pill');
+    if (pill) pill.title = lang === 'ko' ? '이미지와 글자는 이 기기 밖으로 나가지 않습니다' : 'Images and text never leave this device';
     localStorage.setItem('snapfind.lang', lang);
     renderRecent();
     render();
