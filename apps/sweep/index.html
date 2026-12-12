@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sweep — 응모·당첨·수령 장부</title>
+<meta name="description" content="체험단·공모전·설문·경품, 어디서 응모했든 한 장부에. 오늘 마감 몇 건, 이번 달 당첨금 얼마, 아직 안 받은 돈까지 첫 화면에. 마감과 수령 기한은 휴대폰 캘린더 알림으로 내보냅니다. 계정 없음, 업로드 없음." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/sweep/" />
+<meta name="theme-color" content="#f5f1e6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14120d" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Sweep" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="Sweep — 응모는 흩어지고, 돈은 안 들어온다" />
+<meta property="og:description" content="체험단·공모전·설문·경품을 어디서 넣었든 한 장부에. 오늘 마감, 이번 달 당첨금, 아직 안 받은 돈까지 한 화면에." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/sweep/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/sweep/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sweep — 응모는 흩어지고, 돈은 안 들어온다" />
+<meta name="twitter:description" content="오늘 마감 몇 건, 이번 달 당첨금 얼마, 아직 안 받은 돈. 한 장부에." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/sweep/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sweep — 응모·당첨·수령 장부",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/sweep/",
+  "applicationCategory": "ProductivityApplication",
+  "applicationSubCategory": "Entry and giveaway tracker",
+  "operatingSystem": "Any browser",
+  "inLanguage": ["ko", "en"],
+  "isAccessibleForFree": true,
+  "description": "체험단·공모전·설문·경품 응모를 한 장부에 모아 오늘 마감, 이번 달 당첨금, 수령 대기 금액을 보여 줍니다. 마감과 수령 기한은 휴대폰 캘린더로 내보내 실제 알림이 울리게 합니다. 기록은 브라우저 안에만 저장됩니다.",
+  "featureList": [
+    "한 화면 대시보드: 오늘 마감, 이번 달 당첨금, 수령 대기 금액",
+    "응모 → 결과 → 수령·후기까지 상태 관리, 놓치면 사라지는 돈 표시",
+    "마감·수령·후기 기한을 캘린더(.ics)로 내보내 휴대폰 알림",
+    "CSV·JSON 내보내기와 불러오기",
+    "계정 없음, 업로드 없음, 오프라인 동작, 한국어·영어"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Halftone Studio", "url": "https://kmisuk9999-stack.github.io/kKk/hub/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "다른 앱이나 사이트에서 응모한 것도 관리할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. Sweep은 공고를 모아 주는 서비스가 아니라 내 기록을 모으는 장부입니다. 레뷰·리뷰노트·미블의 체험단, 지자체 설문, 공모전 사이트, 인스타그램 이벤트까지 어디서 넣었든 직접 한 줄 적으면 같은 목록에서 관리됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "알림은 어떻게 오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "캘린더 파일(.ics)로 내보내 휴대폰 기본 캘린더에 넣습니다. 마감·수령 기한 당일 오전 9시에 일정이 잡히고, 하루 전과 두 시간 전에 알람이 울립니다. 앱을 열어야만 보이는 알림을 흉내 내지 않고, 실제로 울리는 알림만 씁니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "기록은 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "지금 쓰는 브라우저의 저장소(localStorage)에만 저장됩니다. 서버도 계정도 없고, 어떤 요청도 기기 밖으로 나가지 않습니다. 브라우저 데이터를 지우면 기록도 사라지므로 JSON 백업이나 CSV 내보내기를 권합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "당첨금은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "당첨으로 표시한 날짜가 이번 달이면 이번 달 당첨금에 더합니다. 수령 대기 금액은 당첨인데 아직 수령·후기 완료로 넘기지 않은 건의 상금 합계입니다. 실제 지급액과 세금은 주최 측 안내를 따르며, 이 숫자는 장부 기준입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "앱스토어에는 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "지금은 웹앱(PWA)입니다. 사파리·크롬에서 홈 화면에 추가하면 앱처럼 열리고, 한 번 열면 인터넷 없이도 기록을 볼 수 있습니다." }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --paper: #f5f1e6;
+    --paper-2: #efe8d8;
+    --card: #fffdf7;
+    --ink: #17150f;
+    --ink-2: #494334;
+    --muted: #7b7462;
+    --line: rgba(23, 21, 15, .14);
+    --line-2: rgba(23, 21, 15, .07);
+    --teal: #0e5b4d;
+    --teal-soft: rgba(14, 91, 77, .1);
+    --amber: #996616;
+    --amber-soft: rgba(153, 102, 22, .13);
+    --red: #a8362a;
+    --red-soft: rgba(168, 54, 42, .1);
+    --shadow: 0 1px 2px rgba(23, 21, 15, .05), 0 14px 32px -20px rgba(23, 21, 15, .4);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+    --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --r: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14120d;
+      --paper-2: #1b1811;
+      --card: #1e1b14;
+      --ink: #f2ecdd;
+      --ink-2: #cdc5b3;
+      --muted: #9c9381;
+      --line: rgba(242, 236, 221, .17);
+      --line-2: rgba(242, 236, 221, .08);
+      --teal: #6fc3ad;
+      --teal-soft: rgba(111, 195, 173, .13);
+      --amber: #dfa552;
+      --amber-soft: rgba(223, 165, 82, .14);
+      --red: #e68873;
+      --red-soft: rgba(230, 136, 115, .14);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 36px -24px rgba(0, 0, 0, .85);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(900px 420px at 84% -10%, rgba(14, 91, 77, .07), transparent 64%),
+      radial-gradient(760px 420px at 0% 6%, rgba(153, 102, 22, .06), transparent 62%);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 18px 96px; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  ::selection { background: rgba(14, 91, 77, .16); }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* ---------- top ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 0;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+  }
+  .top.stuck { border-bottom-color: var(--line-2); }
+  .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+  .brand svg { display: block; }
+  .brand b { font-family: var(--serif); font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
+  .brand span { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .grow { flex: 1; }
+  .lang {
+    border: 1px solid var(--line); background: transparent; border-radius: 999px;
+    padding: 5px 11px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; min-height: 32px;
+  }
+  .lang:hover { border-color: var(--ink-2); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 20px 0 4px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--teal);
+    margin-bottom: 12px; font-weight: 600;
+  }
+  .kicker::before { content: ""; width: 22px; height: 1.5px; background: currentColor; display: block; }
+  h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(28px, 6.4vw, 46px); line-height: 1.12; letter-spacing: -.022em;
+    margin: 0 0 12px; max-width: 18ch;
+  }
+  h1 em { font-style: italic; color: var(--teal); }
+  .lede { font-size: clamp(14.5px, 2.3vw, 17px); color: var(--ink-2); max-width: 54ch; margin: 0 0 18px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 600;
+    cursor: pointer; min-height: 42px; text-decoration: none;
+    transition: transform .12s ease, border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--ink-2); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--teal); border-color: var(--teal); color: #fbf9f1; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; border-color: transparent; color: var(--ink-2); font-weight: 500; padding: 8px 10px; }
+  .btn.ghost:hover { background: var(--line-2); }
+  .btn.small { min-height: 34px; padding: 6px 12px; font-size: 12.5px; }
+  .btn.danger { color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, transparent); }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0d1a16; } }
+
+  /* ---------- board (the ticket) ---------- */
+  .board {
+    position: relative;
+    margin: 22px 0 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .board::before, .board::after {
+    content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--paper); border: 1px solid var(--line); top: 50%; transform: translateY(-50%);
+    z-index: 2;
+  }
+  .board::before { left: -10px; }
+  .board::after { right: -10px; }
+  .board-top {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 12px 16px 10px; border-bottom: 1px dashed var(--line);
+  }
+  .board-top .day { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--ink-2); }
+  .board-top .tag {
+    font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+    border-radius: 4px; padding: 2px 6px; font-weight: 700;
+  }
+  .board-top .note { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: 1fr; }
+  .stat { padding: 13px 16px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 10px; }
+  .stat + .stat { border-top: 1px solid var(--line-2); }
+  .stat .label { font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .stat .value {
+    font-family: var(--serif); font-size: clamp(24px, 5.6vw, 32px);
+    line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+    text-align: right; white-space: nowrap;
+  }
+  .stat .sub { grid-column: 1 / -1; font-size: 12px; color: var(--muted); text-align: right; margin-top: -2px; }
+  .stat.today .value { color: var(--ink); }
+  .stat.money .value { color: var(--teal); }
+  .stat.claim .value { color: var(--amber); }
+  .stat.zero .value { color: var(--muted); opacity: .55; }
+  @media (min-width: 720px) {
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stat { grid-template-columns: 1fr; }
+    .stat + .stat { border-top: 0; border-left: 1px solid var(--line-2); }
+    .stat .value { text-align: left; }
+    .stat .sub { text-align: left; }
+  }
+
+  /* ---------- fading money strip ---------- */
+  .fade-strip {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin: 14px 0 0; padding: 12px 15px;
+    background: var(--red-soft); border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+    border-radius: 12px;
+  }
+  .fade-strip .flag { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .fade-strip .txt { font-size: 13.5px; color: var(--ink-2); }
+  .fade-strip .txt b { color: var(--ink); }
+  .fade-strip .btn { margin-left: auto; }
+
+  /* ---------- section ---------- */
+  section { margin-top: 34px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .sec-head h2 {
+    font-family: var(--serif); font-weight: 600; font-size: clamp(19px, 3.4vw, 24px);
+    margin: 0; letter-spacing: -.012em;
+  }
+  .sec-head .hint { font-size: 12.5px; color: var(--muted); }
+  .sec-head .grow { flex: 1; }
+
+  /* ---------- next up ---------- */
+  .next-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+  .next-row {
+    display: grid; grid-template-columns: 62px 1fr auto; gap: 10px; align-items: center;
+    padding: 12px 14px; border-top: 1px solid var(--line-2); text-align: left;
+    width: 100%; background: transparent; border-left: 0; border-right: 0; border-bottom: 0; cursor: pointer;
+  }
+  .next-row:first-child { border-top: 0; }
+  .next-row:hover { background: var(--line-2); }
+  .when { display: grid; gap: 1px; text-align: center; }
+  .when b { font-family: var(--mono); font-size: 15px; letter-spacing: -.02em; line-height: 1.1; }
+  .when span { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .when.hot b { color: var(--red); }
+  .when.soon b { color: var(--amber); }
+  .when.past b { color: var(--muted); text-decoration: line-through; }
+  .next-body { min-width: 0; }
+  .next-body .t { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .next-body .m { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .next-row .act { justify-self: end; }
+
+  .empty {
+    padding: 26px 18px; text-align: center; background: var(--card);
+    border: 1px dashed var(--line); border-radius: var(--r);
+  }
+  .empty h3 { font-family: var(--serif); font-weight: 600; font-size: 17px; margin: 0 0 6px; }
+  .empty p { margin: 0 auto 14px; font-size: 13.5px; color: var(--muted); max-width: 40ch; }
+  .empty .cta-row { justify-content: center; }
+
+  /* ---------- tabs ---------- */
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 10px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    border: 1px solid var(--line); background: transparent; border-radius: 999px;
+    padding: 7px 12px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; white-space: nowrap;
+    min-height: 34px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .tab b { font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .tab[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tab[aria-pressed="true"] b { color: color-mix(in srgb, var(--paper) 70%, transparent); }
+
+  /* ---------- ledger ---------- */
+  .ledger { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+  .row {
+    display: grid; grid-template-columns: 4px 1fr auto; gap: 0 12px; align-items: center;
+    width: 100%; text-align: left; background: transparent; border: 0; border-top: 1px solid var(--line-2);
+    padding: 12px 14px 12px 0; cursor: pointer;
+  }
+  .row:first-child { border-top: 0; }
+  .row:hover { background: var(--line-2); }
+  .row .bar { align-self: stretch; border-radius: 0 3px 3px 0; background: var(--line); }
+  .row.s-sent .bar { background: var(--amber); }
+  .row.s-won .bar { background: var(--teal); }
+  .row.s-got .bar { background: color-mix(in srgb, var(--teal) 45%, var(--line)); }
+  .row.s-lost .bar { background: var(--line); }
+  .row.s-idea .bar { background: var(--ink-2); opacity: .35; }
+  .row .main { min-width: 0; }
+  .row .t { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.32; }
+  .row .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .row .meta .d { font-family: var(--mono); white-space: nowrap; }
+  .row .right { display: grid; justify-items: end; gap: 4px; }
+  .row .amt { font-family: var(--mono); font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+  .pill {
+    display: inline-block; font-size: 10.5px; letter-spacing: .06em; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px; border: 1px dotted currentColor; white-space: nowrap;
+  }
+  .pill.p-idea { color: var(--muted); }
+  .pill.p-sent { color: var(--amber); }
+  .pill.p-won { color: var(--teal); }
+  .pill.p-got { color: color-mix(in srgb, var(--teal) 55%, var(--muted)); }
+  .pill.p-lost { color: var(--muted); text-decoration: line-through; }
+  @media (max-width: 400px) {
+    .row .amt { font-size: 12px; }
+    .row .t { font-size: 14px; }
+  }
+
+  /* ---------- year ---------- */
+  .year-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .year-grid { grid-template-columns: 1.15fr .85fr; } }
+  .panel-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); }
+  .chart { display: flex; align-items: flex-end; gap: 5px; height: 96px; margin: 6px 0 4px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%; }
+  .bar-col { width: 100%; max-width: 26px; background: color-mix(in srgb, var(--teal) 22%, transparent); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .bar-col.has { background: var(--teal); }
+  .bar-wrap.now .bar-col { background: var(--amber); }
+  .bar-lbl { font-size: 9.5px; color: var(--muted); font-family: var(--mono); }
+  .year-rows { display: grid; gap: 0; }
+  .year-rows .yr { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line-2); font-size: 13px; }
+  .year-rows .yr:first-child { border-top: 0; padding-top: 0; }
+  .year-rows .yr span { color: var(--muted); }
+  .year-rows .yr b { font-family: var(--mono); font-weight: 600; font-size: 13.5px; }
+
+  /* ---------- tools ---------- */
+  details.tools { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+  details.tools > summary {
+    padding: 14px 16px; cursor: pointer; font-size: 14px; font-weight: 600; list-style: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  details.tools > summary::-webkit-details-marker { display: none; }
+  details.tools > summary::after { content: "＋"; margin-left: auto; color: var(--muted); font-weight: 400; }
+  details[open].tools > summary::after { content: "－"; }
+  details.tools .body { border-top: 1px solid var(--line-2); padding: 16px; display: grid; gap: 14px; }
+  .tool { display: grid; gap: 3px; }
+  .tool .th { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tool .td { font-size: 12.5px; color: var(--muted); }
+  .tool .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tool input[type="file"] { display: none; }
+  .note-line { font-size: 12px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 10px; }
+
+  /* ---------- faq ---------- */
+  .faq { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 18px; }
+  .faq h2 { font-family: var(--serif); font-weight: 600; font-size: 20px; margin: 0 0 10px; }
+  .faq details { border-bottom: 1px solid var(--line-2); }
+  .faq summary { cursor: pointer; padding: 11px 0; font-size: 14px; font-weight: 600; list-style: none; display: flex; gap: 10px; }
+  .faq summary::before { content: "Q"; font-family: var(--serif); color: var(--teal); font-weight: 700; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq details p { margin: 0 0 12px 24px; font-size: 13.5px; color: var(--ink-2); }
+
+  footer.foot {
+    margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+    display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted);
+  }
+  footer.foot a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  footer.foot a:hover { border-bottom-color: var(--ink-2); }
+
+  /* ---------- fab ---------- */
+  .fab {
+    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 25;
+    width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--teal); color: #fbf9f1;
+    font-size: 26px; line-height: 1; display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 10px 24px -10px rgba(14, 91, 77, .7);
+  }
+  .fab:active { transform: scale(.97); }
+  @media (prefers-color-scheme: dark) { .fab { color: #0d1a16; } }
+  @media (min-width: 760px) { .fab { display: none; } }
+
+  /* ---------- sheet ---------- */
+  .sheet { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet[hidden] { display: none; }
+  .sheet-bg { position: absolute; inset: 0; background: rgba(20, 17, 10, .45); backdrop-filter: blur(2px); }
+  .panel {
+    position: relative; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    background: var(--paper); border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -18px 40px -20px rgba(0, 0, 0, .4);
+    animation: rise .18s ease-out;
+  }
+  @media (min-width: 640px) { .sheet { align-items: center; } .panel { border-radius: 20px; border-bottom: 1px solid var(--line); } }
+  @keyframes rise { from { transform: translateY(14px); opacity: .6; } to { transform: none; opacity: 1; } }
+  .panel-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .panel-top h2 { font-family: var(--serif); font-size: 19px; margin: 0; font-weight: 600; }
+  .panel-top .x { margin-left: auto; border: 0; background: transparent; font-size: 20px; color: var(--muted); cursor: pointer; padding: 4px 8px; }
+
+  .field { display: grid; gap: 5px; margin-bottom: 12px; }
+  .field > label, .field > .lab { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .field input[type="text"], .field input[type="url"], .field input[type="number"], .field input[type="date"], .field textarea, .field select {
+    font: inherit; font-size: 15px; color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; min-height: 44px;
+  }
+  .field textarea { min-height: 68px; resize: vertical; }
+  .field input:focus, .field textarea:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px var(--teal-soft); }
+  .grid-2 { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 420px) { .grid-2 { grid-template-columns: 1fr; } }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button {
+    border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+    padding: 7px 12px; font-size: 12.5px; cursor: pointer; min-height: 36px; color: var(--ink-2);
+  }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chk-list { display: grid; gap: 6px; }
+  .chk-row { display: grid; grid-template-columns: 26px 1fr 30px; gap: 6px; align-items: center; }
+  .chk-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--teal); }
+  .chk-row input[type="text"] { font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); width: 100%; min-height: 38px; }
+  .chk-row .rm { border: 0; background: transparent; color: var(--muted); font-size: 17px; cursor: pointer; padding: 2px; }
+  .panel-actions { display: flex; gap: 8px; align-items: center; margin-top: 16px; }
+  .panel-actions .btn { flex: 1; }
+  .panel-actions .btn.danger { flex: 0 0 auto; }
+  .hint-inline { font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(8px);
+    z-index: 50; background: var(--ink); color: var(--paper); font-size: 13px; padding: 9px 14px;
+    border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .noscript { margin: 20px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+
+  @media print {
+    .top, .fab, .sheet, .toast, .cta-row, .tools, .faq { display: none !important; }
+    body { background: #fff; }
+    .board, .ledger, .panel-card, .next-card { box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="brand" href="https://kmisuk9999-stack.github.io/kKk/hub/">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <path d="M3 8.2A2.2 2.2 0 0 1 5.2 6h15.6A2.2 2.2 0 0 1 23 8.2v2.1a2.9 2.9 0 0 0 0 5.4v2.1A2.2 2.2 0 0 1 20.8 20H5.2A2.2 2.2 0 0 1 3 17.8v-2.1a2.9 2.9 0 0 0 0-5.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M14.3 8v1.6M14.3 12.1v1.6M14.3 16.2v1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 2.4"/>
+      <path d="M7.2 11.1h3.4M7.2 14.6h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <span style="display:grid;line-height:1.05">
+      <b>Sweep</b>
+      <span data-ko="응모 장부" data-en="entry ledger">응모 장부</span>
+    </span>
+  </a>
+  <span class="grow"></span>
+  <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kicker" data-ko="체험단 · 공모전 · 설문 · 경품" data-en="Samples · contests · surveys · giveaways">체험단 · 공모전 · 설문 · 경품</div>
+    <h1 data-ko="응모는 흩어지고, <em>돈은 안 들어온다</em>" data-en="Entries scatter. <em>The money doesn't arrive.</em>">응모는 흩어지고, <em>돈은 안 들어온다</em></h1>
+    <p class="lede" data-ko="어디서 응모했든 한 장부에. 오늘 마감이 몇 건인지, 이번 달 당첨금이 얼마인지, 아직 안 받은 돈이 얼마인지 첫 화면에서 봅니다. 마감과 수령 기한은 휴대폰 캘린더 알림으로 내보냅니다." data-en="Every campaign you entered — wherever you entered it — in one ledger. How many close today, what you won this month, what you still haven't claimed, on the first screen. Deadlines and claim dates go to your phone's own calendar, so the alarm actually rings.">어디서 응모했든 한 장부에. 오늘 마감이 몇 건인지, 이번 달 당첨금이 얼마인지, 아직 안 받은 돈이 얼마인지 첫 화면에서 봅니다. 마감과 수령 기한은 휴대폰 캘린더 알림으로 내보냅니다.</p>
+    <div class="cta-row">
+      <button class="btn primary" type="button" data-act="add" data-ko="＋ 응모 한 건 적기" data-en="＋ Add an entry">＋ 응모 한 건 적기</button>
+      <button class="btn" type="button" data-act="sample" data-ko="예시 장부로 먼저 보기" data-en="Look at an example ledger">예시 장부로 먼저 보기</button>
+      <span class="hint-inline" data-ko="가입 없음 · 기록은 이 브라우저에만" data-en="No sign-up · stored in this browser only">가입 없음 · 기록은 이 브라우저에만</span>
+    </div>
+  </div>
+
+  <div class="board" id="board" aria-live="off"></div>
+  <div id="fade"></div>
+
+  <section id="next" aria-labelledby="next-h">
+    <div class="sec-head">
+      <h2 id="next-h" data-ko="지금 할 일" data-en="Next up">지금 할 일</h2>
+      <span class="hint" data-ko="마감·수령·후기 기한이 가까운 순서" data-en="Closest deadline, claim or review date first">마감·수령·후기 기한이 가까운 순서</span>
+      <span class="grow"></span>
+      <button class="btn ghost small" type="button" data-act="export-ics" data-ko="캘린더로 내보내기" data-en="Send to calendar">캘린더로 내보내기</button>
+    </div>
+    <div id="next-list"></div>
+  </section>
+
+  <section id="ledger" aria-labelledby="ledger-h">
+    <div class="sec-head">
+      <h2 id="ledger-h" data-ko="장부" data-en="The ledger">장부</h2>
+      <span class="hint" data-ko="누르면 상태·금액·준비물 고치기" data-en="Tap a row to edit status, amount or checklist">누르면 상태·금액·준비물 고치기</span>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter"></div>
+    <div class="ledger" id="ledger-list"></div>
+  </section>
+
+  <section id="year" aria-labelledby="year-h">
+    <div class="sec-head">
+      <h2 id="year-h" data-ko="올해의 장부" data-en="This year">올해의 장부</h2>
+      <span class="hint" data-ko="당첨 기록이 있는 달" data-en="Months with a win">당첨 기록이 있는 달</span>
+    </div>
+    <div class="year-grid">
+      <div class="panel-card">
+        <div id="chart" class="chart" role="img" aria-label=""></div>
+        <div class="hint-inline" id="chart-note"></div>
+      </div>
+      <div class="panel-card">
+        <div class="year-rows" id="year-rows"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" aria-labelledby="tools-h">
+    <div class="sec-head">
+      <h2 id="tools-h" data-ko="도구" data-en="Tools">도구</h2>
+      <span class="hint" data-ko="내보내기·백업·불러오기" data-en="Export, back up, import">내보내기·백업·불러오기</span>
+    </div>
+    <details class="tools">
+      <summary data-ko="기록을 밖으로 꺼내기" data-en="Get your records out">기록을 밖으로 꺼내기</summary>
+      <div class="body">
+        <div class="tool">
+          <div class="th"><span data-ko="휴대폰 캘린더 (.ics)" data-en="Phone calendar (.ics)">휴대폰 캘린더 (.ics)</span></div>
+          <div class="td" data-ko="진행 중인 건의 마감·수령·후기 기한을 일정으로 넣습니다. 당일 오전 9시, 하루 전과 두 시간 전에 알람이 울립니다." data-en="Puts every open deadline, claim and review date into your calendar at 09:00, with alarms the day before and two hours before.">진행 중인 건의 마감·수령·후기 기한을 일정으로 넣습니다. 당일 오전 9시, 하루 전과 두 시간 전에 알람이 울립니다.</div>
+          <div class="btns">
+            <button class="btn small" type="button" data-act="export-ics" data-ko="캘린더 파일 내려받기" data-en="Download .ics">캘린더 파일 내려받기</button>
+          </div>
+        </div>
+        <div class="tool">
+          <div class="th"><span data-ko="표로 내보내기 (.csv)" data-en="Spreadsheet (.csv)">표로 내보내기 (.csv)</span></div>
+          <div class="td" data-ko="엑셀·구글 시트에서 열립니다. 같은 형식으로 다시 불러올 수 있습니다." data-en="Opens in Excel or Google Sheets. The same file can be loaded back.">엑셀·구글 시트에서 열립니다. 같은 형식으로 다시 불러올 수 있습니다.</div>
+          <div class="btns">
+            <button class="btn small" type="button" data-act="export-csv" data-ko="CSV 내려받기" data-en="Download CSV">CSV 내려받기</button>
+            <button class="btn small" type="button" data-act="import-csv" data-ko="CSV 불러오기" data-en="Load CSV">CSV 불러오기</button>
+            <input type="file" id="csv-file" accept=".csv,text/csv" />
+          </div>
+        </div>
+        <div class="tool">
+          <div class="th"><span data-ko="백업 (.json)" data-en="Backup (.json)">백업 (.json)</span></div>
+          <div class="td" data-ko="브라우저 데이터를 지우면 장부도 사라집니다. 백업 파일을 하나 두세요. 다른 기기로 옮길 때도 이 파일을 씁니다." data-en="Clearing browser data clears the ledger. Keep one backup file; it also moves your records to another device.">브라우저 데이터를 지우면 장부도 사라집니다. 백업 파일을 하나 두세요. 다른 기기로 옮길 때도 이 파일을 씁니다.</div>
+          <div class="btns">
+            <button class="btn small" type="button" data-act="export-json" data-ko="JSON 백업" data-en="Back up JSON">JSON 백업</button>
+            <button class="btn small" type="button" data-act="import-json" data-ko="JSON 불러오기" data-en="Load JSON">JSON 불러오기</button>
+            <input type="file" id="json-file" accept=".json,application/json" />
+          </div>
+        </div>
+        <div class="tool">
+          <div class="th"><span data-ko="장부 비우기" data-en="Empty the ledger">장부 비우기</span></div>
+          <div class="td" data-ko="모든 기록을 지웁니다. 되돌릴 수 없으니 먼저 백업하세요." data-en="Deletes every record. This cannot be undone, so back up first.">모든 기록을 지웁니다. 되돌릴 수 없으니 먼저 백업하세요.</div>
+          <div class="btns">
+            <button class="btn small danger" type="button" data-act="clear-all" data-ko="전부 지우기" data-en="Delete everything">전부 지우기</button>
+          </div>
+        </div>
+        <p class="note-line" data-ko="Sweep은 공고를 모아 주는 서비스가 아닙니다. 내가 응모한 기록을 직접 적고, 그 기록에서 돈과 기한을 뽑아내는 장부입니다. 그래서 어떤 사이트에서 응모해도 함께 남습니다." data-en="Sweep is not a campaign marketplace. You write down what you entered; it turns those records into dates and money. That is why entries from any site sit in the same list.">Sweep은 공고를 모아 주는 서비스가 아닙니다. 내가 응모한 기록을 직접 적고, 그 기록에서 돈과 기한을 뽑아내는 장부입니다. 그래서 어떤 사이트에서 응모해도 함께 남습니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" data-ko="자주 묻는 것" data-en="Questions">자주 묻는 것</h2>
+    <details>
+      <summary data-ko="다른 앱이나 사이트에서 응모한 것도 관리할 수 있나요?" data-en="Can I track entries I made in other apps?">다른 앱이나 사이트에서 응모한 것도 관리할 수 있나요?</summary>
+      <p data-ko="네. 레뷰·리뷰노트·미블의 체험단, 지자체 설문, 공모전 사이트, 인스타그램 이벤트까지 어디서 넣었든 한 줄 적으면 같은 목록에서 관리됩니다. Sweep은 공고를 모아 주는 곳이 아니라 내 기록을 모으는 장부입니다." data-en="Yes. A ReviewNote sample campaign, a city survey, a contest portal, an Instagram giveaway — write one line each and they sit in the same list. Sweep collects your records, not campaigns.">네. 레뷰·리뷰노트·미블의 체험단, 지자체 설문, 공모전 사이트, 인스타그램 이벤트까지 어디서 넣었든 한 줄 적으면 같은 목록에서 관리됩니다. Sweep은 공고를 모아 주는 곳이 아니라 내 기록을 모으는 장부입니다.</p>
+    </details>
+    <details>
+      <summary data-ko="알림은 어떻게 오나요?" data-en="How do the reminders work?">알림은 어떻게 오나요?</summary>
+      <p data-ko="캘린더 파일(.ics)로 내보내 휴대폰 기본 캘린더에 넣습니다. 기한 당일 오전 9시에 일정이 잡히고, 하루 전과 두 시간 전에 알람이 울립니다. 앱을 열어야만 보이는 알림을 흉내 내지 않고, 실제로 울리는 알림만 씁니다." data-en="Export an .ics file and add it to your phone's calendar. Each date becomes a 09:00 event with alarms a day and two hours before. We don't imitate in-app notifications that only appear if the app is open — these are real calendar alarms.">캘린더 파일(.ics)로 내보내 휴대폰 기본 캘린더에 넣습니다. 기한 당일 오전 9시에 일정이 잡히고, 하루 전과 두 시간 전에 알람이 울립니다. 앱을 열어야만 보이는 알림을 흉내 내지 않고, 실제로 울리는 알림만 씁니다.</p>
+    </details>
+    <details>
+      <summary data-ko="기록은 어디에 저장되나요?" data-en="Where are my records stored?">기록은 어디에 저장되나요?</summary>
+      <p data-ko="지금 쓰는 브라우저의 저장소에만 저장됩니다. 서버도 계정도 없고, 어떤 요청도 기기 밖으로 나가지 않습니다. 브라우저 데이터를 지우면 기록도 사라지므로 도구에서 JSON 백업을 받아 두세요." data-en="Only in this browser's local storage. No server, no account, no request leaves the device. Clearing browser data clears the ledger, so keep a JSON backup from Tools.">지금 쓰는 브라우저의 저장소에만 저장됩니다. 서버도 계정도 없고, 어떤 요청도 기기 밖으로 나가지 않습니다. 브라우저 데이터를 지우면 기록도 사라지므로 도구에서 JSON 백업을 받아 두세요.</p>
+    </details>
+    <details>
+      <summary data-ko="당첨금은 어떻게 계산하나요?" data-en="How is the money counted?">당첨금은 어떻게 계산하나요?</summary>
+      <p data-ko="당첨으로 표시한 날짜가 이번 달이면 이번 달 당첨금에 더합니다. 수령 대기 금액은 당첨인데 아직 수령·후기 완료로 넘기지 않은 건의 상금 합계입니다. 실제 지급액과 세금은 주최 측 안내를 따르며, 이 숫자는 내 장부 기준입니다." data-en="A win counts in this month if the date you marked it falls in this month. Pending is the value of wins you haven't marked claimed yet. Actual payment and tax follow the organiser — these numbers are your ledger's view.">당첨으로 표시한 날짜가 이번 달이면 이번 달 당첨금에 더합니다. 수령 대기 금액은 당첨인데 아직 수령·후기 완료로 넘기지 않은 건의 상금 합계입니다. 실제 지급액과 세금은 주최 측 안내를 따르며, 이 숫자는 내 장부 기준입니다.</p>
+    </details>
+    <details>
+      <summary data-ko="앱스토어에는 없나요?" data-en="Is there a store app?">앱스토어에는 없나요?</summary>
+      <p data-ko="지금은 웹앱입니다. 사파리·크롬에서 홈 화면에 추가하면 앱처럼 열리고, 한 번 열면 인터넷 없이도 기록을 볼 수 있습니다." data-en="It's a web app. Add it to your home screen in Safari or Chrome; after one visit it opens without a network.">지금은 웹앱입니다. 사파리·크롬에서 홈 화면에 추가하면 앱처럼 열리고, 한 번 열면 인터넷 없이도 기록을 볼 수 있습니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 Halftone Studio</span>
+    <a href="./privacy.html" data-ko="개인정보처리방침" data-en="Privacy">개인정보처리방침</a>
+    <a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-ko="다른 도구" data-en="Other tools">다른 도구</a>
+    <span class="grow"></span>
+    <span data-ko="기록은 기기 안에만 저장됩니다." data-en="Records stay on your device.">기록은 기기 안에만 저장됩니다.</span>
+  </footer>
+</main>
+
+<button class="fab" id="fab" type="button" data-act="add" aria-label="Add entry">＋</button>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-act="close-sheet"></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="panel-top">
+      <h2 id="sheet-title" data-ko="응모 기록" data-en="Entry">응모 기록</h2>
+      <button class="x" type="button" data-act="close-sheet" aria-label="Close">✕</button>
+    </div>
+    <form id="entry-form" novalidate>
+      <div class="field">
+        <label for="f-title" data-ko="무엇에 응모했나요" data-en="What did you enter?">무엇에 응모했나요</label>
+        <input id="f-title" name="title" type="text" maxlength="160" autocomplete="off" placeholder="예: 성수 브런치 카페 체험단" data-ph-ko="예: 성수 브런치 카페 체험단" data-ph-en="e.g. Seongsu brunch café sample campaign" />
+      </div>
+      <div class="field">
+        <span class="lab" data-ko="종류" data-en="Kind">종류</span>
+        <div class="seg" id="f-kind" role="group" aria-label="Kind">
+          <button type="button" data-value="contest" data-ko="공모전" data-en="Contest">공모전</button>
+          <button type="button" data-value="sample" data-ko="체험단" data-en="Sample">체험단</button>
+          <button type="button" data-value="survey" data-ko="설문" data-en="Survey">설문</button>
+          <button type="button" data-value="giveaway" data-ko="경품" data-en="Giveaway">경품</button>
+          <button type="button" data-value="etc" data-ko="기타" data-en="Other">기타</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lab" data-ko="지금 어디까지" data-en="Where it stands">지금 어디까지</span>
+        <div class="seg" id="f-status" role="group" aria-label="Status">
+          <button type="button" data-value="idea" data-ko="응모 전" data-en="Not yet">응모 전</button>
+          <button type="button" data-value="sent" data-ko="응모함" data-en="Entered">응모함</button>
+          <button type="button" data-value="won" data-ko="당첨" data-en="Won">당첨</button>
+          <button type="button" data-value="lost" data-ko="탈락" data-en="Lost">탈락</button>
+          <button type="button" data-value="got" data-ko="수령·후기 완료" data-en="Claimed">수령·후기 완료</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="f-value" data-ko="상금·상품 가액" data-en="Prize value">상금·상품 가액</label>
+          <input id="f-value" name="value" type="number" inputmode="numeric" min="0" step="1000" placeholder="0" />
+        </div>
+        <div class="field">
+          <label for="f-org" data-ko="주최·플랫폼" data-en="Organiser or platform">주최·플랫폼</label>
+          <input id="f-org" name="org" type="text" maxlength="80" autocomplete="off" placeholder="레뷰, 대전시 …" data-ph-ko="레뷰, 대전시 …" data-ph-en="REVU, city office…" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="f-deadline" data-ko="응모 마감일" data-en="Entry deadline">응모 마감일</label>
+          <input id="f-deadline" name="deadline" type="date" />
+        </div>
+        <div class="field">
+          <label for="f-claim" data-ko="수령 기한" data-en="Claim by">수령 기한</label>
+          <input id="f-claim" name="claimBy" type="date" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="f-review" data-ko="후기·제출 기한" data-en="Review deadline">후기·제출 기한</label>
+          <input id="f-review" name="reviewBy" type="date" />
+        </div>
+        <div class="field">
+          <label for="f-link" data-ko="링크" data-en="Link">링크</label>
+          <input id="f-link" name="link" type="url" maxlength="500" inputmode="url" placeholder="https://" />
+        </div>
+      </div>
+      <div class="field">
+        <span class="lab" data-ko="준비물·할 일" data-en="What it needs">준비물·할 일</span>
+        <div class="chk-list" id="f-checks"></div>
+        <button class="btn ghost small" type="button" data-act="add-check" style="justify-self:start;margin-top:6px" data-ko="＋ 한 줄 추가" data-en="＋ Add a line">＋ 한 줄 추가</button>
+      </div>
+      <div class="field">
+        <label for="f-note" data-ko="메모" data-en="Note">메모</label>
+        <textarea id="f-note" name="note" maxlength="500" placeholder="후기 조건, 담당자, 계좌 …" data-ph-ko="후기 조건, 담당자, 계좌 …" data-ph-en="Review rules, contact, account…"></textarea>
+      </div>
+      <p class="hint-inline" id="status-hint"></p>
+      <div class="panel-actions">
+        <button class="btn primary" type="submit" data-ko="저장" data-en="Save">저장</button>
+        <button class="btn danger" type="button" data-act="delete" data-ko="삭제" data-en="Delete">삭제</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap noscript">
+    <p><b>Sweep은 자바스크립트로 동작합니다.</b> 브라우저에서 자바스크립트를 허용하면 장부가 열립니다.</p>
+    <p><b>Sweep needs JavaScript.</b> Enable it in your browser to open the ledger.</p>
+  </div>
+</noscript>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

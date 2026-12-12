@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Sweep — core checks</title>
+<style>
+  body { font-family: ui-monospace, Menlo, monospace; font-size: 13px; padding: 20px; background: #f6f2e7; color: #17150f; }
+  h1 { font-size: 15px; }
+  .ok { color: #0e5b4d; }
+  .no { color: #a8362a; font-weight: 700; }
+  pre { white-space: pre-wrap; margin: 0; }
+</style>
+</head>
+<body>
+<h1 id="head">running…</h1>
+<pre id="out"></pre>
+<script type="module">
+import * as C from '../core.js';
+
+const out = [];
+let pass = 0;
+let fail = 0;
+
+function check(name, condition, detail) {
+  if (condition) { pass += 1; out.push(`ok   ${name}`); }
+  else { fail += 1; out.push(`FAIL ${name}${detail ? ' → ' + detail : ''}`); }
+}
+function eq(name, actual, expected) {
+  const a = JSON.stringify(actual);
+  const b = JSON.stringify(expected);
+  check(name, a === b, `${a} !== ${b}`);
+}
+function near(name, actual, expected, tolerance = 0) {
+  check(name, Math.abs(actual - expected) <= tolerance, `${actual} not ~ ${expected}`);
+}
+
+/* ---- dates ---- */
+eq('ymd', C.ymd(new Date(2026, 11, 13)), '2026-12-13');
+eq('parseDay valid', C.ymd(C.parseDay('2026-02-28')), '2026-02-28');
+eq('parseDay leap', C.ymd(C.parseDay('2024-02-29')), '2024-02-29');
+eq('parseDay reject 2026-02-30', C.parseDay('2026-02-30'), null);
+eq('parseDay reject junk', C.parseDay('13/12/2026'), null);
+eq('parseDay reject empty', C.parseDay(''), null);
+eq('daysBetween same', C.daysBetween('2026-12-13', '2026-12-13'), 0);
+eq('daysBetween forward', C.daysBetween('2026-12-13', '2026-12-31'), 18);
+eq('daysBetween backwards', C.daysBetween('2026-12-13', '2026-12-01'), -12);
+eq('daysBetween over year', C.daysBetween('2026-12-31', '2027-01-01'), 1);
+eq('monthKey', C.monthKey('2026-12-13'), '2026-12');
+eq('yearOf', C.yearOf('2026-12-13'), 2026);
+
+/* ---- money ---- */
+eq('money ko', C.money(45000, 'ko'), '45,000원');
+eq('money en', C.money(45000, 'en'), '₩45,000');
+eq('money zero', C.money(0, 'ko'), '0원');
+eq('money negative', C.money(-1200, 'ko'), '-1,200원');
+eq('money rounds', C.money(1200.6, 'ko'), '1,201원');
+eq('money bad input', C.money('abc', 'ko'), '0원');
+
+/* ---- status / next date ---- */
+const base = {
+  id: 'a', title: 'X', kind: 'sample', status: 'sent', value: 1000,
+  deadline: '2026-12-20', claimBy: '2026-12-25', reviewBy: '2026-12-30',
+};
+eq('nextDate sent', C.nextDate(base), '2026-12-20');
+eq('nextLabel sent', C.nextLabelKey(base), 'deadline');
+eq('nextDate won picks claim', C.nextDate({ ...base, status: 'won' }), '2026-12-25');
+eq('nextLabel won', C.nextLabelKey({ ...base, status: 'won' }), 'claimBy');
+eq('nextDate won, no claim', C.nextDate({ ...base, status: 'won', claimBy: '' }), '2026-12-30');
+eq('nextDate got', C.nextDate({ ...base, status: 'got' }), '2026-12-30');
+eq('nextDate lost', C.nextDate({ ...base, status: 'lost' }), '');
+eq('nextStatus idea', C.nextStatus('idea'), 'sent');
+eq('nextStatus sent', C.nextStatus('sent'), 'won');
+eq('nextStatus won', C.nextStatus('won'), 'got');
+eq('nextStatus got', C.nextStatus('got'), null);
+
+const stamped = C.applyStatus({ id: 'b', status: 'idea', sentAt: '', wonAt: '', gotAt: '' }, 'sent', '2026-12-13');
+eq('applyStatus sentAt', stamped.sentAt, '2026-12-13');
+const stamped2 = C.applyStatus(stamped, 'won', '2026-12-18');
+eq('applyStatus wonAt', stamped2.wonAt, '2026-12-18');
+eq('applyStatus keeps sentAt', stamped2.sentAt, '2026-12-13');
+const stamped3 = C.applyStatus(stamped2, 'got', '2026-12-20');
+eq('applyStatus gotAt', stamped3.gotAt, '2026-12-20');
+eq('applyStatus ignores junk', C.applyStatus(stamped, 'nonsense', '2026-12-13').status, 'sent');
+
+/* ---- summary ---- */
+const todayStr = '2026-12-13';
+const fixture = [
+  { id: '1', title: 'A', status: 'sent', value: 1000, deadline: '2026-12-13' },
+  { id: '2', title: 'B', status: 'sent', value: 2000, deadline: '2026-12-15' },
+  { id: '3', title: 'C', status: 'idea', value: 4000, deadline: '2026-12-25' },
+  { id: '4', title: 'D', status: 'won', value: 50000, claimBy: '2026-12-14', wonAt: '2026-12-02' },
+  { id: '5', title: 'E', status: 'won', value: 7000, claimBy: '2026-12-09', wonAt: '2026-11-20' },
+  { id: '6', title: 'F', status: 'got', value: 3000, wonAt: '2026-12-05', gotAt: '2026-12-06' },
+  { id: '7', title: 'G', status: 'lost', value: 9000, wonAt: '2026-12-07' },
+  { id: '8', title: 'H', status: 'sent', value: 500, deadline: '2026-12-10' },
+];
+const s = C.summarize(fixture, todayStr);
+eq('sum todayDue', s.todayDue, 1);
+eq('sum todayDueSum', s.todayDueSum, 1000);
+eq('sum weekDue (today + 7d)', s.weekDue, 2);
+eq('sum overdue', s.overdue, 1);
+eq('sum pending count', s.pending, 2);
+eq('sum pendingSum', s.pendingSum, 57000);
+eq('sum fading (<=3d incl past)', s.fading, 2);
+eq('sum fadingSum', s.fadingSum, 57000);
+eq('sum monthWon count', s.monthWon, 2);
+eq('sum monthWonSum', s.monthWonSum, 53000);
+eq('sum yearWon', s.yearWon, 3);
+eq('sum yearGotSum', s.yearGotSum, 3000);
+eq('sum openSum', s.openSum, 57500);
+eq('sum months length', s.months.length, 12);
+eq('sum months current key', s.months[11].key, '2026-12');
+eq('sum months current sum', s.months[11].sum, 53000);
+near('sum winRate', s.winRate, 0.6, 1e-9);
+eq('sum upcoming order', s.upcoming.map((r) => r.entry.id), ['1', '2']);
+const empty = C.summarize([], todayStr);
+eq('sum empty today', empty.todayDue, 0);
+eq('sum empty rate', empty.winRate, null);
+eq('countByStatus', C.countByStatus(fixture), { idea: 1, sent: 3, won: 2, lost: 1, got: 1 });
+
+/* sorting: won first, then sent by date, then idea, then got, then lost */
+eq('sortEntries', C.sortEntries(fixture, todayStr).map((e) => e.id), ['4', '5', '8', '1', '2', '3', '6', '7']);
+
+/* ---- ics ---- */
+const events = [
+  {
+    uid: 'abc-deadline',
+    date: '2026-12-13',
+    summary: '[Sweep] 응모 마감 · 성수 브런치 카페 체험단, 리뷰 3일 안; 사진 8장',
+    description: '레뷰\n45,000원\nhttps://example.com/a',
+    url: 'https://example.com/a',
+  },
+  { uid: 'def-claimBy', date: '2026-12-25', summary: '[Sweep] 수령 기한 · 설문', description: '' },
+];
+const ics = C.buildICS(events, new Date(Date.UTC(2026, 11, 13, 1, 2, 3)));
+check('ics starts', ics.startsWith('BEGIN:VCALENDAR\r\n'));
+check('ics ends', ics.trimEnd().endsWith('END:VCALENDAR'));
+eq('ics event count', (ics.match(/BEGIN:VEVENT/g) || []).length, 2);
+check('ics crlf only', !/[^\r]\n/.test(ics));
+check('ics utc 09:00 local', ics.includes('DTSTART:20261213T000000Z'), ics.match(/DTSTART:[^\r]*/g)?.join(','));
+check('ics dtstamp', ics.includes('DTSTAMP:20261213T010203Z'));
+eq('ics alarms', (ics.match(/BEGIN:VALARM/g) || []).length, 4);
+check('ics escapes comma', ics.includes('체험단\\, 리뷰 3일 안\\; 사진 8장'));
+check('ics escapes newline', ics.includes('레뷰\\n45\\,000원'));
+check('ics has url', ics.includes('URL:https://example.com/a'));
+const folded = ics.split('\r\n').filter((line) => line.length);
+const encoder = new TextEncoder();
+const tooLong = ics.split('\r\n').find((line) => encoder.encode(line).length > 75);
+check('ics lines <= 75 bytes', !tooLong, tooLong);
+check('ics has no double fold marks', !ics.includes('\r\n  '));
+
+/* ---- csv ---- */
+const csvFixture = [
+  { title: '쉼표, 있는 이름', kind: 'sample', status: 'won', value: 45000, deadline: '2026-12-13', claimBy: '2026-12-20', reviewBy: '', org: '레뷰', link: '', note: '줄\n바꿈 "따옴표"' },
+  { title: 'Plain', kind: 'contest', status: 'sent', value: 0, deadline: '', claimBy: '', reviewBy: '', org: '', link: '', note: '' },
+];
+const csv = C.toCSV(csvFixture, 'ko');
+check('csv bom', csv.startsWith('\uFEFF'));
+check('csv header', csv.includes('이름,종류,상태,상금'));
+check('csv quotes comma', csv.includes('"쉼표, 있는 이름"'));
+check('csv doubles quotes', csv.includes('"줄\n바꿈 ""따옴표"""'));
+const back = C.fromCSV(csv);
+eq('csv round trip count', back.entries.length, 2);
+eq('csv round trip title', back.entries[0].title, '쉼표, 있는 이름');
+eq('csv round trip note', back.entries[0].note, '줄\n바꿈 "따옴표"');
+eq('csv round trip value', back.entries[0].value, 45000);
+eq('csv round trip status', back.entries[0].status, 'won');
+eq('csv round trip dates', [back.entries[0].deadline, back.entries[0].claimBy], ['2026-12-13', '2026-12-20']);
+const en = C.toCSV(csvFixture, 'en');
+eq('csv en header', en.split('\r\n')[0].replace('\uFEFF', ''), 'Title,Kind,Status,Value,Deadline,Claim by,Review by,Organiser,Link,Note');
+const eng = C.fromCSV(en);
+eq('csv en round trip', eng.entries.length, 2);
+const loose = C.fromCSV('제목,금액,마감일\n손글씨 표,1,200원,2026-12-24\n,3,000원,2026-12-25\n');
+eq('csv loose rows', loose.entries.length, 1);
+eq('csv loose value parsed', loose.entries[0].value, 1200);
+eq('csv loose date', loose.entries[0].deadline, '2026-12-24');
+eq('csv loose skipped', loose.skipped, 1);
+const noHead = C.fromCSV('a,b\nc,d');
+check('csv no header flagged', noHead.noHeader === true);
+
+/* ---- cleanEntry ---- */
+const dirty = C.cleanEntry({
+  id: 'x'.repeat(80), title: '  Hi  ', kind: 'nope', status: 'nope', value: -50,
+  deadline: '2026-02-31', claimBy: '2026-12-25', reviewBy: 'bad', link: 'javascript:alert(1)',
+  note: 'n'.repeat(900), checklist: [{ t: 'ok', done: 1 }, { t: '', done: true }, 'junk'],
+  createdAt: '2026-01-02',
+});
+eq('clean id length', dirty.id.length, 40);
+eq('clean title', dirty.title, 'Hi');
+eq('clean kind fallback', dirty.kind, 'etc');
+eq('clean status fallback', dirty.status, 'idea');
+eq('clean value floor', dirty.value, 0);
+eq('clean bad date', dirty.deadline, '');
+eq('clean good date', dirty.claimBy, '2026-12-25');
+eq('clean link scheme', dirty.link, '');
+eq('clean note length', dirty.note.length, 500);
+eq('clean checklist', dirty.checklist, [{ t: 'ok', done: true }]);
+eq('clean createdAt', dirty.createdAt, '2026-01-02');
+
+/* ---- escaping ---- */
+eq('esc', C.esc('<b>"x" & \'y\'</b>'), '&lt;b&gt;&quot;x&quot; &amp; &#39;y&#39;&lt;/b&gt;');
+
+/* ---- report ---- */
+const total = pass + fail;
+document.getElementById('head').textContent = `${fail === 0 ? 'PASS' : 'FAIL'} ${pass}/${total}`;
+document.getElementById('head').className = fail === 0 ? 'ok' : 'no';
+document.getElementById('out').innerHTML = out
+  .map((line) => `<span class="${line.startsWith('FAIL') ? 'no' : 'ok'}">${line.replace(/</g, '&lt;')}</span>`)
+  .join('\n');
+document.title = `${fail === 0 ? 'PASS' : 'FAIL'} ${pass}/${total}`;
+window.__sweepTests = { pass, fail, total, failures: out.filter((line) => line.startsWith('FAIL')) };
+</script>
+</body>
+</html>
