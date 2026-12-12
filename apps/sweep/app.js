@@ -27,11 +27,11 @@ const T = {
     boardMoney: '이번 달 당첨금',
     boardPending: '수령 대기',
     boardNote: (n) => `장부 ${n}건`,
-    subToday: (week, over) => `이번 주 ${week}건` + (over ? ` · 지난 마감 ${over}건` : ''),
+    subToday: (week, over) => `이번 주 ${week}건` + (over ? ` · 지난 기한 ${over}건` : ''),
     subMoney: (n) => `이번 달 당첨 ${n}건`,
     subPending: (n, fade) => `${n}건` + (fade ? ` · 기한 임박 ${fade}건` : ' · 기한 지난 것 포함'),
     fadeFlag: '놓치면 사라지는 돈',
-    fadeText: (n) => `수령·후기 기한이 3일 안이거나 이미 지난 당첨 <b>${n}건</b>.`,
+    fadeText: (n, sum) => `수령·후기 기한이 3일 안이거나 이미 지난 당첨 <b>${n}건</b> · <b>${sum}</b>`,
     fadeBtn: '보기',
     nextEmptyTitle: '지금 급한 건이 없습니다',
     nextEmptyDesc: '기록을 넣으면 마감·수령·후기 기한이 가까운 순서로 여기에 올라옵니다.',
@@ -62,7 +62,7 @@ const T = {
     deleteQ: '이 기록을 지울까요? 되돌릴 수 없습니다.',
     clearQ: '장부의 모든 기록을 지울까요? 되돌릴 수 없습니다. 먼저 백업하는 것을 권합니다.',
     cleared: '장부를 비웠습니다',
-    sampleLoaded: '예시 12건을 넣었습니다. 마음대로 고치거나 지우세요.',
+    sampleLoaded: '예시 15건을 넣었습니다. 마음대로 고치거나 지우세요.',
     sampleRemoved: '예시를 지웠습니다',
     haveRecords: '이미 기록이 있습니다. 예시는 빈 장부에서만 넣습니다.',
     sampleBtn: '예시 장부로 먼저 보기',
@@ -90,9 +90,9 @@ const T = {
     boardNote: (n) => `${n} in the ledger`,
     subToday: (week, over) => `${week} this week` + (over ? ` · ${over} past` : ''),
     subMoney: (n) => `${n} wins this month`,
-    subPending: (n, fade) => `${n}` + (fade ? ` · ${fade} running out` : ' · incl. past due'),
+    subPending: (n, fade) => `${n} win${n === 1 ? '' : 's'}` + (fade ? ` · ${fade} running out` : ' · incl. past due'),
     fadeFlag: 'Money running out',
-    fadeText: (n) => `<b>${n}</b> win${n > 1 ? 's' : ''} past the claim or review date, or within three days of it.`,
+    fadeText: (n, sum) => `<b>${n}</b> win${n > 1 ? 's' : ''} past the claim or review date, or within three days of it · <b>${sum}</b>`,
     fadeBtn: 'Show',
     nextEmptyTitle: 'Nothing urgent right now',
     nextEmptyDesc: 'Add an entry and its deadline, claim date and review date line up here, closest first.',
@@ -123,7 +123,7 @@ const T = {
     deleteQ: 'Delete this entry? This cannot be undone.',
     clearQ: 'Delete every entry in the ledger? This cannot be undone. Back up first.',
     cleared: 'Ledger emptied',
-    sampleLoaded: '12 example entries added. Edit or delete them freely.',
+    sampleLoaded: '15 example entries added. Edit or delete them freely.',
     sampleRemoved: 'Examples removed',
     haveRecords: 'You already have records. Examples are only added to an empty ledger.',
     sampleBtn: 'Look at an example ledger',
@@ -257,8 +257,10 @@ function renderFade(s) {
   if (!s.fading) { host.innerHTML = ''; return; }
   host.innerHTML = `
     <div class="fade-strip">
-      <span class="flag">${esc(t().fadeFlag)}</span>
-      <span class="txt">${t().fadeText(s.fading)} <b>${esc(money(s.fadingSum, lang))}</b></span>
+      <div class="fx">
+        <span class="flag">${esc(t().fadeFlag)}</span>
+        <span class="txt">${t().fadeText(s.fading, money(s.fadingSum, lang))}</span>
+      </div>
       <button class="btn small" type="button" data-act="filter-won">${esc(t().fadeBtn)}</button>
     </div>`;
 }
@@ -355,7 +357,7 @@ function renderLedger() {
     if (date) bits.push(`<span class="d">${esc(t().dateLabel[key])} ${esc(humanDay(date))}</span>`);
     else if (s === 'lost') bits.push(`<span class="d">${esc(humanDay(entry.wonAt || ''))}</span>`);
     bits.push(`<span>${esc(t().kind[entry.kind] || entry.kind)}</span>`);
-    if (entry.org) bits.push(`<span>${esc(entry.org)}</span>`);
+    if (entry.org) bits.push(`<span class="org">${esc(entry.org)}</span>`);
     if (entry.checklist && entry.checklist.length) {
       const done = entry.checklist.filter((item) => item.done).length;
       bits.push(`<span>${done}/${entry.checklist.length}</span>`);
@@ -414,6 +416,8 @@ function renderAll() {
   renderYear();
   const sampleBtn = $('[data-act="sample"]');
   if (sampleBtn) {
+    const visible = !entries.length || isSample;
+    sampleBtn.hidden = !visible;
     const koLabel = isSample && entries.length ? T.ko.sampleRemoveBtn : T.ko.sampleBtn;
     const enLabel = isSample && entries.length ? T.en.sampleRemoveBtn : T.en.sampleBtn;
     sampleBtn.dataset.ko = koLabel;
@@ -705,7 +709,7 @@ function loadSample() {
     toast(t().sampleRemoved);
     return;
   }
-  entries = sampleEntries().map((entry) => cleanEntry(entry));
+  entries = sampleEntries(lang).map((entry) => cleanEntry(entry));
   isSample = true;
   save();
   renderAll();

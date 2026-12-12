@@ -3,6 +3,9 @@
  * Dates are generated relative to the day the page opens, so the dashboard has
  * something to show on a first visit. Nothing here is a real campaign entry;
  * the app labels it as an example and can delete it in one tap.
+ *
+ * Titles are written in both languages: an English reader should not open the
+ * app and find a ledger of Korean campaign names.
  */
 
 function day(offset) {
@@ -14,12 +17,99 @@ function day(offset) {
   return `${y}-${m}-${dd}`;
 }
 
-export function sampleEntries() {
+const pick = (value, lang) => (value && typeof value === 'object' ? value[lang] || value.ko : value);
+
+const T = {
+  c1: { ko: '2026 데이터 활용 아이디어 공모전', en: '2026 Data Idea Contest' },
+  o1: { ko: '한국데이터산업진흥원', en: 'Korea Data Agency' },
+  n1: {
+    ko: '시상식 참석 여부 회신 필요. 제출본은 메일로 받았다고 함.',
+    en: 'Awards ceremony RSVP needed. Submission confirmed by email.',
+  },
+  k1: { ko: '본인 확인 서류', en: 'ID document' },
+  k1b: { ko: '통장 사본', en: 'Bank statement copy' },
+  k1c: { ko: '참석 여부 회신', en: 'RSVP for the ceremony' },
+
+  c2: { ko: '성수 브런치 카페 체험단', en: 'Seongsu brunch café sample' },
+  o2: { ko: '레뷰', en: 'REVU' },
+  n2: {
+    ko: '방문 후 3일 안에 블로그 후기. 사진 8장 이상.',
+    en: 'Visit, then a blog review within 3 days. Eight photos or more.',
+  },
+  k2a: { ko: '예약 확정 문자', en: 'Booking confirmation' },
+  k2b: { ko: '후기 원고', en: 'Review draft' },
+
+  c3: { ko: '노트북 파우치 리그램 이벤트', en: 'Laptop sleeve repost giveaway' },
+  o3: { ko: '무명스튜디오', en: 'Nameless Studio' },
+  n3: { ko: '팔로우+리그램+댓글. 오늘 자정 마감.', en: 'Follow, repost, comment. Closes midnight tonight.' },
+  k3a: { ko: '리그램', en: 'Repost' },
+  k3b: { ko: '댓글 태그 3명', en: 'Comment, tag three friends' },
+
+  c4: { ko: '지역화폐 만족도 설문', en: 'Local currency satisfaction survey' },
+  o4: { ko: '대전시', en: 'Daejeon City' },
+
+  c5: { ko: '전국 대학생 AI 서비스 기획 공모전', en: 'National student AI service contest' },
+  o5: { ko: '한국정보산업연합회', en: 'Korea Information Industry Federation' },
+  n5: {
+    ko: '기획서 10장 + 발표 영상 3분. 팀 2인.',
+    en: 'Ten-page plan and a three-minute pitch video. Team of two.',
+  },
+  k5a: { ko: '기획서 초안', en: 'Plan draft' },
+  k5b: { ko: '발표 영상', en: 'Pitch video' },
+  k5c: { ko: '재학증명서', en: 'Proof of enrolment' },
+
+  c6: { ko: '비건 선크림 체험단', en: 'Vegan sunscreen sample' },
+  o6: { ko: '리뷰노트', en: 'ReviewNote' },
+  n6: { ko: '경쟁률 11:1. 결과는 다음 주.', en: 'Competition 11:1. Results next week.' },
+
+  c7: { ko: '청년 정책 아이디에이션 공모전', en: 'Youth policy ideation contest' },
+  o7: { ko: '국무조정실', en: 'Office for Government Policy Coordination' },
+  n7: { ko: '주제만 정했음. 1장 요약부터.', en: 'Topic chosen. Start with a one-page summary.' },
+  k7a: { ko: '주제 확정', en: 'Topic chosen' },
+  k7b: { ko: '1장 요약', en: 'One-page summary' },
+
+  c8: { ko: '커피 쿠폰 출석 이벤트', en: 'Coffee coupon attendance event' },
+  o8: { ko: '동네카페', en: 'Neighbourhood café' },
+  n8: { ko: '쿠폰 번호가 문자로 왔는데 안 씀.', en: 'Coupon code texted, still unused.' },
+
+  c9: { ko: '맛집 리뷰 체험단', en: 'Restaurant review sample' },
+  o9: { ko: '리뷰노트', en: 'ReviewNote' },
+  n9: { ko: '후기 발행 완료. 캡처 보관.', en: 'Review published. Screenshot saved.' },
+  k9a: { ko: '방문 인증', en: 'Visit proof' },
+  k9b: { ko: '후기 발행', en: 'Review published' },
+
+  c10: { ko: '브랜드 슬로건 공모전', en: 'Brand slogan contest' },
+  o10: { ko: '생활용품 브랜드', en: 'Household goods brand' },
+
+  c11: { ko: '겨울 아우터 스타일링 체험단', en: 'Winter outerwear styling sample' },
+  o11: { ko: '미블', en: 'Meeble' },
+  n11: { ko: '인스타 릴스 1편. 경쟁률 낮음.', en: 'One Instagram reel. Low competition.' },
+  k11a: { ko: '지원서', en: 'Application' },
+
+  c12: { ko: '앱 사용성 설문 (5분)', en: 'App usability survey (5 min)' },
+  o12: { ko: '리서치 회사', en: 'Research company' },
+
+  c13: { ko: '가을 사진 공모전', en: 'Autumn photo contest' },
+  o13: { ko: '지역문화재단', en: 'Local culture foundation' },
+  n13: { ko: '상금 입금 확인.', en: 'Prize payment confirmed.' },
+
+  c14: { ko: '여름 리조트 숙박 체험단', en: 'Summer resort stay sample' },
+  o14: { ko: '미블', en: 'Meeble' },
+  k14a: { ko: '후기 발행', en: 'Review published' },
+
+  c15: { ko: '독서 모임 굿즈 이벤트', en: 'Book club goods event' },
+  o15: { ko: '동네서점', en: 'Neighbourhood bookshop' },
+};
+
+export function sampleEntries(lang = 'ko') {
+  const s = (key) => pick(T[key], lang);
+  const checks = (items) => items.map(([key, done]) => ({ t: s(key), done }));
+
   return [
     {
       id: 'ex-1',
-      title: '2026 데이터 활용 아이디어 공모전',
-      org: '한국데이터산업진흥원',
+      title: s('c1'),
+      org: s('o1'),
       kind: 'contest',
       status: 'won',
       value: 1000000,
@@ -27,12 +117,8 @@ export function sampleEntries() {
       claimBy: day(2),
       reviewBy: '',
       link: '',
-      note: '시상식 참석 여부 회신 필요. 제출본은 메일로 받았다고 함.',
-      checklist: [
-        { t: '본인 확인 서류', done: true },
-        { t: '통장 사본', done: false },
-        { t: '참석 여부 회신', done: false },
-      ],
+      note: s('n1'),
+      checklist: checks([['k1', true], ['k1b', false], ['k1c', false]]),
       createdAt: day(-18),
       updatedAt: day(-4),
       sentAt: day(-15),
@@ -41,8 +127,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-2',
-      title: '성수 브런치 카페 체험단',
-      org: '레뷰',
+      title: s('c2'),
+      org: s('o2'),
       kind: 'sample',
       status: 'won',
       value: 45000,
@@ -50,8 +136,8 @@ export function sampleEntries() {
       claimBy: day(5),
       reviewBy: day(9),
       link: '',
-      note: '방문 후 3일 안에 블로그 후기. 사진 8장 이상.',
-      checklist: [{ t: '예약 확정 문자', done: true }, { t: '후기 원고', done: false }],
+      note: s('n2'),
+      checklist: checks([['k2a', true], ['k2b', false]]),
       createdAt: day(-9),
       updatedAt: day(-2),
       sentAt: day(-8),
@@ -60,8 +146,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-3',
-      title: '노트북 파우치 리그램 이벤트',
-      org: '무명스튜디오',
+      title: s('c3'),
+      org: s('o3'),
       kind: 'giveaway',
       status: 'sent',
       value: 25000,
@@ -69,8 +155,8 @@ export function sampleEntries() {
       claimBy: '',
       reviewBy: '',
       link: '',
-      note: '팔로우+리그램+댓글. 오늘 자정 마감.',
-      checklist: [{ t: '리그램', done: true }, { t: '댓글 태그 3명', done: true }],
+      note: s('n3'),
+      checklist: checks([['k3a', true], ['k3b', true]]),
       createdAt: day(-2),
       updatedAt: day(-1),
       sentAt: day(-1),
@@ -79,8 +165,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-4',
-      title: '지역화폐 만족도 설문',
-      org: '대전시',
+      title: s('c4'),
+      org: s('o4'),
       kind: 'survey',
       status: 'sent',
       value: 3000,
@@ -98,8 +184,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-5',
-      title: '전국 대학생 AI 서비스 기획 공모전',
-      org: '한국정보산업연합회',
+      title: s('c5'),
+      org: s('o5'),
       kind: 'contest',
       status: 'sent',
       value: 2000000,
@@ -107,8 +193,8 @@ export function sampleEntries() {
       claimBy: '',
       reviewBy: '',
       link: '',
-      note: '기획서 10장 + 발표 영상 3분. 팀 2인.',
-      checklist: [{ t: '기획서 초안', done: true }, { t: '발표 영상', done: false }, { t: '재학증명서', done: false }],
+      note: s('n5'),
+      checklist: checks([['k5a', true], ['k5b', false], ['k5c', false]]),
       createdAt: day(-7),
       updatedAt: day(-1),
       sentAt: day(-1),
@@ -117,8 +203,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-6',
-      title: '비건 선크림 체험단',
-      org: '리뷰노트',
+      title: s('c6'),
+      org: s('o6'),
       kind: 'sample',
       status: 'sent',
       value: 32000,
@@ -126,7 +212,7 @@ export function sampleEntries() {
       claimBy: '',
       reviewBy: '',
       link: '',
-      note: '경쟁률 11:1. 결과는 다음 주.',
+      note: s('n6'),
       checklist: [],
       createdAt: day(-5),
       updatedAt: day(-5),
@@ -136,8 +222,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-7',
-      title: '청년 정책 아이디에이션 공모전',
-      org: '국무조정실',
+      title: s('c7'),
+      org: s('o7'),
       kind: 'contest',
       status: 'idea',
       value: 500000,
@@ -145,8 +231,8 @@ export function sampleEntries() {
       claimBy: '',
       reviewBy: '',
       link: '',
-      note: '주제만 정했음. 1장 요약부터.',
-      checklist: [{ t: '주제 확정', done: true }, { t: '1장 요약', done: false }],
+      note: s('n7'),
+      checklist: checks([['k7a', true], ['k7b', false]]),
       createdAt: day(-1),
       updatedAt: day(-1),
       sentAt: '',
@@ -155,8 +241,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-8',
-      title: '커피 쿠폰 출석 이벤트',
-      org: '동네카페',
+      title: s('c8'),
+      org: s('o8'),
       kind: 'giveaway',
       status: 'won',
       value: 4500,
@@ -164,7 +250,7 @@ export function sampleEntries() {
       claimBy: day(-2),
       reviewBy: '',
       link: '',
-      note: '쿠폰 번호가 문자로 왔는데 안 씀.',
+      note: s('n8'),
       checklist: [],
       createdAt: day(-15),
       updatedAt: day(-3),
@@ -174,8 +260,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-9',
-      title: '맛집 리뷰 체험단',
-      org: '리뷰노트',
+      title: s('c9'),
+      org: s('o9'),
       kind: 'sample',
       status: 'got',
       value: 28000,
@@ -183,8 +269,8 @@ export function sampleEntries() {
       claimBy: day(-14),
       reviewBy: day(-5),
       link: '',
-      note: '후기 발행 완료. 캡처 보관.',
-      checklist: [{ t: '방문 인증', done: true }, { t: '후기 발행', done: true }],
+      note: s('n9'),
+      checklist: checks([['k9a', true], ['k9b', true]]),
       createdAt: day(-24),
       updatedAt: day(-5),
       sentAt: day(-22),
@@ -193,8 +279,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-10',
-      title: '브랜드 슬로건 공모전',
-      org: '생활용품 브랜드',
+      title: s('c10'),
+      org: s('o10'),
       kind: 'contest',
       status: 'lost',
       value: 300000,
@@ -212,8 +298,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-11',
-      title: '겨울 아우터 스타일링 체험단',
-      org: '미블',
+      title: s('c11'),
+      org: s('o11'),
       kind: 'sample',
       status: 'sent',
       value: 89000,
@@ -221,8 +307,8 @@ export function sampleEntries() {
       claimBy: '',
       reviewBy: '',
       link: '',
-      note: '인스타 릴스 1편. 경쟁률 낮음.',
-      checklist: [{ t: '지원서', done: true }],
+      note: s('n11'),
+      checklist: checks([['k11a', true]]),
       createdAt: day(-2),
       updatedAt: day(-2),
       sentAt: day(-2),
@@ -231,8 +317,8 @@ export function sampleEntries() {
     },
     {
       id: 'ex-12',
-      title: '앱 사용성 설문 (5분)',
-      org: '리서치 회사',
+      title: s('c12'),
+      org: s('o12'),
       kind: 'survey',
       status: 'sent',
       value: 5000,
@@ -247,6 +333,63 @@ export function sampleEntries() {
       sentAt: day(-1),
       wonAt: '',
       gotAt: '',
+    },
+    {
+      id: 'ex-13',
+      title: s('c13'),
+      org: s('o13'),
+      kind: 'contest',
+      status: 'got',
+      value: 200000,
+      deadline: day(-80),
+      claimBy: day(-68),
+      reviewBy: '',
+      link: '',
+      note: s('n13'),
+      checklist: [],
+      createdAt: day(-95),
+      updatedAt: day(-60),
+      sentAt: day(-90),
+      wonAt: day(-70),
+      gotAt: day(-60),
+    },
+    {
+      id: 'ex-14',
+      title: s('c14'),
+      org: s('o14'),
+      kind: 'sample',
+      status: 'got',
+      value: 180000,
+      deadline: day(-125),
+      claimBy: day(-112),
+      reviewBy: day(-104),
+      link: '',
+      note: '',
+      checklist: checks([['k14a', true]]),
+      createdAt: day(-140),
+      updatedAt: day(-100),
+      sentAt: day(-135),
+      wonAt: day(-110),
+      gotAt: day(-100),
+    },
+    {
+      id: 'ex-15',
+      title: s('c15'),
+      org: s('o15'),
+      kind: 'giveaway',
+      status: 'got',
+      value: 15000,
+      deadline: day(-160),
+      claimBy: day(-150),
+      reviewBy: '',
+      link: '',
+      note: '',
+      checklist: [],
+      createdAt: day(-170),
+      updatedAt: day(-145),
+      sentAt: day(-165),
+      wonAt: day(-150),
+      gotAt: day(-145),
     },
   ];
 }

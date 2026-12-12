@@ -129,6 +129,7 @@
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; padding: 0; }
   body {
     background: var(--paper);
@@ -157,17 +158,20 @@
   /* ---------- top ---------- */
   .top {
     position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 0;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    padding: 0;
+    background: color-mix(in srgb, var(--paper) 97%, transparent);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid transparent;
+  }
+  .top-in {
+    max-width: 1040px; margin: 0 auto; padding: 10px 18px;
+    display: flex; align-items: center; gap: 10px;
   }
   .top.stuck { border-bottom-color: var(--line-2); }
   .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
   .brand svg { display: block; }
   .brand b { font-family: var(--serif); font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
-  .brand span { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .brand .sub { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
   .grow { flex: 1; }
   .lang {
     border: 1px solid var(--line); background: transparent; border-radius: 999px;
@@ -185,8 +189,8 @@
   .kicker::before { content: ""; width: 22px; height: 1.5px; background: currentColor; display: block; }
   h1 {
     font-family: var(--serif); font-weight: 500;
-    font-size: clamp(28px, 6.4vw, 46px); line-height: 1.12; letter-spacing: -.022em;
-    margin: 0 0 12px; max-width: 18ch;
+    font-size: clamp(28px, 6.2vw, 44px); line-height: 1.14; letter-spacing: -.022em;
+    margin: 0 0 12px; max-width: 24ch;
   }
   h1 em { font-style: italic; color: var(--teal); }
   .lede { font-size: clamp(14.5px, 2.3vw, 17px); color: var(--ink-2); max-width: 54ch; margin: 0 0 18px; }
@@ -261,15 +265,16 @@
 
   /* ---------- fading money strip ---------- */
   .fade-strip {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    margin: 14px 0 0; padding: 12px 15px;
+    display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap;
+    margin: 14px 0 0; padding: 12px 14px;
     background: var(--red-soft); border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
     border-radius: 12px;
   }
+  .fade-strip .fx { flex: 1 1 220px; min-width: 0; display: grid; gap: 2px; }
   .fade-strip .flag { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); font-weight: 700; }
   .fade-strip .txt { font-size: 13.5px; color: var(--ink-2); }
   .fade-strip .txt b { color: var(--ink); }
-  .fade-strip .btn { margin-left: auto; }
+  .fade-strip .btn { margin-left: auto; flex: 0 0 auto; }
 
   /* ---------- section ---------- */
   section { margin-top: 34px; }
@@ -280,6 +285,10 @@
   }
   .sec-head .hint { font-size: 12.5px; color: var(--muted); }
   .sec-head .grow { flex: 1; }
+
+  @media (max-width: 540px) {
+    .sec-head .hint { display: none; }
+  }
 
   /* ---------- next up ---------- */
   .next-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
@@ -295,9 +304,12 @@
   .when span { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .when.hot b { color: var(--red); }
   .when.soon b { color: var(--amber); }
-  .when.past b { color: var(--muted); text-decoration: line-through; }
+  .when.past b { color: var(--muted); }
   .next-body { min-width: 0; }
-  .next-body .t { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .next-body .t {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; font-size: 14.5px; font-weight: 600; line-height: 1.3;
+  }
   .next-body .m { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .next-row .act { justify-self: end; }
 
@@ -338,8 +350,10 @@
   .row.s-idea .bar { background: var(--ink-2); opacity: .35; }
   .row .main { min-width: 0; }
   .row .t { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.32; }
-  .row .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-  .row .meta .d { font-family: var(--mono); white-space: nowrap; }
+  .row .meta { display: flex; gap: 8px; font-size: 11.5px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; }
+  .row .meta > span { flex: 0 0 auto; }
+  .row .meta .d { font-family: var(--mono); }
+  .row .meta .org { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
   .row .right { display: grid; justify-items: end; gap: 4px; }
   .row .amt { font-family: var(--mono); font-size: 13px; color: var(--ink-2); white-space: nowrap; }
   .pill {
@@ -482,6 +496,7 @@
 </head>
 <body>
 <header class="top" id="top">
+ <div class="top-in">
   <a class="brand" href="https://kmisuk9999-stack.github.io/kKk/hub/">
     <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
       <path d="M3 8.2A2.2 2.2 0 0 1 5.2 6h15.6A2.2 2.2 0 0 1 23 8.2v2.1a2.9 2.9 0 0 0 0 5.4v2.1A2.2 2.2 0 0 1 20.8 20H5.2A2.2 2.2 0 0 1 3 17.8v-2.1a2.9 2.9 0 0 0 0-5.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -490,17 +505,18 @@
     </svg>
     <span style="display:grid;line-height:1.05">
       <b>Sweep</b>
-      <span data-ko="응모 장부" data-en="entry ledger">응모 장부</span>
+      <span class="sub" data-ko="응모 장부" data-en="entry ledger">응모 장부</span>
     </span>
   </a>
   <span class="grow"></span>
   <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+ </div>
 </header>
 
 <main class="wrap">
   <div class="hero">
     <div class="kicker" data-ko="체험단 · 공모전 · 설문 · 경품" data-en="Samples · contests · surveys · giveaways">체험단 · 공모전 · 설문 · 경품</div>
-    <h1 data-ko="응모는 흩어지고, <em>돈은 안 들어온다</em>" data-en="Entries scatter. <em>The money doesn't arrive.</em>">응모는 흩어지고, <em>돈은 안 들어온다</em></h1>
+    <h1 data-ko="응모는 흩어지고,<br><em>돈은 안 들어온다</em>" data-en="Entries scatter.<br><em>The money doesn't arrive.</em>">응모는 흩어지고,<br><em>돈은 안 들어온다</em></h1>
     <p class="lede" data-ko="어디서 응모했든 한 장부에. 오늘 마감이 몇 건인지, 이번 달 당첨금이 얼마인지, 아직 안 받은 돈이 얼마인지 첫 화면에서 봅니다. 마감과 수령 기한은 휴대폰 캘린더 알림으로 내보냅니다." data-en="Every campaign you entered — wherever you entered it — in one ledger. How many close today, what you won this month, what you still haven't claimed, on the first screen. Deadlines and claim dates go to your phone's own calendar, so the alarm actually rings.">어디서 응모했든 한 장부에. 오늘 마감이 몇 건인지, 이번 달 당첨금이 얼마인지, 아직 안 받은 돈이 얼마인지 첫 화면에서 봅니다. 마감과 수령 기한은 휴대폰 캘린더 알림으로 내보냅니다.</p>
     <div class="cta-row">
       <button class="btn primary" type="button" data-act="add" data-ko="＋ 응모 한 건 적기" data-en="＋ Add an entry">＋ 응모 한 건 적기</button>
@@ -656,7 +672,7 @@
           <button type="button" data-value="sent" data-ko="응모함" data-en="Entered">응모함</button>
           <button type="button" data-value="won" data-ko="당첨" data-en="Won">당첨</button>
           <button type="button" data-value="lost" data-ko="탈락" data-en="Lost">탈락</button>
-          <button type="button" data-value="got" data-ko="수령·후기 완료" data-en="Claimed">수령·후기 완료</button>
+          <button type="button" data-value="got" data-ko="수령 완료" data-en="Claimed">수령 완료</button>
         </div>
       </div>
       <div class="grid-2">
