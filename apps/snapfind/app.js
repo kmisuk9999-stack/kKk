@@ -100,6 +100,8 @@
     $$('[data-ph-ko]').forEach((el) => { el.placeholder = el.getAttribute('data-ph-' + lang); });
     const lb = $('#lang');
     if (lb) lb.textContent = lang === 'ko' ? 'EN' : '한국어';
+    const q = $('#q');
+    if (q) q.setAttribute('aria-label', lang === 'ko' ? '캡처 검색' : 'Search captures');
     localStorage.setItem('snapfind.lang', lang);
     renderRecent();
     render();
@@ -291,9 +293,10 @@
     const noRes = $('#no-results');
     grid.innerHTML = '';
     const searching = query.trim().length > 0;
-    if (!total && !searching) { empty.hidden = false; noRes.hidden = true; }
-    else if (!list.length) { empty.hidden = true; noRes.hidden = false; }
-    else { empty.hidden = true; noRes.hidden = true; }
+    if (!list.length) {
+      if (searching) { empty.hidden = true; noRes.hidden = false; }
+      else { empty.hidden = false; noRes.hidden = true; }
+    } else { empty.hidden = true; noRes.hidden = true; }
 
     const titleEl = $('#results-title');
     const subEl = $('#results-sub');
@@ -631,7 +634,8 @@
       });
     }
     const payload = { app: 'snapfind', version: 1, exportedAt: new Date().toISOString(), items };
-    const stamp = new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     download(`snapfind-${stamp}.json`, JSON.stringify(payload), 'application/json');
     toast(t('backupDone', items.length));
   }
@@ -810,6 +814,8 @@
       wipeArmed = false;
       await dbClear();
       records.forEach((r) => revoke(r.id)); records = [];
+      cat = 'all';
+      $$('.tab').forEach((x) => { x.classList.toggle('is-on', x.dataset.cat === 'all'); x.setAttribute('aria-selected', x.dataset.cat === 'all' ? 'true' : 'false'); });
       render(); applyLang(); toast(t('cleared'), false, 2600);
     };
     $('#wipe').addEventListener('click', (e) => armWipe(e.currentTarget));
