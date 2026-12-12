@@ -35,7 +35,7 @@
       importFail: '백업 파일을 읽지 못했습니다. SnapFind가 만든 JSON인지 확인해 주세요.',
       results: (n) => `${n}장`, resultsFor: (q) => `“${q}” 검색 결과`,
       found: (n, sec) => `${n}장 · ${sec}초`, time: (s) => `${s}초`,
-      titleDefault: '저장된 캡처', titleCat: (c) => c, titleSearch: (q) => `“${q}”`,
+      titleDefault: '저장된 캡처', titleCat: (c) => c, titleSearch: (q) => `“${q}” 검색 결과`,
       subDefault: '추가하면 글자를 읽고, 여기서 바로 찾을 수 있습니다.',
       subCat: '이 분류의 캡처만 보고 있습니다.',
       subSearch: '글자·메모·파일명에서 찾았습니다.',
@@ -73,7 +73,7 @@
       importFail: 'Could not read that backup. Is it a SnapFind JSON file?',
       results: (n) => `${n}`, resultsFor: (q) => `Results for “${q}”`,
       found: (n, sec) => `${n} · ${sec}s`, time: (s) => `${s}s`,
-      titleDefault: 'Your captures', titleCat: (c) => c, titleSearch: (q) => `“${q}”`,
+      titleDefault: 'Your captures', titleCat: (c) => c, titleSearch: (q) => `Results for “${q}”`,
       subDefault: 'Add one and it is indexed for search.',
       subCat: 'Showing one category.',
       subSearch: 'Found in text, notes and file names.',
@@ -337,8 +337,7 @@
     const state = r.status === 'reading' ? `<div class="thumb-state"><div class="spinner" aria-hidden="true"></div></div>` : '';
     const pct = r.status === 'reading' && r.progress ? `<span class="status-chip">${t('reading')} ${Math.round(r.progress * 100)}%</span>` : '';
     const badge = r.status === 'queued' ? `<span class="status-chip">${t('queued')}</span>`
-      : (r.status === 'failed' ? `<span class="status-chip">${t('failed')}</span>`
-      : (r.status === 'manual' && !r.text ? `<span class="status-chip">${t('noText')}</span>` : ''));
+      : (r.status === 'failed' ? `<span class="status-chip">${t('failed')}</span>` : '');
     art.innerHTML = `
       <div class="thumb">
         <img src="${r.thumb || ''}" alt="" loading="lazy" />
@@ -747,7 +746,6 @@
 
     const drop = $('#drop');
     drop.addEventListener('click', openPicker);
-    drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
     ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
     ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
     drop.addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
@@ -822,11 +820,14 @@
     const onScroll = () => top.classList.toggle('stuck', window.scrollY > 6);
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-    // wake any capture that never finished reading (e.g. tab closed mid-OCR)
+    // A capture whose reading was interrupted by a closed tab is picked up again.
     const stale = records.filter((r) => r.status === 'reading' || r.status === 'queued');
-    for (const r of stale) {
-      r.status = r.text ? 'ready' : 'manual';
-      dbPut(r);
+    if (stale.length) {
+      setTimeout(async () => {
+        for (const r of stale) { r.status = 'queued'; await dbPut(r); }
+        render();
+        for (const r of stale) await recognizeRecord(r);
+      }, 500);
     }
     render();
     updateUsage();
