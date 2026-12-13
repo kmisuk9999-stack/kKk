@@ -72,7 +72,9 @@ const T = {
     raised: (p, from, to) => `가격 인상 <b>+${p}%</b> (${from} → ${to})`,
     cut: (p) => `가격 인하 <b>−${p}%</b>`,
     whySolid: '3회 이상, 간격이 규칙적이고 금액이 같아 ‘확실’로 봤습니다.',
-    whyLikely: '2회 이상, 간격이 규칙적이어서 ‘가능’으로 봤습니다. 한 달 더 넣으면 확실해집니다.',
+    whyLikely: '2회 이상, 간격이 규칙적이어서 ‘가능’으로 봤습니다.',
+    whyLikelyMonthly: '한 달 더 넣으면 확실해집니다.',
+    whyLikelyOther: '한 번 더 결제되면 확실해집니다.',
     whyCheck: '간격이나 금액이 한 번씩 어긋나 ‘확인 필요’로 낮췄습니다. 청구서와 맞춰 보세요.',
     whyStopped: '최근 결제가 예상일보다 한참 늦습니다. 해지했거나 결제일이 바뀌었을 수 있습니다.',
     appleNote: 'Apple 청구는 여러 구독이 한 줄로 묶여 있을 수 있습니다.',
@@ -123,7 +125,7 @@ const T = {
     cadenceShort: { monthly: '/mo', quarterly: '/qtr', semiannual: '/6mo', yearly: '/yr' },
     cadenceLong: { monthly: 'every month', quarterly: 'every 3 months', semiannual: 'every 6 months', yearly: 'every year' },
     conf: { solid: 'Solid', likely: 'Likely', check: 'Check' },
-    filter: { sub: 'Subscriptions', fixed: 'Fixed bills', stopped: 'Stopped', hidden: 'Hidden' },
+    filter: { sub: 'Subs', fixed: 'Fixed', stopped: 'Stopped', hidden: 'Hidden' },
     empty: {
       sub: 'Nothing to show under this filter.',
       fixed: 'No fixed bills found. Phone, insurance and building fees appear here when present.',
@@ -164,7 +166,9 @@ const T = {
     raised: (p, from, to) => `Price up <b>+${p}%</b> (${from} → ${to})`,
     cut: (p) => `Price down <b>−${p}%</b>`,
     whySolid: 'Three or more charges, a steady gap and a steady amount — solid.',
-    whyLikely: 'Two or more charges at a steady gap — likely. One more month makes it solid.',
+    whyLikely: 'Two or more charges at a steady gap — likely.',
+    whyLikelyMonthly: 'One more month makes it solid.',
+    whyLikelyOther: 'One more charge makes it solid.',
     whyCheck: 'The gap or the amount slipped at least once, so it stays at ‘check’. Compare it with the bill.',
     whyStopped: 'The last charge is much later than expected. It may be cancelled or the billing date moved.',
     appleNote: 'An Apple bill can cover several subscriptions in one line.',
@@ -517,6 +521,7 @@ function detailBasis(g) {
   if (g.change > 0) pieces.push(T0.raised(Math.round(g.change * 1000) / 10, langMoney(g.charges[0].amount), langMoney(g.charges[g.charges.length - 1].amount)));
   if (g.change < 0) pieces.push(T0.cut(Math.round(-g.change * 1000) / 10));
   let why = g.confidence === 'solid' ? T0.whySolid : g.confidence === 'likely' ? T0.whyLikely : T0.whyCheck;
+  if (g.confidence === 'likely') why += ' ' + (g.cadence === 'monthly' ? T0.whyLikelyMonthly : T0.whyLikelyOther);
   if (!g.active) why = T0.whyStopped;
   const note = g.note === 'apple' ? `<p class="detail-why">${esc(T0.appleNote)}</p>` : '';
   return `<div class="detail-stats">${pieces.map((p) => `<span>${p}</span>`).join('')}</div>
