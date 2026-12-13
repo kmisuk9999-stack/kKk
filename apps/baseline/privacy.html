@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Baseline — 개인정보처리방침 / Privacy</title>
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --paper:#f3f1ec;--card:#fff;--ink:#12161c;--ink2:#39424e;--muted:#5c6673;
+    --line:rgba(18,22,28,.14);--accent:#1f4e79;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#0c1016;--card:#141a22;--ink:#e9eef4;--ink2:#c2ccd6;--muted:#93a0ad;
+      --line:rgba(233,238,244,.14);--accent:#7db3e0;color-scheme:dark;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:26px}
+  header a{color:inherit;text-decoration:none;font-weight:700;letter-spacing:-.02em}
+  header .sub{color:var(--muted);font-size:13px}
+  header button{margin-left:auto;border:1px solid var(--line);background:transparent;color:inherit;
+    border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}
+  h1{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+  h2{font-size:16px;margin:28px 0 6px}
+  p,li{color:var(--ink2);font-size:15px}
+  p{margin:0 0 10px}
+  ul{margin:0 0 12px;padding-left:20px}
+  .meta{color:var(--muted);font-size:13px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:rgba(128,128,128,.12);padding:1px 5px;border-radius:4px}
+  a{color:var(--accent)}
+  [data-lang="ko"] .en,[data-lang="en"] .ko{display:none}
+  footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="./">← Baseline</a>
+    <span class="sub ko">개인정보처리방침</span>
+    <span class="sub en">Privacy</span>
+    <button type="button" id="lang">EN</button>
+  </header>
+
+  <h1 class="ko">개인정보처리방침</h1>
+  <h1 class="en">Privacy policy</h1>
+  <p class="meta ko">시행일 2026-12-14 · Baseline (kKk 도구 모음)</p>
+  <p class="meta en">In effect 14 December 2026 · Baseline (part of the kKk tools)</p>
+
+  <div class="card">
+    <p class="ko"><strong>한 줄 요약:</strong> Baseline은 계정도 서버도 없습니다. 입력한 견적은 이 브라우저 안에만 남고, 어디로도 전송되지 않습니다.</p>
+    <p class="en"><strong>One line:</strong> Baseline has no account and no server. What you type stays in this browser and is sent nowhere.</p>
+  </div>
+
+  <h2 class="ko">1. 수집하지 않는 것</h2>
+  <h2 class="en">1. What is not collected</h2>
+  <ul class="ko">
+    <li>이름·전화번호·이메일·주민등록번호 등 신원 정보를 받지 않습니다.</li>
+    <li>회원가입, 로그인, 결제가 없습니다.</li>
+    <li>견적서 사진·PDF 파일을 올리는 기능이 없습니다. 파일을 읽어 주는 서버가 없기 때문입니다.</li>
+    <li>방문 기록 분석 도구, 광고, 외부 스크립트, 외부 글꼴을 쓰지 않습니다. 페이지는 <code>kKk</code> 저장소의 정적 파일만 불러옵니다.</li>
+    <li>입력한 금액·업체 이름을 다른 사람과 공유하거나 통계로 모으지 않습니다.</li>
+  </ul>
+  <ul class="en">
+    <li>No name, phone number, email or national ID is asked for.</li>
+    <li>No sign-up, no login, no payment.</li>
+    <li>There is no upload for quote photos or PDFs, because there is no server to read them.</li>
+    <li>No analytics, no ads, no third-party scripts, no web fonts. The page loads only static files from the <code>kKk</code> repository.</li>
+    <li>Amounts and vendor names are never shared or aggregated.</li>
+  </ul>
+
+  <h2 class="ko">2. 이 기기에 저장되는 것</h2>
+  <h2 class="en">2. What is stored on this device</h2>
+  <p class="ko">브라우저의 <code>localStorage</code>에 다음 세 가지만 저장합니다.</p>
+  <p class="en">Three things, in the browser's <code>localStorage</code>:</p>
+  <ul class="ko">
+    <li><code>baseline.v1</code> — 직접 입력한 비교(견적 이름·금액·항목·메모·결정 기록).</li>
+    <li><code>baseline.lang</code> — 한국어/영어 선택.</li>
+    <li><code>baseline.theme</code> — 밝은/어두운 화면 선택.</li>
+  </ul>
+  <ul class="en">
+    <li><code>baseline.v1</code> — your comparisons (vendor names, amounts, line items, notes, decision).</li>
+    <li><code>baseline.lang</code> — Korean or English.</li>
+    <li><code>baseline.theme</code> — light or dark.</li>
+  </ul>
+  <p class="ko">이 값들은 이 기기의 브라우저가 서버로 보내지 않고, 사이트를 다시 열 때 화면을 복원하는 데만 쓰입니다. 서비스 워커가 페이지 파일을 캐시해 오프라인에서도 열리게 합니다. 캐시에는 입력한 내용이 아니라 페이지 파일만 들어갑니다.</p>
+  <p class="en">The browser never uploads them; they only restore the screen when you come back. A service worker caches the page files so it opens offline; the cache holds page files, not your entries.</p>
+
+  <h2 class="ko">3. 지우는 방법</h2>
+  <h2 class="en">3. How to erase it</h2>
+  <p class="ko">앱의 <strong>모두 지우기</strong>를 누르면 저장된 비교가 즉시 삭제됩니다. 브라우저 설정에서 이 사이트의 데이터를 지워도 같은 결과입니다. 백업 파일(JSON)은 직접 내려받아 보관한 것이므로, 지우려면 그 파일을 삭제하세요.</p>
+  <p class="en">Press <strong>Erase everything</strong> in the app and the stored comparisons are deleted at once; clearing this site's data in your browser does the same. A JSON backup is a file you downloaded yourself — delete that file to remove it.</p>
+
+  <h2 class="ko">4. 내보내기</h2>
+  <h2 class="en">4. Exports</h2>
+  <p class="ko">인쇄·PDF, CSV, JSON 파일은 이 기기의 브라우저가 직접 만듭니다. 만들어지는 순간부터는 사용자가 보관·전송을 결정하는 파일이며, 이 사이트는 그 사본을 갖지 않습니다.</p>
+  <p class="en">Print/PDF, CSV and JSON files are generated by your browser. From that moment they are files you own and decide what to do with; this site keeps no copy.</p>
+
+  <h2 class="ko">5. 어린이와 제3자</h2>
+  <h2 class="en">5. Children and third parties</h2>
+  <p class="ko">만 14세 미만을 대상으로 하지 않으며, 어떤 개인정보도 제3자에게 제공·판매하지 않습니다. 앱 안에 광고나 제휴 링크가 없습니다.</p>
+  <p class="en">Not aimed at children under 14. No personal data is given or sold to anyone. There are no ads and no affiliate links.</p>
+
+  <h2 class="ko">6. 문의</h2>
+  <h2 class="en">6. Contact</h2>
+  <p class="ko">이 도구는 <a href="../../hub/">kKk 도구 모음</a>의 일부로 제공됩니다. 문의는 도구 모음 페이지의 안내를 따라 주세요.</p>
+  <p class="en">This tool is part of the <a href="../../hub/">kKk collection</a>. For questions, use the contact route on the collection page.</p>
+
+  <footer>
+    <p class="ko">방침이 바뀌면 이 페이지의 시행일을 함께 고칩니다.</p>
+    <p class="en">If this policy changes, the date above changes with it.</p>
+  </footer>
+</div>
+<script src="./privacy.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Baseline — engine tests</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: ui-sans-serif, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; margin: 0; padding: 24px; background: #f3f1ec; color: #12161c; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  #sum { font-size: 14px; margin: 0 0 16px; color: #39424e; }
+  #sum b { font-variant-numeric: tabular-nums; }
+  .ok { color: #1f6b4a; } .bad { color: #a8341f; }
+  ol { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  li { padding: 4px 0; border-bottom: 1px solid rgba(0,0,0,.07); display: flex; gap: 8px; }
+  li .mark { width: 18px; flex: none; font-weight: 700; }
+  li .detail { color: #5c6673; margin-left: auto; font-family: ui-monospace, monospace; font-size: 12px; }
+  @media (prefers-color-scheme: dark) { body { background: #0c1016; color: #e9eef4; } #sum { color: #c2ccd6; } li { border-color: rgba(255,255,255,.1); } }
+</style>
+</head>
+<body>
+<h1>Baseline — engine tests</h1>
+<p id="sum">running…</p>
+<ol id="list"></ol>
+
+<script src="../core.js"></script>
+<script src="../sample.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.BaselineCore;
+  var S = window.BaselineSamples;
+  var results = [];
+
+  function ok(name, cond, detail) {
+    results.push({ name: name, ok: !!cond, detail: detail === undefined ? '' : String(detail) });
+  }
+  function eq(name, actual, expected) {
+    ok(name, actual === expected, actual + ' ≠ ' + expected);
+  }
+  function near(name, actual, expected, tol) {
+    ok(name, Math.abs(actual - expected) <= (tol || 0.0001), actual + ' ≠ ' + expected);
+  }
+  function q(project, id) {
+    return project.quotes.filter(function (x) { return x.id === id; })[0];
+  }
+
+  /* ---------- helpers ---------- */
+  eq('num parses a formatted amount', C.num('1,234,000원'), 1234000);
+  eq('num on garbage is 0', C.num('abc'), 0);
+  eq('num on null is 0', C.num(null), 0);
+  eq('num on empty is 0', C.num(''), 0);
+  eq('num keeps decimals for rounding later', C.num('10320.5'), 10320.5);
+  ok('hasAmount accepts 0', C.hasAmount(0));
+  ok('hasAmount rejects null', !C.hasAmount(null));
+  ok('hasAmount rejects empty string', !C.hasAmount(''));
+  eq('won groups thousands', C.won(1710000), '1,710,000');
+  eq('won on zero', C.won(0), '0');
+  eq('won on a negative', C.won(-5000), '-5,000');
+
+  /* ---------- presets ---------- */
+  Object.keys(C.MARKETS).forEach(function (key) {
+    var m = C.MARKETS[key];
+    var keys = m.items.map(function (i) { return i.key; });
+    ok('market ' + key + ' has lines', m.items.length >= 6, m.items.length);
+    ok('market ' + key + ' keys are unique', keys.length === new Set(keys).size);
+    ok('market ' + key + ' questions', m.questions.length >= 4, m.questions.length);
+    ok('market ' + key + ' is bilingual', m.items.every(function (i) { return i.ko && i.en; }) && m.questions.every(function (x) { return x.ko && x.en; }));
+  });
+
+  /* ---------- project shape ---------- */
+  var fresh = C.newProject('moving', 'test');
+  eq('newProject market', fresh.market, 'moving');
+  eq('newProject lines', fresh.items.length, 10);
+  eq('newProject starts empty', fresh.quotes.length, 0);
+  eq('newProject decision slot', fresh.decision.quoteId, '');
+  var blank = C.emptyQuote('x');
+  eq('emptyQuote vendor', blank.vendor, 'x');
+  eq('emptyQuote vat included by default', blank.vatIncluded, true);
+  eq('emptyQuote no conditions', blank.conditions.length, 0);
+  ok('validate accepts a project', C.validate(fresh));
+  ok('validate rejects a string', !C.validate('no'));
+  ok('validate rejects missing quotes', !C.validate({ items: [] }));
+  ok('validate rejects bad quote', !C.validate({ items: [], quotes: [1] }));
+
+  /* ---------- computed totals: moving sample ---------- */
+  var mv = S.moving();
+  var a = C.computeQuote(mv, q(mv, 'v-gaon'));
+  var b = C.computeQuote(mv, q(mv, 'v-duru'));
+  var c = C.computeQuote(mv, q(mv, 'v-saejip'));
+  eq('A stated', a.stated, 1180000);
+  eq('A extras sum', a.extrasSum, 530000);
+  eq('A total is 1,710,000', a.total, 1710000);
+  eq('A vat is not added when included', a.vat, 0);
+  near('A uplift is 44.9%', a.uplift, 0.44915, 0.0001);
+  eq('A conditional', a.conditional, 150000);
+  eq('A worst', a.worst, 1860000);
+  eq('B total is 1,540,000', b.total, 1540000);
+  eq('B worst equals total', b.worst, 1540000);
+  eq('C total is 1,970,000', c.total, 1970000);
+  eq('C discount stays out until ticked', c.discount, 0);
+  eq('C worst', c.worst, 2107000);
+  var cOn = C.computeQuote(mv, Object.assign({}, q(mv, 'v-saejip'), { discountOn: true }));
+  eq('C total with the discount ticked', cOn.total, 1920000);
+
+  /* ---------- vat, unknown amounts ---------- */
+  var vatProject = C.newProject('custom');
+  vatProject.items = [{ key: 'x', ko: 'X', en: 'X' }];
+  var vatQuote = Object.assign(C.emptyQuote('V'), { stated: 1000000, vatIncluded: false });
+  var vat = C.computeQuote(vatProject, vatQuote);
+  eq('vat is 10% when quoted outside', vat.vat, 100000);
+  eq('vat total', vat.total, 1100000);
+  var vatExtra = Object.assign(C.emptyQuote('V'), { stated: 1000000, vatIncluded: false, items: { x: { status: 'extra', amount: 100000 } } });
+  eq('vat counts extras too', C.computeQuote(vatProject, vatExtra).vat, 110000);
+  var unknown = Object.assign(C.emptyQuote('V'), { stated: 1000000, items: { x: { status: 'extra', amount: null } } });
+  var un = C.computeQuote(vatProject, unknown);
+  eq('unpriced extra counts as unknown', un.unknownExtras, 1);
+  eq('unpriced extra adds nothing', un.total, 1000000);
+  var condUnknown = Object.assign(C.emptyQuote('V'), { stated: 1000000, conditions: [{ label: 'x', amount: null }] });
+  var cn = C.computeQuote(vatProject, condUnknown);
+  eq('unpriced condition counted', cn.conditionalUnknown, 1);
+  eq('unpriced condition adds nothing', cn.conditional, 0);
+  var includedOnly = Object.assign(C.emptyQuote('V'), { stated: 1180000, items: { x: { status: 'in', amount: 1180000 } } });
+  eq('an included line does not double count', C.computeQuote(vatProject, includedOnly).total, 1180000);
+  var zero = Object.assign(C.emptyQuote('V'), { stated: 0 });
+  eq('zero stated makes no ratio', C.computeQuote(vatProject, zero).uplift, 0);
+
+  /* ---------- matrix ---------- */
+  var m = C.matrix(mv);
+  var perA = m.perQuote.filter(function (p) { return p.quoteId === 'v-gaon'; })[0];
+  var perB = m.perQuote.filter(function (p) { return p.quoteId === 'v-duru'; })[0];
+  var perC = m.perQuote.filter(function (p) { return p.quoteId === 'v-saejip'; })[0];
+  eq('A misses the TV line', perA.missing.join(','), 'tv');
+  eq('B misses the TV line', perB.missing.join(','), 'tv');
+  eq('C misses the air conditioner line', perC.missing.join(','), 'ac');
+  eq('A risk count', perA.riskCount, 1);
+  ok('an item nobody prices is not flagged', m.rows.filter(function (r) { return r.item.key === 'elevator'; })[0].cells.every(function (x) { return !x.missing; }));
+  ok('a line shared by all is not flagged', m.rows.filter(function (r) { return r.item.key === 'base'; })[0].cells.every(function (x) { return !x.missing; }));
+  eq('cells follow quote order', m.rows[0].cells[0].status, 'in');
+  eq('missing cell carries no amount', m.rows.filter(function (r) { return r.item.key === 'tv'; })[0].cells[0].amount, null);
+
+  /* ---------- summary ---------- */
+  var sum = C.summary(mv);
+  eq('summary counts every quote', sum.count, 3);
+  eq('summary counts priced quotes', sum.priced, 3);
+  eq('lowest headline is A', sum.byStated.quoteId, 'v-gaon');
+  eq('lowest same-basis is B', sum.byTotal.quoteId, 'v-duru');
+  eq('the order flips', !!sum.flip, true);
+  eq('flip gap is 170,000', sum.flip.gap, 170000);
+  eq('spread to the dearest', sum.spread, 430000);
+  eq('lowest worst case is B', sum.byWorst.quoteId, 'v-duru');
+
+  var single = C.newProject('custom');
+  single.items = [{ key: 'x', ko: 'X', en: 'X' }];
+  single.quotes = [Object.assign(C.emptyQuote('Only'), { id: 'q1', stated: 500000 })];
+  eq('one quote cannot flip', C.summary(single).flip, null);
+  var zeroStated = C.newProject('custom');
+  zeroStated.items = [{ key: 'x', ko: 'X', en: 'X' }];
+  zeroStated.quotes = [Object.assign(C.emptyQuote('Zero'), { id: 'z', stated: 0 })];
+  eq('a zero quote is not ranked', C.summary(zeroStated).priced, 0);
+
+  /* ---------- clinic sample ---------- */
+  var cl = S.clinic();
+  var ca = C.computeQuote(cl, q(cl, 'v-a'));
+  var cb = C.computeQuote(cl, q(cl, 'v-b'));
+  var cc = C.computeQuote(cl, q(cl, 'v-c'));
+  eq('clinic A total', ca.total, 3750000);
+  eq('clinic B total', cb.total, 3700000);
+  eq('clinic C total', cc.total, 4750000);
+  eq('clinic A worst', ca.worst, 5500000);
+  var cs = C.summary(cl);
+  eq('clinic headline winner is A', cs.byStated.quoteId, 'v-a');
+  eq('clinic same-basis winner is B', cs.byTotal.quoteId, 'v-b');
+  eq('clinic flip gap', cs.flip.gap, 50000);
+  var clm = C.matrix(cl);
+  var clA = clm.perQuote.filter(function (p) { return p.quoteId === 'v-a'; })[0];
+  eq('clinic A misses two priced lines', clA.missing.sort().join(','), 'aftercare,revision');
+  eq('clinic B has nothing open', clm.perQuote.filter(function (p) { return p.quoteId === 'v-b'; })[0].riskCount, 0);
+
+  /* ---------- questions ---------- */
+  var qs = C.questions(mv);
+  ok('questions are generated', qs.length >= 9, qs.length);
+  ok('question text names the vendor', qs.some(function (x) { return x.text.ko.indexOf('가온이사') >= 0; }));
+  ok('question text is bilingual', qs.every(function (x) { return x.text.ko && x.text.en; }));
+  var ids = qs.map(function (x) { return x.type + '|' + (x.vendor || '') + '|' + (x.key || ''); });
+  eq('questions are not duplicated', ids.length, new Set(ids).size);
+  ok('a missing line becomes a question', qs.some(function (x) { return x.type === 'missing' && x.vendor === '가온이사' && x.key === 'tv'; }));
+  ok('an unpriced line becomes a question', C.questions(Object.assign({}, vatProject, { quotes: [unknown] })).some(function (x) { return x.type === 'unknown'; }));
+  ok('a conditional line becomes a question', qs.some(function (x) { return x.type === 'condition' && x.vendor === '가온이사'; }));
+  ok('validity becomes a question', qs.some(function (x) { return x.type === 'validity' && x.vendor === '가온이사'; }));
+  eq('preset questions are included', qs.filter(function (x) { return x.type === 'preset'; }).length, C.MARKETS.moving.questions.length);
+  var dupVendor = C.newProject('moving');
+  dupVendor.quotes = [
+    Object.assign(C.emptyQuote('같은곳'), { id: 'd1', stated: 1000000 }),
+    Object.assign(C.emptyQuote('같은곳'), { id: 'd2', stated: 1200000, items: { tv: { status: 'extra', amount: 100000 } } })
+  ];
+  var dq = C.questions(dupVendor).filter(function (x) { return x.type === 'missing'; });
+  eq('same vendor, same gap, one question', dq.length, 1);
+  eq('no quotes means only presets', C.questions(C.newProject('moving')).filter(function (x) { return x.type !== 'preset'; }).length, 0);
+
+  /* ---------- csv ---------- */
+  var csv = C.csv(mv);
+  var lines = csv.split('\r\n');
+  eq('csv row count', lines.length, 1 + mv.items.length + 4);
+  ok('csv starts with the item column', lines[0].indexOf('항목 / Item') === 0);
+  ok('csv names every vendor', lines[0].indexOf('가온이사') > 0 && lines[0].indexOf('두루이사') > 0 && lines[0].indexOf('새집이사') > 0);
+  ok('csv marks an extra line', lines.some(function (l) { return l.indexOf('별도 180000') > 0; }));
+  ok('csv has the same-basis row', lines.some(function (l) { return l.indexOf('같은 기준 합계') === 0; }));
+  ok('csv quotes a comma', C.csv(Object.assign({}, mv, { quotes: [Object.assign({}, q(mv, 'v-gaon'), { vendor: '가온,이사' })] })).indexOf('"가온,이사"') > 0);
+  ok('csv quotes a double quote', C.csv(Object.assign({}, mv, { quotes: [Object.assign({}, q(mv, 'v-gaon'), { vendor: 'A"B' })] })).indexOf('"A""B"') > 0);
+
+  /* ---------- market switch ---------- */
+  var sw = S.moving();
+  C.setMarket(sw, 'clinic');
+  eq('switch changes the checklist', sw.market, 'clinic');
+  eq('switch replaces the lines', sw.items.length, 7);
+  eq('switch drops amounts the new checklist has no line for', Object.keys(sw.quotes[0].items).length, 0);
+  var sw2 = C.newProject('moving');
+  sw2.quotes = [Object.assign(C.emptyQuote('k'), { items: { base: { status: 'in', amount: 100 } } })];
+  C.setMarket(sw2, 'moving');
+  eq('switching to the same checklist keeps amounts', sw2.quotes[0].items.base.amount, 100);
+
+  /* ---------- custom line ---------- */
+  var cu = C.newProject('custom');
+  var key = C.addItem(cu, '새 항목');
+  eq('custom line is added', cu.items.length, 1);
+  ok('custom line keeps one label in both languages', cu.items[0].ko === '새 항목' && cu.items[0].en === '새 항목');
+
+  /* ---------- totals helper ---------- */
+  var t = C.totalOf(mv);
+  eq('totalOf count', t.count, 3);
+  eq('totalOf lowest stated', t.lowStated, 1180000);
+  eq('totalOf lowest total', t.lowTotal, 1540000);
+  eq('totalOf flip gap', t.flipGap, 170000);
+
+  /* ---------- render ---------- */
+  var list = document.getElementById('list');
+  var passed = results.filter(function (r) { return r.ok; }).length;
+  var failed = results.length - passed;
+  list.innerHTML = results.map(function (r) {
+    return '<li><span class="mark ' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? '✓' : '✗') + '</span><span>' + r.name +
+      '</span><span class="detail">' + (r.ok ? '' : r.detail) + '</span></li>';
+  }).join('');
+  var sumEl = document.getElementById('sum');
+  sumEl.innerHTML = '<b class="' + (failed ? 'bad' : 'ok') + '">' + passed + ' / ' + results.length + '</b> passed' +
+    (failed ? ' · ' + failed + ' failed' : ' · all green');
+  window.__baselineTests = { passed: passed, failed: failed, total: results.length, results: results };
+})();
+</script>
+</body>
+</html>

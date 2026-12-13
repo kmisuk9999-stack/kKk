@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Baseline — 견적 3장을 같은 기준으로</title>
+<meta name="description" content="이사·성형·인테리어 견적은 업체마다 형식이 달라 싸 보이는 곳이 실제로는 가장 비쌉니다. 받은 견적을 항목별로 펼쳐 같은 기준의 합계와 물어볼 질문까지 한 화면에. 계정 없음, 업로드 없음." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/baseline/" />
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0c1016" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Baseline" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="Baseline — 견적 3장, 같은 기준으로" />
+<meta property="og:description" content="표시가 118만 원이 171만 원이 되는 이유. 받은 견적을 항목별로 펼쳐 같은 기준으로 비교하고, 물어볼 질문을 받으세요." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/baseline/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/baseline/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Baseline — 견적 3장, 같은 기준으로" />
+<meta name="twitter:description" content="싸 보이는 견적이 가장 비싼 이유를 숫자로. 이사·성형·인테리어 견적 비교, 브라우저 안에서만." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/baseline/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Baseline — 견적 3장을 같은 기준으로",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/baseline/",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Quote comparison",
+  "operatingSystem": "Any browser",
+  "inLanguage": ["ko", "en"],
+  "isAccessibleForFree": true,
+  "description": "이사·성형·인테리어처럼 업체마다 견적서 형식이 다른 고액 서비스에서, 받은 견적을 항목별로 펼쳐 같은 기준의 합계·추가금 위험·물어볼 질문을 계산합니다. 입력한 내용은 브라우저 밖으로 나가지 않습니다.",
+  "featureList": [
+    "업종별 항목 틀(이사·성형·시술·인테리어)로 견적을 같은 줄에 놓기",
+    "표시가와 같은 기준 합계의 차이, 조건부 추가금까지 포함한 최악 금액",
+    "한 업체만 빠뜨린 항목 찾기 — 당일 추가 청구의 출발점",
+    "빠진 항목에서 자동으로 만들어지는 질문 목록",
+    "결정 기록, 인쇄용 비교표, CSV·JSON 내보내기",
+    "계정 없음, 업로드 없음, 오프라인 동작, 한국어·영어"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Halftone Studio", "url": "https://kmisuk9999-stack.github.io/kKk/hub/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "견적서를 찍어서 올리면 읽어 주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 앱은 사진·PDF를 읽지 않고, 업체가 말한 금액과 항목을 직접 입력합니다. 대신 항목 틀이 업종별로 준비되어 있어 금액만 넣으면 됩니다. 서버가 없어 사진을 올릴 곳도 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "같은 기준 합계는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "업체가 말한 총액에 ①별도라고 적힌 항목의 금액 ②부가세를 별도로 적었다면 10% ③할인 조건을 충족했다고 표시한 경우 그 금액을 더하고 뺍니다. 조건이 붙은 추가금은 합계와 따로 '조건이 생기면'으로 보여 줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "미포함과 미정은 무엇이 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "미포함은 그 항목이 이 견적에 없다는 뜻이고, 미정은 별도라고만 적혀 있고 금액이 없는 상태입니다. 둘 다 합계에 넣지 않고, 대신 질문 목록에 올립니다. 0원으로 계산하면 가장 싼 견적이 되어 버리기 때문입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 내용은 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 저장소에만 남습니다. 계정도 서버도 없고, 외부 스크립트·분석 도구를 쓰지 않습니다. 브라우저 데이터를 지우면 함께 사라지므로 필요한 비교는 JSON으로 백업하거나 인쇄해 두세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "이 앱이 업체를 추천하거나 대신 계약해 주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 광고도 제휴 링크도 없습니다. 업체 목록을 제공하지 않고, 이미 받은 견적을 정리·비교·기록하는 도구입니다. 계약 전 확인은 해당 업체와 직접 하셔야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "성형·시술 견적에도 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 마취·약값·사후관리·재수술 조건처럼 나중에 돈이 되는 항목을 따로 놓고 비교합니다. 의료 서비스는 부가세가 면세이므로 부가세 항목은 그대로 두면 됩니다. 다만 이 앱은 의료 자문이 아니고, 수술 여부는 전문의 상담으로 결정할 일입니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-ko="비교 화면으로 건너뛰기" data-en="Skip to the comparison">비교 화면으로 건너뛰기</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Baseline">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 26h22" />
+          <path d="M9 26V15M16 26V8M23 26V19" />
+          <path d="M6 13l7-5 5 2 8-6" stroke-dasharray="2.5 3" />
+        </svg>
+      </span>
+      <span class="brand-word">Baseline</span>
+      <span class="brand-sub" data-ko="견적 비교" data-en="quote comparison">견적 비교</span>
+    </a>
+    <div class="top-actions">
+      <a class="top-link" href="#method" data-ko="계산 방식" data-en="How it works">계산 방식</a>
+      <a class="top-link" href="#faq" data-ko="질문" data-en="FAQ">질문</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="테마 바꾸기" title="테마">
+        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.5 8.5 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <p class="kicker" data-ko="같은 이사, 같은 수술, 다른 견적서" data-en="Same move, same procedure, different paperwork">같은 이사, 같은 수술, 다른 견적서</p>
+    <h1>
+      <span data-ko="견적 3장을" data-en="Three quotes,">견적 3장을</span>
+      <em data-ko="같은 기준으로" data-en="one baseline">같은 기준으로</em>
+    </h1>
+    <p class="lede" data-ko="업체가 말한 총액은 서로 다른 것을 세고 있습니다. A는 사다리차를 빼고 118만 원, B는 넣고 149만 원. 항목을 같은 줄에 펼치면 118만 원이 171만 원이 됩니다. 그 차액을 확인하고, 물어볼 질문을 받아 가세요." data-en="The headline number counts different things. One quote leaves the ladder truck out at 1.18M, another includes it at 1.49M. Lay the lines side by side and 1.18M becomes 1.71M. See the gap, and leave with the questions to ask.">업체가 말한 총액은 서로 다른 것을 세고 있습니다. A는 사다리차를 빼고 118만 원, B는 넣고 149만 원. 항목을 같은 줄에 펼치면 118만 원이 171만 원이 됩니다. 그 차액을 확인하고, 물어볼 질문을 받아 가세요.</p>
+
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <p class="stat-note" id="statNote"></p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#tool" data-ko="내 견적 비교하기" data-en="Compare my quotes">내 견적 비교하기</a>
+      <button class="btn" id="loadMoving" type="button" data-ko="이사 예시 보기" data-en="See the moving example">이사 예시 보기</button>
+      <button class="btn" id="loadClinic" type="button" data-ko="시술 예시 보기" data-en="See the clinic example">시술 예시 보기</button>
+    </div>
+  </section>
+
+  <section class="tool" id="tool">
+    <div class="tool-head">
+      <h2 data-ko="비교" data-en="The comparison">비교</h2>
+      <div class="tabs" id="projectTabs" role="tablist" aria-label="비교 목록"></div>
+    </div>
+
+    <div class="project-bar">
+      <label class="field field-title">
+        <span data-ko="무엇을 고르는 중인가요" data-en="What are you choosing">무엇을 고르는 중인가요</span>
+        <input id="projectTitle" type="text" maxlength="80" data-ko-placeholder="예: 1월 3일 이사, 24평 → 32평" data-en-placeholder="e.g. Moving on 3 Jan, 2-bed to 3-bed" placeholder="예: 1월 3일 이사, 24평 → 32평" />
+      </label>
+      <div class="field field-market">
+        <span data-ko="항목 틀" data-en="Checklist">항목 틀</span>
+        <div class="chips" id="marketChips" role="group" aria-label="업종"></div>
+      </div>
+      <button class="btn btn-small" id="newProject" type="button" data-ko="＋ 새 비교" data-en="+ New comparison">＋ 새 비교</button>
+      <button class="btn btn-small" id="deleteProject" type="button" data-ko="이 비교 지우기" data-en="Delete this one">이 비교 지우기</button>
+    </div>
+
+    <div class="sample-note" id="sampleNote" hidden></div>
+
+    <div class="quotes" id="quotes"></div>
+    <div class="add-row">
+      <button class="btn" id="addQuote" type="button" data-ko="＋ 견적 추가" data-en="+ Add a quote">＋ 견적 추가</button>
+      <span class="hint" data-ko="2~5장이면 충분합니다. 같은 날, 같은 조건으로 받은 견적이어야 비교가 됩니다." data-en="Two to five is enough. Quotes should be for the same date and the same conditions.">2~5장이면 충분합니다. 같은 날, 같은 조건으로 받은 견적이어야 비교가 됩니다.</span>
+    </div>
+
+    <div class="panel" id="matrixPanel">
+      <div class="panel-head">
+        <h3 data-ko="항목별로 펼친 표" data-en="Line by line">항목별로 펼친 표</h3>
+        <p class="panel-sub" data-ko="빨간 점선은 다른 견적에는 금액이 있는데 이 견적에는 없는 항목입니다. 당일 추가 청구는 대개 여기서 시작됩니다." data-en="A red dashed cell is a line another quote prices and this one does not. That is where the extra charge on the day usually starts.">빨간 점선은 다른 견적에는 금액이 있는데 이 견적에는 없는 항목입니다. 당일 추가 청구는 대개 여기서 시작됩니다.</p>
+      </div>
+      <p class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+        <span data-ko="표를 옆으로 밀면 나머지 견적이 보입니다" data-en="Swipe the table for the other quotes">표를 옆으로 밀면 나머지 견적이 보입니다</span>
+      </p>
+      <div class="matrix-wrap" id="matrixWrap"></div>
+      <div class="legend">
+        <span><i class="sw sw-in"></i><span data-ko="포함" data-en="Included">포함</span></span>
+        <span><i class="sw sw-extra"></i><span data-ko="별도" data-en="Extra">별도</span></span>
+        <span><i class="sw sw-unknown"></i><span data-ko="별도·금액 미정" data-en="Extra, no amount">별도·금액 미정</span></span>
+        <span><i class="sw sw-missing"></i><span data-ko="이 견적에 없음" data-en="Not in this quote">이 견적에 없음</span></span>
+        <span><i class="sw sw-none"></i><span data-ko="아무도 가격을 말하지 않음" data-en="Nobody priced it">아무도 가격을 말하지 않음</span></span>
+      </div>
+    </div>
+
+    <div class="panel" id="questionPanel">
+      <div class="panel-head">
+        <h3 data-ko="계약 전에 물어볼 것" data-en="Ask before you sign">계약 전에 물어볼 것</h3>
+        <p class="panel-sub" data-ko="빠진 항목과 미정 금액에서 자동으로 만들어집니다. 체크한 것은 기록으로 남습니다." data-en="Built from the gaps and the blank amounts. Ticking one keeps it as a record.">빠진 항목과 미정 금액에서 자동으로 만들어집니다. 체크한 것은 기록으로 남습니다.</p>
+      </div>
+      <ol class="qlist" id="qlist"></ol>
+      <div class="row-actions">
+        <button class="btn btn-small" id="copyQuestions" type="button" data-ko="질문 전체 복사" data-en="Copy all questions">질문 전체 복사</button>
+        <span class="hint" id="copyNote" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel" id="decisionPanel">
+      <div class="panel-head">
+        <h3 data-ko="결정 기록" data-en="The decision">결정 기록</h3>
+        <p class="panel-sub" data-ko="고른 업체와 조건을 남겨 두면, 나중에 분쟁이 생겼을 때 비교한 근거가 됩니다." data-en="Record who you chose and on what terms; if something goes wrong later, this is your basis.">고른 업체와 조건을 남겨 두면, 나중에 분쟁이 생겼을 때 비교한 근거가 됩니다.</p>
+      </div>
+      <div class="decide" id="decide"></div>
+    </div>
+
+    <div class="panel" id="exportPanel">
+      <div class="panel-head">
+        <h3 data-ko="가져가기" data-en="Take it with you">가져가기</h3>
+        <p class="panel-sub" data-ko="인쇄하면 비교표·질문·결정이 한 장에 나옵니다. 파일은 이 기기에서 바로 만들어집니다." data-en="Printing puts the table, the questions and the decision on one sheet. Files are made on this device.">인쇄하면 비교표·질문·결정이 한 장에 나옵니다. 파일은 이 기기에서 바로 만들어집니다.</p>
+      </div>
+      <div class="row-actions">
+        <button class="btn" id="printBtn" type="button" data-ko="인쇄 / PDF" data-en="Print / PDF">인쇄 / PDF</button>
+        <button class="btn" id="csvBtn" type="button" data-ko="CSV 내려받기" data-en="Download CSV">CSV 내려받기</button>
+        <button class="btn" id="backupBtn" type="button" data-ko="JSON 백업" data-en="Back up as JSON">JSON 백업</button>
+        <label class="btn btn-file">
+          <span data-ko="백업 불러오기" data-en="Restore a backup">백업 불러오기</span>
+          <input id="restoreFile" type="file" accept="application/json,.json" />
+        </label>
+        <button class="btn btn-quiet" id="clearAll" type="button" data-ko="모두 지우기" data-en="Erase everything">모두 지우기</button>
+      </div>
+      <p class="hint" id="storageNote"></p>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 data-ko="어떻게 계산하나" data-en="How the numbers are made">어떻게 계산하나</h2>
+    <div class="method-grid">
+      <article>
+        <h3 data-ko="① 표시가" data-en="1. The headline">① 표시가</h3>
+        <p data-ko="업체가 말한 총액, 견적서에 크게 적힌 숫자입니다. 여기서 비교를 끝내면 대개 틀립니다." data-en="The number the vendor says out loud, the one printed large. Stopping here is usually wrong.">업체가 말한 총액, 견적서에 크게 적힌 숫자입니다. 여기서 비교를 끝내면 대개 틀립니다.</p>
+      </article>
+      <article>
+        <h3 data-ko="② 같은 기준 합계" data-en="2. Same-basis total">② 같은 기준 합계</h3>
+        <p data-ko="표시가 + 별도 항목 + 부가세(별도로 적힌 경우 10%) − 조건을 충족한 할인. 모든 견적을 같은 것으로 세운 숫자입니다." data-en="Headline + items marked extra + VAT (10% when it is quoted outside) − discounts whose condition you ticked. Every quote on the same footing.">표시가 + 별도 항목 + 부가세(별도로 적힌 경우 10%) − 조건을 충족한 할인. 모든 견적을 같은 것으로 세운 숫자입니다.</p>
+      </article>
+      <article>
+        <h3 data-ko="③ 조건이 생기면" data-en="3. If the conditions hit">③ 조건이 생기면</h3>
+        <p data-ko="할증·재수술·추가 차량처럼 조건이 붙은 금액을 더한 최악의 경우입니다. 이 숫자가 계약서에 적어 둘 협상의 기준입니다." data-en="The worst case: surcharges, revisions, an extra truck. This is the number to negotiate against and to put in the contract.">할증·재수술·추가 차량처럼 조건이 붙은 금액을 더한 최악의 경우입니다. 이 숫자가 계약서에 적어 둘 협상의 기준입니다.</p>
+      </article>
+      <article>
+        <h3 data-ko="④ 미포함은 0원이 아니다" data-en="4. Missing is not zero">④ 미포함은 0원이 아니다</h3>
+        <p data-ko="다른 견적에는 금액이 있는데 이 견적에 없으면 합계에 넣지 않고 '물어볼 것'으로 넘깁니다. 0원으로 넣으면 가장 싼 견적이 되어 버립니다." data-en="If another quote prices a line and this one stays silent, it does not enter the total; it becomes a question. Counting it as zero would make it the cheapest quote.">다른 견적에는 금액이 있는데 이 견적에 없으면 합계에 넣지 않고 '물어볼 것'으로 넘깁니다. 0원으로 넣으면 가장 싼 견적이 되어 버립니다.</p>
+      </article>
+    </div>
+    <p class="method-foot" data-ko="이 앱은 견적서를 대신 검토하거나 법적 판단을 하지 않습니다. 금액과 조건은 직접 확인하고, 계약 전 방문 견적·서면 견적을 받아 두세요. 소비자 상담은 1372(소비자상담센터)에서 받을 수 있습니다." data-en="This app does not review contracts or give legal advice. Check the numbers yourself and get a visit-based, written quote before signing. In Korea, consumer advice is available on 1372.">이 앱은 견적서를 대신 검토하거나 법적 판단을 하지 않습니다. 금액과 조건은 직접 확인하고, 계약 전 방문 견적·서면 견적을 받아 두세요. 소비자 상담은 1372(소비자상담센터)에서 받을 수 있습니다.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2 data-ko="자주 묻는 것" data-en="Questions">자주 묻는 것</h2>
+    <details>
+      <summary data-ko="견적서 사진을 올리면 읽어 주나요?" data-en="Can I upload a photo of the quote?">견적서 사진을 올리면 읽어 주나요?</summary>
+      <p data-ko="아니요. 사진·PDF를 읽지 않고, 업체가 말한 금액과 항목을 직접 입력합니다. 대신 업종별 항목 틀이 있어 금액만 넣으면 됩니다. 서버가 없으니 사진을 올릴 곳도 없습니다." data-en="No. There is no OCR: you type the amounts the vendor gave you. The market checklist makes that quick. With no server, there is nowhere to upload a photo anyway.">아니요. 사진·PDF를 읽지 않고, 업체가 말한 금액과 항목을 직접 입력합니다. 대신 업종별 항목 틀이 있어 금액만 넣으면 됩니다. 서버가 없으니 사진을 올릴 곳도 없습니다.</p>
+    </details>
+    <details>
+      <summary data-ko="같은 기준 합계는 어떻게 계산하나요?" data-en="How is the same-basis total calculated?">같은 기준 합계는 어떻게 계산하나요?</summary>
+      <p data-ko="표시가에 별도 항목을 더하고, 부가세를 별도로 적은 견적은 10%를 더합니다. 할인은 조건을 충족했다고 직접 표시한 경우에만 뺍니다. 조건부 추가금은 합계와 따로 '조건이 생기면'으로 보여 줍니다." data-en="Headline plus the items marked extra. A quote that lists VAT outside gets 10% added. A discount is subtracted only when you tick that its condition is met. Conditional charges sit outside the total, in their own column.">표시가에 별도 항목을 더하고, 부가세를 별도로 적은 견적은 10%를 더합니다. 할인은 조건을 충족했다고 직접 표시한 경우에만 뺍니다. 조건부 추가금은 합계와 따로 '조건이 생기면'으로 보여 줍니다.</p>
+    </details>
+    <details>
+      <summary data-ko="미포함과 미정은 무엇이 다른가요?" data-en="What is the difference between missing and unpriced?">미포함과 미정은 무엇이 다른가요?</summary>
+      <p data-ko="미포함은 그 항목이 이 견적에 없다는 뜻, 미정은 '별도'라고만 적혀 있고 금액이 없는 상태입니다. 둘 다 합계에 넣지 않고 질문 목록에 올립니다." data-en="Missing means the line is not in this quote at all. Unpriced means it says extra but gives no number. Neither enters the total; both become questions.">미포함은 그 항목이 이 견적에 없다는 뜻, 미정은 '별도'라고만 적혀 있고 금액이 없는 상태입니다. 둘 다 합계에 넣지 않고 질문 목록에 올립니다.</p>
+    </details>
+    <details>
+      <summary data-ko="입력한 내용은 어디에 저장되나요?" data-en="Where is my data stored?">입력한 내용은 어디에 저장되나요?</summary>
+      <p data-ko="이 브라우저 저장소에만 남습니다. 계정·서버·외부 스크립트가 없습니다. 브라우저 데이터를 지우면 사라지므로, 남길 비교는 JSON으로 백업하거나 인쇄해 두세요." data-en="Only in this browser's storage. No account, no server, no third-party scripts. Clearing browser data erases it, so back up to JSON or print what you want to keep.">이 브라우저 저장소에만 남습니다. 계정·서버·외부 스크립트가 없습니다. 브라우저 데이터를 지우면 사라지므로, 남길 비교는 JSON으로 백업하거나 인쇄해 두세요.</p>
+    </details>
+    <details>
+      <summary data-ko="업체를 추천해 주거나 대신 계약해 주나요?" data-en="Does it recommend vendors or sign for me?">업체를 추천해 주거나 대신 계약해 주나요?</summary>
+      <p data-ko="아니요. 광고도 제휴 링크도 없습니다. 업체 목록을 주지 않고, 이미 받은 견적을 정리·비교·기록하는 도구입니다." data-en="No. No ads and no affiliate links. It does not list vendors; it organises quotes you already have.">아니요. 광고도 제휴 링크도 없습니다. 업체 목록을 주지 않고, 이미 받은 견적을 정리·비교·기록하는 도구입니다.</p>
+    </details>
+    <details>
+      <summary data-ko="성형·시술 견적에도 쓸 수 있나요?" data-en="Does it work for clinic quotes?">성형·시술 견적에도 쓸 수 있나요?</summary>
+      <p data-ko="네. 마취·약값·사후관리·재수술 조건처럼 나중에 돈이 되는 항목을 따로 놓습니다. 의료는 부가세가 면세이므로 부가세는 그대로 두면 됩니다. 이 앱은 의료 자문이 아니며, 수술 여부는 전문의 상담으로 결정할 일입니다." data-en="Yes. Anaesthesia, medicine, aftercare and revision terms each get their own line. Medical services are VAT-exempt in Korea, so leave VAT as included. This is not medical advice.">네. 마취·약값·사후관리·재수술 조건처럼 나중에 돈이 되는 항목을 따로 놓습니다. 의료는 부가세가 면세이므로 부가세는 그대로 두면 됩니다. 이 앱은 의료 자문이 아니며, 수술 여부는 전문의 상담으로 결정할 일입니다.</p>
+    </details>
+  </section>
+</main>
+
+<section class="kkk-band" aria-labelledby="kkk-band-title">
+  <div class="kkk-band__inner">
+    <div>
+      <p class="kkk-band__label">More from the studio</p>
+      <h2 class="kkk-band__title" id="kkk-band-title">Fifteen tools, one static site</h2>
+      <p class="kkk-band__pitch">Every app here runs in the tab, costs nothing, and keeps your files where they already are.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All fifteen tools</a> <span>a line on each, and what it is for</span></li>
+        <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/recur/">Recur</a> <span>the charges that keep coming back on a card</span></li>
+        <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/sweep/">Sweep</a> <span>every contest and giveaway entry in one ledger</span></li>
+        <li><a href="https://kmisuk9999-stack.github.io/kKk/store/">Halftone Studio</a> <span>paid PDFs and sheets for one-person teams</span></li>
+        <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/">Offprint</a> <span>free guides to the same work</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p data-ko="Baseline — 견적 3장을 같은 기준으로." data-en="Baseline — three quotes on one baseline.">Baseline — 견적 3장을 같은 기준으로.</p>
+    <p class="foot-links">
+      <a href="../../hub/" data-ko="다른 도구 보기" data-en="More tools">다른 도구 보기</a>
+      <a href="./privacy.html" data-ko="개인정보처리방침" data-en="Privacy">개인정보처리방침</a>
+    </p>
+    <p class="foot-note" data-ko="계정 없음 · 업로드 없음 · 광고 없음" data-en="No accounts · no uploads · no ads">계정 없음 · 업로드 없음 · 광고 없음</p>
+  </div>
+</footer>
+
+<!-- quote editor -->
+<dialog class="sheet" id="quoteDialog" aria-labelledby="quoteDialogTitle">
+  <form method="dialog" class="sheet-in" id="quoteForm">
+    <div class="sheet-head">
+      <h3 id="quoteDialogTitle" data-ko="견적 입력" data-en="Quote details">견적 입력</h3>
+      <button class="icon-btn" type="button" id="closeQuote" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="grid2">
+        <label class="field">
+          <span data-ko="업체 이름" data-en="Vendor">업체 이름</span>
+          <input id="qVendor" type="text" maxlength="40" autocomplete="off" placeholder="A의원" />
+        </label>
+        <label class="field">
+          <span data-ko="받은 날" data-en="Date received">받은 날</span>
+          <input id="qDate" type="date" />
+        </label>
+        <label class="field">
+          <span data-ko="견적서 총액(표시가)" data-en="Headline total">견적서 총액(표시가)</span>
+          <input id="qStated" type="text" inputmode="numeric" autocomplete="off" placeholder="1180000" />
+        </label>
+        <label class="field">
+          <span data-ko="유효기간" data-en="Valid until">유효기간</span>
+          <input id="qValidity" type="text" maxlength="24" placeholder="2026-12-31" />
+        </label>
+      </div>
+
+      <label class="check">
+        <input id="qVat" type="checkbox" />
+        <span data-ko="부가세 포함(체크를 풀면 별도로 보고 10%를 더합니다)" data-en="VAT included (uncheck if it is quoted outside; 10% is added)">부가세 포함(체크를 풀면 별도로 보고 10%를 더합니다)</span>
+      </label>
+
+      <div class="sub-head">
+        <h4 data-ko="항목별 금액" data-en="Line items">항목별 금액</h4>
+        <p class="hint" data-ko="금액이 없으면 비워 두세요. '별도'인데 금액이 없으면 미정으로 표시됩니다." data-en="Leave the amount empty if there is none. Extra with no amount is shown as unpriced.">금액이 없으면 비워 두세요. '별도'인데 금액이 없으면 미정으로 표시됩니다.</p>
+      </div>
+      <div class="items" id="qItems"></div>
+      <button class="btn btn-small" id="addItem" type="button" data-ko="＋ 항목 추가" data-en="+ Add a line">＋ 항목 추가</button>
+
+      <div class="sub-head">
+        <h4 data-ko="조건이 붙은 금액" data-en="Conditional charges">조건이 붙은 금액</h4>
+        <p class="hint" data-ko="할증·재수술·추가 차량처럼 조건이 생겨야 내는 돈입니다. 합계와 따로 계산합니다." data-en="Surcharges, revisions, an extra truck: money due only if something happens. Counted apart from the total.">할증·재수술·추가 차량처럼 조건이 생겨야 내는 돈입니다. 합계와 따로 계산합니다.</p>
+      </div>
+      <div class="conditions" id="qConditions"></div>
+      <button class="btn btn-small" id="addCondition" type="button" data-ko="＋ 조건 추가" data-en="+ Add a condition">＋ 조건 추가</button>
+
+      <div class="grid2">
+        <label class="field">
+          <span data-ko="할인 금액" data-en="Discount">할인 금액</span>
+          <input id="qDiscount" type="text" inputmode="numeric" autocomplete="off" placeholder="50000" />
+        </label>
+        <label class="field">
+          <span data-ko="할인 조건" data-en="Discount condition">할인 조건</span>
+          <input id="qDiscountNote" type="text" maxlength="60" placeholder="평일 이사로 바꾸면" />
+        </label>
+        <label class="field">
+          <span data-ko="계약금" data-en="Deposit">계약금</span>
+          <input id="qDeposit" type="text" inputmode="numeric" autocomplete="off" placeholder="100000" />
+        </label>
+        <label class="field">
+          <span data-ko="메모" data-en="Note">메모</span>
+          <input id="qMemo" type="text" maxlength="120" placeholder="방문 견적, 사다리차 양쪽 포함 구두 확인" />
+        </label>
+      </div>
+      <label class="check">
+        <input id="qDiscountOn" type="checkbox" />
+        <span data-ko="할인 조건을 충족했습니다(합계에서 뺍니다)" data-en="The discount condition is met (subtract it from the total)">할인 조건을 충족했습니다(합계에서 뺍니다)</span>
+      </label>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-quiet" type="button" id="deleteQuote" data-ko="이 견적 지우기" data-en="Delete this quote">이 견적 지우기</button>
+      <div class="sheet-foot-right">
+        <button class="btn" type="button" id="cancelQuote" data-ko="취소" data-en="Cancel">취소</button>
+        <button class="btn btn-primary" type="submit" id="saveQuote" data-ko="저장" data-en="Save">저장</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- new comparison -->
+<dialog class="sheet sheet-small" id="newDialog" aria-labelledby="newDialogTitle">
+  <form method="dialog" class="sheet-in">
+    <div class="sheet-head">
+      <h3 id="newDialogTitle" data-ko="새 비교" data-en="New comparison">새 비교</h3>
+      <button class="icon-btn" type="button" id="closeNew" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <p class="hint" data-ko="고르는 것에 맞는 항목 틀을 고르세요. 항목 틀을 바꾸면 그 틀에 있는 항목만 남고, 나머지 금액은 사라집니다." data-en="Pick the checklist that fits. Switching keeps only the lines the new checklist has.">고르는 것에 맞는 항목 틀을 고르세요. 항목 틀을 바꾸면 그 틀에 있는 항목만 남고, 나머지 금액은 사라집니다.</p>
+      <div class="market-cards" id="marketCards"></div>
+    </div>
+  </form>
+</dialog>
+
+<div class="print-only" id="printSheet" aria-hidden="true"></div>
+
+<script src="./core.js"></script>
+<script src="./sample.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
