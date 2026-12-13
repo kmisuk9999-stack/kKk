@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Recur">
+  <rect width="1024" height="1024" rx="224" fill="#122a22"/>
+  <g fill="none" stroke="#f0f6f0" stroke-width="74" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M224 688A320 320 0 0 1 752 272"/>
+    <path d="M800 336A320 320 0 0 1 272 752"/>
+    <path d="M752 144v144H608"/>
+    <path d="M272 880V736h144"/>
+  </g>
+  <circle cx="512" cy="512" r="34" fill="#dcf08e"/>
+</svg>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recur — engine tests</title>
+<style>
+  body { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 24px; background: #fafaf6; color: #16211c; }
+  h1 { font-size: 18px; }
+  li { margin: 2px 0; }
+  .ok { color: #0b6b4f; }
+  .no { color: #b3261e; font-weight: 600; }
+  pre { background: #fff; border: 1px solid #ddd; padding: 10px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1 id="head">running…</h1>
+<ol id="list"></ol>
+<pre id="log"></pre>
+<script type="module">
+import * as C from '../core.js';
+import { sampleStatement } from '../sample.js';
+
+let pass = 0;
+const fails = [];
+const notes = [];
+const list = document.getElementById('list');
+
+function ok(name, cond, detail = '') {
+  if (cond) { pass += 1; return; }
+  fails.push(`${name}${detail ? ' — ' + detail : ''}`);
+}
+function eq(name, got, want) {
+  const same = JSON.stringify(got) === JSON.stringify(want);
+  ok(name, same, same ? '' : `got ${JSON.stringify(got)} want ${JSON.stringify(want)}`);
+}
+function near(name, got, want, tol = 1) {
+  ok(name, Math.abs(got - want) <= tol, `got ${got} want ${want}±${tol}`);
+}
+function note(label, value) { notes.push(`${label}: ${typeof value === 'string' ? value : JSON.stringify(value)}`); }
+
+/* ---------- dates & money ---------- */
+eq('addDays crosses month end', C.addDays('2026-01-31', 1), '2026-02-01');
+eq('daysBetween', C.daysBetween('2026-11-13', '2026-12-13'), 30);
+eq('invalid leap day', C.parseStatementDate('2026-02-29'), null);
+eq('valid leap day', C.parseStatementDate('2024-02-29'), '2024-02-29');
+eq('money ko', C.money(1780680, 'ko'), '1,780,680원');
+eq('money en', C.money(17000, 'en'), '₩17,000');
+eq('compact ko', C.compactMoney(1780680, 'ko'), '178.1만');
+eq('shortDate', C.shortDate('2026-12-13'), '12/13');
+
+/* ---------- parsing ---------- */
+const csvEn = 'Date,Merchant,Amount\n2026-09-13,Netflix,17000\n2026-09-14,Spotify,10900\n';
+let p = C.parseStatement(csvEn);
+eq('english header rows', p.rows.length, 2);
+eq('english header used', p.headerUsed, true);
+eq('english first date', p.rows[0].date, '2026-09-13');
+
+const csvKo = '이용일,가맹점,이용금액\n2026-09-13,"넷플릭스, 코리아","17,000"\n2026-09-14,스포티파이,10900\n';
+p = C.parseStatement(csvKo);
+eq('korean header + quoted comma', p.rows.length, 2);
+eq('quoted merchant kept', p.rows[0].merchant, '넷플릭스, 코리아');
+eq('amount with comma', p.rows[0].amount, 17000);
+
+const tsv = '이용일\t가맹점\t이용금액\n2026.09.13\t넷플릭스\t17,000원\n';
+p = C.parseStatement(tsv);
+eq('tab separated', p.rows.length, 1);
+eq('tab amount', p.rows[0].amount, 17000);
+
+p = C.parseStatement('2026-09-13 스타벅스 5,600원\n2026년 9월 14일 넷플릭스 17,000원\n09/15 스포티파이 10,900\n');
+eq('free text rows', p.rows.length, 3);
+eq('free text merchant', p.rows[0].merchant, '스타벅스');
+eq('korean date form', p.rows[1].date, '2026-09-14');
+eq('short date inferred year', p.rows[2].date.slice(0, 4), String(new Date().getFullYear()));
+
+p = C.parseStatement('신한카드 승인 홍길동 09/13 15:22 넷플릭스 17,000원\n');
+eq('sms row', p.rows.length, 1);
+eq('sms merchant', p.rows[0].merchant, '넷플릭스');
+eq('sms amount', p.rows[0].amount, 17000);
+
+p = C.parseStatement('2026-09-13,넷플릭스,-13500\n2026-09-14,무신사,(89000)\n');
+eq('refunds counted', p.refunds, 2);
+eq('refund rows dropped', p.rows.length, 0);
+
+p = C.parseStatement('2026-09-13,넷플릭스,13500\n2026-09-13,넷플릭스,13500\n');
+eq('duplicate counted', p.duplicates, 1);
+eq('duplicate dropped', p.rows.length, 1);
+
+p = C.parseStatement('2026-02-30,넷플릭스,13500\n메모입니다\n');
+eq('bad date skipped', p.skipped.length, 2);
+eq('bad date reason', p.skipped[0].why, 'no date');
+
+p = C.parseStatement('09.13 스타벅스 5,600\n');
+eq('headerless dot date', p.rows[0].date.slice(5), '09-13');
+
+/* ---------- matching ---------- */
+eq('paypal rail', C.matchService('PAYPAL *SPOTIFY AB').id, 'spotify');
+eq('google rail', C.matchService('GOOGLE *YouTube Premium').id, 'youtube');
+eq('company prefix', C.matchService('(주)넷플릭스코리아').id, 'netflix');
+eq('skt not kt', C.matchService('SKT 통신요금').id, 'skt');
+eq('kt', C.matchService('KT').id, 'kt');
+eq('unknown stays unknown', C.matchService('동네분식'), null);
+eq('apple bill', C.matchService('APPLE.COM/BILL').id, 'apple');
+eq('coupang play before wow', C.matchService('쿠팡플레이').id, 'coupangplay');
+eq('naver plus', C.matchService('네이버플러스 멤버십').id, 'naverplus');
+
+/* ---------- detection ---------- */
+const mk = (date, merchant, amount) => ({ date, merchant, amount });
+function rowsMonthly(n, amount, merchant = '넷플릭스', start = '2026-01-13') {
+  const out = [];
+  let d = start;
+  for (let i = 0; i < n; i += 1) { out.push(mk(d, merchant, amount)); d = C.addDays(d, 30); }
+  return out;
+}
+let g = C.detectGroups(rowsMonthly(5, 17000), { now: new Date(2026, 4, 20) });
+eq('monthly detected', g.length, 1);
+eq('monthly cadence', g[0].cadence, 'monthly');
+eq('monthly annual', g[0].annual, 204000);
+eq('monthly solid', g[0].confidence, 'solid');
+eq('monthly next', g[0].next, '2026-06-12');
+
+g = C.detectGroups(rowsMonthly(2, 7900, '유튜브 뮤직'));
+eq('two charges likely', g[0].confidence, 'likely');
+
+g = C.detectGroups(rowsMonthly(5, 10000, '왓챠').filter((r, i) => i !== 1), { now: new Date(2026, 5, 20) });
+eq('gapped cadence kept', g.length, 1);
+eq('gapped confidence check', g[0].confidence, 'check');
+
+const price = [...rowsMonthly(4, 13500), ...rowsMonthly(3, 17000, '넷플릭스', '2026-05-13')];
+g = C.detectGroups(price);
+eq('price step still solid', g[0].confidence, 'solid');
+near('price change +25.9%', g[0].change * 100, 25.9, 0.2);
+
+const quarterly = [];
+for (let i = 0; i < 4; i += 1) quarterly.push(mk(C.addDays('2026-01-15', i * 91), '밀리의 서재', 29700));
+g = C.detectGroups(quarterly);
+eq('quarterly cadence', g[0].cadence, 'quarterly');
+eq('quarterly annual', g[0].annual, 118800);
+
+g = C.detectGroups([mk('2025-11-20', 'Adobe', 372000), mk('2026-11-20', 'Adobe', 372000)]);
+eq('yearly cadence', g[0].cadence, 'yearly');
+eq('yearly annual', g[0].annual, 372000);
+
+const weekly = [];
+for (let i = 0; i < 20; i += 1) weekly.push(mk(C.addDays('2026-01-03', i * 7), '스타벅스', 5600));
+eq('weekly ignored', C.detectGroups(weekly).length, 0);
+
+const varied = [];
+for (let i = 0; i < 6; i += 1) varied.push(mk(C.addDays('2026-01-08', i * 30), '이마트', 60000 + i * 40000));
+eq('wildly varying ignored', C.detectGroups(varied).length, 0);
+
+const stopped = rowsMonthly(4, 13900, '티빙', '2025-10-24');
+g = C.detectGroups(stopped, { now: new Date(2026, 11, 13) });
+eq('stopped marked inactive', g[0].active, false);
+
+/* ---------- sample statement ---------- */
+const text = sampleStatement('ko');
+const r = C.analyze(text);
+note('sample rows', r.rows.length);
+note('sample groups', r.groups.length);
+ok('sample parses > 200 rows', r.rows.length > 200, String(r.rows.length));
+eq('sample duplicate rows', r.duplicates, 1);
+eq('sample refunds', r.refunds, 1);
+const byId = Object.fromEntries(r.groups.map((x) => [x.svcId || x.key, x]));
+ok('sample has netflix', Boolean(byId.netflix));
+ok('sample has adobe (yearly)', byId.adobe && byId.adobe.cadence === 'yearly');
+ok('sample has millie (quarterly)', byId.millie && byId.millie.cadence === 'quarterly');
+ok('sample has watcha (check)', byId.watcha && byId.watcha.confidence === 'check');
+ok('sample ignores starbucks', !r.groups.some((x) => (x.fallbackName || '').includes('스타벅스')));
+ok('sample ignores emart', !r.groups.some((x) => (x.fallbackName || '').includes('이마트')));
+ok('sample marks tving stopped', byId.tving && byId.tving.active === false);
+near('sample netflix price +25.9%', byId.netflix.change * 100, 25.9, 0.2);
+eq('sample netflix reports the new price', byId.netflix.amount, 17000);
+
+const sum = C.summarize(r.groups, {});
+note('summary', { count: sum.count, monthly: sum.monthly, annual: sum.annual, fixedMonthly: sum.fixedMonthly });
+eq('summary annual = monthly*12 within rounding', Math.abs(sum.annual - sum.monthly * 12) <= 12, true);
+ok('fixed total found', sum.fixedMonthly > 0, String(sum.fixedMonthly));
+ok('fixed not in subscription monthly', sum.monthly < sum.monthly + sum.fixedMonthly);
+const sumFixed = C.summarize(r.groups, {}, { includeFixed: true });
+ok('include fixed raises total', sumFixed.monthly > sum.monthly, `${sumFixed.monthly} vs ${sum.monthly}`);
+eq('stopped excluded from count', sum.count, r.groups.filter((x) => x.active && x.cat !== 'fixed').length);
+
+const decisions = { [byId.netflix.key]: 'cancelled', [byId.spotify.key]: 'notsub' };
+const sum2 = C.summarize(r.groups, decisions);
+eq('cancelled reduces count', sum2.count, sum.count - 2);
+eq('cancelled saves its annual', sum2.savedAnnual, byId.netflix.annual);
+eq('notsub hidden', sum2.hidden, 1);
+
+/* ---------- exports ---------- */
+const csv = C.toCSV(r.groups, decisions, 'ko');
+ok('csv has BOM', csv.charCodeAt(0) === 0xFEFF);
+ok('csv has header', csv.includes('서비스'));
+ok('csv marks cancelled', csv.includes('해지함'));
+const quoted = C.toCSV([{ key: 'x', svcId: null, fallbackName: 'A, B', cat: 'other', count: 2, firstDate: '2026-01-01', lastDate: '2026-02-01', amount: 1000, cadence: 'monthly', monthly: 1000, annual: 12000, next: '2026-03-01', confidence: 'likely' }], {});
+ok('csv quotes commas', quoted.includes('"A, B"'));
+
+const ics = C.buildICS(r.groups, decisions);
+ok('ics has events', ics.events > 5, String(ics.events));
+ok('ics alarm trigger', ics.ics.includes('TRIGGER:-PT15H'));
+ok('ics has korean summary', ics.ics.includes('결제 예정'));
+const lines = ics.ics.split('\r\n');
+ok('ics lines under 76 octets', lines.every((l) => new TextEncoder().encode(l).length <= 76), String(Math.max(...lines.map((l) => new TextEncoder().encode(l).length))));
+ok('ics no cancelled', !ics.ics.includes('넷플릭스'));
+ok('ics starts calendar', ics.ics.startsWith('BEGIN:VCALENDAR'));
+
+/* ---------- report ---------- */
+document.getElementById('log').textContent = notes.join('\n');
+document.getElementById('head').textContent = fails.length ? `FAIL ${fails.length} / ${pass + fails.length}` : `PASS ${pass}`;
+document.getElementById('head').className = fails.length ? 'no' : 'ok';
+const ol = document.getElementById('list');
+for (const f of fails) {
+  const li = document.createElement('li');
+  li.className = 'no';
+  li.textContent = f;
+  ol.appendChild(li);
+}
+window.__test = { pass, fail: fails.length, total: pass + fails.length, failures: fails.slice(0, 40), notes };
+document.title = fails.length ? `FAIL ${fails.length}/${pass + fails.length}` : `PASS ${pass}`;
+</script>
+</body>
+</html>

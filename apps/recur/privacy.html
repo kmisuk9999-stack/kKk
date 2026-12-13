@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>데이터 처리 방식 — Recur</title>
+<meta name="description" content="Recur는 카드 명세서를 받는 서버가 없습니다. 붙여넣은 내용은 이 탭 안에서만 계산되고, 저장되는 것은 ‘해지함·구독 아님’ 표시와 언어·테마 설정뿐입니다." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/recur/privacy.html" />
+<meta name="theme-color" content="#eef1ea" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a0f0d" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Recur" />
+<meta property="og:title" content="데이터 처리 방식 — Recur" />
+<meta property="og:description" content="명세서를 받는 서버가 없습니다. 이 탭 안에서만 계산합니다." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/recur/privacy.html" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<style>
+  :root {
+    --paper: #eef1ea; --card: #fff; --ink: #101814; --ink2: #3b4942; --muted: #71807a;
+    --line: rgba(16,24,20,.13); --accent: #0f6b4f; --panel: #122a22; --panel-ink: #f0f6f0;
+    --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #0a0f0d; --card: #121a16; --ink: #e9f0e9; --ink2: #c3cec5; --muted: #8b9c92; --line: rgba(234,240,232,.14); --accent: #6ad4a8; --panel: #17241e; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 22px 90px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 34px; }
+  header .mark { width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; }
+  header .word { font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+  header .sub { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); border-left: 1px solid var(--line); padding-left: 10px; }
+  .lang { margin-left: auto; background: none; border: 1px solid var(--line); color: var(--ink2); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+  h1 { font-size: clamp(26px, 5vw, 36px); letter-spacing: -.035em; line-height: 1.15; margin: 0 0 8px; }
+  .lede { color: var(--ink2); font-size: 15.5px; margin: 0 0 26px; }
+  .box { background: var(--panel); color: var(--panel-ink); border-radius: 14px; padding: 16px 18px; margin: 20px 0 28px; }
+  .box p { margin: 0; color: var(--panel-ink); }
+  h2 { font-size: 15.5px; margin: 30px 0 8px; letter-spacing: -.01em; }
+  p, li { color: var(--ink2); font-size: 14.2px; }
+  ul { padding-left: 20px; }
+  li { margin: 5px 0; }
+  code { font-family: var(--mono); font-size: .88em; background: rgba(128,128,128,.12); padding: 1px 5px; border-radius: 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+  footer a { color: var(--accent); }
+  .en { display: none; }
+  html[data-lang="en"] .ko { display: none; }
+  html[data-lang="en"] .en { display: block; }
+  html[data-lang="en"] .en.inline { display: inline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21.5A10 10 0 0 1 23.5 8.5"/><path d="M25 10.5A10 10 0 0 1 8.5 23.5"/><path d="M23.5 4.5v4.5H19"/><path d="M8.5 27.5V23H13"/></svg>
+    </span>
+    <span class="word">Recur</span>
+    <span class="sub">Privacy</span>
+    <button class="lang" id="lang" type="button">EN</button>
+  </header>
+
+  <h1 class="ko">데이터 처리 방식</h1>
+  <h1 class="en">How this handles your data</h1>
+  <p class="lede ko">Recur는 명세서를 받는 서버가 없습니다. 붙여넣은 내용은 이 탭 안에서 계산되고, 저장되는 것은 ‘해지함·구독 아님’ 표시와 언어·테마 설정뿐입니다.</p>
+  <p class="lede en">There is no server that receives your statement. It is calculated inside this tab. The only things kept are your ‘cancelled / not a subscription’ marks and your language and theme choice.</p>
+
+  <div class="box">
+    <p class="ko"><b>한 줄 요약 —</b> 명세서는 전송되지 않고, 분석 결과도 저장되지 않습니다.</p>
+    <p class="en"><b>In one line —</b> the statement is never sent, and the analysis is not stored.</p>
+  </div>
+
+  <h2 class="ko">1. 무엇을 읽나요</h2>
+  <h2 class="en">1. What it reads</h2>
+  <p class="ko">직접 붙여넣은 텍스트, 또는 직접 고른 <code>.csv</code>·<code>.txt</code> 파일입니다. 파일은 브라우저의 <code>FileReader</code>로 이 탭에서 읽고, 날짜·가맹점·금액만 뽑아 계산합니다. 이미지·PDF는 읽지 않습니다.</p>
+  <p class="en">Only the text you paste, or a <code>.csv</code>/<code>.txt</code> file you choose. The file is read in this tab with the browser’s <code>FileReader</code>, and only the date, merchant and amount are used. Images and PDFs are not read.</p>
+
+  <h2 class="ko">2. 무엇이 남나요</h2>
+  <h2 class="en">2. What is kept</h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="ko">곳</th><th class="ko">내용</th><th class="ko">언제 사라지나</th>
+        <th class="en">Where</th><th class="en">What</th><th class="en">When it goes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ko">탭 메모리</td><td class="ko">붙여넣은 명세서, 분석 결과</td><td class="ko">탭을 닫으면</td>
+        <td class="en">Tab memory</td><td class="en">The pasted statement and the result</td><td class="en">When the tab closes</td>
+      </tr>
+      <tr>
+        <td class="ko">sessionStorage</td><td class="ko">새로고침해도 유지되도록 둔 명세서 원문 초안</td><td class="ko">탭을 닫거나 ‘모두 지우기’</td>
+        <td class="en">sessionStorage</td><td class="en">A draft of the statement, so a refresh does not lose it</td><td class="en">Tab close, or ‘Erase everything’</td>
+      </tr>
+      <tr>
+        <td class="ko">localStorage</td><td class="ko">가맹점 이름 + ‘해지함/구독 아님’ 표시, 언어·테마</td><td class="ko">‘모두 지우기’ 또는 브라우저 데이터 삭제</td>
+        <td class="en">localStorage</td><td class="en">Merchant name + ‘cancelled / not a subscription’ marks, language and theme</td><td class="en">‘Erase everything’, or clearing browser data</td>
+      </tr>
+      <tr>
+        <td class="ko">서비스 워커</td><td class="ko">사이트 파일(HTML·JS·CSS·아이콘) 사본</td><td class="ko">브라우저 캐시 삭제</td>
+        <td class="en">Service worker</td><td class="en">A copy of the site files (HTML, JS, CSS, icons)</td><td class="en">Clearing browser cache</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="ko">금액·결제일·분석 결과는 저장하지 않습니다. 저장되는 표시에는 가맹점 이름만 붙고 금액은 붙지 않습니다.</p>
+  <p class="en">Amounts, charge dates and results are not stored. A saved mark carries the merchant name only, never an amount.</p>
+
+  <h2 class="ko">3. 무엇을 보내지 않나요</h2>
+  <h2 class="en">3. What is never sent</h2>
+  <ul class="ko">
+    <li>명세서, 분석 결과, 가맹점 이름 — 서버로 가지 않습니다. 파일을 받는 API가 없습니다.</li>
+    <li>외부 스크립트·분석 도구·광고·쿠키·CDN·웹폰트를 쓰지 않습니다. 모든 파일은 같은 사이트에서 옵니다.</li>
+    <li>보안 정책(CSP)의 <code>connect-src 'self'</code>가 다른 주소로의 요청을 브라우저 수준에서 막습니다.</li>
+    <li>계정, 이메일, 전화번호, 카드·은행 로그인을 요구하지 않습니다.</li>
+  </ul>
+  <ul class="en">
+    <li>The statement, the result and merchant names never reach a server. There is no upload endpoint.</li>
+    <li>No third-party scripts, analytics, ads, cookies, CDNs or web fonts. Every file comes from this site.</li>
+    <li>The Content-Security-Policy (<code>connect-src 'self'</code>) blocks requests to other origins at the browser level.</li>
+    <li>No account, email, phone number or card/bank login is requested.</li>
+  </ul>
+
+  <h2 class="ko">4. 내려받는 파일</h2>
+  <h2 class="en">4. Files you download</h2>
+  <p class="ko">‘CSV 내보내기’와 ‘캘린더 알림(.ics)’은 이 브라우저가 직접 만든 파일입니다. 안에는 분석한 정기결제 이름·금액·날짜가 들어 있으니, 다른 사람과 공유할 때는 내용을 확인하세요.</p>
+  <p class="en">‘Export CSV’ and ‘Calendar reminders (.ics)’ are built by this browser. They contain the names, amounts and dates of the recurring charges found, so check them before sharing.</p>
+
+  <h2 class="ko">5. 호스팅</h2>
+  <h2 class="en">5. Hosting</h2>
+  <p class="ko">이 사이트는 GitHub Pages로 제공됩니다. 어떤 웹사이트와 마찬가지로 호스팅 사업자는 페이지 요청에 대한 일반적인 접속 기록(IP 주소, 브라우저 정보 등)을 남길 수 있습니다. 명세서 내용은 그 기록에 포함되지 않습니다. 사이트는 오프라인 사용을 위해 서비스 워커로 파일을 이 기기에 캐시합니다.</p>
+  <p class="en">The site is served by GitHub Pages. As with any website, the host may keep ordinary access logs for page requests (IP address, browser details). Statement content is not part of those requests. A service worker caches the site files on this device for offline use.</p>
+
+  <h2 class="ko">6. 지우는 방법</h2>
+  <h2 class="en">6. How to erase it</h2>
+  <ul class="ko">
+    <li>화면 아래 <b>‘모두 지우기’</b> — 명세서 초안, 분석 결과, ‘해지함/구독 아님’ 표시를 모두 지웁니다.</li>
+    <li>탭을 닫으면 초안과 결과가 사라집니다. ‘해지함’ 표시는 남습니다(다음에 다시 볼 수 있도록).</li>
+    <li>브라우저 설정에서 이 사이트의 데이터를 지워도 됩니다.</li>
+  </ul>
+  <ul class="en">
+    <li><b>‘Erase everything’</b> at the bottom of the app — removes the draft, the result and every mark.</li>
+    <li>Closing the tab removes the draft and the result. Your marks stay, so they are there next time.</li>
+    <li>You can also clear this site’s data in your browser settings.</li>
+  </ul>
+
+  <h2 class="ko">7. 같이 쓰는 기기</h2>
+  <h2 class="en">7. A shared device</h2>
+  <p class="ko">명세서 초안은 탭을 닫을 때 지워지지만, ‘해지함’ 표시는 이 브라우저에 남습니다. 다른 사람과 쓰는 기기라면 쓰고 난 뒤 ‘모두 지우기’를 눌러 주세요.</p>
+  <p class="en">The draft clears when the tab closes, but your marks stay in this browser. On a shared device, press ‘Erase everything’ when you are done.</p>
+
+  <h2 class="ko">8. 예시 명세서</h2>
+  <h2 class="en">8. The sample statement</h2>
+  <p class="ko">처음 열면 보이는 예시는 실제 사람의 카드 내역이 아니라, 화면을 보여 주기 위해 만든 가상의 데이터입니다.</p>
+  <p class="en">The sample shown on first open is synthetic data written to demonstrate the screen. It is not anyone’s card history.</p>
+
+  <h2 class="ko">9. 알림</h2>
+  <h2 class="en">9. Notices</h2>
+  <p class="ko">이 앱은 투자·세무·법률 자문이 아니며, 실제 청구 금액을 보장하지 않습니다. 구독 판정은 결제 간격과 금액의 패턴을 추정한 결과입니다. 실제 해지는 각 서비스에서 직접 해 주세요.</p>
+  <p class="en">This app is not investment, tax or legal advice, and it does not guarantee a bill amount. Subscription detection is an estimate from intervals and amounts. Cancel in each service yourself.</p>
+
+  <p class="ko" style="margin-top:26px">최종 수정 2026-12-13 · 이 페이지는 앱과 같은 저장소에 있습니다.</p>
+  <p class="en" style="margin-top:26px">Last updated 13 December 2026 · This page lives in the same repository as the app.</p>
+
+  <footer>
+    <a href="./" class="ko">← Recur로 돌아가기</a>
+    <a href="./" class="en">← Back to Recur</a>
+    <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+  </footer>
+</div>
+<script src="./privacy.js" defer></script>
+</body>
+</html>
