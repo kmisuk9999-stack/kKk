@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>사진·캡처를 10MB 아래로 — 제출·메일 첨부 체크리스트 (무료)</title>
+<meta name="description" content="같은 캡처 20장이 PDF 설정에 따라 2.07MB와 4.82MB로 갈립니다. 네이버·다음·Gmail 첨부 한도, DPI별 용량 실측표, 형식별 용량, 제출 전 확인 6단계를 한 장으로. 인쇄용." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/free/photo-pdf/" />
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#12140f" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="사진·캡처를 10MB 아래로 — 첨부 체크리스트" />
+<meta property="og:description" content="DPI별 PDF 용량 실측, 메일 서비스별 한도, 제출 전 확인 6단계. 2026년 12월 기준." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/free/photo-pdf/" />
+<meta name="twitter:card" content="summary" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<style>
+  :root{ --ink:#16181d; --muted:#5c6270; --rule:#d9d3c6; --acc:#1d5c4b; --bg:#fbf9f4; --warn:#8a4b12; }
+  @media (prefers-color-scheme: dark){ :root{ --ink:#efeee7; --muted:#a9a79c; --rule:#33352e; --acc:#7fc4a8; --bg:#12140f; --warn:#e0a462; } }
+  body{ background:var(--bg); color:var(--ink); margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.75; }
+  .wrap{ max-width:780px; margin:0 auto; padding:56px 22px 80px; }
+  h1{ font-size:clamp(26px,4.4vw,38px); line-height:1.28; letter-spacing:-.02em; margin:0 0 14px; }
+  .lede{ font-size:17px; color:var(--muted); margin:0 0 14px; }
+  h2{ font-size:19px; margin:38px 0 10px; color:var(--acc); letter-spacing:-.01em; }
+  p{ margin:0 0 14px; }
+  ol,ul{ padding-left:22px; margin:0 0 16px; }
+  li{ margin:9px 0; }
+  .check{ list-style:none; padding-left:0; counter-reset:c; }
+  .check li{ border-bottom:1px dashed var(--rule); padding:12px 0 12px 34px; position:relative; counter-increment:c; }
+  .check li::before{ content:counter(c); position:absolute; left:0; top:13px; width:22px; height:22px; border:1.5px solid var(--acc); border-radius:5px; color:var(--acc); font-size:13px; font-weight:700; text-align:center; line-height:20px; }
+  .check b{ color:var(--acc); }
+  table{ width:100%; border-collapse:collapse; margin:18px 0 22px; font-size:14.5px; }
+  th,td{ text-align:left; padding:9px 7px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th{ color:var(--acc); font-weight:700; border-bottom:1.5px solid var(--acc); }
+  code{ font-size:14px; background:rgba(29,92,75,.09); padding:1px 5px; border-radius:4px; }
+  .warn{ border-left:3px solid var(--warn); background:rgba(138,75,18,.07); padding:12px 16px; border-radius:0 8px 8px 0; margin:18px 0; }
+  .warn b{ color:var(--warn); }
+  .cta{ margin:40px 0 8px; padding:26px 24px; border:1px solid var(--rule); border-radius:14px; background:rgba(29,92,75,.05); }
+  .cta h2{ margin-top:0; }
+  .btn{ display:inline-block; margin-top:8px; padding:12px 20px; background:var(--acc); color:#fff; text-decoration:none; font-weight:700; border-radius:10px; }
+  .note{ font-size:13.5px; color:var(--muted); }
+  .top{ display:flex; justify-content:space-between; align-items:center; font-size:14px; color:var(--muted); margin-bottom:34px; }
+  .top a{ color:inherit; }
+  .en{ border-top:1px solid var(--rule); margin-top:44px; padding-top:26px; }
+  .en h2{ font-size:17px; }
+  @media print{ .top,.cta,.btn{ display:none; } body{ background:#fff; color:#000; } .wrap{ padding:0; } h2{ color:#000; } .warn{ border-color:#000; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../../hub/">← kKk tools</a><span>2026년 12월 14일 기준</span></div>
+
+  <h1>사진·캡처를 10MB 아래로, 한 장 체크리스트</h1>
+  <p class="lede">같은 캡처 20장을 PDF로 묶어도 <b>2.07MB</b>에서 <b>4.82MB</b>까지 벌어집니다. 제출처 한도에 맞추는 순서와, 어디서 숫자가 커지는지 한 장에 정리했습니다.</p>
+
+  <h2>먼저 한도가 몇 MB인지 본다</h2>
+  <table>
+    <thead><tr><th>서비스·창구</th><th>일반 첨부</th><th>넘으면</th></tr></thead>
+    <tbody>
+      <tr><td>네이버 메일</td><td>파일 1개 10MB</td><td>대용량 첨부(파일당 2GB, 한 통 10개, 하루 10통, 30일·100회 다운로드)</td></tr>
+      <tr><td>다음 메일</td><td>한 통 합계 25MB</td><td>대용량 첨부(파일당 4GB, 30일·100회)</td></tr>
+      <tr><td>Gmail</td><td>한 통 25MB</td><td>드라이브 링크로 대체</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><b>파일 하나 기준인지, 한 통 합계인지</b>를 먼저 확인하세요. 네이버는 파일마다 10MB라, 20장을 낱개로 붙이면 합계가 8MB여도 한도를 넘깁니다. PDF 하나로 묶으면 그 문제가 사라집니다.</div>
+
+  <h2>DPI별 용량(캡처 20장 실측)</h2>
+  <table>
+    <thead><tr><th>묶는 방식</th><th>전체</th><th>장당</th><th>10MB에</th></tr></thead>
+    <tbody>
+      <tr><td>원본 픽셀 그대로</td><td>2.07MB</td><td>109KB</td><td>약 96장</td></tr>
+      <tr><td>A4 300dpi</td><td>4.82MB</td><td>246KB</td><td>약 41장</td></tr>
+      <tr><td>A4 150dpi</td><td>1.52MB</td><td>78KB</td><td>약 131장</td></tr>
+      <tr><td>A4 100dpi</td><td>0.72MB</td><td>37KB</td><td>약 279장</td></tr>
+    </tbody>
+  </table>
+  <p class="note">원본은 1920×945·2133×1050·2400×1181 화면 캡처 20장(PNG 8,038,460바이트). 10MB는 10,485,760바이트로 계산했습니다.</p>
+
+  <h2>핵심 한 줄</h2>
+  <div class="warn"><b>300dpi는 품질 설정이 아니라 종이 크기 설정입니다.</b> 1920 폭 캡처를 A4 300dpi로 올리면 1.29배로 늘어난 픽셀과 여백을 JPEG으로 다시 저장합니다. 글자는 더 선명해지지 않고 파일만 2.3배가 됩니다. 반대로 100dpi는 원본 픽셀을 버려 작은 글자가 뭉개집니다. <b>글자 문서는 원본 픽셀</b>이 답입니다.</div>
+
+  <h2>형식을 바꿀 때(같은 20장 합계)</h2>
+  <table>
+    <thead><tr><th>형식</th><th>전체</th><th>PNG 대비</th></tr></thead>
+    <tbody>
+      <tr><td>PNG(원본)</td><td>7.67MB</td><td>100%</td></tr>
+      <tr><td>JPEG 품질 85</td><td>2.09MB</td><td>27%</td></tr>
+      <tr><td>JPEG 품질 75</td><td>1.69MB</td><td>22%</td></tr>
+      <tr><td>WebP 품질 80</td><td>0.96MB</td><td>13%</td></tr>
+      <tr><td>WebP 품질 60</td><td>0.75MB</td><td>10%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">20장 중 1장은 JPEG 85가 PNG보다 14% 커졌습니다. 단색이 많은 화면은 PNG가 원래 작습니다. 글자가 많으면 WebP, 사진은 JPEG 85가 무난합니다.</p>
+
+  <h2>제출 전 6단계</h2>
+  <ol class="check">
+    <li><b>한도를 읽는다.</b> 파일 하나 기준인지, 한 통 합계인지 확인.</li>
+    <li><b>글자 문서는 원본 픽셀로 묶는다.</b> 300dpi 확대는 손해.</li>
+    <li><b>사진은 해상도를 지키고 품질만 85로.</b> 사진 원본은 A4에 300dpi 이상 들어갑니다.</li>
+    <li><b>PDF 하나로 묶는다.</b> 파일 개수 제한을 한 번에 피합니다.</li>
+    <li><b>바이트로 확인한다.</b> 1MB는 1,048,576바이트. 파일 탐색기의 MB 표시와 다를 수 있습니다.</li>
+    <li><b>위치정보(EXIF)를 지운다.</b> 촬영 위치·기기·시각이 파일 안에 있습니다.</li>
+  </ol>
+
+  <h2>도구(업로드 없음)</h2>
+  <ul>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/scrub/">Scrub</a> — 사진에서 GPS·기기 정보를 지우고 다시 인코딩합니다.</li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire</a> — PDF 합치기·나누기·순서 바꾸기.</li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/rushes/">Rushes</a> — 영상·이미지 형식 변환이 필요할 때.</li>
+  </ul>
+
+  <div class="cta">
+    <h2>전체 계산과 근거</h2>
+    <p>왜 300dpi가 커지는지, 100장 묶음이 어디서 한도를 넘는지까지 숫자로 정리한 글입니다.</p>
+    <a class="btn" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/photo-pdf-dpi-size/">영문 원문 읽기 →</a>
+  </div>
+
+  <div class="en">
+    <h2>English summary</h2>
+    <p>Twenty 1920-wide screenshots, exported as PDF five ways: native pixels 2.07 MiB, A4 at 300 dpi 4.82 MiB, 150 dpi 1.52 MiB, 100 dpi 0.72 MiB. 300 dpi is a page-size setting, not a quality setting: upscaling a 1920-wide capture to A4 adds 1.3× the pixels and encodes empty margins, so the file grows 2.3× with no extra detail. Downsampling to 100 dpi loses small text. Keep text documents at native pixels, keep photo resolution and lower quality, merge into one PDF, and check the byte count (1 MB = 1,048,576 bytes) before sending.</p>
+    <p class="note">Attachment limits checked 14 December 2026: Naver Mail 10 MB per file; Daum Mail 25 MB per mail; Gmail 25 MB per mail.</p>
+  </div>
+
+  <p class="note">측정: Pillow 13.0.0로 같은 20장을 PDF(96/100/150/300dpi), JPEG(60/75/85), WebP(60/80)로 내보낸 실제 바이트 수. 한도: 네이버 메일 고객센터·다음 메일 고객센터·Gmail 도움말(2026-12-14 확인).</p>
+</div>
+</body>
+</html>

@@ -5,8 +5,16 @@
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
     <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 04:10:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 05:00:00 +0900</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>300 dpi made the same 20 screenshots five times bigger and no sharper</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/photo-pdf-dpi-size/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/photo-pdf-dpi-size/</guid>
+    <pubDate>Mon, 14 Dec 2026 05:00:00 +0900</pubDate>
+    <category>PDF</category>
+    <description>Twenty screenshots exported five ways as PDF: 2.07 MiB at native pixels, 4.82 MiB on A4 at 300 dpi, 0.72 MiB at 100 dpi. Why 300 dpi only adds bytes for a screen capture, what a 10 MB limit holds, and the order that fits a submission.</description>
+  </item>
   <item>
     <title>Korea is holding money for you: six registers, and the one no checklist covers</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/unclaimed-money-korea/</link>
