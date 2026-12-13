@@ -687,6 +687,8 @@ table.matrix tr.is-worst td:first-child { color: var(--muted); font-weight: 400;
   font-size: 13.5px;
   min-height: 40px;
   background: var(--paper);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .pick input { accent-color: var(--accent); width: 16px; height: 16px; }
 .pick:has(input:checked) {
@@ -808,6 +810,7 @@ textarea {
   flex-direction: column;
   gap: 14px;
 }
+.sheet-body > * { flex: 0 0 auto; }
 .sheet-foot {
   display: flex;
   gap: 10px;
@@ -834,6 +837,7 @@ textarea {
 .sub-head h4 { margin: 0 0 3px; font-size: 13.5px; letter-spacing: .02em; }
 
 .items { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.items:empty { display: none; }
 .item-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 104px 84px;
@@ -935,7 +939,15 @@ textarea {
   .stat { padding: 13px 12px; }
   .panel { padding: 15px 13px 14px; border-radius: 14px; }
   .project-bar { padding: 12px 13px; }
-  .item-row { grid-template-columns: minmax(0, 1fr) 92px 76px; gap: 6px; padding: 8px; }
+  .item-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "name name" "status amount";
+    gap: 6px;
+    padding: 9px 10px;
+  }
+  .item-name { grid-area: name; font-size: 13px; }
+  .item-row select { grid-area: status; }
+  .item-row input { grid-area: amount; }
   .cond-row { grid-template-columns: minmax(0, 1fr) 100px 34px; }
   .sheet-body { padding: 13px 13px; }
   .sheet-foot { padding: 11px 13px; flex-wrap: wrap; }

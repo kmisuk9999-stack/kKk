@@ -875,7 +875,9 @@
     collectDraft();
     var label = (prompt(t('newItemPrompt')) || '').trim().slice(0, 40);
     if (!label) return;
-    C.addItem(state.active, label);
+    var key = C.addItem(state.active, label);
+    draft.items = draft.items || {};
+    draft.items[key] = { status: 'extra', amount: null };
     save();
     renderItemRows();
   });
