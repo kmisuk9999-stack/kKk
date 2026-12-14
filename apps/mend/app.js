@@ -91,7 +91,7 @@
       'stamp.freeCore': '핵심부품 무상수리',
       'stamp.paid': '유상 수리',
       'stamp.none': '날짜를 넣어 주세요',
-      'sub.refundNoParts': '부품보유기간이 {left}일 남았는데 업체가 부품이 없다고 했습니다. 고시 별표 Ⅲ·Ⅱ 기준으로 잔여금 {residual}에 산 값의 10%를 더한 금액, {amount}를 돌려받을 근거가 있습니다.',
+      'sub.refundNoParts': '부품보유기간이 {left}일 남았는데 업체가 부품이 없다고 했습니다. 고시 별표 Ⅲ·Ⅱ 기준으로 잔여금 {residual}에 산 값의 10%를 더한 금액, {amount}을 돌려받을 근거가 있습니다.',
       'sub.exchange10': '산 지 {age}일입니다. 구입 후 10일 안에 중요한 수리가 필요하면 교환이나 산 값 환급을 요구할 수 있습니다.',
       'sub.exchange30': '산 지 {age}일입니다. 구입 후 1개월 안이면 교환 또는 무상수리를 요구할 수 있습니다.',
       'sub.exchangeRepeat': '같은 고장 {same}회, 다른 부위 {other}회 수리 이력이 있고 지금 또 고장입니다. 수리 불가능으로 보아 교환·산 값 환급을 요구할 근거가 있습니다.',
@@ -125,6 +125,7 @@
       'decide.repairMsg': '수리하면 연 {a}, 새로 사면 연 {b}입니다. <b>{years}년 넘게 쓸 수 있다면 고치는 쪽이 이득</b>입니다.',
       'decide.replaceMsg': '수리하면 연 {a}, 새로 사면 연 {b}입니다. <b>{years}년을 못 넘긴다면 바꾸는 쪽이 낫습니다.</b>',
       'decide.breakEven': '손익분기 {years}년',
+      'decide.zeroMsg': '수리비가 0원이면 연간 비용도 0원입니다. 견적을 받아 넣으면 고칠지 바꿀지 비교가 나옵니다.',
       'decide.freeHint': '이 판정이면 수리비는 0원입니다. 먼저 무상수리(또는 교환·환급)를 요구하고, 거절당했을 때만 아래 금액으로 따져 보세요.',
       'caveat.partsSooner': '고쳐서 쓰려는 기간이 부품보유기간보다 깁니다. 그 사이 같은 고장이 나면 부품이 없을 수 있습니다.',
       'caveat.noParts': '부품보유기간이 이미 끝났습니다. 수리를 받더라도 부품 재고가 없을 수 있습니다.',
@@ -242,6 +243,7 @@
       'decide.repairMsg': 'Repairing costs {a} a year; replacing costs {b} a year. <b>If you get more than {years} years out of it, repair wins.</b>',
       'decide.replaceMsg': 'Repairing costs {a} a year; replacing costs {b} a year. <b>If you cannot reach {years} more years, replace.</b>',
       'decide.breakEven': 'break-even {years} yr',
+      'decide.zeroMsg': 'A repair that costs nothing costs nothing a year. Enter a quote to compare mending with replacing.',
       'decide.freeHint': 'On this verdict the repair should cost nothing. Ask for it first, and use these figures only if you are refused.',
       'caveat.partsSooner': 'You would keep it longer than the parts window. If the same fault returns, the part may be gone.',
       'caveat.noParts': 'The parts window has already closed. Even a paid repair may be impossible.',
@@ -545,7 +547,8 @@
     const replacePick = d.better === 'replace';
     const freeHint = /^(free|refund|exchange)/.test(a.primary || '');
     let msg;
-    if (d.better === 'close') msg = t('decide.closeMsg', { diff: money(d.diffPerYear) });
+    if (d.repairCost === 0) msg = t('decide.zeroMsg');
+    else if (d.better === 'close') msg = t('decide.closeMsg', { diff: money(d.diffPerYear) });
     else if (d.better === 'repair') msg = t('decide.repairMsg', { a: money(d.repairPerYear), b: money(d.replacePerYear), years: d.breakEvenYears });
     else msg = t('decide.replaceMsg', { a: money(d.repairPerYear), b: money(d.replacePerYear), years: d.breakEvenYears });
 
@@ -556,7 +559,7 @@
         bar(t('decide.replace'), d.replacePerYear, t('decide.replaceSub', { cost: money(Math.max(0, d.newPrice - d.salvage)), years: num(d.newLife) }), replacePick) +
       '</div>' +
       '<div class="callout">' + msg + '</div>' +
-      (d.better !== 'close' && d.breakEvenYears > 0 ? '<div class="bar__sub">' + t('decide.breakEven', { years: num(d.breakEvenYears) }) + '</div>' : '') +
+      (d.repairCost > 0 && d.better !== 'close' && d.breakEvenYears > 0 ? '<div class="bar__sub">' + t('decide.breakEven', { years: num(d.breakEvenYears) }) + '</div>' : '') +
       (d.caveats.length ? '<ul class="caveats">' + d.caveats.map((c) => '<li>' + t(c) + '</li>').join('') + '</ul>' : '');
   }
 
