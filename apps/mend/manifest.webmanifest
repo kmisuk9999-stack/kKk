@@ -1,0 +1,20 @@
+{
+  "name": "Mend — 고칠까, 바꿀까",
+  "short_name": "Mend",
+  "description": "가전·전자제품의 품질보증·핵심부품·부품보유기간을 계산해 무상수리·교환·환급 여부를 판정하고, 수리와 교체를 연간 비용으로 비교합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "categories": ["utilities", "productivity", "shopping"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

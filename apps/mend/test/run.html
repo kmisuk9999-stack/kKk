@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mend — engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; }
+  h1 { font-size: 18px; }
+  table { border-collapse: collapse; margin-top: 12px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 3px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<h1>Mend — engine tests</h1>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../data.js"></script>
+<script src="../core.js"></script>
+<script>
+(function () {
+  'use strict';
+  const C = window.MendCore;
+  const D = window.MendData;
+  const P = D.byId;
+  const TODAY = '2026-12-15';
+  const results = [];
+  let n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name, ok: true, detail: '' }); }
+    catch (e) { results.push({ name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    const A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || 'expected') + ' ' + B + ' got ' + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || 'expected truthy, got ' + v); }
+  function near(a, b, tol, msg) {
+    if (Math.abs(a - b) > (tol || 1)) throw new Error((msg || 'near') + ' ' + b + ' got ' + a);
+  }
+  function run(input) { return C.assess(Object.assign({ todayISO: TODAY }, input), P, TODAY); }
+
+  // ── 날짜 ──────────────────────────────────────────────
+  t('parseISO valid', () => eq(C.toISO(C.parseISO('2026-03-05')), '2026-03-05'));
+  t('parseISO rejects 2026-02-30', () => eq(C.parseISO('2026-02-30'), null));
+  t('parseISO rejects empty', () => eq(C.parseISO(''), null));
+  t('parseISO rejects text', () => eq(C.parseISO('2026/03/05'), null));
+  t('parseISO accepts leap day', () => eq(C.toISO(C.parseISO('2024-02-29')), '2024-02-29'));
+  t('addMonths clamps to month end', () => eq(C.addMonths('2026-01-31', 1), '2026-02-28'));
+  t('addMonths leap February', () => eq(C.addMonths('2024-01-31', 1), '2024-02-29'));
+  t('addYears clamps leap day', () => eq(C.addYears('2024-02-29', 1), '2025-02-28'));
+  t('addMonths across year', () => eq(C.addMonths('2026-11-30', 3), '2027-02-28'));
+  t('addMonths negative', () => eq(C.addMonths('2026-01-15', -2), '2025-11-15'));
+  t('addYears fractional rounds to months', () => eq(C.addYears('2026-01-01', 0.5), '2026-07-01'));
+  t('diffDays same day', () => eq(C.diffDays('2026-12-15', '2026-12-15'), 0));
+  t('diffDays across year', () => eq(C.diffDays('2026-01-01', '2026-12-31'), 364));
+  t('diffDays negative', () => eq(C.diffDays('2026-12-15', '2026-12-01'), -14));
+  t('monthsBetween partial month counts down', () => eq(C.monthsBetween('2026-01-15', '2026-03-14'), 1));
+  t('monthsBetween exact month counts up', () => eq(C.monthsBetween('2026-01-15', '2026-03-15'), 2));
+  t('manufactureDate year only is 31 Dec', () => eq(C.manufactureDate('2024'), '2024-12-31'));
+  t('manufactureDate month end', () => eq(C.manufactureDate('2024', '2'), '2024-02-29'));
+  t('manufactureDate missing', () => eq(C.manufactureDate(null), null));
+  t('manufactureDate absurd year', () => eq(C.manufactureDate('1900'), null));
+  t('periodEnd one year', () => eq(C.periodEnd('2024-03-15', 1), '2025-03-15'));
+  t('periodEnd half year', () => eq(C.periodEnd('2024-03-15', 0.5), '2024-09-15'));
+
+  // ── 기간·판정 ─────────────────────────────────────────
+  t('fridge: three periods land on the right dates', () => {
+    const a = run({ productId: 'fridge', purchaseISO: '2024-03-15', madeYear: '2024', madeMonth: '1' });
+    eq(a.periods.warranty.end, '2025-03-15', 'warranty end');
+    eq(a.periods.core.end, '2027-03-15', 'core end');
+    eq(a.periods.parts.end, '2033-01-31', 'parts end');
+    eq(a.periods.warranty.left, -640, 'warranty days left');
+  });
+  t('fridge after warranty, general fault → paid', () => {
+    const a = run({ productId: 'fridge', purchaseISO: '2024-03-15', madeYear: '2024', madeMonth: '1', brokenNow: true });
+    eq(a.primary, 'paid');
+  });
+  t('fridge compressor inside core window → free core repair', () => {
+    const a = run({ productId: 'fridge', purchaseISO: '2024-03-15', madeYear: '2024', madeMonth: '1', brokenNow: true, issuePart: 'core' });
+    eq(a.primary, 'freeCore');
+    ok(a.claims.some((c) => c.id === 'freeCore'), 'has freeCore claim');
+  });
+  t('core window closed → paid', () => {
+    const a = run({ productId: 'fridge', purchaseISO: '2022-03-15', madeYear: '2022', madeMonth: '1', brokenNow: true, issuePart: 'core' });
+    eq(a.primary, 'paid');
+  });
+  t('inside warranty → free', () => {
+    const a = run({ productId: 'laptop', purchaseISO: '2026-06-01', madeYear: '2026', madeMonth: '5' });
+    eq(a.primary, 'freeWarranty');
+  });
+  t('day 10 → exchange first', () => {
+    const a = run({ productId: 'laptop', purchaseISO: '2026-12-10', brokenNow: true });
+    eq(a.flags.ageDays, 5); eq(a.primary, 'exchange10');
+  });
+  t('day 11 → within a month', () => {
+    const a = run({ productId: 'laptop', purchaseISO: '2026-12-04', brokenNow: true });
+    eq(a.primary, 'exchange30');
+  });
+  t('day 31 → not the 10/30-day route', () => {
+    const a = run({ productId: 'laptop', purchaseISO: '2026-11-14', brokenNow: true });
+    eq(a.flags.ageDays, 31); eq(a.primary, 'freeWarranty');
+  });
+  t('same fault twice then again → exchange route', () => {
+    const a = run({ productId: 'washer', purchaseISO: '2026-01-10', todayISO: '2026-12-15', brokenNow: true, history: { sameDefectRepairs: 2, sameNow: true } });
+    ok(a.claims.some((c) => c.id === 'exchangeRepeat'), 'exchangeRepeat present');
+  });
+  t('four repairs elsewhere → exchange route', () => {
+    const a = run({ productId: 'washer', purchaseISO: '2026-01-10', brokenNow: true, history: { otherPartRepairs: 4 } });
+    ok(a.claims.some((c) => c.id === 'exchangeRepeat'), 'exchangeRepeat present');
+  });
+  t('two different-part repairs → no exchange route', () => {
+    const a = run({ productId: 'washer', purchaseISO: '2025-01-10', brokenNow: true, history: { otherPartRepairs: 2 } });
+    ok(!a.claims.some((c) => c.id === 'exchangeRepeat'), 'no exchangeRepeat');
+  });
+  t('no parts inside the parts window → refund with 10% uplift', () => {
+    const a = run({ productId: 'tv', purchaseISO: '2022-01-01', madeYear: '2022', madeMonth: '1', price: 1000000, noParts: true });
+    eq(a.primary, 'refundNoParts');
+    near(a.claims[0].residual, 453704, 2, 'residual');
+    eq(a.claims[0].amount, 553704, 'refund');
+  });
+  t('refund never exceeds the price paid', () => {
+    const a = run({ productId: 'tv', purchaseISO: '2026-12-01', price: 1000000, noParts: true });
+    eq(a.claims[0].amount, 1000000);
+  });
+  t('no parts but parts window closed → not that route', () => {
+    const a = run({ productId: 'tv', purchaseISO: '2010-01-01', madeYear: '2010', madeMonth: '1', price: 1000000, noParts: true });
+    ok(!a.claims.some((c) => c.id === 'refundNoParts'), 'no refund claim');
+  });
+  t('installment of the price with no price → no refund math', () => {
+    const a = run({ productId: 'tv', purchaseISO: '2022-01-01', madeYear: '2022', madeMonth: '1', noParts: true });
+    ok(!a.claims.some((c) => c.id === 'refundNoParts'), 'needs a price');
+  });
+  t('purchase date missing → manufacture + 3 months', () => {
+    const a = run({ productId: 'tv', madeYear: '2025', madeMonth: '3' });
+    eq(a.periods.purchase, '2025-06-30');
+    eq(a.periods.purchaseBasis, 'manufacture+3m');
+  });
+  t('no date at all → warning, no claims', () => {
+    const a = run({ productId: 'tv' });
+    eq(a.claims.length, 0);
+    ok(a.warnings.indexOf('warn.noDate') >= 0, 'noDate warning');
+  });
+  t('warranty override longer than the table', () => {
+    const a = run({ productId: 'laptop', purchaseISO: '2025-01-01', madeYear: '2025', madeMonth: '1', warrantyOverrideYears: 5 });
+    eq(a.primary, 'freeWarranty');
+    eq(a.periods.warranty.overridden, true);
+    eq(a.periods.warranty.end, '2030-01-01');
+  });
+  t('core override', () => {
+    const a = run({ productId: 'washer', purchaseISO: '2019-01-01', madeYear: '2019', madeMonth: '1', coreOverrideYears: 10, brokenNow: true, issuePart: 'core' });
+    eq(a.primary, 'freeCore');
+  });
+  t('cooling-only AC gets 2 years', () => {
+    const a = run({ productId: 'ac-cool', purchaseISO: '2025-05-01', madeYear: '2025', madeMonth: '4' });
+    eq(a.periods.warranty.years, 2);
+    eq(a.primary, 'freeWarranty');
+  });
+  t('two-in-one AC gets 1 year', () => {
+    const a = run({ productId: 'ac-both', purchaseISO: '2025-05-01', madeYear: '2025', madeMonth: '4' });
+    eq(a.periods.warranty.years, 1);
+    eq(a.primary, 'paid');
+  });
+  t('parts window ending within a year raises a warning', () => {
+    const a = run({ productId: 'cooker', purchaseISO: '2024-01-01', madeYear: '2024', madeMonth: '1' });
+    ok(a.warnings.indexOf('warn.partsSoon') >= 0, 'partsSoon');
+  });
+  t('parts counted from manufacture, not purchase', () => {
+    const a = run({ productId: 'cooker', purchaseISO: '2026-01-01', madeYear: '2023', madeMonth: '6' });
+    eq(a.periods.parts.end, '2026-06-30');
+    eq(a.periods.parts.left, -168);
+  });
+  t('table-missing product carries a warning', () => {
+    const a = run({ productId: 'other', purchaseISO: '2025-01-01', madeYear: '2025', madeMonth: '1' });
+    ok(a.warnings.indexOf('warn.tableMissing') >= 0, 'tableMissing');
+  });
+  t('future purchase date is flagged', () => {
+    const a = run({ productId: 'tv', purchaseISO: '2027-01-01', madeYear: '2026', madeMonth: '12' });
+    ok(a.warnings.indexOf('warn.futurePurchase') >= 0, 'futurePurchase');
+  });
+  t('age share uses the life table', () => {
+    const a = run({ productId: 'tv', purchaseISO: '2023-12-15', madeYear: '2023', madeMonth: '12' });
+    near(a.age.lifeShare, 36 / 108, 0.01, 'lifeShare');
+  });
+  t('smartphone battery line exists, warranty is 2 years', () => {
+    const a = run({ productId: 'smartphone', purchaseISO: '2025-06-01', madeYear: '2025', madeMonth: '5' });
+    eq(a.periods.battery.years, 1);
+    eq(a.periods.warranty.years, 2);
+    eq(a.primary, 'freeWarranty');
+  });
+  t('every product in the table has usable numbers', () => {
+    D.PRODUCTS.forEach((p) => {
+      ok(p.w > 0, p.id + ' warranty years');
+      ok(p.p > 0, p.id + ' parts years');
+      ok(p.ko && p.en, p.id + ' labels');
+      ok(D.GROUPS.some((g) => g.id === p.group), p.id + ' group');
+    });
+  });
+  t('product ids are unique', () => {
+    const seen = {};
+    D.PRODUCTS.forEach((p) => { ok(!seen[p.id], 'dup ' + p.id); seen[p.id] = 1; });
+  });
+
+  // ── 수리 vs 교체 ──────────────────────────────────────
+  const fridge = () => run({ productId: 'fridge', purchaseISO: '2024-03-15', madeYear: '2024', madeMonth: '1' });
+  t('decide: cheap repair wins', () => {
+    const d = C.decide({ repairCost: 200000, newPrice: 1200000, extraYears: 3 }, fridge(), TODAY);
+    eq(d.repairPerYear, 66667); eq(d.replacePerYear, 133333); eq(d.better, 'repair');
+  });
+  t('decide: pricey repair loses', () => {
+    const d = C.decide({ repairCost: 900000, newPrice: 1200000, extraYears: 2 }, fridge(), TODAY);
+    eq(d.better, 'replace');
+  });
+  t('decide: close call band', () => {
+    const d = C.decide({ repairCost: 400000, newPrice: 1200000, extraYears: 3 }, fridge(), TODAY);
+    eq(d.repairPerYear, 133333); eq(d.replacePerYear, 133333); eq(d.better, 'close');
+  });
+  t('decide: free repair is always repair', () => {
+    const d = C.decide({ repairCost: 0, newPrice: 2000000, extraYears: 1 }, fridge(), TODAY);
+    eq(d.better, 'repair'); eq(d.breakEvenYears, 0);
+  });
+  t('decide: break-even in years', () => {
+    const d = C.decide({ repairCost: 300000, newPrice: 1500000, extraYears: 3, newLifeYears: 6 }, fridge(), TODAY);
+    eq(d.breakEvenYears, 1.2);
+  });
+  t('decide: salvage cuts the cost of replacing', () => {
+    const d = C.decide({ repairCost: 300000, newPrice: 1000000, salvage: 200000, extraYears: 3, newLifeYears: 4 }, fridge(), TODAY);
+    eq(d.replacePerYear, 200000);
+  });
+  t('decide: extra years default from the parts window', () => {
+    const a = fridge();
+    const d = C.decide({ repairCost: 100000, newPrice: 1000000 }, a, TODAY);
+    near(d.extraYears, Math.round((a.periods.parts.left / 365.25) * 10) / 10, 0.11, 'extra years');
+  });
+  t('decide: caveat when parts run out sooner', () => {
+    const a = run({ productId: 'cooker', purchaseISO: '2025-06-01', madeYear: '2025', madeMonth: '5' });
+    const d = C.decide({ repairCost: 100000, newPrice: 500000, extraYears: 3 }, a, TODAY);
+    ok(d.caveats.indexOf('caveat.partsSooner') >= 0, 'partsSooner');
+  });
+  t('decide: caveat when the parts window is closed', () => {
+    const a = run({ productId: 'tv', purchaseISO: '2014-01-01', madeYear: '2014', madeMonth: '1' });
+    const d = C.decide({ repairCost: 100000, newPrice: 900000, extraYears: 2 }, a, TODAY);
+    ok(d.caveats.indexOf('caveat.noParts') >= 0, 'noParts caveat');
+  });
+  t('decide: caveat when repair costs most of a new one', () => {
+    const d = C.decide({ repairCost: 800000, newPrice: 1000000, extraYears: 2 }, fridge(), TODAY);
+    ok(d.caveats.indexOf('caveat.bigShare') >= 0, 'bigShare');
+  });
+  t('decide: not ready without a replacement price', () => {
+    const d = C.decide({ repairCost: 100000, newPrice: 0 }, fridge(), TODAY);
+    eq(d.ready, false);
+  });
+  t('decide: survives an assessment with no dates', () => {
+    const a = run({ productId: 'tv' });
+    const d = C.decide({ repairCost: 0, newPrice: 0 }, a, TODAY);
+    eq(d.ready, false);
+  });
+  t('decide: sanity — extra years 0 falls back', () => {
+    const d = C.decide({ repairCost: 100000, newPrice: 1000000, extraYears: 0 }, fridge(), TODAY);
+    ok(d.ready, 'ready');
+    ok(d.extraYears > 0, 'extra years fallback');
+  });
+
+  // ── 내보내기 ──────────────────────────────────────────
+  t('ics: calendar wrapper and date lines', () => {
+    const s = C.ics([{ uid: 'm1', date: '2027-03-15', summary: '품질보증 종료, 확인' }], {});
+    ok(s.indexOf('BEGIN:VCALENDAR') === 0, 'starts');
+    ok(s.indexOf('DTSTART;VALUE=DATE:20270315') > 0, 'date line');
+    ok(s.indexOf('SUMMARY:품질보증 종료\\, 확인') > 0, 'comma escaped');
+    ok(s.indexOf('BEGIN:VALARM') > 0, 'alarm');
+  });
+  t('ics: items without a date are skipped', () => {
+    const s = C.ics([{ uid: 'x', date: null, summary: 'n' }], {});
+    eq(s.indexOf('BEGIN:VEVENT'), -1);
+  });
+  t('csv: BOM, quoting, row count', () => {
+    const s = C.csv([['품목', '금액'], ['냉장고, 4도어', 1000], ['"따옴표"', '']]);
+    ok(s.charCodeAt(0) === 0xFEFF, 'bom');
+    eq(s.trim().split('\r\n').length, 3);
+    ok(s.indexOf('"냉장고, 4도어"') > 0, 'quoted comma');
+    ok(s.indexOf('"""따옴표"""') > 0, 'escaped quotes');
+  });
+
+  // ── report ────────────────────────────────────────────
+  const passed = results.filter((r) => r.ok).length;
+  const failed = results.length - passed;
+  const tbody = document.querySelector('#out tbody');
+  results.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + r.name + '</td><td class="' + (r.ok ? 'pass' : 'fail') + '">' +
+      (r.ok ? 'pass' : 'FAIL: ' + r.detail) + '</td>';
+    tbody.appendChild(tr);
+  });
+  document.querySelector('#summary').textContent = passed + ' / ' + results.length + ' passed · ' + failed + ' failed';
+  window.__mendTests = { passed, total: results.length, failed, results };
+})();
+</script>
+</body>
+</html>
