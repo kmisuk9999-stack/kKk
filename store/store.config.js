@@ -21,6 +21,11 @@ window.STORE_CONFIG = {
       title: "The Link in Bio Ledger — Creator Revenue Tracker",
       price: 7,
       gumroad: "https://kismet43.gumroad.com/l/link-in-bio-ledger"
+    },
+    p4: {
+      title: "Clip Earnings Workbook — campaign math for ten campaigns at a time",
+      price: 7,
+      gumroad: "https://kismet43.gumroad.com/l/clip-earnings-workbook"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."
