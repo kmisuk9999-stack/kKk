@@ -77,6 +77,9 @@
       'per.core': '핵심부품 무상수리',
       'per.parts': '부품보유기간 (수리 부품)',
       'per.battery': '배터리',
+      'per.warrantyShort': '보증',
+      'per.coreShort': '핵심부품',
+      'per.partsShort': '부품',
       'per.end': '까지',
       'per.basisPurchase': '구입일부터',
       'per.basisMade': '제조일부터',
@@ -191,6 +194,9 @@
       'per.core': 'Core-part cover',
       'per.parts': 'Parts held (repairable)',
       'per.battery': 'Battery',
+      'per.warrantyShort': 'Warranty',
+      'per.coreShort': 'Core part',
+      'per.partsShort': 'Parts',
       'per.end': '',
       'per.basisPurchase': 'from purchase',
       'per.basisMade': 'from manufacture',
@@ -601,7 +607,7 @@
       ask,
       '',
       '근거: 공정거래위원회고시 제2025-14호 「소비자분쟁해결기준」 별표 Ⅲ(품목별 품질보증기간 및 부품보유기간)' + (a.periods.core ? ', 핵심부품(' + coreLabel + ') 무상수리 기준' : '') + '.',
-      '품질보증 종료일 ' + fdate(a.periods.warranty.end) + ', 부품보유 종료일 ' + fdate(a.periods.parts.end) + '.',
+      '품질보증 종료일 ' + fdate(a.periods.warranty.end) + ', 부품보유 종료일 ' + fdate(a.periods.parts.end),
       '',
       '어떻게 처리해 주실 수 있는지, 언제까지 가능한지 서면으로 회신 부탁드립니다.',
       '',
@@ -652,7 +658,7 @@
         '<div><div class="item__t">' + pname(p) + '</div>' +
         '<div class="item__m">' + (lang === 'ko' ? '산 날 ' : 'bought ') + fdate(it.purchaseISO || it.madeYear) + '</div></div>' +
         '<div class="item__side">' +
-          (next ? '<span class="' + cls + '">' + t(next.key) + ' · ' + ddayText(next.left) + '</span>' : '') +
+          (next ? '<span class="' + cls + '">' + t(next.key.replace('per.', 'per.') .replace('per.warranty', 'per.warrantyShort').replace('per.core', 'per.coreShort').replace('per.parts', 'per.partsShort')) + ' · ' + ddayText(next.left) + '</span>' : '') +
           '<button type="button" class="item__del" data-del="' + it.id + '" aria-label="' + t('items.remove') + '">×</button>' +
         '</div>';
       ul.appendChild(li);
