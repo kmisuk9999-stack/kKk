@@ -5,8 +5,16 @@
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
     <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 05:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 05:40:00 +0900</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>The rate card is the smallest number on a clipping campaign</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/clipping-rate-card/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/clipping-rate-card/</guid>
+    <pubDate>Tue, 15 Dec 2026 05:40:00 +0900</pubDate>
+    <category>Creators</category>
+    <description>Ninety clipping campaigns and $1.16M of listed budget measured on one morning: median rate $1.00 per 1,000 views, median $34.60 of remaining budget per applicant, 60% of campaigns open to YouTube, and competition that rises as the budget falls.</description>
+  </item>
   <item>
     <title>300 dpi made the same 20 screenshots five times bigger and no sharper</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/photo-pdf-dpi-size/</link>
