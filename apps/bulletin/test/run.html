@@ -70,7 +70,7 @@
   eq('metricText rounds a whole money', C.metricText(412.02, '$', '$'), '$412');
   eq('metricText negative', C.metricText(-2.5, '$', '$'), '-$2.5');
   eq('metricText plain number', C.metricText(2140, '', '$'), '2,140');
-  eq('metricText percent', C.metricText(4.25, '%', '$'), '4.25%');
+  eq('metricText percent rounds to one place', C.metricText(4.25, '%', '$'), '4.3%');
 
   section('Months');
   eq('monthKey', C.monthKey(new Date('2026-12-15T00:00:00Z')), '2026-12');
