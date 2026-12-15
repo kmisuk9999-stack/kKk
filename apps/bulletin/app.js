@@ -121,6 +121,7 @@
     $('csvBtn').disabled = !pro;
     $('statusBtn').textContent = r.status === 'sent' ? 'Sent — mark as draft again' : 'Mark as sent';
     $('statusPill').hidden = r.status !== 'sent';
+    $('statusPill').style.display = r.status === 'sent' ? '' : 'none';
     $('licOff').hidden = !pro;
     $('licKey').value = '';
     $('licMsg').textContent = pro ? 'Unlocked in this browser' + (state.pro.at ? ' on ' + state.pro.at.slice(0, 10) : '') + '.' : '';
@@ -478,6 +479,7 @@
       save();
       $('statusBtn').textContent = r.status === 'sent' ? 'Sent — mark as draft again' : 'Mark as sent';
       $('statusPill').hidden = r.status !== 'sent';
+    $('statusPill').style.display = r.status === 'sent' ? '' : 'none';
       toast(r.status === 'sent' ? 'Marked sent. Nothing was emailed — that is your own send.' : 'Back to draft.');
     });
 
