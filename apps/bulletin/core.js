@@ -66,6 +66,15 @@
     return s + (unit && unit !== '$' ? unit : '');
   }
 
+  function metricText(v, unit, cur) {
+    if (unit === '$') {
+      var m = num(v);
+      if (Math.abs(m % 1) > 1e-9) return (m < 0 ? '-' : '') + (cur || '$') + thousands(Math.abs(round(m, 1)));
+      return money(m, cur);
+    }
+    return numText(v, unit);
+  }
+
   function pct(prev, now) {
     var p = num(prev), n = num(now);
     if (p === 0) return null;
@@ -349,8 +358,8 @@
       lines.push('· ' + done.length + (done.length === 1 ? ' piece of work' : ' pieces of work') + ' delivered, starting with ' + done[0].replace(/\.$/, '') + '.');
     }
     picksList.forEach(function (m) {
-      var nowTxt = m.unit === '$' ? money(m.now, cur) : numText(m.now, m.unit);
-      var prevTxt = m.unit === '$' ? money(m.prev, cur) : numText(m.prev, m.unit);
+      var nowTxt = metricText(m.now, m.unit, cur);
+      var prevTxt = metricText(m.prev, m.unit, cur);
       lines.push('· ' + m.label + ': ' + nowTxt + ' (' + pctPhrase(m) + ' on ' + prevTxt + ').');
     });
     if (b.hasData && b.included > 0) {
@@ -360,10 +369,12 @@
     if (extras > 0) {
       lines.push('· Outside the retainer: ' + money(extras, cur) + ', agreed before the work started and on a separate invoice.');
     }
-    if (decisions.length) {
+    if (decisions.length === 1) {
       lines.push('');
-      lines.push(decisions.length === 1 ? 'One thing I need from you: ' + decisions[0].replace(/\.$/, '') + '.'
-        : 'What I need from you (' + decisions.length + '):');
+      lines.push('One thing I need from you: ' + decisions[0].replace(/\.$/, '') + '.');
+    } else if (decisions.length > 1) {
+      lines.push('');
+      lines.push('What I need from you (' + decisions.length + '):');
       decisions.forEach(function (d) { lines.push('  – ' + d.replace(/\.$/, '')); });
     }
     if (next.length) {
@@ -382,7 +393,7 @@
   // ── the printable page ─────────────────────────────────────────────────────
 
   function tileHTML(m, cur) {
-    var nowTxt = m.unit === '$' ? money(m.now, cur) : numText(m.now, m.unit);
+    var nowTxt = metricText(m.now, m.unit, cur);
     var deltaTxt = m.known ? pctPhrase(m) : 'no last month to compare';
     var cls = m.good === true ? 'up' : m.good === false ? 'down' : 'flat';
     return '<div class="tile"><div class="tile__label">' + esc(m.label) + '</div>' +
@@ -395,8 +406,8 @@
     if (!rows.length) return '';
     var head = '<tr><th>Number</th><th>Last month</th><th>This month</th><th>Change</th></tr>';
     var body = rows.map(function (m) {
-      var a = m.hasPrev ? (m.unit === '$' ? money(m.prev, cur) : numText(m.prev, m.unit)) : '—';
-      var b = m.unit === '$' ? money(m.now, cur) : numText(m.now, m.unit);
+      var a = m.hasPrev ? metricText(m.prev, m.unit, cur) : '—';
+      var b = metricText(m.now, m.unit, cur);
       var ch = m.known ? pctPhrase(m) : '—';
       var cls = m.good === true ? 'up' : m.good === false ? 'down' : 'flat';
       return '<tr><td>' + esc(m.label) + '</td><td class="n">' + esc(a) + '</td><td class="n">' + esc(b) +
@@ -693,7 +704,7 @@
     MONTHS: MONTHS,
     LIMITS: LIMITS,
     num: num, has: has, clamp: clamp, round: round, esc: esc,
-    thousands: thousands, money: money, hoursText: hoursText, numText: numText,
+    thousands: thousands, money: money, hoursText: hoursText, numText: numText, metricText: metricText,
     pct: pct, signed: signed,
     monthKey: monthKey, isMonthKey: isMonthKey, monthLabel: monthLabel,
     shiftMonth: shiftMonth, prevMonth: prevMonth, nextMonth: nextMonth,

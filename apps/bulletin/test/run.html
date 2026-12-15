@@ -66,6 +66,11 @@
   eq('pct(200,250)', C.pct(200, 250), 25);
   eq('pct(250,200)', C.pct(250, 200), -20);
   eq('pct(0,50) null', C.pct(0, 50), null);
+  eq('metricText keeps a money decimal', C.metricText(31.4, '$', '$'), '$31.4');
+  eq('metricText rounds a whole money', C.metricText(412.02, '$', '$'), '$412');
+  eq('metricText negative', C.metricText(-2.5, '$', '$'), '-$2.5');
+  eq('metricText plain number', C.metricText(2140, '', '$'), '2,140');
+  eq('metricText percent', C.metricText(4.25, '%', '$'), '4.25%');
 
   section('Months');
   eq('monthKey', C.monthKey(new Date('2026-12-15T00:00:00Z')), '2026-12');
@@ -146,7 +151,8 @@
   var mv = C.movement(rep);
   eq('movement total', mv.total, 3);
   eq('improving', mv.improving, 2);
-  eq('down count', mv.down, 1);
+  eq('down count', mv.down, 2);
+  has('table keeps the money decimal', C.pageHTML({ client: { name: 'H', currency: '$' }, report: rep, studio: {} }), '$31.4');
 
   section('Verdict and narrative');
   var v = C.verdict(rep, client);
@@ -171,6 +177,8 @@
   has('email hours', mail.body, 'Hours: 23.5 h of 20 h included');
   has('email overrun', mail.body, 'quoted at $420');
   has('email decision', mail.body, 'One thing I need from you: Pick a button colour.');
+  eq('one decision appears once', mail.body.split('One thing I need from you').length - 1, 1);
+  eq('no stray dash list for one decision', mail.body.indexOf('  – '), -1);
   has('email sign off', mail.body, 'Jordan Park');
   notHas('no stray placeholder', mail.body, 'undefined');
   notHas('no NaN', mail.body, 'NaN');
