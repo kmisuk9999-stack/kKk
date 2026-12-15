@@ -78,7 +78,9 @@
     { code: 'homocys', name: 'Homocysteine', cat: 'Inflammation',
       units: [{ u: 'µmol/L', mul: 1, dp: 1 }] },
     { code: 'psa', name: 'PSA', cat: 'Other',
-      units: [{ u: 'ng/mL', mul: 1, dp: 2 }] }
+      units: [{ u: 'ng/mL', mul: 1, dp: 2 }] },
+    { code: 'testosterone', name: 'Testosterone, total', cat: 'Other',
+      units: [{ u: 'ng/dL', mul: 1, dp: 0 }, { u: 'nmol/L', mul: 28.82, dp: 1 }] }
   ];
 
   var BY_CODE = {};
