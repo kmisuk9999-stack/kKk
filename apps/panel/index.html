@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Panel — your lab results, kept in one place and read against your own lab's range</title>
+<meta name="description" content="Every blood test you have ever taken, on one sheet: newest value first, the test before beside it, the change, and the reference range your own lab printed. Plus the five questions that page earns you. Free in the browser, nothing uploaded, no account." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/panel/" />
+<meta name="theme-color" content="#f3f5f3" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121716" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.gumroad.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Panel" />
+<meta property="og:locale" content="en" />
+<meta property="og:title" content="Panel — your lab results on one sheet, read against your own lab's range" />
+<meta property="og:description" content="Track blood test results across years, convert units, and print the one page that makes the ten minutes with your clinician count. No account, no upload." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/panel/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/panel/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Panel — lab results on one sheet" />
+<meta name="twitter:description" content="Newest value, the test before, the change, and the range your lab printed. Free in the tab." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/panel/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261216a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Panel — lab results desk",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/panel/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Any modern browser. No account needed to start.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free desk", "price": "0", "priceCurrency": "USD", "description": "Up to five tests tracked, every result charted, the one-page visit sheet with the questions, printed with a small credit line." },
+    { "@type": "Offer", "name": "The Panel Kit", "price": "19", "priceCurrency": "USD", "description": "Unlimited tests, CSV export, a standalone HTML sheet with your own letterhead, and the 14-page plain-language guide to 32 common markers." }
+  ],
+  "description": "Keeps blood test results from every report in one place, charted against the reference range each lab printed, and writes the one-page sheet and questions for a clinician visit. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I read blood test results against the reference range?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The range that matters is the one printed on your own report, because every lab sets its own from its own machines and population. Type that range in beside the value and Panel marks the result against it — in, above or below — and keeps the marking as the range changes from report to report. It never substitutes a generic range from the internet, because a number that is normal on one lab's scale is flagged on another's." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many people misunderstand their own lab results?",
+      "acceptedAnswer": { "@type": "Answer", "text": "More than you would guess. In a 2020 survey of 203 people who had viewed their results in a patient portal, 136 (67%) reported confusion about at least one part of them — medical terminology being the largest single cause — and 35% were unsure whether they had understood the result at all (Zhang et al., Journal of Medical Internet Research, 2020). A 2014 University of Michigan study of more than 1,800 adults found that 77% of those with higher numeracy could spot a value outside the reference range, against 38% of those with lower numeracy." }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I bring to an appointment about my test results?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The same numbers, in order, with dates — not a memory of them. Panel prints one page: each test newest first, the result before it, the change between them, the range your lab printed, and one line per test that has moved. Underneath it prints five questions built from those numbers, so the ten minutes go on the answers instead of on finding the file." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Panel tell me whether a result is normal?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No, and it is built not to. It reads a result against the range you typed from your own report and says in, above or below. It does not diagnose, score your health, recommend a supplement or suggest a treatment. What it does is keep the numbers, do the arithmetic and the unit conversion, and hand you the questions — the reading stays with your clinician." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are my results stored?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In this browser's local storage on your own device, under the key panel.state.v1. There is no account, no server and no analytics script. Export a JSON backup whenever you want; clearing this site's data, or using private mode without saving, will lose the desk." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Panel Kit add?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Three things the free desk leaves out: no limit on how many tests you track, a CSV of every result, a standalone HTML sheet you can put your own name and clinic on and email to yourself, and the 14-page guide to 32 common markers — what each test measures, what commonly shifts it, and what to ask when it moves. $19 once, use it as long as you like." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the desk</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="./">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19V5h11l5 5v9z"/><path d="M8 12h3l1.6-3 1.8 6 1.6-3H19"/>
+      </svg>
+      Panel
+    </a>
+    <nav class="top__links" aria-label="Page">
+      <a href="#desk">Desk</a>
+      <a href="#sheet">The sheet</a>
+      <a href="#pro">The kit</a>
+      <a href="#faq">Questions</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="kicker">Blood tests, kept · units converted · nothing uploaded</p>
+  <h1>Every result you have ever been given, on one sheet.</h1>
+  <p class="lede">
+    A blood test lives for about four minutes of conversation and then disappears into a portal, a PDF and three
+    different email addresses. Panel keeps the numbers instead: each test newest first, the one before it beside it,
+    the change between them, and the reference range <em>your own lab</em> printed. Then it turns the whole sheet
+    into the five questions the ten minutes with your clinician are actually for.
+  </p>
+  <ul class="facts">
+    <li><b>67%</b>of people who read their own results in a portal reported confusion about at least one part of them</li>
+    <li><b>32 markers</b>tracked, with the unit conversions that trip people up — mmol/L, µmol/L, g/L, IFCC</li>
+    <li><b>No medical advice</b>by design: it reads your lab's range, never a generic one from the internet</li>
+  </ul>
+</section>
+
+<section class="desk wrap" id="desk" aria-label="Results desk">
+
+  <div class="col-a">
+
+    <div class="card">
+      <div class="card__head"><h2>Add a result</h2><span class="sp chip" id="fLimit">0 of 5 tests</span></div>
+      <p class="card__hint">Copy what the report says, including the range printed beside it. If your lab printed no range, leave it blank — Panel will keep the number and read only the direction.</p>
+      <form id="addForm" novalidate>
+        <div class="grid3">
+          <label class="f"><span>Date of the test</span><input type="date" id="fDate" required /></label>
+          <label class="f" style="grid-column:span 2"><span>Which test</span><select id="fMarker"></select></label>
+        </div>
+        <div class="grid3" style="margin-top:10px">
+          <label class="f"><span>Result</span><input type="text" id="fValue" inputmode="decimal" placeholder="147" autocomplete="off" /></label>
+          <label class="f"><span>Unit</span><select id="fUnit"></select></label>
+          <label class="f"><span>Note (optional)</span><input type="text" id="fNote" placeholder="fasting, 12h" autocomplete="off" /></label>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <label class="f"><span>Lab range, low <em id="lowUnit" style="font-style:normal;color:var(--ink3)"></em></span><input type="text" id="fLow" inputmode="decimal" placeholder="0" autocomplete="off" /></label>
+          <label class="f"><span>Lab range, high <em id="highUnit" style="font-style:normal;color:var(--ink3)"></em></span><input type="text" id="fHigh" inputmode="decimal" placeholder="99" autocomplete="off" /></label>
+        </div>
+        <div class="card__tail">
+          <button class="btn" type="submit">Add to the sheet</button>
+          <button class="btn btn--quiet" type="button" id="demoBtn">Load an example desk</button>
+        </div>
+        <p class="msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Your tests</h2><span class="sp chip" id="proState">Free desk</span></div>
+      <p class="card__hint">Tap a test to chart it below. The band behind the line is the range your lab printed on the newest report.</p>
+      <div class="mk-list" id="rowsBox"></div>
+    </div>
+
+    <div class="card trend-card" id="trendCard" hidden>
+      <div class="trend__head"><h3 id="trendTitle">—</h3></div>
+      <div id="trendChart"></div>
+      <div class="trend__stats" id="trendStats"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Who is this sheet for</h2></div>
+      <p class="card__hint">Only printed on the page, and only in this browser. A name and a clinic header make the sheet something a receptionist files instead of a printout that gets lost.</p>
+      <div class="grid2">
+        <label class="f"><span>Name on the sheet</span><input type="text" id="nameInput" placeholder="Jordan Park" autocomplete="off" /></label>
+        <label class="f"><span>What I take</span><input type="text" id="medsInput" placeholder="Vitamin D 1,000 IU; metformin 500 mg" autocomplete="off" /></label>
+      </div>
+      <label class="f" style="margin-top:10px"><span>What changed since the last test</span><textarea id="symptomInput" placeholder="Tired by mid-afternoon since March. Sleeping 6 hours on weekdays. Walking 30 minutes most days."></textarea></label>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Keep it, move it, start over</h2></div>
+      <div class="card__tail">
+        <button class="add btn btn--quiet btn--small" id="jsonBtn" type="button">Export backup (JSON)</button>
+        <button class="add btn btn--quiet btn--small" id="csvBtn" type="button">Export CSV · Kit</button>
+        <label class="btn btn--quiet btn--small" style="cursor:pointer;display:inline-flex;align-items:center">Restore backup<input type="file" id="importFile" accept="application/json,.json" hidden /></label>
+        <button class="btn btn--quiet btn--small" id="clearBtn" type="button">Start empty</button>
+      </div>
+      <p class="preview__note" id="saveNote">Saved in this browser only.</p>
+    </div>
+
+  </div>
+
+  <div class="col-b">
+    <div class="paper-wrap" id="sheet">
+      <div class="preview__bar">
+        <button class="btn" id="printBtn" type="button">Print / Save as PDF</button>
+        <button class="btn btn--quiet" id="htmlBtn" type="button">Download the sheet · Kit</button>
+      </div>
+      <div id="paper" class="paper paper--empty" aria-live="polite">
+        <div>Add the first result and this page starts writing itself —<br>one page, newest first, with the questions underneath.</div>
+      </div>
+      <p class="preview__note" id="sumLine">No results yet.</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="pro wrap" id="pro" aria-label="The Panel Kit">
+  <h2>The kit — for the folder that outlives the appointment</h2>
+  <p>
+    The desk is free and stays free: five tests, every chart, the sheet, the questions. The kit is for the person who
+    has been handed eight years of results in eight formats and wants all of them in one place, plus a plain-language
+    page on what each of those 32 tests is actually measuring.
+  </p>
+  <div class="pro__grid">
+    <div class="pro__item"><b>No limit on tests</b><span>Track every marker your lab reports, every year — the free desk stops at five.</span></div>
+    <div class="pro__item"><b>The 14-page guide</b><span>32 common markers: what the test measures, what commonly shifts it, and what to ask when it moves. Written to be read before a visit, not instead of one.</span></div>
+    <div class="pro__item"><b>Your name on the page</b><span>A standalone HTML sheet with your own header, to email to yourself or hand over on paper.</span></div>
+    <div class="pro__item"><b>Every number in a spreadsheet</b><span>One CSV of every result, unit, range and reading — for your own records or another tool.</span></div>
+  </div>
+  <div class="pro__row">
+    <span class="pro__price"><b>$19</b> once · <a id="proBuy" href="https://kismet43.gumroad.com/l/panel-kit" target="_blank" rel="noopener">Get the Panel Kit on Gumroad</a></span>
+    <span class="preview__note" style="margin:0">Card handled by Gumroad. Thirty-day refund if the kit does not do what this page says.</span>
+  </div>
+  <div class="unlock">
+    <input type="text" id="licKey" placeholder="Paste your Gumroad licence key" autocomplete="off" spellcheck="false" />
+    <button class="btn btn--quiet" id="licBtn" type="button">Unlock this browser</button>
+    <button class="btn btn--quiet" id="licOff" type="button" hidden>Lock again</button>
+  </div>
+  <p class="msg" id="licMsg" role="status"></p>
+</section>
+
+<section class="how wrap" id="how">
+  <h2>What a lab report does not tell you, and what this page does</h2>
+  <ol class="steps">
+    <li><b>The range moves between labs</b>A result of 5.6 on one lab's scale is inside the range and on another's it is outside, because the range comes from that lab's own machines and population. Panel stores the range with the number, so a 2019 result is still read against 2019's scale instead of today's.</li>
+    <li><b>One number is a dot; three are a direction</b>A single high value can be a bad night. The sheet marks a test that has sat on the same side of your lab's range for two or more results in a row, which is the thing worth a sentence in the appointment.</li>
+    <li><b>The unit is where people give up</b>5.6 mmol/L and 101 mg/dL are the same glucose. Panel converts both ways for every marker that has two units, and shows the second unit on the sheet so the number can be checked against whatever the clinician's screen says.</li>
+    <li><b>The ten minutes go on the questions</b>The page ends with five questions generated from your own numbers: the test that has been low three times, the one that moved 30% since last year, the one your report gave no range for. Read them out; the answers are the appointment.</li>
+  </ol>
+</section>
+
+<section class="faq wrap" id="faq" aria-label="Questions">
+  <h2>Questions people ask before typing a number in</h2>
+  <details><summary>Where does the reference range come from?</summary>
+    <p>From your report, typed in by you, beside the value. That is deliberate: every laboratory sets its own interval, and a generic "normal range" copied off a website will flag a result that your own lab considers unremarkable. When a report prints no range, leave it blank — Panel keeps the number and reads only its direction.</p></details>
+  <details><summary>Is this a medical device or a diagnosis?</summary>
+    <p>No. Panel is a notebook with arithmetic: it stores numbers, converts units, draws a line and marks a value against the range you typed. It does not diagnose, does not recommend a supplement, dose or treatment, and does not tell you a result is fine. The reading belongs to the clinician who ordered the test.</p></details>
+  <details><summary>Can I use it for someone else — a parent, a child?</summary>
+    <p>Yes, with their knowledge. Enter their name on the sheet so the page is unambiguous at the desk, and keep it on a device you control. Panel has no accounts, so it cannot separate two people's data beyond what you type; if you follow two people regularly, export a JSON backup per person and restore the one you need.</p></details>
+  <details><summary>What happens to the numbers if I stop using it?</summary>
+    <p>They stay in this browser until you clear site data. Export a JSON backup first — it restores everything, including the ranges. The CSV is part of the kit; the JSON backup is free and always will be.</p></details>
+  <details><summary>Why does it stop at five tests for free?</summary>
+    <p>Because a folder of results is the reason people pay: five tests is one report, and one report is where the tool is genuinely useful. The kit removes the limit, adds the guide, and unlocks the CSV and the letterhead sheet. Nothing else is held back, and the printed page still works after the free limit.</p></details>
+  <details><summary>Does it work offline?</summary>
+    <p>Yes, once the page has loaded. Everything except the optional licence check happens in the tab — no server holds a result, and there is no analytics or third-party script anywhere on the page.</p></details>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <b>Panel</b>
+        <p class="line">A folder for lab numbers, and the page that makes an appointment count. Built by hand, no accounts.</p>
+      </div>
+      <div>
+        <b>Pairs with</b>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/apps/settle/">Settle</a> — the year's money, in the same spirit.</p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/pdf/">PDF tools</a> — merge the lab PDFs before you archive them.</p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All the tools in one page</a></p>
+      </div>
+      <div>
+        <b>Read</b>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/lab-results-reference-range/">Why your lab's reference range beats a website's</a></p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/say-the-hard-thing/">The four sentences a hard conversation needs</a></p>
+      </div>
+    </div>
+    <p class="line">No cookies, no analytics, no third-party scripts. Not medical advice. <a href="./privacy.html">Privacy</a> · <a href="https://kismet43.gumroad.com/l/panel-kit">The kit</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./core.js?v=20261216a"></script>
+<script src="./app.js?v=20261216a"></script>
+</body>
+</html>

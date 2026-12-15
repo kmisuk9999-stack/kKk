@@ -5,8 +5,24 @@
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
     <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send, and the money around them.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 23:50:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 03:55:00 +0900</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Your lab's reference range beats any website's</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/lab-results-reference-range/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/lab-results-reference-range/</guid>
+    <pubDate>Wed, 16 Dec 2026 03:55:00 +0900</pubDate>
+    <category>Health</category>
+    <description>Every laboratory builds its own reference interval, so the range printed on your report is the only one your value was measured against. Four rules for reading a blood test, the conversion factors that matter (and why HbA1c is an offset, not a ratio), and the two questions worth taking to an appointment.</description>
+  </item>
+  <item>
+    <title>The four sentences a hard conversation needs</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/say-the-hard-thing/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/say-the-hard-thing/</guid>
+    <pubDate>Wed, 16 Dec 2026 03:50:00 +0900</pubDate>
+    <category>Communication</category>
+    <description>Most hard conversations fail on order, not feeling: the verdict arrives before the moment. The four sentences that can be answered, the nine patterns that turn a request into an accusation with the line that replaces each, and the three replies you will get anyway.</description>
+  </item>
   <item>
     <title>How to handle "one small extra" without losing a fixed-price client</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/handle-the-one-small-extra/</link>

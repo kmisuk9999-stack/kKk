@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Unsent — write the hard thing, hear how it will land, then send the version that gets answered</title>
+<meta name="description" content="Type the message you would never send. Unsent marks the lines that read as an accusation, rebuilds it into four sentences that can be heard, predicts the three replies you will get, and prints the one-page conversation plan. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/unsent/" />
+<meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#171311" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.gumroad.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Unsent" />
+<meta property="og:locale" content="en" />
+<meta property="og:title" content="Unsent — say the hard thing without starting the fight" />
+<meta property="og:description" content="Write what you actually want to say. See which line will be heard as an attack, the rebuilt message, and the three replies you are about to get." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/unsent/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/unsent/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Unsent — before you send it" />
+<meta name="twitter:description" content="The line they will quote back, the rebuilt message, and the three replies. Free, in the tab." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/unsent/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261216a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Unsent — the message before you send it",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/unsent/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Any modern browser. No account needed to start.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free desk", "price": "0", "priceCurrency": "USD", "description": "The full reading, the rebuild, the three predicted replies, the printed plan, and three kept drafts." },
+    { "@type": "Offer", "name": "The Unsent Kit", "price": "19", "priceCurrency": "USD", "description": "Unlimited kept drafts, a standalone plan sheet with your own header, and the 15-page workbook: nine patterns, twenty-four lines by situation, six repair conversations." }
+  ],
+  "description": "Reads a difficult message the way the other person will: nine patterns that turn a request into an accusation, a rebuild into four sentences, the three replies that follow, and a one-page plan for the conversation. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I say something difficult without starting a fight?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Four sentences in one order: the moment, what it did to you, what you need next time, and what you will do yourself. The order matters more than the wording — the moment comes before the meaning, so the other person can picture it instead of defending themselves against a verdict about their character." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the same argument keep coming back?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Research from John Gottman's lab, following couples for decades, found that 69% of relationship conflict is perpetual — it comes from differences in personality that do not get solved, only managed — and that couples wait an average of six years of unhappiness before seeking help. The fights that repeat are usually the ones nobody has made a specific request about. Unsent's job is to turn the repeat into one request, said once, in a way that can be answered." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is sending it in a text a mistake?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sometimes. Text is good at specifics and bad at tone: a hot sentence arrives in the worst available voice, which is not yours. Unsent scores the temperature of the draft and tells you whether this one belongs in person, on a call, in writing, or in a meeting — with the reason, not just the verdict." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Unsent tell me what to say?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It rearranges your own words, and it will not invent a feeling or a fact you did not type. The rebuild takes the four pieces you write and puts them in the order a person can hear; the swaps replace a verdict with the moment behind it. What it will not do is decide whether you should stay, leave, forgive or confront — that is yours, and a therapist's if you want one." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does my writing go?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nowhere. The draft, the plan and the kept drafts live in this browser's local storage under unsent.state.v1. There is no account, no server and no analytics. The page works with the network off, except for the optional licence check if you unlock the kit." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the conversation is not safe to have?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Then a writing tool is the wrong tool. If someone frightens you, if you are being controlled or hurt, or if saying any of this out loud would put you at risk, talk to a person you trust and a local domestic-abuse or crisis line before any conversation plan. Unsent is built for the ordinary hard conversation — the one with heat but no danger." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the desk</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="./">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-5 3z"/><path d="M8 10h8M8 13.5h5"/>
+      </svg>
+      Unsent
+    </a>
+    <nav class="top__links" aria-label="Page">
+      <a href="#desk">Draft</a>
+      <a href="#mirror">How it reads</a>
+      <a href="#plan">The plan</a>
+      <a href="#pro">The kit</a>
+      <a href="#faq">Questions</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="kicker">The message before you send it</p>
+  <h1>Say the hard thing without starting the fight.</h1>
+  <p class="lede">
+    You have written it four times and deleted it three. Unsent does not tell you to calm down — it shows you
+    the sentence that will be read as an accusation, the reason it will be read that way, and the version of your
+    own words that can actually be answered. Then it predicts the reply you are about to get, and the line that
+    keeps the conversation where you meant it to be.
+  </p>
+  <ul class="facts">
+    <li><b>69%</b>of conflict is perpetual — research from Gottman's lab, which followed couples for decades</li>
+    <li><b>6 years</b>is how long couples wait, on average, before asking for help with it</li>
+    <li><b>9 patterns</b>checked in every draft, and the three replies that follow from each one</li>
+  </ul>
+</section>
+
+<section class="desk wrap" id="desk" aria-label="Draft desk">
+
+  <div class="col-a">
+    <div class="card">
+      <div class="card__head"><h2>Who, and what for</h2></div>
+      <p class="card__hint">This changes the plan, not the reading: a coworker gets a meeting, a partner gets a room and an evening.</p>
+      <div class="chips" id="whoChips" role="group" aria-label="Who this is for"></div>
+      <div class="chips" id="goalChips" role="group" aria-label="What you want out of it"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>The draft you would never send</h2><span class="sp counter" id="wordCount">0 words</span></div>
+      <p class="card__hint">Write it the way you would at 1am. Nothing here is stored anywhere but this browser, and nothing sends — there is no send button on this page, and there never will be.</p>
+      <textarea id="draft" class="draft" placeholder="You always…"></textarea>
+      <div class="card__tail">
+        <button class="btn btn--quiet btn--small" id="cleanBtn" type="button">Cut the filler words</button>
+        <button class="btn btn--quiet btn--small" id="swapBtn" type="button">Swap the hard words</button>
+        <button class="btn btn--quiet btn--small" id="demoBtn" type="button">Load an example</button>
+        <button class="btn btn--quiet btn--small" id="keepBtn" type="button">Keep this one</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Or build it in four parts</h2></div>
+      <p class="card__hint">Each field is one clause. The desk joins them in the order a person can hear them, using your words and nothing else.</p>
+      <label class="f"><span>What happened, in one moment</span><input type="text" id="pWhen" placeholder="last night, when I was washing up and you were on your phone" autocomplete="off" /></label>
+      <label class="f" style="margin-top:10px"><span>How it landed on you</span><input type="text" id="pImpact" placeholder="I felt like the cleanup was invisible, and I was angry by the time I got upstairs" autocomplete="off" /></label>
+      <label class="f" style="margin-top:10px"><span>What you need next time</span><input type="text" id="pNeed" placeholder="one of us clears the table while the other cooks" autocomplete="off" /></label>
+      <div class="grid2" style="margin-top:10px">
+        <label class="f"><span>What you will do (optional)</span><input type="text" id="pOffer" placeholder="take the nights I am home late" autocomplete="off" /></label>
+        <label class="f"><span>What you want to ask them (optional)</span><input type="text" id="pAsk" placeholder="how the evenings feel from your side" autocomplete="off" /></label>
+      </div>
+      <div class="card__tail">
+        <button class="btn" id="buildBtn" type="button">Write the four sentences</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Kept drafts</h2><span class="sp counter" id="savedCount">0 of 3 kept</span></div>
+      <ul class="saved" id="savedList"></ul>
+      <div class="card__tail">
+        <button class="btn btn--quiet btn--small" id="jsonBtn" type="button">Export backup</button>
+        <label class="btn btn--quiet btn--small" style="cursor:pointer;display:inline-flex;align-items:center">Restore<input type="file" id="importFile" accept="application/json,.json" hidden /></label>
+        <button class="btn btn--quiet btn--small" id="clearBtn" type="button">Start empty</button>
+      </div>
+      <p class="preview__note" id="saveNote">Saved in this browser only.</p>
+    </div>
+  </div>
+
+  <div class="col-b" id="mirror">
+    <div class="card">
+      <div class="card__head"><h2>How it will be heard</h2></div>
+      <div class="meter">
+        <div class="meter__total">
+          <span class="meter__num" id="meterNum">—</span><span class="meter__of">/ 100</span>
+          <span class="meter__band" id="meterBand">empty</span>
+        </div>
+        <div class="meter__bar"><span class="meter__pin" id="meterPin"></span></div>
+        <p class="meter__verdict" id="verdictLine">Write the version you would never send. The reading starts as soon as there is a sentence.</p>
+      </div>
+      <div class="scores" id="scoreList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>What it is doing instead of asking</h2></div>
+      <ul class="flaglist" id="flagList"></ul>
+      <div class="quote" id="readbackBox" hidden>
+        <p id="readbackQuote"></p>
+        <small id="readbackWhy"></small>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Three replies you are about to get</h2></div>
+      <p class="card__hint">Not predictions of a person — predictions of a pattern. Each one comes with the line that brings the conversation back to the request.</p>
+      <div class="replies" id="replyList"></div>
+      <div class="where" id="whereBox"></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="plan wrap" id="plan" aria-label="The plan">
+  <div class="paper-sec__head" style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin:20px 0 12px">
+    <h2 style="font-family:var(--serif);font-size:clamp(22px,3vw,30px);margin:0">The one-page plan</h2>
+    <span class="counter" id="planState" style="margin-left:auto">Free desk</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="printBtn" type="button">Print / Save as PDF</button>
+      <button class="btn btn--quiet" id="copyBtn" type="button">Copy the whole plan</button>
+      <button class="btn btn--quiet" id="htmlBtn" type="button">Download · Kit</button>
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <div class="paper" id="paper" aria-live="polite"></div>
+  </div>
+  <div style="max-width:66ch;margin-top:14px">
+    <label class="f"><span>Name on the plan (optional)</span><input type="text" id="nameInput" placeholder="Jordan" autocomplete="off" /></label>
+  </div>
+</section>
+
+<section class="pro wrap" id="pro" aria-label="The Unsent Kit">
+  <h2>The kit — for the conversation after this one</h2>
+  <p>
+    The desk is free and stays free: the full reading, the rebuild, the replies, the printed plan and three kept
+    drafts. The kit is for the pattern that repeats — the same fight in a different week — and the words for the
+    ones you have not had yet.
+  </p>
+  <div class="pro__grid">
+    <div class="pro__item"><b>9 patterns, named</b><span>What each one does in a sentence, what it sounds like in a draft, and the exact line that replaces it.</span></div>
+    <div class="pro__item"><b>24 lines by situation</b><span>Money, in-laws, chores, phones, sex, work hours, an old hurt, a decision, an apology — one opener and one request for each.</span></div>
+    <div class="pro__item"><b>6 repair conversations</b><span>For after the fight: what to say in the first ten minutes, the first day, and the first week, with the sentence that ends it well.</span></div>
+    <div class="pro__item"><b>No limit on drafts</b><span>Every kept draft stays, with the standalone plan sheet and your own header on it.</span></div>
+  </div>
+  <div class="pro__row">
+    <span class="pro__price"><b>$19</b> once · <a id="proBuy" href="https://kismet43.gumroad.com/l/unsent-kit" target="_blank" rel="noopener">Get the Unsent Kit on Gumroad</a></span>
+    <span class="preview__note" style="margin:0">Card handled by Gumroad. Thirty-day refund if the kit does not do what this page says.</span>
+  </div>
+  <div class="unlock">
+    <input type="text" id="licKey" placeholder="Paste your Gumroad licence key" autocomplete="off" spellcheck="false" />
+    <button class="btn btn--quiet" id="licBtn" type="button">Unlock this browser</button>
+    <button class="btn btn--quiet" id="licOff" type="button" hidden>Lock again</button>
+  </div>
+  <p class="msg" id="licMsg" role="status"></p>
+</section>
+
+<section class="how wrap" id="how">
+  <h2>Four sentences, in this order, and why the order is the whole trick</h2>
+  <ol class="steps">
+    <li><b>The moment before the meaning</b>"Last night, when I was washing up" is a scene they can picture. "You don't care about this house" is a verdict they have to argue with. Picture first, verdict never.</li>
+    <li><b>What it did to you, in your own body</b>Not "you made me feel small" — "I got angry by the time I got upstairs" is a fact about you, and facts about you cannot be disputed by them.</li>
+    <li><b>One request, small enough to answer</b>"One of us clears while the other cooks" can be done on Tuesday. "I need you to help more" cannot be done at all, which is why it survives for years.</li>
+    <li><b>Your half, then hand it over</b>One line about what you will do, then a question about how it lands for them. The question is what turns a complaint into a conversation — and it is the part everybody skips.</li>
+  </ol>
+</section>
+
+<section class="faq wrap" id="faq" aria-label="Questions">
+  <h2>Before you type the 1am version</h2>
+  <details><summary>Is this a therapist?</summary>
+    <p>No. It is a writing desk with a rubric — nine patterns and five scores, all written out so you can disagree with them. It does not diagnose anyone, does not judge whether the relationship is good, and has no opinion on whether you should stay. If the same conversation has been going for years, a couples therapist is worth more than any page; this is the thing you do between sessions, or before you can get one.</p></details>
+  <details><summary>What if I want to send the angry version?</summary>
+    <p>Then send it — but read the "three replies" panel first. Not because anger is wrong, but because the reply it produces is usually not the one you wanted, and knowing which reply is coming is the difference after an argument and before one.</p></details>
+  <details><summary>Why does it score my message instead of rewriting it entirely?</summary>
+    <p>Because a message that is all machine reads like a message that is all machine, and the person receiving it can tell. The four-part build uses only your words, in a fixed order; the swaps change the verdict and keep the complaint; the filler cut removes "just" and "honestly", not your voice.</p></details>
+  <details><summary>Does it work for a parent, a sibling, a coworker?</summary>
+    <p>Yes, and it says so where it matters: a coworker gets a short meeting with three lines written down first, a parent gets an opener that does not sound like a complaint about their parenting, and a partner gets the room-and-an-evening version. The nine patterns do not change; the plan does.</p></details>
+  <details><summary>What happens to what I type?</summary>
+    <p>It stays in this browser, in local storage, under unsent.state.v1, and it is deleted when you clear this site's data. No account, no server, no analytics. Export a backup if a draft matters; the JSON is free.</p></details>
+  <details><summary>What if it is not safe to say any of this?</summary>
+    <p>Then stop and talk to a person, not a page. If someone frightens you, controls you, or hurts you, a conversation plan is the wrong instrument — a trusted friend and a local domestic-abuse line are the right ones. Unsent is for the ordinary hard conversation with heat but no danger.</p></details>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <b>Unsent</b>
+        <p class="line">A writing desk with a mirror on the other side. Built by hand, no accounts, no send button.</p>
+      </div>
+      <div>
+        <b>Pairs with</b>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/">Bulletin</a> — the same discipline, for clients.</p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel</a> — when the hard conversation is with a doctor.</p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All the tools in one page</a></p>
+      </div>
+      <div>
+        <b>Read</b>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/say-the-hard-thing/">The four sentences a hard conversation needs</a></p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/lab-results-reference-range/">Why your lab's range beats a website's</a></p>
+      </div>
+    </div>
+    <p class="line">No cookies, no analytics, no third-party scripts. Not therapy. <a href="./privacy.html">Privacy</a> · <a href="https://kismet43.gumroad.com/l/unsent-kit">The kit</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./core.js?v=20261216a"></script>
+<script src="./app.js?v=20261216a"></script>
+</body>
+</html>

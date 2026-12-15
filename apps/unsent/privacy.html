@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy — Unsent</title>
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/unsent/privacy.html" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<style>
+  :root { --ink:#1c1613; --ink2:#5d514a; --rule:rgba(28,22,19,.14); --accent:#964b32; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f0e8e2; --ink2:#bdb0a8; --rule:rgba(240,232,226,.16); --accent:#d98868; } body { background:#171311; } }
+  body { margin:0; font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height:1.62; color:var(--ink); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 72px; }
+  h1 { font-size: 30px; letter-spacing: -.025em; margin: 0 0 8px; }
+  h2 { font-size: 17px; margin: 30px 0 6px; }
+  p, li { color: var(--ink2); font-size: 15px; }
+  .back { display:inline-block; margin-bottom: 26px; font-size: 13px; color: var(--accent); text-decoration: none; }
+  .box { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 22px 0; }
+  ul { padding-left: 20px; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Unsent</a>
+  <h1>Privacy</h1>
+  <p>Short version: what you write here is the most private thing this studio makes, and it does not leave your browser. There is no account, no server holding a draft, no analytics watching you type, and no send button anywhere on the page.</p>
+
+  <div class="box">
+    <p><strong>What leaves your device:</strong> nothing you type. The draft, the four parts, the kept drafts, the name on the plan — all of it stays in this browser. The page works with the network switched off, except for one optional moment described below.</p>
+  </div>
+
+  <h2>What is stored, and where</h2>
+  <ul>
+    <li><strong>The desk</strong> — the current draft, the four-part fields, who it is for, what you want out of it, the kept drafts and the unlock — is kept in this browser's <code>localStorage</code> under <code>unsent.state.v1</code>.</li>
+    <li><strong>Kept drafts</strong> are stored the same way and are deleted when you press "Start empty" or clear this site's data.</li>
+    <li><strong>Backups and plan sheets</strong> are files your browser writes to your own downloads folder. Nothing passes through a server, and Unsent keeps no copy.</li>
+  </ul>
+
+  <h2>Why there is no send button</h2>
+  <p>Because a tool that offers to send the message will eventually send one at the wrong moment. Unsent reads, rearranges and prints; the sending stays with you, in the app you already use, at a time you choose.</p>
+
+  <h2>The one network call</h2>
+  <p>If you paste a licence key to unlock the kit, the page asks Gumroad — <code>api.gumroad.com/v2/licenses/verify</code> — whether that key is real. The request carries the key and this product's name, and nothing else: no draft, no name, no relationship. If you never unlock, or you paste the member code instead, the page makes no network request at all.</p>
+
+  <h2>What this page does not do</h2>
+  <ul>
+    <li>No accounts, no sign-in, no email collection, no mailing list.</li>
+    <li>No analytics, no pixels, no advertising or affiliate scripts, no third-party fonts or CDNs. Every file is served from this domain.</li>
+    <li>No cookies set by this page.</li>
+    <li>No AI service is called with your text. The reading is a set of written rules running in the tab — the same result every time, on any device, with the network off.</li>
+    <li>No diagnosis, no judgement about the relationship, and no advice about staying or leaving.</li>
+  </ul>
+
+  <h2>If this device is shared</h2>
+  <p>Anyone who can open this browser profile can open the desk. On a shared machine, use your own browser profile or lock screen; on a phone, the app lock. If you would not want a draft found, press "Start empty" after you print or copy it.</p>
+
+  <h2>If the conversation is not safe</h2>
+  <p>This page is for the ordinary hard conversation — the one with heat but no danger. If someone frightens you, controls you, or hurts you, a conversation plan is the wrong instrument: talk to a person you trust and a local domestic-abuse or crisis line, who can tell you what is available where you are.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this page: reply to your Gumroad receipt.</p>
+
+  <p style="margin-top:34px;font-size:13px">Last updated 16 December 2026. Unsent is a writing tool, not therapy and not a medical device.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panel — engine checks</title>
+<meta name="robots" content="noindex" />
+<style>
+  body { margin:0; padding:26px 20px 70px; font:14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background:#f3f5f3; color:#14201f; }
+  h1 { font-size:18px; font-family: ui-sans-serif, system-ui, sans-serif; letter-spacing:-.01em; }
+  .sum { font-family: ui-sans-serif, system-ui, sans-serif; font-size:15px; padding:12px 16px; border-radius:10px; background:#fffefb; border:1px solid rgba(20,32,31,.14); display:inline-block; margin-bottom:16px; }
+  .sum b { font-size:20px; }
+  .ok { color:#2c6b4f; } .bad { color:#a4552b; font-weight:700; }
+  table { border-collapse:collapse; width:100%; max-width:1000px; }
+  td { padding:3px 10px 3px 0; vertical-align:top; border-bottom:1px solid rgba(20,32,31,.07); }
+  td.n { width:34px; color:#7d8b88; text-align:right; }
+  td.r { width:52px; }
+  td.want { color:#52625f; }
+  .grp td { padding-top:14px; font-weight:700; font-family: ui-sans-serif, system-ui, sans-serif; border-bottom:0; }
+  a { color:#1f6b5e; }
+</style>
+</head>
+<body>
+<h1>Panel — engine checks</h1>
+<div class="sum" id="summary">running…</div>
+<p><a href="../">← back to the desk</a></p>
+<table id="out"><tbody></tbody></table>
+<script src="../core.js?v=20261216a"></script>
+<script>
+(function () {
+  var C = window.PanelCore;
+  var rows = [], total = 0, passed = 0;
+
+  function section(name) { rows.push({ grp: name }); }
+  function eq(name, got, want) {
+    total++;
+    var ok = JSON.stringify(got) === JSON.stringify(want) ||
+      (typeof got === 'number' && typeof want === 'number' && Math.abs(got - want) < 1e-9);
+    if (ok) passed++;
+    rows.push({ n: total, name: name, got: got, want: want, ok: ok });
+  }
+  function has(name, hay, needle) {
+    var ok = String(hay).indexOf(needle) !== -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: ok ? 'present' : 'missing', want: needle, ok: ok });
+  }
+  function notHas(name, hay, needle) {
+    var ok = String(hay).indexOf(needle) === -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: ok ? 'absent' : 'present', want: needle, ok: ok });
+  }
+  function between(name, got, lo, hi) {
+    var ok = got >= lo && got <= hi;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: got, want: lo + '…' + hi, ok: ok });
+  }
+
+  /* ---------------------------------------------------------- numbers */
+  section('Numbers and formatting');
+  eq('num("1,240")', C.num('1,240'), 1240);
+  eq('num("<70")', C.num('<70'), 70);
+  eq('num("5.6 %")', C.num('5.6 %'), 5.6);
+  eq('num("")', C.num(''), 0);
+  eq('num(null)', C.num(null), 0);
+  eq('num("abc")', C.num('abc'), 0);
+  eq('isLimit("<3")', C.isLimit('<3'), true);
+  eq('isLimit("3")', C.isLimit('3'), false);
+  eq('fmt(5.60, 2)', C.fmt(5.6, 2), '5.6');
+  eq('fmt(240, 0)', C.fmt(240, 0), '240');
+  eq('fmt(7.0, 1)', C.fmt(7, 1), '7');
+  eq('fmt(null, 1)', C.fmt(null, 1), '—');
+  eq('round(1.005, 2)', C.round(1.005, 2), 1.01);
+
+  /* -------------------------------------------------------- conversions */
+  section('Unit conversions (both directions)');
+  eq('glucose 5.6 mmol/L → mg/dL', C.convert('glucose', 5.6, 'mmol/L', 'mg/dL'), 101);
+  eq('glucose 101 mg/dL → mmol/L', C.convert('glucose', 101, 'mg/dL', 'mmol/L'), 5.6);
+  eq('LDL 3.1 mmol/L → mg/dL', C.convert('ldl', 3.1, 'mmol/L', 'mg/dL'), 120);
+  eq('LDL 120 mg/dL → mmol/L', C.convert('ldl', 120, 'mg/dL', 'mmol/L'), 3.1);
+  eq('triglycerides 150 mg/dL → mmol/L', C.convert('trig', 150, 'mg/dL', 'mmol/L'), 1.69);
+  eq('HbA1c 7.0% → mmol/mol', C.convert('a1c', 7, '%', 'mmol/mol'), 53);
+  eq('HbA1c 53 mmol/mol → %', C.convert('a1c', 53, 'mmol/mol', '%'), 7);
+  eq('HbA1c 5.7% → mmol/mol', C.convert('a1c', 5.7, '%', 'mmol/mol'), 39);
+  eq('vitamin D 30 ng/mL → nmol/L', C.convert('vitd', 30, 'ng/mL', 'nmol/L'), 74.9);
+  eq('vitamin D 75 nmol/L → ng/mL', C.convert('vitd', 75, 'nmol/L', 'ng/mL'), 30);
+  eq('creatinine 1.0 mg/dL → µmol/L', C.convert('creat', 1, 'mg/dL', 'µmol/L'), 88);
+  eq('creatinine 88 µmol/L → mg/dL', C.convert('creat', 88, 'µmol/L', 'mg/dL'), 1);
+  eq('bilirubin 1.0 mg/dL → µmol/L', C.convert('bili', 1, 'mg/dL', 'µmol/L'), 17.1);
+  eq('bilirubin 17.1 µmol/L → mg/dL', C.convert('bili', 17.1, 'µmol/L', 'mg/dL'), 1);
+  eq('urate 5.6 mg/dL → µmol/L', C.convert('uric', 5.6, 'mg/dL', 'µmol/L'), 333);
+  eq('hemoglobin 14.5 g/dL → g/L', C.convert('hgb', 14.5, 'g/dL', 'g/L'), 145);
+  eq('B12 400 pg/mL → pmol/L', C.convert('b12', 400, 'pg/mL', 'pmol/L'), 295);
+  eq('folate 10 ng/mL → nmol/L', C.convert('folate', 10, 'ng/mL', 'nmol/L'), 22.7);
+  eq('calcium 9.5 mg/dL → mmol/L', C.convert('calcium', 9.5, 'mg/dL', 'mmol/L'), 2.37);
+  eq('magnesium 2.0 mg/dL → mmol/L', C.convert('magnesium', 2, 'mg/dL', 'mmol/L'), 0.82);
+  eq('free T4 1.2 ng/dL → pmol/L', C.convert('ft4', 1.2, 'ng/dL', 'pmol/L'), 15.4);
+  eq('BUN 14 mg/dL → mmol/L', C.convert('bun', 14, 'mg/dL', 'mmol/L'), 5);
+  eq('albumin 4.2 g/dL → g/L', C.convert('albumin', 4.2, 'g/dL', 'g/L'), 42);
+  eq('same unit is untouched', C.convert('alt', 31, 'U/L', 'U/L'), 31);
+  eq('unknown unit returns null', C.convert('alt', 31, 'U/L', 'mg/dL'), null);
+  eq('both(glucose 5.6 mmol/L)', C.both('glucose', 5.6, 'mmol/L'), '5.6 mmol/L · 101 mg/dL');
+  eq('both(hemoglobin 14.5 g/dL)', C.both('hgb', 14.5, 'g/dL'), '14.5 g/dL · 145 g/L');
+  between('round-trip error under 1% (vit D)', Math.abs(C.convert('vitd', C.convert('vitd', 42, 'ng/mL', 'nmol/L'), 'nmol/L', 'ng/mL') - 42) / 42, 0, 0.01);
+  eq('default unit of a1c', C.defaultUnit('a1c'), '%');
+  eq('units for creatinine', C.unitsFor('creat'), ['mg/dL', 'µmol/L']);
+
+  /* ------------------------------------------------------------ ranges */
+  section('Reading a value against the range the lab printed');
+  eq('no range → ""', C.classify(5, '', ''), '');
+  eq('null range → ""', C.classify(5, null, null), '');
+  eq('inside', C.classify(5, 0, 5), 'in');
+  eq('on the high bound is inside', C.classify(5, 0, 5), 'in');
+  eq('above', C.classify(6, 0, 5), 'high');
+  eq('zero is a real low bound', C.classify(0, 0, 5), 'in');
+  eq('below', C.classify(-1, 0, 5), 'low');
+  eq('low only', C.classify(29, 30, ''), 'low');
+  eq('high only', C.classify(29, '', 30), 'in');
+  eq('stateWord(in)', C.stateWord('in'), 'in range');
+  eq('stateWord(high)', C.stateWord('high'), 'above');
+  eq('stateWord(low)', C.stateWord('low'), 'below');
+  eq('stateWord("")', C.stateWord(''), '—');
+  eq('rangeText both', C.rangeText({ low: 30, high: 100 }), '30–100');
+  eq('rangeText none', C.rangeText({ low: '', high: '' }), 'no range printed');
+  eq('rangeText high only', C.rangeText({ low: '', high: 5 }), 'up to 5');
+
+  /* ------------------------------------------------------------- change */
+  section('Change between two results, and days');
+  eq('pctChange(100, 110)', C.pctChange(100, 110), 10);
+  eq('pctChange(100, 90)', C.pctChange(100, 90), -10);
+  eq('pctChange(0, 5) is not a percentage', C.pctChange(0, 5), null);
+  eq('daysBetween Jan 1 → Mar 2 2026', C.daysBetween('2026-01-01', '2026-03-02'), 60);
+  eq('daysBetween with a bad date', C.daysBetween('2026-01-01', 'x'), null);
+
+  var e = [
+    { id: 1, marker: 'ldl', date: '2024-04-08', value: 118, unit: 'mg/dL', low: 0, high: 99 },
+    { id: 2, marker: 'ldl', date: '2025-04-02', value: 131, unit: 'mg/dL', low: 0, high: 99 },
+    { id: 3, marker: 'ldl', date: '2026-03-14', value: 147, unit: 'mg/dL', low: 0, high: 99 },
+    { id: 4, marker: 'vitd', date: '2025-04-02', value: 21, unit: 'ng/mL', low: 30, high: 100 },
+    { id: 5, marker: 'vitd', date: '2026-03-14', value: 18, unit: 'ng/mL', low: 30, high: 100 },
+    { id: 6, marker: 'tsh', date: '2026-03-14', value: 2.1, unit: 'mIU/L', low: '', high: '' },
+    { id: 7, marker: 'alt', date: '2025-04-02', value: 24, unit: 'U/L', low: 7, high: 35 },
+    { id: 8, marker: 'alt', date: '2026-03-14', value: 31, unit: 'U/L', low: 7, high: 35 }
+  ];
+
+  eq('series is sorted by date', C.series(e, 'ldl').map(function (x) { return x.date; }),
+    ['2024-04-08', '2025-04-02', '2026-03-14']);
+  eq('latest(ldl).value', C.latest(e, 'ldl').value, 147);
+  var d = C.delta(e, 'ldl');
+  eq('delta abs', d.abs, 16);
+  eq('delta pct', d.pct, 12.2);
+  eq('delta direction', d.dir, 'up');
+  eq('delta days', d.days, 346);
+  eq('delta needs two results', C.delta(e, 'tsh'), null);
+  eq('cross-unit delta (147 mg/dL vs 3.1 mmol/L, rounded into the newest unit)', C.delta([
+    { id: 1, marker: 'ldl', date: '2025-01-01', value: 3.1, unit: 'mmol/L', low: '', high: '' },
+    { id: 2, marker: 'ldl', date: '2026-01-01', value: 147, unit: 'mg/dL', low: '', high: '' }
+  ], 'ldl').abs, 27);
+
+  eq('outsideRun ldl', C.outsideRun(e, 'ldl'), { count: 3, dir: 'high' });
+  eq('outsideRun vitd', C.outsideRun(e, 'vitd'), { count: 2, dir: 'low' });
+  eq('outsideRun alt (last is inside)', C.outsideRun(e, 'alt'), { count: 0, dir: '' });
+  eq('outsideRun unknown marker', C.outsideRun(e, 'crp'), { count: 0, dir: '' });
+
+  /* --------------------------------------------------------------- rows */
+  section('Rows, summary and the sheet');
+  var r = C.rows(e);
+  eq('rows count', r.length, 4);
+  eq('rows are grouped by category order', r.map(function (x) { return x.code; }).indexOf('alt') >= 0, true);
+  eq('row carries every point', C.rows(e).filter(function (x) { return x.code === 'ldl'; })[0].points.length, 3);
+  var s = C.summary(e);
+  eq('summary results', s.results, 8);
+  eq('summary markers', s.markers, 4);
+  eq('summary outside', s.outside, 2);
+  eq('summary noRange', s.noRange, 1);
+  eq('summary runs', s.runs, 2);
+  eq('summary latest date', s.latestDate, '2026-03-14');
+  has('summaryLine mentions the newest date', C.summaryLine(e), 'newest Mar 14, 2026');
+  has('summaryLine counts results', C.summaryLine(e), '8 results across 4 markers');
+  eq('summaryLine on an empty desk', C.summaryLine([]).indexOf('No results yet') === 0, true);
+
+  var qs = C.questions(e, { today: '2026-12-16' });
+  eq('five questions', qs.length, 5);
+  has('first question is the three-in-a-row', qs[0], 'LDL cholesterol has been above the range your lab printed on each of the last 3 tests');
+  has('first question carries the value and date', qs[0], '147 mg/dL on Mar 14, 2026');
+  has('a question for the marker with no range', qs.join(' '), 'no reference range for TSH');
+  notHas('no stale question while the folder is current', qs.join(' '), 'My most recent result is from');
+  has('a stale folder gets its own question', C.questions(e, { today: '2027-06-01' }).join(' '), 'My most recent result is from Mar 14, 2026');
+  has('last question always asks for the two that matter', qs[4], 'which two numbers matter most');
+  var qsMeds = C.questions(e, { meds: 'vitamin D 1000 IU', today: '2026-12-16' });
+  has('meds question appears when meds are given', qsMeds.join(' '), 'I take vitamin D 1000 IU');
+  eq('limit is respected', C.questions(e, { limit: 2 }).length, 2);
+  eq('no duplicate questions', (function () {
+    var q = C.questions(e, { limit: 9 }); var set = {}; var dup = false;
+    q.forEach(function (t) { if (set[t]) dup = true; set[t] = 1; }); return dup;
+  })(), false);
+  eq('an empty desk still gets the closing question', C.questions([]).length, 1);
+
+  var sheet = C.sheet(e, { today: '2026-12-16', name: 'Jordan Park', meds: 'vitamin D' });
+  eq('sheet rows', sheet.rows.length, 4);
+  eq('sheet formats a value', sheet.rows.filter(function (x) { return x.name === 'LDL cholesterol'; })[0].value, '147');
+  eq('sheet reads the state', sheet.rows.filter(function (x) { return x.name === 'LDL cholesterol'; })[0].state, 'above');
+  eq('sheet prints the range', sheet.rows.filter(function (x) { return x.name === 'LDL cholesterol'; })[0].range, '0–99');
+  eq('sheet prints the other unit', sheet.rows.filter(function (x) { return x.name === 'LDL cholesterol'; })[0].other, '3.8 mmol/L');
+  eq('sheet change column', sheet.rows.filter(function (x) { return x.name === 'LDL cholesterol'; })[0].change, '+12.2%');
+  eq('sheet flags', sheet.flags.length, 2);
+  has('sheet questions', sheet.questions.join(' '), 'What would you want to change before the next test');
+  eq('sheet keeps the meds', sheet.meds, 'vitamin D');
+
+  /* ----------------------------------------------------------- validate */
+  section('Validation');
+  eq('valid draft passes', C.validate({ marker: 'ldl', date: '2026-03-14', value: '147', unit: 'mg/dL', low: '0', high: '99' }), []);
+  has('missing marker', C.validate({ marker: '', date: '2026-03-14', value: '1', unit: '' }).join(' '), 'Pick which test');
+  has('bad date', C.validate({ marker: 'ldl', date: '14/03/2026', value: '1', unit: 'mg/dL' }).join(' '), 'YYYY-MM-DD');
+  has('missing value', C.validate({ marker: 'ldl', date: '2026-03-14', value: '', unit: 'mg/dL' }).join(' '), 'result is missing');
+  has('negative value', C.validate({ marker: 'ldl', date: '2026-03-14', value: '-4', unit: 'mg/dL' }).join(' '), 'below zero');
+  has('range reversed', C.validate({ marker: 'ldl', date: '2026-03-14', value: '4', unit: 'mg/dL', low: '99', high: '0' }).join(' '), 'above the high end');
+  has('range not a number', C.validate({ marker: 'ldl', date: '2026-03-14', value: '4', unit: 'mg/dL', low: 'low' }).join(' '), 'not a number');
+  has('wrong unit for the marker', C.validate({ marker: 'ldl', date: '2026-03-14', value: '4', unit: 'U/L' }).join(' '), 'does not belong');
+
+  /* ---------------------------------------------------------------- csv */
+  section('CSV and charts');
+  var csvLines = C.csv(e).split('\n');
+  eq('csv header', csvLines[0], 'date,marker,name,value,unit,low,high,state,note');
+  eq('csv line count', csvLines.length, 9);
+  has('csv reads the state', C.csv(e), 'ldl,LDL cholesterol,147,mg/dL,0,99,above');
+  has('csv quotes a comma in a note', C.csv([{ id: 1, marker: 'ldl', date: '2026-03-14', value: 147, unit: 'mg/dL', low: '', high: '', note: 'fasting, 12h' }]), '"fasting, 12h"');
+
+  var sp = C.spark([118, 131, 147], 120, 30, 4, 0, 99);
+  eq('spark point count', sp.pts.length, 3);
+  eq('spark band exists with both bounds', sp.band !== null, true);
+  between('spark stays inside its box (y)', sp.pts[0].y, 0, 30);
+  eq('spark of one value is centred', C.spark([5], 120, 30, 4).pts[0].x, 60);
+  eq('spark with no range has no band', C.spark([1, 2], 120, 30, 4, '', '').band, null);
+
+  /* -------------------------------------------------------------- render */
+  var tbody = document.getElementById('out').tBodies[0];
+  var html = '';
+  rows.forEach(function (row) {
+    if (row.grp) { html += '<tr class="grp"><td colspan="4">' + row.grp + '</td></tr>'; return; }
+    html += '<tr><td class="n">' + row.n + '</td><td>' + row.name + '</td>' +
+      '<td class="r ' + (row.ok ? 'ok' : 'bad') + '">' + (row.ok ? 'PASS' : 'FAIL') + '</td>' +
+      '<td class="want">' + JSON.stringify(row.got) + (row.ok ? '' : ' — wanted ' + JSON.stringify(row.want)) + '</td></tr>';
+  });
+  tbody.innerHTML = html;
+  document.getElementById('summary').innerHTML = passed === total
+    ? '<b>' + passed + '/' + total + '</b> checks passed'
+    : '<b class="bad">' + passed + '/' + total + '</b> passed — ' + (total - passed) + ' failed';
+})();
+</script>
+</body>
+</html>

@@ -31,6 +31,16 @@ window.STORE_CONFIG = {
       title: "The Extra Kit — change orders for fixed-price work",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/extra-kit"
+    },
+    p6: {
+      title: "The Panel Kit — lab results, kept and read properly",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/panel-kit"
+    },
+    p7: {
+      title: "The Unsent Kit — say the hard thing without starting the fight",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/unsent-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."

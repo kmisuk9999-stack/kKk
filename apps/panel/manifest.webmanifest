@@ -1,0 +1,20 @@
+{
+  "name": "Panel — lab results desk",
+  "short_name": "Panel",
+  "description": "Every blood test in one place, read against the reference range your own lab printed, with the one-page sheet and questions for a clinician visit. No account, no upload.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3f5f3",
+  "theme_color": "#f3f5f3",
+  "categories": ["health", "medical", "productivity"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

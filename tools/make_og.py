@@ -13,8 +13,16 @@ SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 SANS = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 SANS_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 MONO = "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf"
-KO_SANS = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf"
-KO_SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.otf"
+# The Korean faces are not installed in every build image; fall back to any face
+# that carries Hangul so a re-render never fails on a font that is simply absent.
+_KO_SANS_CANDIDATES = ["/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf",
+                       os.path.join(os.path.dirname(ROOT), "NotoSansKR-sub.ttf"),
+                       "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"]
+_KO_SERIF_CANDIDATES = ["/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.otf",
+                        os.path.join(os.path.dirname(ROOT), "NotoSansKR-sub.ttf"),
+                        "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"]
+KO_SANS = next((p for p in _KO_SANS_CANDIDATES if os.path.exists(p)), _KO_SANS_CANDIDATES[0])
+KO_SERIF = next((p for p in _KO_SERIF_CANDIDATES if os.path.exists(p)), _KO_SERIF_CANDIDATES[0])
 
 PAPER = (247, 245, 240)
 INK = (26, 26, 24)
@@ -122,6 +130,17 @@ def main():
          "A SQL and CSV playbook, a silent short-form system and a creator "
          "revenue ledger — finished files, not courses.",
          ["3 playbooks", "PDF · XLSX · Notion"], accent=(120, 74, 24))
+
+    card(f"{ROOT}/apps/panel/assets/og.png", "Panel",
+         "Every blood test you have, on one sheet.",
+         "Newest value first, the test before beside it, the change between them, "
+         "and the range your own lab printed. Plus the five questions the visit is for.",
+         ["Panel — lab results", "Free · no upload"], accent=(31, 107, 94))
+    card(f"{ROOT}/apps/unsent/assets/og.png", "Unsent",
+         "Say the hard thing without starting the fight.",
+         "Write what you actually want to say. Unsent marks the lines that will land "
+         "as an accusation, rebuilds the message, and predicts the three replies.",
+         ["Unsent — before you send", "Free · nothing leaves the tab"], accent=(150, 74, 52))
 
 
 if __name__ == "__main__":

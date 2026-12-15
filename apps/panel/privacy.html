@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy — Panel</title>
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/panel/privacy.html" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<style>
+  :root { --ink:#14201f; --ink2:#52625f; --rule:rgba(20,32,31,.14); --accent:#1f6b5e; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e9efec; --ink2:#a7b4b1; --rule:rgba(233,239,236,.16); --accent:#74b8a9; } body { background:#121716; } }
+  body { margin:0; font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height:1.62; color:var(--ink); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 72px; }
+  h1 { font-size: 30px; letter-spacing: -.025em; margin: 0 0 8px; }
+  h2 { font-size: 17px; margin: 30px 0 6px; }
+  p, li { color: var(--ink2); font-size: 15px; }
+  .back { display:inline-block; margin-bottom: 26px; font-size: 13px; color: var(--accent); text-decoration: none; }
+  .box { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 22px 0; }
+  ul { padding-left: 20px; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Panel</a>
+  <h1>Privacy</h1>
+  <p>Short version: your results — and anyone else's whose sheet you keep — live in this browser and nowhere else. There is no account in front of them, no server holding them, and no analytics watching what you type.</p>
+
+  <div class="box">
+    <p><strong>What leaves your device:</strong> nothing you type. Test names, values, dates, ranges, the name on the sheet and the notes stay in this browser. The page works with the network switched off, except for one optional moment described below.</p>
+  </div>
+
+  <h2>What is stored, and where</h2>
+  <ul>
+    <li><strong>Your desk</strong> — every result, its unit, the range your lab printed, the name and notes on the sheet, and the unlock — is kept in this browser's <code>localStorage</code> under the key <code>panel.state.v1</code>. Only this browser can read it.</li>
+    <li><strong>How to remove it:</strong> "Start empty" removes the results; clearing this site's data in the browser removes everything including settings. Export the JSON backup first if the numbers matter.</li>
+    <li><strong>Backups, CSVs and the standalone sheet</strong> are files your own browser writes to your own downloads folder. They do not pass through any server, and Panel keeps no copy.</li>
+  </ul>
+
+  <h2>Health information specifically</h2>
+  <p>Lab results are sensitive, and this page is built for that. It asks for no date of birth, no insurance number, no national ID and no address — none of that is needed to keep a number and print a page. The name on the sheet is whatever you choose to type, and it stays on your device. If you keep a parent's or a child's results here, keep it on a device you control, and remove their sheet before handing the device on.</p>
+
+  <h2>The one network call</h2>
+  <p>If you paste a licence key to unlock the kit, the page asks Gumroad — <code>api.gumroad.com/v2/licenses/verify</code> — whether that key is real. The request carries the key and this product's name, and nothing else: no test name, no value, no date, no name. If you never unlock, or you paste the member code instead, the page makes no network request at all.</p>
+
+  <h2>What this page does not do</h2>
+  <ul>
+    <li>No accounts, no sign-in, no email collection, no mailing list.</li>
+    <li>No analytics, no pixels, no advertising or affiliate scripts, no third-party fonts or CDNs. Every file is served from this domain.</li>
+    <li>No cookies set by this page.</li>
+    <li>No upload of results, because there is no upload field for them. The only file picker is "restore backup", which reads a file you choose, in the tab.</li>
+    <li>No medical decision-making. Panel stores, converts, charts and prints; it does not diagnose, score your health or recommend a treatment.</li>
+  </ul>
+
+  <h2>If this device is shared</h2>
+  <p>Anyone who can open this browser profile can open the desk. That is the whole security model, and it is deliberately simple: it is the same protection as a printed sheet in a drawer. On a shared machine, use the browser's own profile or lock screen; on a phone, the app lock. Export a backup and press "Start empty" before you hand the device over.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this page, or a request to know what the product does with data: reply to your Gumroad receipt. The answer will be that nothing was collected.</p>
+
+  <p style="margin-top:34px;font-size:13px">Last updated 16 December 2026. Panel is not a medical device and does not provide medical advice.</p>
+</main>
+</body>
+</html>

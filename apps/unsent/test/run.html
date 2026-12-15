@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unsent — engine checks</title>
+<meta name="robots" content="noindex" />
+<style>
+  body { margin:0; padding:26px 20px 70px; font:14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background:#faf6f0; color:#1c1613; }
+  h1 { font-size:18px; font-family: ui-sans-serif, system-ui, sans-serif; letter-spacing:-.01em; }
+  .sum { font-family: ui-sans-serif, system-ui, sans-serif; font-size:15px; padding:12px 16px; border-radius:10px; background:#fffdf9; border:1px solid rgba(28,22,19,.14); display:inline-block; margin-bottom:16px; }
+  .sum b { font-size:20px; }
+  .ok { color:#3c6b4b; } .bad { color:#a4552b; font-weight:700; }
+  table { border-collapse:collapse; width:100%; max-width:1000px; }
+  td { padding:3px 10px 3px 0; vertical-align:top; border-bottom:1px solid rgba(28,22,19,.07); }
+  td.n { width:34px; color:#8b7c73; text-align:right; }
+  td.r { width:52px; }
+  td.want { color:#5d514a; }
+  .grp td { padding-top:14px; font-weight:700; font-family: ui-sans-serif, system-ui, sans-serif; border-bottom:0; }
+  a { color:#964b32; }
+</style>
+</head>
+<body>
+<h1>Unsent — engine checks</h1>
+<div class="sum" id="summary">running…</div>
+<p><a href="../">← back to the desk</a></p>
+<table id="out"><tbody></tbody></table>
+<script src="../core.js?v=20261216a"></script>
+<script>
+(function () {
+  var C = window.UnsentCore;
+  var rows = [], total = 0, passed = 0;
+
+  function section(name) { rows.push({ grp: name }); }
+  function eq(name, got, want) {
+    total++;
+    var ok = JSON.stringify(got) === JSON.stringify(want);
+    if (ok) passed++;
+    rows.push({ n: total, name: name, got: got, want: want, ok: ok });
+  }
+  function has(name, hay, needle) {
+    var ok = String(hay).indexOf(needle) !== -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: ok ? 'present' : 'missing', want: needle, ok: ok });
+  }
+  function notHas(name, hay, needle) {
+    var ok = String(hay).indexOf(needle) === -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: ok ? 'absent' : 'present', want: needle, ok: ok });
+  }
+  function ok(name, cond, want) {
+    total++; if (cond) passed++;
+    rows.push({ n: total, name: name, got: cond ? 'true' : 'false', want: want || 'true', ok: !!cond });
+  }
+  function within(name, n, lo, hi) {
+    var good = n >= lo && n <= hi;
+    total++; if (good) passed++;
+    rows.push({ n: total, name: name, got: n, want: lo + '…' + hi, ok: good });
+  }
+
+  var CALM = 'Last night I did the washing up while you were on your phone. I was angry by the time I went upstairs. ' +
+    'What I need next time is one of us clearing while the other cooks. Can you tell me how it feels from your side?';
+  var ANGRY = "You always leave the kitchen until I do it, and you never notice how tired I am. You just sit there while I clean up " +
+    "after dinner, every single night, and you don't care that I have work in the morning. I'm done doing all of it alone.";
+
+  /* ------------------------------------------------------------ sentences */
+  section('Sentences and words');
+  eq('four sentences', C.sentences(CALM).length, 4);
+  has('a sentence keeps its full stop', C.sentences(CALM)[0], 'your phone.');
+  has('a question keeps its mark', C.sentences(CALM)[3], 'your side?');
+  eq('newlines split too', C.sentences('One line here\nand a second one').length, 2);
+  eq('empty text has no sentences', C.sentences('').length, 0);
+  eq('one word is not a sentence', C.sentences('x').length, 0);
+  eq('word count', C.words('one two three four'), 4);
+  eq('word count of empty', C.words('  '), 0);
+  eq('trailing quote stays with the sentence', C.sentences('He said "no." Then left.').length, 2);
+
+  /* --------------------------------------------------------------- rules */
+  section('Nine patterns');
+  function flagIds(t) { return C.analyse(t).flags.map(function (f) { return f.id; }); }
+  has('absolute words found', flagIds('You always do this and you never stop'), 'absolute');
+  has('mind-reading found', flagIds("You don't care about any of it"), 'mindread');
+  has('a label found', flagIds('You are so lazy about it'), 'label');
+  has('blame found', flagIds('You make me feel small'), 'blame');
+  has('contempt found', flagIds('Whatever. Calm down.'), 'contempt');
+  has('a should found', flagIds('You should have told me'), 'should');
+  has('a why-question found', flagIds("Why don't you ever text back"), 'whyq');
+  has('an ultimatum found', flagIds("I'm done with this"), 'ultimatum');
+  has('sarcasm found', flagIds('Great, just great.'), 'sarcasm');
+  eq('a calm draft trips nothing', flagIds(CALM), []);
+  eq('counts repeat hits', C.analyse('You always, always do it').flags[0].hits, 2);
+  eq('heaviest pattern first', C.analyse(ANGRY).flags[0].sev, 3);
+  ok('every flag carries a reason', C.analyse(ANGRY).flags.every(function (f) { return f.hint.length > 40; }));
+
+  /* -------------------------------------------------------------- scores */
+  section('Scores and the verdict');
+  var aCalm = C.analyse(CALM), aAngry = C.analyse(ANGRY);
+  ok('calm scores higher than angry', aCalm.total > aAngry.total, 'calm > angry');
+  within('calm is a send', aCalm.total, 70, 100);
+  eq('calm verdict', aCalm.verdict, 'send');
+  within('angry is a wait', aAngry.total, 0, 36);
+  eq('angry verdict', aAngry.verdict, 'wait');
+  ok('all five scores are present', ['facts', 'ownership', 'ask', 'room', 'temperature'].every(function (k) {
+    return typeof aCalm.scores[k] === 'number' && aCalm.scores[k] >= 0 && aCalm.scores[k] <= 100;
+  }), 'five scores 0–100');
+  ok('an empty draft does not crash', C.analyse('').total >= 0);
+  eq('empty draft flags nothing', C.analyse('').flags.length, 0);
+  eq('verdictOf(90)', C.verdictOf(90), 'send');
+  eq('verdictOf(60)', C.verdictOf(60), 'pass');
+  eq('verdictOf(40)', C.verdictOf(40), 'attack');
+  eq('verdictOf(10)', C.verdictOf(10), 'wait');
+  has('the verdict line is written out', aAngry.verdictLine, 'list of grievances');
+  ok('numbers raise the facts score', C.analyse('On Tuesday it happened three times. I felt dismissed.').scores.facts >=
+    C.analyse('It happened. I felt dismissed.').scores.facts, 'numbers help');
+  ok('a request raises the ask score', aCalm.scores.ask > aAngry.scores.ask);
+  ok('a label lowers the room score', C.analyse('You are selfish.').scores.room < C.analyse('I need one thing.').scores.room);
+  ok('all caps lower the temperature', C.analyse('STOP DOING THIS I MEAN IT').scores.temperature <
+    C.analyse('stop doing this i mean it').scores.temperature, 'caps cool the score');
+  ok('too long is flagged as long', C.analyse(new Array(200).join('word ')).long, 'long text');
+
+  /* ------------------------------------------------------------ readback */
+  section('The line they will quote back');
+  var rb = C.readback(ANGRY);
+  ok('a sentence is chosen', !!rb && rb.sentence.length > 10);
+  has('it is the mind-reading line', rb.sentence, 'care');
+  has('the reason is a full sentence', rb.why, 'This is the line they will quote back');
+  eq('a calm draft has no line to quote', C.readback(CALM), null);
+  eq('empty has nothing to quote', C.readback(''), null);
+
+  /* --------------------------------------------------------------- swaps */
+  section('Swaps and filler');
+  var sw = C.swap(ANGRY);
+  has('you always becomes a count', sw.text, 'the last few times');
+  notHas('no "you always" survives', sw.text.toLowerCase(), 'you always');
+  ok('swaps are listed', sw.applied.length >= 2, 'two or more swaps');
+  has('a label becomes the thing that happened', C.swap('You are so lazy').text, 'it did not get done');
+  eq('nothing to swap returns the text', C.swap('I need one thing next week.').text, 'I need one thing next week.');
+  eq('nothing to swap lists nothing', C.swap('I need one thing next week.').applied.length, 0);
+  eq('filler goes', C.tighten('I just think it is basically fine, you know'), 'I think it is fine,');
+  eq('double spaces collapse', C.tighten('a  b   c'), 'a b c');
+  eq('an empty draft tightens to nothing', C.tighten(''), '');
+
+  /* ------------------------------------------------------------- rebuild */
+  section('The four-sentence rebuild');
+  var built = C.rebuild({
+    when: 'last night, when I was washing up',
+    impact: 'I felt like the cleanup was invisible',
+    need: 'one of us clears while the other cooks',
+    offer: 'take the late nights',
+    askThem: 'how the evenings feel from your side'
+  });
+  eq('the rebuild, word for word',
+    built,
+    'Last night, when I was washing up, I felt like the cleanup was invisible. ' +
+    'What I need next time is one of us clears while the other cooks. ' +
+    'My part: I can take the late nights. ' +
+    'Can you tell me how the evenings feel from your side?');
+  eq('a moment that is not a time phrase gets a When', C.rebuild({ when: 'the door slammed', impact: 'I jumped' }),
+    'When the door slammed, I jumped. Can you tell me how that lands for you?');
+  eq('a capitalised I survives', C.lc('I felt small'), 'I felt small');
+  eq('a normal word is lowered', C.lc('The dishes'), 'the dishes');
+  eq('an acronym survives', C.lc('HR said no'), 'HR said no');
+  eq('empty parts build nothing', C.rebuild({}), '');
+  eq('only a need still builds', C.rebuild({ need: 'a heads-up when you are late' }),
+    'What I need next time is a heads-up when you are late. Can you tell me how that lands for you?');
+  eq('the default question is always the same', C.rebuild({ when: 'Tuesday', impact: 'I gave up' }),
+    'Tuesday, I gave up. Can you tell me how that lands for you?');
+
+  /* ------------------------------------------------------------- replies */
+  section('The three replies');
+  var rep = C.predict(ANGRY);
+  eq('three replies', rep.length, 3);
+  eq('the first is the defence', rep[0].title, 'The defence');
+  has('the shrug is in there', rep.map(function (r) { return r.title; }).join(' '), 'The shrug');
+  has('the counter-attack is in there', rep.map(function (r) { return r.title; }).join(' '), 'The counter-attack');
+  ok('every reply has a next line', rep.every(function (r) { return r.next.length > 30; }), 'a next line each');
+  ok('every reply explains itself', rep.every(function (r) { return r.because.length > 30; }), 'a reason each');
+  var repCalm = C.predict(CALM);
+  has('a clear request invites negotiation', repCalm.map(function (r) { return r.title; }).join(' '), 'The negotiation');
+  has('a calm draft can get the honest answer', repCalm.map(function (r) { return r.title; }).join(' '), 'The honest answer');
+  eq('no duplicate replies', (function () {
+    var t = rep.map(function (r) { return r.title; }); return t.length === new Set(t).size;
+  })(), true);
+
+  /* -------------------------------------------------------------- medium */
+  section('Where to have it');
+  eq('a hot draft goes in person', C.medium({ intensity: 80, goal: 'heard', who: 'partner' }).where.indexOf('In person'), 0);
+  has('a coworker gets a meeting', C.medium({ intensity: 80, who: 'coworker' }).where, 'meeting');
+  has('a decision happens in person', C.medium({ intensity: 50, goal: 'decide', who: 'partner' }).where, 'In person');
+  has('a small change can be a call', C.medium({ intensity: 45, goal: 'change', who: 'partner' }).where, 'call');
+  has('a cool draft can be a message', C.medium({ intensity: 20, goal: 'heard', who: 'partner' }).where, 'message');
+  ok('every recommendation has a reason', ['partner', 'coworker', 'parent'].every(function (w) {
+    return C.medium({ intensity: 60, who: w }).why.length > 40;
+  }), 'a reason each');
+
+  /* ---------------------------------------------------------------- plan */
+  section('The plan');
+  var p = C.plan({ draft: ANGRY, who: 'partner', goal: 'change', parts: { need: 'one of us clears' } });
+  has('the partner opener', p.opener, 'before it gets bigger');
+  eq('three replies in the plan', p.replies.length, 3);
+  ok('a where and a why', p.where.length > 10 && p.why.length > 40);
+  has('an exit line', p.exit, 'pick it up tomorrow');
+  ok('what not to bring is a list', p.notToBring.length >= 2, 'two or more');
+  has('"always" is called out', p.notToBring.join(' '), 'always');
+  eq('a clean draft says bring nothing', C.plan({ draft: CALM }).notToBring[0], 'Nothing. There is no ammunition in this draft — keep it that way when you say it.');
+  eq('a coworker opener', C.plan({ draft: CALM, who: 'coworker' }).opener, 'I would like ten minutes on something that happened this week.');
+  eq('an unknown relationship gets a fallback opener', C.opener('nobody'), 'Can I say one thing, and then hear yours?');
+  ok('the plan keeps the message', p.message === ANGRY);
+
+  /* -------------------------------------------------------------- titles */
+  section('Draft titles');
+  eq('a short draft keeps its first sentence', C.draftTitle('I need one thing. And another.'), 'I need one thing.');
+  ok('a long draft is trimmed to about 64 characters', C.draftTitle(new Array(40).join('word ')).length <= 66, '≤ 66');
+  has('a trimmed title ends in an ellipsis', C.draftTitle(new Array(40).join('word ')), '…');
+  eq('an empty draft has a fallback title', C.draftTitle(''), 'Untitled draft');
+
+  /* -------------------------------------------------------------- render */
+  var tbody = document.getElementById('out').tBodies[0];
+  var html = '';
+  rows.forEach(function (row) {
+    if (row.grp) { html += '<tr class="grp"><td colspan="4">' + row.grp + '</td></tr>'; return; }
+    html += '<tr><td class="n">' + row.n + '</td><td>' + row.name + '</td>' +
+      '<td class="r ' + (row.ok ? 'ok' : 'bad') + '">' + (row.ok ? 'PASS' : 'FAIL') + '</td>' +
+      '<td class="want">' + JSON.stringify(row.got) + (row.ok ? '' : ' — wanted ' + JSON.stringify(row.want)) + '</td></tr>';
+  });
+  tbody.innerHTML = html;
+  document.getElementById('summary').innerHTML = passed === total
+    ? '<b>' + passed + '/' + total + '</b> checks passed'
+    : '<b class="bad">' + passed + '/' + total + '</b> passed — ' + (total - passed) + ' failed';
+})();
+</script>
+</body>
+</html>
