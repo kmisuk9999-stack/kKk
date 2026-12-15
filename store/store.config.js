@@ -26,6 +26,11 @@ window.STORE_CONFIG = {
       title: "Clip Earnings Workbook — campaign math for ten campaigns at a time",
       price: 7,
       gumroad: "https://kismet43.gumroad.com/l/clip-earnings-workbook"
+    },
+    p5: {
+      title: "The Extra Kit — change orders for fixed-price work",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/extra-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."

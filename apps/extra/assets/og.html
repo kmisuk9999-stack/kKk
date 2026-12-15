@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: Inter; font-weight: 400; src: url("fonts/Inter-400.ttf"); }
+  @font-face { font-family: Inter; font-weight: 600; src: url("fonts/Inter-600.ttf"); }
+  @font-face { font-family: Inter; font-weight: 700; src: url("fonts/Inter-700.ttf"); }
+  @font-face { font-family: Instrument; font-weight: 400; src: url("fonts/InstrumentSerif-400.ttf"); }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    background: #f6f4ef; color: #191a1c;
+    font-family: Inter, ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: grid; grid-template-columns: 690px 1fr; gap: 40px;
+    padding: 56px 60px; box-sizing: border-box;
+  }
+  .kicker { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #b4432e; font-weight: 700; margin: 0 0 18px; }
+  h1 { font-family: Instrument, Georgia, serif; font-size: 66px; line-height: .98; letter-spacing: -.02em; margin: 0 0 22px; max-width: 12ch; font-weight: 400; }
+  p.sub { font-size: 21px; line-height: 1.42; color: #4b4d51; margin: 0 0 26px; max-width: 30ch; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .mark { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 650; letter-spacing: -.02em; }
+  .mark i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #b4432e; }
+  .mark svg { width: 24px; height: 24px; }
+  .card {
+    background: #fffdf8; border: 1px solid rgba(25,26,28,.14); border-radius: 14px;
+    box-shadow: 0 24px 60px -36px rgba(25,26,28,.55); padding: 26px 26px 22px; align-self: center;
+  }
+  .card .co { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #b4432e; font-weight: 700; margin: 0 0 8px; }
+  .card h2 { font-size: 21px; letter-spacing: -.02em; margin: 0 0 4px; }
+  .card .meta { font-size: 12px; color: #74767a; margin: 0 0 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 8px 0; border-top: 1px solid #e6e3dc; color: #33353a; }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.sum td { font-weight: 700; font-size: 15px; border-top: 2px solid #191a1c; }
+  .stamp { margin-top: 16px; font-size: 11.5px; color: #74767a; }
+</style></head>
+<body>
+  <div>
+    <p class="kicker">Scope, priced</p>
+    <h1>The fifth “one small thing” is not small.</h1>
+    <p class="sub">Price the extra at the rate the project was sold at. Then send the reply, and the change order.</p>
+    <div class="row">
+      <span class="mark">
+        <i><svg viewBox="0 0 32 32" fill="none" stroke="#fdf8f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h9.5a6.5 6.5 0 0 1 0 13H9z"/><path d="M9 6.5 23 25.5"/></svg></i>
+        Extra
+      </span>
+      <span style="font-size:13px;color:#7b7d81">no account · no upload</span>
+    </div>
+  </div>
+  <div class="card">
+    <p class="co">Change order 01</p>
+    <h2>Website rebuild</h2>
+    <p class="meta">Northline Studio · 60 hours at $80</p>
+    <table>
+      <tr><td>Blog section, 3 posts</td><td>$720</td></tr>
+      <tr><td>Hero animation loop</td><td>$200</td></tr>
+      <tr><td>Landing page, Friday (rush)</td><td>$240</td></tr>
+      <tr class="sum"><td>New project total</td><td>$5,960</td></tr>
+    </table>
+    <p class="stamp">Absorb it and the project runs at $61 an hour, not $80.</p>
+  </div>
+</body></html>

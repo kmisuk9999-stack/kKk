@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Extra — engine checks</title>
+<style>
+  body { margin:0; padding:26px 20px 60px; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background:#f6f4ef; color:#191a1c; }
+  h1 { font-size:18px; font-family: ui-sans-serif, system-ui, sans-serif; letter-spacing:-.01em; }
+  .sum { font-family: ui-sans-serif, system-ui, sans-serif; font-size:15px; padding:12px 16px; border-radius:10px; background:#fffdf8; border:1px solid rgba(25,26,28,.14); display:inline-block; margin-bottom:16px; }
+  .sum b { font-size:20px; }
+  .ok { color:#2f6b52; } .bad { color:#b4432e; font-weight:700; }
+  table { border-collapse: collapse; width:100%; max-width:900px; }
+  td { padding:3px 10px 3px 0; vertical-align: top; border-bottom:1px solid rgba(25,26,28,.07); }
+  td.n { width:34px; color:#7b7d81; text-align:right; }
+  td.r { width:56px; }
+  .grp td { padding-top:14px; font-weight:700; font-family: ui-sans-serif, system-ui, sans-serif; border-bottom:0; }
+</style>
+</head>
+<body>
+<h1>Extra — engine checks</h1>
+<div class="sum" id="summary">running…</div>
+<table id="out"><tbody></tbody></table>
+<script src="../core.js"></script>
+<script>
+(function () {
+  const C = window.ExtraCore;
+  const rows = [];
+  let total = 0, passed = 0, group = '';
+
+  function section(name) { group = name; rows.push({ grp: name }); }
+  function eq(name, got, want) {
+    total++;
+    const ok = JSON.stringify(got) === JSON.stringify(want) || (typeof got === 'number' && typeof want === 'number' && Math.abs(got - want) < 1e-9);
+    if (ok) passed++;
+    rows.push({ n: total, name, got, want, ok });
+  }
+  function has(name, haystack, needle) {
+    const ok = String(haystack).indexOf(needle) !== -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name, got: ok ? 'present' : 'missing', want: needle, ok });
+  }
+  function notHas(name, haystack, needle) {
+    const ok = String(haystack).indexOf(needle) === -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name, got: ok ? 'absent' : 'present', want: needle, ok });
+  }
+
+  const project = {
+    client: 'Northline Studio', project: 'Website rebuild', provider: 'J. Park Studio',
+    fee: '4800', hours: '60', currency: '$', incrementMin: 15, rushFactor: 1.5,
+    roundTo: 5, projectsPerYear: '12', includes: '6 pages, 2 revision rounds',
+    requests: [
+      { text: 'Blog section, 3 posts', hours: '9' },
+      { text: 'Hero animation loop', hours: '2.5' },
+      { text: 'Landing page by Friday', hours: '2', rush: true },
+    ],
+  };
+
+  section('Parsing');
+  eq('toNum("$4,800")', C.toNum('$4,800'), 4800);
+  eq('toNum("2.5h")', C.toNum('2.5h'), 2.5);
+  eq('toNum("")', C.toNum(''), 0);
+  eq('toNum("abc")', C.toNum('abc'), 0);
+  eq('toNum(null)', C.toNum(null), 0);
+  eq('toNum(-5)', C.toNum('-5'), -5);
+  eq('clamp(999,0,400)', C.clamp(999, 0, 400), 400);
+
+  section('Billable hours');
+  eq('0.1h at 15m', C.roundHours(0.1, 15), 0.25);
+  eq('0.26h at 15m', C.roundHours(0.26, 15), 0.5);
+  eq('2h at 30m', C.roundHours(2, 30), 2);
+  eq('1.01h at 1h', C.roundHours(1.01, 60), 2);
+  eq('0h', C.roundHours(0, 15), 0);
+  eq('negative treated as zero', C.roundHours(-3, 15), 0);
+  eq('exact 15m stays', C.roundHours(0.25, 15), 0.25);
+
+  section('Rate');
+  eq('fee ÷ hours', C.baseRate({ fee: 4800, hours: 60 }), 80);
+  eq('override wins', C.baseRate({ fee: 4800, hours: 60, rateOverride: 95 }), 95);
+  eq('no hours, no rate', C.baseRate({ fee: 4800, hours: 0 }), 0);
+
+  section('The arithmetic');
+  const c = C.compute(project);
+  eq('rate', c.rate, 80);
+  eq('billable hours 9+2.5+2', c.extraHours, 13.5);
+  eq('line 1 amount', c.requests[0].amount, 720);
+  eq('line 2 amount', c.requests[1].amount, 200);
+  eq('rush line uses 1.5×', c.requests[2].amount, 240);
+  eq('extra total', c.extraAmount, 1160);
+  eq('new total', c.newTotal, 5960);
+  eq('absorbed rate', Math.round(c.absorbedRate * 100) / 100, 65.31);
+  eq('rate drop pct', Math.round(c.dropPct * 100), 18);
+  eq('year projection', c.projection, 13920);
+  eq('line amounts sum to total', c.requests.reduce((a, r) => a + r.amount, 0), c.extraAmount);
+  eq('can price', c.canPrice, true);
+  eq('empty project is empty', C.compute({}).empty, true);
+  eq('fee only cannot price', C.compute({ fee: 1000, hours: 10 }).canPrice, false);
+  eq('rounding to 25', C.compute(Object.assign({}, project, { roundTo: 25, requests: [{ text: 'x', hours: '1' }] })).extraAmount, 75);
+  eq('increment 60 rounds 1.2h up to 2h', C.compute(Object.assign({}, project, { incrementMin: 60, requests: [{ text: 'x', hours: '1.2' }] })).extraHours, 2);
+  eq('no rush rate leaves it flat', C.compute(Object.assign({}, project, { rushFactor: 1, requests: [{ text: 'x', hours: '2', rush: true }] })).extraAmount, 160);
+  eq('zero projects a year', C.compute(Object.assign({}, project, { projectsPerYear: '0' })).projection, 0);
+  eq('projects a year caps at 400', C.compute(Object.assign({}, project, { projectsPerYear: '9999' })).projectsPerYear, 400);
+
+  section('Money');
+  eq('whole number', C.money(5960, '$'), '$5,960');
+  eq('cents kept', C.money(1234.5, '$'), '$1,234.50');
+  eq('zero', C.money(0, '$'), '$0');
+  eq('won', C.money(13920, '₩'), '₩13,920');
+  eq('euro', C.money(75, '€'), '€75');
+  eq('rounds float noise', C.money(64.86000001, '$'), '$64.86');
+  eq('hours: one', C.hoursText(1), '1 hour');
+  eq('hours: 2.5', C.hoursText(2.5), '2.5 hours');
+  eq('hours: 14', C.hoursText(14), '14 hours');
+  eq('pct', C.pct(0.19), '19%');
+
+  section('The replies');
+  const s = C.scripts(project);
+  has('warm names the client', s.warm, 'Northline Studio');
+  has('warm names the money', s.warm, '$1,160');
+  has('warm names the new total', s.warm, '$5,960');
+  has('warm names the hours', s.warm, '13.5 hours');
+  has('warm offers two routes', s.warm, 'Two ways to take it');
+  has('firm says out of scope', s.firm, 'outside the scope');
+  has('firm offers the trade', s.firm, 'trade');
+  has('short is short', s.short.length < 330, true);
+  has('short ends with the choice', s.short, 'phase two');
+  has('short plural verb', s.short, 'are out of scope');
+  has('firm plural verb', s.firm, 'sit outside the scope');
+  eq('subject of one is quoted', C.subject([{ text: 'A blog post' }]).label, '“A blog post”');
+  eq('subject of three is counted', C.subject([{ text: 'a' }, { text: 'b' }, { text: 'c' }]).label, 'the three additions you sent');
+  eq('subject of three is plural', C.subject([{ text: 'a' }, { text: 'b' }, { text: 'c' }]).plural, true);
+  has('single request reads singular', C.scripts(Object.assign({}, project, { requests: [{ text: 'A blog post', hours: '3' }] })).firm, 'that sits outside the scope');
+  has('no stray double space in warm', /[^\n] {2}[^\n]/.test(s.warm), false);
+  has('waive records the value', s.waive, '$1,160');
+  has('waive says on the record', s.waive, 'on the project file');
+  has('firm says NOT covered', s.firm, 'are not covered');
+  notHas('no placeholder braces left', s.warm + s.firm + s.short + s.waive, '{');
+  has('no double spaces', /\s{3,}/.test(s.firm), false);
+  has('request summary for one', C.requestSummary([{ text: 'A blog post' }]), 'A blog post');
+  has('request summary for three', C.requestSummary([{ text: 'a' }, { text: 'b' }, { text: 'c' }]), 'a, b and c');
+
+  section('The change order');
+  const doc = C.changeOrder(project);
+  has('has the heading', doc, 'CHANGE ORDER');
+  has('numbered items 1 to 8', doc, '8. Approval');
+  has('client', doc, 'Northline Studio');
+  has('provider', doc, 'J. Park Studio');
+  has('project', doc, 'Website rebuild');
+  has('includes line', doc, '6 pages, 2 revision rounds');
+  has('extra fee', doc, '$1,160');
+  has('revised total', doc, '$5,960 (was $4,800)');
+  has('rush noted', doc, '(rush)');
+  has('two signature lines', (doc.match(/Signature:/g) || []).length, 2);
+  has('payment on approval by default', doc, 'due on approval');
+  has('payment on invoice when asked', C.changeOrder(Object.assign({}, project, { payOn: 'invoice' })), 'with the final invoice');
+  has('timeline days', C.changeOrder(Object.assign({}, project, { timelineDays: '3' })), 'Adds about 3 working day(s)');
+  has('no days means no change', doc, 'No change to the delivery date');
+  has('custom number', C.changeOrder(Object.assign({}, project, { number: '04' })), 'Change order no.: 04');
+  has('includes gets a full stop', doc, '2 revision rounds. Fixed fee');
+
+  section('Export');
+  const csv = C.ledger(project);
+  eq('one header + three rows', csv.trim().split('\r\n').length, 4);
+  has('quotes a comma field', C.csv([['a,b', 'c']]), '"a,b",c');
+  has('escapes a quote', C.csv([['he said "no"']]), '"he said ""no"""');
+  has('starts with a BOM', csv.charCodeAt(0), 65279);
+
+  section('Summary line');
+  has('summary has the money and the rate', C.summaryLine(project), '$1,160');
+  has('summary asks for input when empty', C.summaryLine({}), 'Add the agreed fee');
+
+  const tbody = document.querySelector('#out tbody');
+  rows.forEach((r) => {
+    const tr = document.createElement('tr');
+    if (r.grp) { tr.className = 'grp'; tr.innerHTML = '<td colspan="4">' + r.grp + '</td>'; tbody.appendChild(tr); return; }
+    tr.innerHTML = '<td class="n">' + r.n + '</td><td>' + r.name + '</td><td class="r ' + (r.ok ? 'ok' : 'bad') + '">' +
+      (r.ok ? 'ok' : 'FAIL') + '</td><td>' + String(r.want).replace(/</g, '&lt;') +
+      (r.ok ? '' : ' <span class="bad">got: ' + String(r.got).replace(/</g, '&lt;') + '</span>') + '</td>';
+    tbody.appendChild(tr);
+  });
+  const sum = document.getElementById('summary');
+  sum.innerHTML = '<b class="' + (passed === total ? 'ok' : 'bad') + '">' + passed + ' / ' + total + '</b> checks passed';
+  sum.dataset.total = String(total);
+  sum.dataset.passed = String(passed);
+  document.title = (passed === total ? 'PASS ' : 'FAIL ') + passed + '/' + total;
+})();
+</script>
+</body>
+</html>
