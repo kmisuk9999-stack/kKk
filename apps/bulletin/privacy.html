@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy — Bulletin</title>
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/privacy.html" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<style>
+  :root { --ink:#171a1b; --ink2:#4c5052; --rule:rgba(23,26,27,.14); --accent:#24606b; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#eae9e2; --ink2:#b3b7b8; --rule:rgba(234,233,226,.16); --accent:#74b9c2; } }
+  body { margin:0; font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height:1.62; color:var(--ink); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 72px; }
+  h1 { font-size: 30px; letter-spacing: -.025em; margin: 0 0 8px; }
+  h2 { font-size: 17px; margin: 30px 0 6px; }
+  p, li { color: var(--ink2); font-size: 15px; }
+  .back { display:inline-block; margin-bottom: 26px; font-size: 13px; color: var(--accent); text-decoration: none; }
+  .box { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 22px 0; }
+  ul { padding-left: 20px; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Bulletin</a>
+  <h1>Privacy</h1>
+  <p>Short version: your clients' numbers live in your own browser. There is no server holding them, no account in front of them, and no analytics watching what you type.</p>
+
+  <div class="box">
+    <p><strong>What leaves your device:</strong> nothing you type. Client names, retainers, hours, numbers and notes stay in this browser. The desk works with the network switched off, except for one optional moment described below.</p>
+  </div>
+
+  <h2>What is stored, and where</h2>
+  <ul>
+    <li><strong>Your desk</strong> — clients, monthly reports, studio settings and the Pro unlock — is kept in this browser's <code>localStorage</code> under the key <code>bulletin.state.v1</code>, so a refresh does not wipe an evening's typing. Only this browser can read it.</li>
+    <li><strong>How to remove it:</strong> "Start empty" clears the clients but keeps the settings; clearing this site's data in the browser removes everything. Export the JSON backup first if the months matter.</li>
+    <li><strong>Backups and exports</strong> are files your own browser writes to your own downloads folder. They do not pass through any server, and Bulletin keeps no copy.</li>
+  </ul>
+
+  <h2>The one network call</h2>
+  <p>If you paste a licence key to unlock Pro, the page asks Gumroad — <code>api.gumroad.com/v2/licenses/verify</code> — whether that key is real. The request carries the key and this product's name, and nothing else: no client name, no numbers, no report. If you never unlock, or you paste the member code instead, the page makes no network request at all.</p>
+
+  <h2>What this page does not do</h2>
+  <ul>
+    <li>No accounts, no sign-in, no email collection, no mailing list.</li>
+    <li>No analytics, no pixels, no advertising or affiliate scripts, no third-party fonts or CDNs. Every file is served from this domain.</li>
+    <li>No cookies set by this page.</li>
+    <li>No upload of client data, because there is no upload field for it. The only file picker is "restore backup", which reads a file you choose, in the tab.</li>
+  </ul>
+
+  <h2>Gumroad and payment</h2>
+  <p>The Pro link goes to Gumroad, which handles the card, the recurring billing, the invoice and the cancellation. Gumroad is a separate site with its own policy, and it sees what any shop sees: the request for the page and what you type at its checkout. Nothing from this desk is passed to it. Cancelling is done from the Gumroad receipt, not from this page.</p>
+
+  <h2>Printing and downloads</h2>
+  <p>Printing opens your own browser's print dialog, which is also how "Save as PDF" works. The <code>.html</code> report and the CSV ledger are built inside the tab and saved by your browser. None of it passes through a server.</p>
+
+  <h2>Published by</h2>
+  <p>Bulletin is published as a static site on GitHub Pages by the same studio that builds the other tools in this collection. Questions, corrections and refund requests can go through the Gumroad product page linked in the footer.</p>
+
+  <p style="margin-top:34px;font-size:12.5px">Last updated: 15 December 2026</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Bulletin">
+  <rect width="64" height="64" rx="14" fill="#24606b"/>
+  <rect x="15" y="12" width="34" height="40" rx="3.5" fill="#fffdf8"/>
+  <path d="M21 21h22v4.4H21z" fill="#24606b"/>
+  <path d="M21 30h22v2.6H21zM21 36h18v2.6H21zM21 42h12v2.6H21z" fill="#8fa9ad"/>
+  <path d="M27 47.5h10v2.6H27z" fill="#a8542f"/>
+</svg>

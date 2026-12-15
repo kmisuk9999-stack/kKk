@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Bulletin — the month-end client report, written while you type</title>
+<meta name="description" content="Turn the month you just finished into a one-page client report: the numbers that moved, the hours the retainer paid for, the extra work you quoted, and what is waiting on the client. The page, the summary sentence and the covering email write themselves. Free in the tab, Pro $19 a month for unlimited clients and your own branding." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/" />
+<meta name="theme-color" content="#f2f0e9" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.gumroad.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Bulletin" />
+<meta property="og:locale" content="en" />
+<meta property="og:title" content="Bulletin — the month-end client report, written while you type" />
+<meta property="og:description" content="One page per client, every month: what we did, what moved, how much of the retainer was used, what is waiting on them. Plus the covering email. Free in the browser, Pro $19/month." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Bulletin — one page per client, every month" />
+<meta name="twitter:description" content="The month-end report desk for freelancers and small studios: numbers, hours, extras, and the email that goes with it." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bulletin — month-end client reports",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/bulletin/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Any modern browser. No account needed to start.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Two clients, this month and last, printed with a small footer credit." },
+    { "@type": "Offer", "name": "Pro", "price": "19", "priceCurrency": "USD", "description": "Unlimited clients, every month of history, your own studio name, colour and footer, and a downloadable standalone HTML report." }
+  ],
+  "description": "Writes a one-page month-end report for each retainer client — the numbers that moved, hours used against the retainer, work quoted outside it, what is waiting on the client, and the covering email — entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should a monthly client report for a freelancer contain?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Five blocks and no more: the work delivered, the numbers that moved with last month beside them, hours used against the hours the retainer included, any work quoted outside the retainer, and what is waiting on the client. One page. The client reads it in ninety seconds and replies with a decision instead of a question." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a monthly client report take to write?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The assembling is what takes the time, not the thinking: a 2026 thread from a developer validating a reporting tool puts it at 2–3 hours per client per month, and one freelancer who time-tracked a month found 18 hours of it. Bulletin keeps the numbers, hours and standing items for each client, so the page and the covering email are written from what you type in about ten minutes." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need access to my client's analytics accounts to use this?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. That is the point: you paste the numbers you already have from whatever you use — an ads dashboard, a shop backend, a spreadsheet you keep yourself. Freelancers regularly refuse to hand a new SaaS OAuth access to client accounts, and this tool asks for none. Nothing leaves the browser tab." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much do client reporting tools cost, and how is this different?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In December 2026 AgencyAnalytics listed $20 per client per month billed yearly, DashThis $44 a month for three dashboards (billed yearly), and Whatagraph from €699 a month. All three are built around connecting live data sources for marketing agencies. Bulletin is $19 a month flat, for any number of clients, with no integrations: one page per client, the arithmetic of their retainer, and the email." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my client data stored?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In this browser's local storage on your own device. There is no account, no server and no analytics script. Export a JSON backup whenever you like; clearing the browser's site data or using private mode without saving will lose the desk." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Pro add over the free version?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Free covers two clients and the current and previous month, and prints the page with a small \"Made with Bulletin\" line at the bottom. Pro ($19 a month, cancel any time) removes the client limit, keeps every month of history, lets you put your own studio name, colour and footer on the page, and downloads the report as a standalone HTML file you can send or host." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the desk</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="./">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 4h15v12.5A3.5 3.5 0 0 1 16.5 20H5z"/><path d="M8 8h9M8 12h9M8 16h5"/>
+      </svg>
+      Bulletin
+    </a>
+    <nav class="top__links" aria-label="Site">
+      <a href="#desk">Desk</a>
+      <a href="#pro">Pro</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="kicker">Month-end reports, without the month-end evening</p>
+  <h1>Every client gets one page by the fifth.</h1>
+  <p class="lede">
+    Bulletin takes the month you just finished — the work, the numbers, the hours their retainer paid for, the
+    extra you quoted — and lays it out as a single page a client reads in ninety seconds. The verdict sentence,
+    the tables and the covering email are written from what you type. Nothing is uploaded; there is no account
+    to make before the desk works.
+  </p>
+  <ul class="facts">
+    <li><b>2–3 hours</b> per client per month is what assembling these reports usually costs</li>
+    <li><b>$20 per client</b> a month is what the cheapest reporting suite charges for the smallest book</li>
+    <li><b>$19 a month</b> here, flat, any number of clients, no data connection to grant</li>
+  </ul>
+</section>
+
+<section class="desk wrap" id="desk" aria-label="Report desk">
+  <div class="col-a">
+
+    <div class="bar" role="group" aria-label="Clients">
+      <div id="clientChips" class="bar" style="margin:0"></div>
+      <button class="chip chip--ghost" id="addClient" type="button">+ Client</button>
+      <div class="month">
+        <button class="month__btn" id="monthPrev" type="button" aria-label="Previous month">&larr;</button>
+        <span class="month__label" id="monthLabel">—</span>
+        <button class="month__btn" id="monthNext" type="button" aria-label="Next month">&rarr;</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>The client</h2><span id="statusPill" class="badge" hidden>Sent</span></div>
+      <p class="card__hint">The fee and the included hours are what turn the month into arithmetic. Everything else is optional.</p>
+      <div class="grid2">
+        <label class="f"><span>Client name</span><input type="text" id="cliName" placeholder="Harbor Coffee Co." autocomplete="off" /></label>
+        <label class="f"><span>Contact person</span><input type="text" id="cliContact" placeholder="Mina Seo" autocomplete="off" /></label>
+      </div>
+      <div class="grid3" style="margin-top:10px">
+        <label class="f"><span>Retainer fee per month</span><input type="text" id="cliFee" inputmode="decimal" placeholder="2400" /></label>
+        <label class="f"><span>Hours included</span><input type="text" id="cliHours" inputmode="decimal" placeholder="20" /></label>
+        <label class="f"><span>Currency</span>
+          <select id="cliCurrency">
+            <option value="$">$ USD</option>
+            <option value="€">€ EUR</option>
+            <option value="£">£ GBP</option>
+            <option value="₩">₩ KRW</option>
+          </select>
+        </label>
+      </div>
+      <div class="card__tail">
+        <button class="add" id="removeClient" type="button">Remove this client</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>What we did</h2></div>
+      <p class="card__hint">One line per finished thing, in the client's language. Three to six lines is a month; ten is a list nobody reads.</p>
+      <div class="rows" id="didRows"></div>
+      <div class="card__tail"><button class="add" id="addDid" type="button">+ Line</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>The numbers</h2></div>
+      <p class="card__hint">Two columns: this month and last. The change and the direction are computed — mark a number where down is better (cost per booking, bounce rate) and it will be read the right way round.</p>
+      <div class="presets" id="presets">
+        <button type="button" data-p="Leads|||up">Leads</button>
+        <button type="button" data-p="Sessions|||up">Sessions</button>
+        <button type="button" data-p="Orders|||up">Orders</button>
+        <button type="button" data-p="$ Revenue|$|up">Revenue</button>
+        <button type="button" data-p="Conversion|%|up">Conversion</button>
+        <button type="button" data-p="$ Cost per lead|$|down">Cost per lead</button>
+        <button type="button" data-p="Followers|||up">Followers</button>
+        <button type="button" data-p="Hours saved|||up">Hours saved</button>
+      </div>
+      <div class="rows" id="metricRows"></div>
+      <div class="card__tail"><button class="add" id="addMetric" type="button">+ Number</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Hours against the retainer</h2></div>
+      <p class="card__hint">How many hours went into this client this month. The page shows the percentage of what they paid for, and prices the overrun at the retainer's own rate — the one number a client cannot argue with.</p>
+      <div class="grid2">
+        <label class="f"><span>Hours used this month</span><input type="text" id="hoursUsed" inputmode="decimal" placeholder="23.5" /></label>
+        <label class="f"><span>Included this month (blank = the retainer)</span><input type="text" id="hoursIncluded" inputmode="decimal" placeholder="" /></label>
+      </div>
+      <div class="budget" id="budget"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Outside the retainer</h2></div>
+      <p class="card__hint">Work quoted and agreed this month, billed apart from the retainer. If a request has not been priced yet, price it first in <a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra</a> and bring the number back here.</p>
+      <div class="rows" id="extraRows"></div>
+      <div class="card__tail"><button class="add" id="addExtra" type="button">+ Quoted item</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Waiting on you</h2></div>
+      <p class="card__hint">The decisions the client owes you. This block is the reason they reply: a report with no ask is a report that gets filed.</p>
+      <div class="rows" id="decRows"></div>
+      <div class="card__tail"><button class="add" id="addDec" type="button">+ Decision</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Next month</h2></div>
+      <p class="card__hint">Three lines at most. It tells the client the retainer is already working for them.</p>
+      <div class="rows" id="nextRows"></div>
+      <div class="card__tail"><button class="add" id="addNext" type="button">+ Plan</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>A note, and the status</h2></div>
+      <div class="grid2">
+        <label class="f"><span>Note on the page (optional)</span><textarea id="note" placeholder="Anything a table cannot say: a holiday, a delay and its reason, thanks for the introduction."></textarea></label>
+        <label class="f"><span>Status for this month</span>
+          <button class="btn btn--quiet" id="statusBtn" type="button" style="width:100%">Mark as sent</button>
+          <span class="card__hint" style="margin:8px 0 0">Sent is a note to yourself, not an email: Bulletin never sends anything.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Studio settings</h2><button class="add" id="toggleSettings" type="button" aria-expanded="true">Hide</button></div>
+      <div class="settings" id="settings">
+        <div class="grid2">
+          <label class="f"><span>Studio name (top of the page)</span><input type="text" id="setStudio" placeholder="Northline Studio" /></label>
+          <label class="f"><span>Your name (signs the email)</span><input type="text" id="setOwner" placeholder="Jordan Park" /></label>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <label class="f"><span>Accent colour <span id="accentPro">· Pro</span></span><input type="color" id="setAccent" value="#24606b" /></label>
+          <label class="f"><span>Footer line <span id="footerPro">· Pro</span></span><input type="text" id="setFooter" placeholder="Northline Studio · one page, every month." /></label>
+        </div>
+        <div class="card__tail">
+          <button class="add" id="exportBtn" type="button">Export backup (JSON)</button>
+          <button class="add" id="csvBtn" type="button">Export all months (CSV) · Pro</button>
+          <label class="add" style="cursor:pointer">Restore backup<input type="file" id="importFile" accept="application/json,.json" hidden /></label>
+          <button class="add" id="demoBtn" type="button">Load the example desk</button>
+          <button class="add" id="clearBtn" type="button">Start empty</button>
+        </div>
+        <p class="preview__note" id="saveNote">Saved in this browser only.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="col-b">
+    <div class="preview">
+      <div class="preview__bar">
+        <button class="btn" id="printBtn" type="button">Print / Save as PDF</button>
+        <button class="btn btn--quiet" id="copyEmailBtn" type="button">Copy the email</button>
+        <button class="btn btn--quiet" id="downloadBtn" type="button">Download .html · Pro</button>
+      </div>
+      <div class="preview__scroll">
+        <div id="paper" class="paper" aria-live="polite"></div>
+      </div>
+      <p class="preview__note" id="previewNote">A4, one page. Print it to PDF and it is the attachment; the email below is the body.</p>
+    </div>
+  </div>
+</section>
+
+<section class="email wrap" aria-label="Covering email">
+  <div class="card">
+    <div class="card__head"><h2>The email that goes with it</h2><button class="add" id="copyEmailBtn2" type="button">Copy</button></div>
+    <p class="card__hint">Written from the same fields as the page, so the two never disagree. Plain text, because it has to survive every mail client the client uses.</p>
+    <div class="email__box">
+      <div class="email__subject"><b>Subject</b> <span id="emailSubject">—</span></div>
+      <pre id="emailBody">Add a client and the email writes itself.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="pro wrap" id="pro" aria-label="Pro">
+  <h2>Pro — unlimited clients, your name on the page</h2>
+  <p>
+    The free desk is a real desk: two clients, this month and last, printed with a small credit line at the
+    bottom. Pro is for the month you have six clients and the page has to look like it came from your studio.
+    It is $19 a month, cancel any time, and it is the only thing on this page that costs money.
+  </p>
+  <div class="pro__grid">
+    <div class="pro__item"><b>Every client, every month</b><span>No two-client limit, and the full history stays in the desk and on the page.</span></div>
+    <div class="pro__item"><b>Your studio on it</b><span>Studio name, accent colour and footer line instead of the Bulletin credit.</span></div>
+    <div class="pro__item"><b>A file you can send</b><span>Download the page as one standalone HTML file — attach it, host it, or paste the link.</span></div>
+    <div class="pro__item"><b>The ledger as a spreadsheet</b><span>Every client-month exported as CSV: hours used, retainer percentage, overruns, extras, status.</span></div>
+  </div>
+  <div class="pro__row">
+    <span class="pro__price"><b>$19</b> / month · <a id="proBuy" href="https://kismet43.gumroad.com/l/bulletin-pro" target="_blank" rel="noopener">Subscribe on Gumroad</a></span>
+    <span class="preview__note" style="margin:0">Card handled by Gumroad. Cancel from the Gumroad receipt whenever you like.</span>
+  </div>
+  <div class="unlock">
+    <input type="text" id="licKey" placeholder="Paste your Gumroad licence key" autocomplete="off" spellcheck="false" />
+    <button class="btn btn--quiet" id="licBtn" type="button">Unlock this browser</button>
+    <button class="btn btn--quiet" id="licOff" type="button" hidden>Lock again</button>
+  </div>
+  <p class="msg" id="licMsg" role="status"></p>
+</section>
+
+<section class="how wrap" id="how">
+  <h2>The order that makes a report worth sending</h2>
+  <ol class="steps">
+    <li><b>Fill the numbers before the words</b>The numbers are what the client already suspects. Put last month beside this month and the direction of the month answers itself.</li>
+    <li><b>Price the extra before you mention it</b>A month with unpaid extras is a month where the retainer quietly shrank. Quote the extras in <a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra</a>, then list them here as billed, not absorbed.</li>
+    <li><b>Give them exactly one thing to decide</b>One decision gets an answer; five get a "let me look at this properly" that never comes back.</li>
+    <li><b>Send it by the fifth, every month</b>The same page on the same day is what makes a client stop asking "what am I paying for" — and what makes an increase easy to raise later.</li>
+  </ol>
+</section>
+
+<section class="faq wrap" id="faq" aria-label="Questions">
+  <h2>Questions people ask before they type anything in</h2>
+  <details><summary>What belongs on a monthly client report?</summary>
+    <p>Five blocks: work delivered, the numbers that moved with last month beside them, hours used against the retainer's included hours, work quoted outside the retainer, and what is waiting on the client. Anything else is decoration. The page here is built in that order, and each block disappears if you leave it empty.</p></details>
+  <details><summary>Is this a status update or something else?</summary>
+    <p>A status update describes activity. This is the arithmetic of the retainer restated monthly: their money bought these hours, these hours produced these movements, and this is what is still owed in either direction. The difference matters in the month you ask for more money.</p></details>
+  <details><summary>Do I need to connect Google Analytics, Meta or my bank?</summary>
+    <p>No, and that is deliberate. Freelancers regularly refuse to give a new SaaS OAuth access to a client's accounts, so this takes the numbers you already have. Type or paste them. Nothing leaves the tab — there is no server to leave it to.</p></details>
+  <details><summary>How is this different from AgencyAnalytics or DashThis?</summary>
+    <p>Those are built to pull live data from ad and analytics accounts for marketing agencies, and they price that: $20 per client per month billed yearly at AgencyAnalytics, $44 a month for three dashboards at DashThis, from €699 a month at Whatagraph, all as listed in December 2026. Bulletin is $19 a month flat, no integrations, no per-client meter, and it writes the covering email.</p></details>
+  <details><summary>What happens to my data if I stop paying?</summary>
+    <p>The desk stays exactly as it is in this browser and every report still prints; only the Pro layer (extra clients, studio branding, .html download, CSV) goes quiet. Export a JSON backup first if you want to be sure of it.</p></details>
+  <details><summary>Can I use it for project work rather than a retainer?</summary>
+    <p>Yes. Leave the included hours blank and the page drops the retainer bar and reports hours and extras only. The rest of the page — delivered work, numbers, decisions, next month — works the same for a fixed-price project.</p></details>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <b>Bulletin</b>
+        <p class="line">A month-end report desk for people who bill by the month. Built by hand, one page, no accounts.</p>
+      </div>
+      <div>
+        <b>Pairs with</b>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra</a> — price the request that arrived after the scope was signed.</p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/invoice/">Ledger</a> — the invoice that follows the report.</p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/">Sieve</a> — query the CSV of your own month.</p>
+      </div>
+      <div>
+        <b>Read</b>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/monthly-client-report/">The monthly client report, block by block</a></p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/handle-the-one-small-extra/">The "one small extra" that is not small</a></p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All the tools in one page</a></p>
+      </div>
+    </div>
+    <p class="line">No cookies, no analytics, no third-party scripts. <a href="./privacy.html">Privacy</a> · <a href="https://kismet43.gumroad.com/l/bulletin-pro">Pro</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./core.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

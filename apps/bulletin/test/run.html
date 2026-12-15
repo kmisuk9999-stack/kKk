@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bulletin — engine checks</title>
+<meta name="robots" content="noindex" />
+<style>
+  body { margin:0; padding:26px 20px 70px; font:14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background:#f2f0e9; color:#171a1b; }
+  h1 { font-size:18px; font-family: ui-sans-serif, system-ui, sans-serif; letter-spacing:-.01em; }
+  .sum { font-family: ui-sans-serif, system-ui, sans-serif; font-size:15px; padding:12px 16px; border-radius:10px; background:#fffdf8; border:1px solid rgba(23,26,27,.14); display:inline-block; margin-bottom:16px; }
+  .sum b { font-size:20px; }
+  .ok { color:#2c6b4f; } .bad { color:#a8542f; font-weight:700; }
+  table { border-collapse:collapse; width:100%; max-width:980px; }
+  td { padding:3px 10px 3px 0; vertical-align:top; border-bottom:1px solid rgba(23,26,27,.07); }
+  td.n { width:34px; color:#7b8083; text-align:right; }
+  td.r { width:56px; }
+  td.want { color:#4c5052; }
+  .grp td { padding-top:14px; font-weight:700; font-family: ui-sans-serif, system-ui, sans-serif; border-bottom:0; }
+  a { color:#24606b; }
+</style>
+</head>
+<body>
+<h1>Bulletin — engine checks</h1>
+<div class="sum" id="summary">running…</div>
+<p><a href="../">← back to the desk</a></p>
+<table id="out"><tbody></tbody></table>
+<script src="../core.js"></script>
+<script>
+(function () {
+  var C = window.BulletinCore;
+  var rows = [], total = 0, passed = 0;
+
+  function section(name) { rows.push({ grp: name }); }
+  function eq(name, got, want) {
+    total++;
+    var ok = JSON.stringify(got) === JSON.stringify(want) ||
+      (typeof got === 'number' && typeof want === 'number' && Math.abs(got - want) < 1e-9);
+    if (ok) passed++;
+    rows.push({ n: total, name: name, got: got, want: want, ok: ok });
+  }
+  function has(name, hay, needle) {
+    var ok = String(hay).indexOf(needle) !== -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: ok ? 'present' : 'missing', want: needle, ok: ok });
+  }
+  function notHas(name, hay, needle) {
+    var ok = String(hay).indexOf(needle) === -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: ok ? 'absent' : 'present', want: needle, ok: ok });
+  }
+
+  section('Parsing and formatting');
+  eq('num("2,400")', C.num('2,400'), 2400);
+  eq('num("23.5 h")', C.num('23.5 h'), 23.5);
+  eq('num("")', C.num(''), 0);
+  eq('num(null)', C.num(null), 0);
+  eq('num("abc")', C.num('abc'), 0);
+  eq('money(2400)', C.money(2400), '$2,400');
+  eq('money(-450)', C.money(-450), '-$450');
+  eq('money(0, "€")', C.money(0, '€'), '€0');
+  eq('thousands(1234567)', C.thousands(1234567), '1,234,567');
+  eq('hoursText(23.5)', C.hoursText(23.5), '23.5 h');
+  eq('hoursText(20)', C.hoursText(20), '20 h');
+  eq('clamp(140,0,100)', C.clamp(140, 0, 100), 100);
+  eq('pct(200,250)', C.pct(200, 250), 25);
+  eq('pct(250,200)', C.pct(250, 200), -20);
+  eq('pct(0,50) null', C.pct(0, 50), null);
+
+  section('Months');
+  eq('monthKey', C.monthKey(new Date('2026-12-15T00:00:00Z')), '2026-12');
+  eq('monthLabel', C.monthLabel('2026-12'), 'December 2026');
+  eq('prevMonth across year', C.prevMonth('2026-01'), '2025-12');
+  eq('nextMonth across year', C.nextMonth('2026-12'), '2027-01');
+  eq('shift -14', C.shiftMonth('2026-03', -14), '2025-01');
+  eq('isMonthKey ok', C.isMonthKey('2026-07'), true);
+  eq('isMonthKey bad', C.isMonthKey('2026-13'), false);
+  eq('monthLabel bad', C.monthLabel('nope'), '');
+  section('Free-tier month window');
+  eq('current allowed', C.monthAllowed('2026-12', '2026-12', false), true);
+  eq('last allowed', C.monthAllowed('2026-11', '2026-12', false), true);
+  eq('two back blocked', C.monthAllowed('2026-10', '2026-12', false), false);
+  eq('future blocked', C.monthAllowed('2027-01', '2026-12', false), false);
+  eq('pro allows old', C.monthAllowed('2025-01', '2026-12', true), true);
+
+  section('Deltas');
+  var up = C.metricDelta({ now: 412, prev: 356, better: 'up' });
+  eq('up dir', up.dir, 'up');
+  eq('up good', up.good, true);
+  eq('up pct', up.pct, 15.7);
+  var cost = C.metricDelta({ now: 4.8, prev: 6.1, better: 'down' });
+  eq('cost dir', cost.dir, 'down');
+  eq('cost good', cost.good, true);
+  var worse = C.metricDelta({ now: 300, prev: 400, better: 'up' });
+  eq('worse good', worse.good, false);
+  var flat = C.metricDelta({ now: 5, prev: 5, better: 'up' });
+  eq('flat dir', flat.dir, 'flat');
+  eq('flat good null', flat.good, null);
+  var unknown = C.metricDelta({ now: 5, prev: '', better: 'up' });
+  eq('unknown known', unknown.known, false);
+  eq('pctPhrase up', C.pctPhrase(up), 'up 16%');
+  eq('pctPhrase down', C.pctPhrase(cost), 'down 21%');
+
+  section('Retainer burn');
+  var client = { fee: 2400, included: 20, currency: '$' };
+  var b = C.burn({ hours: { used: 23.5, included: '' } }, client);
+  eq('rate 2400/20', b.rate, 120);
+  eq('over hours', b.over, 3.5);
+  eq('over value', b.overValue, 420);
+  eq('used pct', b.usedPct, 118);
+  var under = C.burn({ hours: { used: 15, included: '' } }, client);
+  eq('left hours', under.left, 5);
+  eq('left value', under.leftValue, 600);
+  eq('no over', under.over, 0);
+  var monthOverride = C.burn({ hours: { used: 10, included: 12 } }, client);
+  eq('month included wins', monthOverride.included, 12);
+  eq('month included rate', monthOverride.rate, 200);
+  var noData = C.burn({ hours: {} }, { fee: 0, included: 0 });
+  eq('no data flag', noData.hasData, false);
+  eq('no data pct null', noData.usedPct, null);
+
+  section('Extras and lines');
+  eq('extras total', C.extrasTotal({ extras: [{ amount: '480' }, { amount: '270.5' }] }), 750.5);
+  eq('extras empty', C.extrasTotal({}), 0);
+  eq('countLines', C.countLines([{ text: 'a' }, { text: '  ' }, { text: 'b' }]), 2);
+  eq('cleanLines', C.cleanLines([{ text: ' a ' }, { text: '' }]), ['a']);
+  eq('countLines null', C.countLines(null), 0);
+
+  section('Picks and movement');
+  var rep = {
+    month: '2026-12',
+    metrics: [
+      { label: 'Orders', now: '412', prev: '356', unit: '', better: 'up' },
+      { label: 'Revenue per order', now: '31.4', prev: '34.2', unit: '$', better: 'up' },
+      { label: 'Cost per booking', now: '4.8', prev: '6.1', unit: '$', better: 'down' },
+      { label: '', now: '9', prev: '8' }
+    ],
+    hours: { used: '23.5', included: '' },
+    did: [{ text: 'Rebuilt ordering' }, { text: 'Four emails' }],
+    extras: [{ what: 'Gift-card flow', amount: '480' }],
+    decisions: [{ text: 'Pick a button colour' }],
+    next: [{ text: 'Winter blend pages' }]
+  };
+  eq('rows drop the unlabelled', C.metricRows(rep).length, 3);
+  eq('picks three', C.picks(rep, 3).length, 3);
+  var mv = C.movement(rep);
+  eq('movement total', mv.total, 3);
+  eq('improving', mv.improving, 2);
+  eq('down count', mv.down, 1);
+
+  section('Verdict and narrative');
+  var v = C.verdict(rep, client);
+  has('verdict counts', v, '2 of 3 tracked numbers');
+  has('verdict overrun', v, '3.5 h over');
+  has('verdict money', v, '$420');
+  var nar = C.narrative(rep, client, { name: 'Northline Studio' }).join(' ');
+  has('narrative month', nar, 'December 2026 closed');
+  has('narrative hours', nar, 'The retainer covered 20 h');
+  has('narrative extras', nar, '$480 this month');
+  has('narrative decision', nar, 'waiting on your side');
+  has('narrative next', nar, 'Next month: Winter blend pages');
+  var emptyNar = C.narrative({ month: '2026-12', did: [{ text: 'One thing' }], metrics: [] }, {}, {}).join(' ');
+  has('empty narrative falls back', emptyNar, 'no numbers on the page yet');
+
+  section('The covering email');
+  var mail = C.email(rep, { name: 'Harbor Coffee Co.', contact: 'Mina Seo', fee: 2400, included: 20, currency: '$' }, { owner: 'Jordan Park', name: 'Northline Studio' });
+  has('subject month', mail.subject, 'December 2026');
+  has('subject client', mail.subject, 'Harbor Coffee Co.');
+  has('greeting uses first name', mail.body, 'Hi Mina,');
+  has('email bullets', mail.body, '· Orders: 412');
+  has('email hours', mail.body, 'Hours: 23.5 h of 20 h included');
+  has('email overrun', mail.body, 'quoted at $420');
+  has('email decision', mail.body, 'One thing I need from you: Pick a button colour.');
+  has('email sign off', mail.body, 'Jordan Park');
+  notHas('no stray placeholder', mail.body, 'undefined');
+  notHas('no NaN', mail.body, 'NaN');
+
+  section('The printable page');
+  var html = C.pageHTML({ client: { name: 'Harbor Coffee Co.', contact: 'Mina Seo', currency: '$' }, report: rep, studio: { name: 'Northline Studio', accent: '#24606b' }, free: false });
+  has('doctype', html, '<!doctype html>');
+  has('title uses month', html, '<title>December 2026 — Harbor Coffee Co.');
+  has('tiles', html, 'class="tile"');
+  has('bar width', html, 'width:100%');
+  has('extras block', html, 'Outside the retainer');
+  has('footer default', html, 'Northline Studio · one page, every month.');
+  notHas('pro page has no credit line', html, 'Made with Bulletin');
+  var freeHtml = C.pageHTML({ client: { name: 'A & B <script>', currency: '$' }, report: rep, studio: {}, free: true });
+  has('free credit line', freeHtml, 'Made with Bulletin');
+  has('escapes the ampersand', freeHtml, 'A &amp; B');
+  notHas('no raw script tag', freeHtml, '<script>');
+  var emptyPage = C.articleHTML({ client: { name: 'X' }, report: { month: '2026-12', metrics: [], did: [] }, studio: {} });
+  has('empty page still prints a verdict', emptyPage, 'Add a number or the retainer hours');
+  notHas('empty page has no tiles', emptyPage, 'class="tiles"');
+
+  section('CSV ledger');
+  var st = C.normalize({
+    clients: [{ id: 'c1', name: 'Harbor, Coffee', fee: 2400, included: 20 }],
+    reports: { c1: { '2026-12': rep } }
+  });
+  var csv = C.csv(st);
+  var lines = csv.split('\n');
+  has('csv header', lines[0], 'client,month,hours_used');
+  eq('csv rows', lines.length, 2);
+  has('csv quotes the comma', csv, '"Harbor, Coffee"');
+  has('csv over value', lines[1], '420');
+
+  section('Normalize and limits');
+  var n1 = C.normalize({ clients: [{ name: 'A' }, { name: '' }], reports: {} });
+  eq('drops unnamed clients', n1.clients.length, 1);
+  eq('default accent', n1.studio.accent, '#24606b');
+  var n2 = C.normalize({ clients: [{ name: 'A' }], reports: { 'c-nope': { '2026-12': rep } }, active: { month: 'bad' } });
+  eq('drops orphan reports', Object.keys(n2.reports).length, 0);
+  eq('bad month falls back', C.isMonthKey(n2.active.month), true);
+  var n3 = C.normalize({ studio: { accent: 'red' } });
+  eq('bad accent falls back', n3.studio.accent, '#24606b');
+  eq('canAddClient 1 of 2', C.canAddClient({ clients: [{ name: 'a' }] }), true);
+  eq('canAddClient 2 of 2', C.canAddClient({ clients: [{ name: 'a' }, { name: 'b' }] }), false);
+  eq('free limits', C.LIMITS.freeClients, 2);
+
+  section('The sample desk');
+  var s = C.sample();
+  eq('two sample clients', s.clients.length, 2);
+  eq('sample has a report', !!s.reports[s.active.client][s.active.month], true);
+  eq('sample months are two', C.monthList(Object.keys(s.reports['c-demo'])).length, 2);
+  eq('sample previous month is earlier', C.monthList(Object.keys(s.reports['c-demo']))[0] < C.monthList(Object.keys(s.reports['c-demo']))[1], true);
+  has('sample page renders', C.pageHTML({ client: s.clients[0], report: s.reports['c-demo'][s.active.month], studio: s.studio, free: true }), 'Hours against the retainer');
+
+  // paint
+  var tb = document.querySelector('#out tbody');
+  rows.forEach(function (r) {
+    var tr = document.createElement('tr');
+    if (r.grp) { tr.className = 'grp'; tr.innerHTML = '<td></td><td colspan="3">' + r.grp + '</td>'; tb.appendChild(tr); return; }
+    tr.innerHTML = '<td class="n">' + r.n + '</td><td>' + String(r.name) + '</td>' +
+      '<td class="want">' + (typeof r.got === 'object' ? JSON.stringify(r.got) : String(r.got)) + '</td>' +
+      '<td class="r ' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? 'ok' : 'FAIL') + '</td>' +
+      '<td class="want">' + (typeof r.want === 'object' ? JSON.stringify(r.want) : String(r.want)) + '</td>';
+    tb.appendChild(tr);
+  });
+  var sum = document.getElementById('summary');
+  sum.innerHTML = (passed === total ? '<span class="ok">all ' + total + ' checks passed</span>' : '<span class="bad">' + (total - passed) + ' of ' + total + ' failed</span>') +
+    ' · ' + passed + '/' + total;
+  document.title = (passed === total ? 'PASS ' : 'FAIL ') + passed + '/' + total + ' — Bulletin engine checks';
+})();
+</script>
+</body>
+</html>

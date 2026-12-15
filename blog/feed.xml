@@ -3,10 +3,34 @@
   <channel>
     <title>Offprint</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
-    <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send.</description>
+    <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send, and the money around them.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 05:40:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 23:50:00 +0900</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>How to handle "one small extra" without losing a fixed-price client</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/handle-the-one-small-extra/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/handle-the-one-small-extra/</guid>
+    <pubDate>Tue, 15 Dec 2026 23:50:00 +0900</pubDate>
+    <category>Freelancing</category>
+    <description>Five out-of-scope requests on a $4,800 / 60-hour project: the rate falls from $80 to $56.80 if they are absorbed. The arithmetic, the fee-divided-by-hours sentence that ends the argument, three replies that keep the client, and the six-line change order that gets it paid.</description>
+  </item>
+  <item>
+    <title>The change order they sign, and the four emails when the invoice is late</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/change-order-and-late-invoice/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/change-order-and-late-invoice/</guid>
+    <pubDate>Tue, 15 Dec 2026 23:40:00 +0900</pubDate>
+    <category>Freelancing</category>
+    <description>Six lines that make a change order usable while the project is live, a worked example with dates and money, what counts as written approval, and the 1/7/14/30 email ladder for a fixed-price invoice that has not been paid.</description>
+  </item>
+  <item>
+    <title>The monthly client report that stops "what am I paying for"</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/monthly-client-report/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/monthly-client-report/</guid>
+    <pubDate>Tue, 15 Dec 2026 23:30:00 +0900</pubDate>
+    <category>Freelancing</category>
+    <description>One page, five blocks, ten minutes: delivered work, the numbers that moved, hours against the retainer with the overrun priced at its own rate, work quoted outside it, and the single decision that keeps a retainer alive.</description>
+  </item>
   <item>
     <title>The rate card is the smallest number on a clipping campaign</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/clipping-rate-card/</link>
