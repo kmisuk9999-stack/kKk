@@ -35,7 +35,7 @@
   function save() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      note('Saved in this browser at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '.');
+      note('Saved in this browser at ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '.');
     } catch (e) {
       note('This browser is blocking local storage (private mode?), so nothing is being kept.');
     }
