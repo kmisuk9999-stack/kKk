@@ -236,6 +236,15 @@
 
   // ── rendering: the paper, the email, the budget ────────────────────────────
 
+  function fitPaper() {
+    var box = document.querySelector('.preview__scroll');
+    var paper = $('paper');
+    if (!box || !paper) return;
+    var w = box.clientWidth - 20;
+    var z = Math.max(0.3, Math.min(1, w / 794));
+    paper.style.zoom = String(Math.round(z * 100) / 100);
+  }
+
   function refresh() {
     var c = client();
     var r = report(true);
@@ -247,6 +256,7 @@
     $('emailSubject').textContent = mail.subject;
     $('emailBody').textContent = mail.body;
     renderBudget(c, r);
+    fitPaper();
     var pn = $('previewNote');
     if (pn) {
       pn.textContent = isPro()
@@ -676,6 +686,11 @@
     bindChrome();
     renderAll();
     window.addEventListener('beforeprint', refresh);
+    var t;
+    window.addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(fitPaper, 120);
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
