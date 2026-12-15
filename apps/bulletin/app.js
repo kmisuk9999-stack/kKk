@@ -215,18 +215,22 @@
 
   function renderRows() {
     var r = report(true) || C.emptyReport(state.active.month);
-    fill('didRows', r.did.map(function (x) { return lineRow('did', x, 'Rebuilt the ordering page for mobile'); }));
-    fill('decRows', r.decisions.map(function (x) { return lineRow('decisions', x, 'Approve one of the two button colours'); }));
-    fill('nextRows', r.next.map(function (x) { return lineRow('next', x, 'Two landing pages for the winter blend'); }));
-    fill('metricRows', r.metrics.map(metricRow));
-    fill('extraRows', r.extras.map(extraRow));
+    fill('didRows', r.did.map(function (x) { return lineRow('did', x, 'Rebuilt the ordering page for mobile'); }), 'Work delivered');
+    fill('decRows', r.decisions.map(function (x) { return lineRow('decisions', x, 'Approve one of the two button colours'); }), 'Decision waiting on the client');
+    fill('nextRows', r.next.map(function (x) { return lineRow('next', x, 'Two landing pages for the winter blend'); }), 'Plan for next month');
+    fill('metricRows', r.metrics.map(metricRow), 'Number');
+    fill('extraRows', r.extras.map(extraRow), 'Quoted outside the retainer');
   }
 
-  function fill(id, nodes) {
+  function fill(id, nodes, label) {
     var box = $(id);
     if (!box) return;
     box.textContent = '';
-    nodes.forEach(function (n) { box.appendChild(n); });
+    nodes.forEach(function (n, i) {
+      box.appendChild(n);
+      var input = n.querySelector('input[type="text"]');
+      if (input && label) input.setAttribute('aria-label', label + ' ' + (i + 1));
+    });
   }
 
   // ── rendering: the paper, the email, the budget ────────────────────────────

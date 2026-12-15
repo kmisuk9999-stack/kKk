@@ -404,7 +404,7 @@
   function tableHTML(report, cur) {
     var rows = metricRows(report);
     if (!rows.length) return '';
-    var head = '<tr><th>Number</th><th>Last month</th><th>This month</th><th>Change</th></tr>';
+    var head = '<tr><th>Number</th><th class="n">Last month</th><th class="n">This month</th><th>Change</th></tr>';
     var body = rows.map(function (m) {
       var a = m.hasPrev ? metricText(m.prev, m.unit, cur) : '—';
       var b = metricText(m.now, m.unit, cur);
@@ -515,7 +515,7 @@
       'table.num{width:100%;border-collapse:collapse;font-size:13px}' +
       'table.num th{text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#6a6d71;border-bottom:1px solid #dcd8cd;padding:0 6px 5px 0;font-weight:600}' +
       'table.num td{padding:5px 6px 5px 0;border-bottom:1px solid #eeebe3}' +
-      'table.num td.n{text-align:right;font-variant-numeric:tabular-nums}' +
+      'table.num td.n,table.num th.n{text-align:right;font-variant-numeric:tabular-nums}' +
       'td.up{color:#2c6b4f}td.down{color:#a8542f}' +
       '.hbar{height:9px;border-radius:5px;background:#e8e4d8;overflow:hidden;margin:2px 0 0}' +
       '.hbar span{display:block;height:100%}' +

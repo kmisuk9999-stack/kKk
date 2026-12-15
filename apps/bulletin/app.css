@@ -178,7 +178,7 @@ input[type="color"] { width: 46px; height: 32px; padding: 2px; background: var(-
 .paper table.num { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .paper table.num th { text-align: left; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #6a6d71; border-bottom: 1px solid #dcd8cd; padding: 0 6px 5px 0; font-weight: 600; }
 .paper table.num td { padding: 5px 6px 5px 0; border-bottom: 1px solid #eeebe3; }
-.paper table.num td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.paper table.num td.n, .paper table.num th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .paper td.up { color: #2c6b4f; }
 .paper td.down { color: #a8542f; }
 .paper .hbar { height: 9px; border-radius: 5px; background: #e8e4d8; overflow: hidden; margin: 2px 0 0; }
@@ -207,6 +207,7 @@ input[type="color"] { width: 46px; height: 32px; padding: 2px; background: var(-
 .msg { font-size: 13px; margin: 8px 0 0; }
 .msg.ok { color: var(--good); }
 .msg.bad { color: var(--bad); }
+.badge[hidden] { display: none; }
 .badge { display: inline-block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px; color: var(--good); }
 
 /* how + faq */
