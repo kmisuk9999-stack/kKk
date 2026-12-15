@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Docket — the year of work you did, written down before the review asks</title>
+<meta name="description" content="File each achievement as it happens, see which ones would survive a follow-up question, and print the one page a performance review needs: three claims, one number, and what to ask back. Free in the browser, nothing uploaded, no account." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/docket/" />
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.gumroad.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Docket" />
+<meta property="og:locale" content="en" />
+<meta property="og:title" content="Docket — the year of work you did, written down" />
+<meta property="og:description" content="Six families of evidence, a score for whether a claim survives a follow-up, the eight review answers drafted from your own entries, and a one-page sheet with the questions to ask back." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/docket/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/docket/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Docket — the year, written down before the review asks" />
+<meta name="twitter:description" content="File it while it is still checkable. Print three claims, one number, and what to ask back." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/docket/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261216a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Docket — the year of work, filed",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/docket/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Any modern browser. No account needed to start.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free desk", "price": "0", "priceCurrency": "USD", "description": "Six entries, all six families, the evidence grade, two statements per entry, the eight review answers, the one-page sheet and the peer note. Printed with a small credit line." },
+    { "@type": "Offer", "name": "The Docket Kit", "price": "19", "priceCurrency": "USD", "description": "Unlimited entries, 40 statements, the promotion packet as DOCX, the achievement ledger XLSX, the six-week runway checklist, CSV and a sheet with your own header." }
+  ],
+  "description": "Keeps a record of the work you did through the year, grades each entry for whether it would survive a follow-up question, drafts the eight answers a performance review asks for, and prints a one-page sheet with three claims, one number and the questions to ask back. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why write achievements down during the year instead of in December?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because in December the last six weeks feel like the whole year and anything that shipped in March has stopped feeling like an achievement — it is just how things are now. The numbers, the person who watched it happen and the document it is recorded in are all cheap to capture in the week they exist and expensive to reconstruct later. Docket is built around that one fact: an entry takes about ninety seconds while it is fresh." }
+    },
+    {
+      "@type": "Question",
+      "name": "What makes an achievement survive a follow-up question?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Four things, in this order: a number, someone who can confirm it, a place where it is written down, and a sentence about what actually changed. Docket scores each entry out of 100 on exactly those four plus whether you said what you did, and tells you which one is missing. A claim with no number is a description; the score is there so you find out before your manager does." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a performance-review rating calculator?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Docket never guesses a rating, compares you with anyone, or predicts what your manager will decide. It records what you did, checks whether the record is checkable, and writes the sentences you would otherwise write badly at eleven at night. The judgment stays with the people whose job it is." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the six families, and why six?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Execution (what shipped), Impact (a number that moved), Scope (work outside the role), People (someone else doing better), Systems (how the work now runs) and Risk (what did not happen). Most reviews hear about one or two of them because those are the ones with artefacts attached. Six is enough to show a shape without turning the year into a matrix, and the tool says plainly which families are empty." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does my record live?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In this browser's local storage on your own device, under the key docket.state.v1. There is no account, no server and no analytics script. Export a JSON backup whenever you want; clearing the site's data or using private mode without saving will lose the desk." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the kit add?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No limit on entries, all forty statements across the six families and ten forms, the eight review answers as a formatted packet in DOCX, an achievement ledger in XLSX with the evidence arithmetic as formulas, a six-week runway checklist as a PDF, a CSV of every entry, and a standalone HTML sheet with your own name and role. $19 once." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the desk</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="./">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8.5 12h7M8.5 15.5h4.5"/>
+      </svg>
+      Docket
+    </a>
+    <nav class="top__links" aria-label="Page">
+      <a href="#desk">The desk</a>
+      <a href="#answers">The eight answers</a>
+      <a href="#pro">The kit</a>
+      <a href="#faq">Questions</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="kicker">The year, filed · every claim graded · nothing uploaded</p>
+  <h1>Every review starts with a year nobody wrote down.</h1>
+  <p class="lede">
+    In December the last six weeks feel like the whole year, and the thing you shipped in March has quietly become
+    "how things are now". Docket is a docket: you file each piece of work in about ninety seconds while it is still
+    checkable, it tells you which entries would survive a follow-up question, and it writes the page — three claims,
+    one number, and the questions worth asking back.
+  </p>
+  <ul class="facts">
+    <li><b>6 families</b>shipped work, a number moved, outside the role, people, systems, and the risk that never landed</li>
+    <li><b>4 facts</b>a number, a witness, a place it is recorded, and what changed — the score is those four, nothing else</li>
+    <li><b>40 statements</b>one fact in ten forms, from the box on the form to the sentence you say out loud</li>
+  </ul>
+</section>
+
+<section class="desk wrap" id="desk" aria-label="The docket">
+
+  <div class="col-a">
+
+    <div class="card">
+      <div class="card__head"><h2>Whose docket</h2><span class="sp chip" id="proState">Free desk</span></div>
+      <p class="card__hint">Only printed on the sheet, and only in this browser. The ask is yours to write; this desk does not decide whether it is reasonable.</p>
+      <div class="grid3">
+        <label class="f"><span>Name</span><input type="text" id="nameInput" placeholder="Jordan Park" autocomplete="off" /></label>
+        <label class="f"><span>Role</span><input type="text" id="roleInput" placeholder="Support lead" autocomplete="off" /></label>
+        <label class="f"><span>Asking for</span><input type="text" id="targetInput" placeholder="Senior lead, +12%" autocomplete="off" /></label>
+      </div>
+      <div class="grid3" style="margin-top:10px">
+        <label class="f"><span>Cycle starts</span><input type="date" id="cStart" /></label>
+        <label class="f"><span>Cycle ends</span><input type="date" id="cEnd" /></label>
+        <label class="f"><span>Review is due</span><input type="date" id="cDue" /></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>File an entry</h2><span class="sp chip" id="fLimit">0 of 6 entries</span></div>
+      <p class="card__hint">One line of work. If you have a number, put it in — the before and the after, and the desk does the arithmetic and the sentence.</p>
+
+      <div class="fam" id="famBox" role="group" aria-label="Which family"></div>
+
+      <form id="addForm" novalidate>
+        <div class="grid3">
+          <label class="f"><span>When</span><input type="date" id="fDate" required /></label>
+          <label class="f" style="grid-column:span 2"><span>One line: what the work was</span><input type="text" id="fTitle" placeholder="first reply time" autocomplete="off" /></label>
+        </div>
+        <label class="f" style="margin-top:10px"><span>What you actually did</span><textarea id="fAction" placeholder="Rewrote the triage order and wrote the routing rules the queue now follows"></textarea></label>
+        <label class="f" style="margin-top:10px"><span>What changed</span><textarea id="fResult" placeholder="Median first reply fell from 41 hours to 12 across the quarter"></textarea></label>
+        <div class="grid2" style="margin-top:10px">
+          <label class="f"><span>Before</span><input type="text" id="fBefore" inputmode="decimal" placeholder="41" autocomplete="off" /></label>
+          <label class="f"><span>After</span><input type="text" id="fAfter" inputmode="decimal" placeholder="12" autocomplete="off" /></label>
+        </div>
+        <div class="grid3" style="margin-top:10px">
+          <label class="f"><span>Unit</span><input type="text" id="fUnit" placeholder="hours" autocomplete="off" /></label>
+          <label class="f"><span>Money, $ a year</span><input type="text" id="fMoney" inputmode="decimal" placeholder="18000" autocomplete="off" /></label>
+          <label class="f"><span>Who saw it</span><input type="text" id="fWitness" placeholder="Priya, support" autocomplete="off" /></label>
+        </div>
+        <label class="f" style="margin-top:10px"><span>Where it is written down</span><input type="text" id="fArtifact" placeholder="Ops wiki, July" autocomplete="off" /></label>
+        <div class="card__tail">
+          <button class="btn" type="submit">File it</button>
+          <button class="btn btn--quiet" type="button" id="demoBtn">Load an example docket</button>
+        </div>
+        <p class="msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>The docket so far</h2></div>
+      <p class="card__hint">Tap an entry to see its sentences. The band under each one is the evidence score — 40 points for a number, because a number is the only part a manager cannot re-describe.</p>
+      <div class="rows" id="rows"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2 id="stTitle">Sentences</h2></div>
+      <p class="card__hint">The same fact in different forms: the box on the form, the story for the person who asks, the line for a CV, and the sentence that turns evidence into a question.</p>
+      <div class="st" id="stList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h2>Keep it, move it, start over</h2></div>
+      <div class="card__tail">
+        <button class="btn btn--quiet btn--small" id="jsonBtn" type="button">Export backup (JSON)</button>
+        <button class="btn btn--quiet btn--small" id="csvBtn" type="button">Export CSV · Kit</button>
+        <label class="btn btn--quiet btn--small" style="cursor:pointer;display:inline-flex;align-items:center">Restore backup<input type="file" id="importFile" accept="application/json,.json" hidden /></label>
+        <button class="btn btn--quiet btn--small" id="clearBtn" type="button">Start empty</button>
+      </div>
+      <p class="preview__note" id="saveNote">Saved in this browser only.</p>
+    </div>
+
+  </div>
+
+  <div class="col-b">
+    <div class="paper-wrap" id="sheet">
+      <div class="preview__bar">
+        <button class="btn" id="printBtn" type="button">Print / Save as PDF</button>
+        <button class="btn btn--quiet" id="htmlBtn" type="button">Download the sheet · Kit</button>
+      </div>
+      <div id="paper" class="paper paper--empty" aria-live="polite">
+        <div>File the first entry and this page starts writing itself —<br>three claims, one number, and what to ask back.</div>
+      </div>
+      <p class="preview__note" id="sumLine">No entries yet.</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="answers wrap" id="answers" aria-label="The eight review answers">
+  <h2>The eight answers, drafted from what you filed</h2>
+  <p>
+    Every review form asks roughly the same eight questions, and the blank box is where good work turns into vague
+    prose. Each of these is built from your strongest entry in that family — including a hole where your judgment goes,
+    because the desk knows what you filed and not what you meant.
+  </p>
+  <div class="a-grid" id="aGrid"></div>
+</section>
+
+<section class="runway wrap" aria-label="Runway and the peer note">
+  <div class="rw">
+    <div class="rw__card">
+      <h2 style="font-size:23px">What to do this week</h2>
+      <p class="rw__weeks" id="rwWeeks">Set the date the review is due and this turns into a countdown.</p>
+      <ol id="rwSteps"></ol>
+    </div>
+    <div class="rw__card">
+      <h2 style="font-size:23px">Ask two people now</h2>
+      <p style="color:var(--ink2);font-size:14px;margin:8px 0 0">A peer's sentence is worth more than five of your own, and asking late is why people end up with none. Put a first name in and copy the note.</p>
+      <div class="grid2" style="margin-top:10px">
+        <label class="f"><span>Their first name</span><input type="text" id="peerName" placeholder="Priya" autocomplete="off" /></label>
+        <div style="display:flex;align-items:flex-end"><button class="btn btn--quiet btn--small" id="peerCopy" type="button">Copy the note</button></div>
+      </div>
+      <p class="peer" id="peerNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="pro wrap" id="pro" aria-label="The Docket Kit">
+  <h2>The kit — for the year that has to hold up in a room</h2>
+  <p>
+    The desk is free and stays free: six entries, all six families, the evidence grade, the eight answers, the sheet and
+    the peer note. The kit is for the review that decides a band — the one where you want every statement form, the
+    packet as a document you can attach, and the arithmetic in a spreadsheet you can keep for years.
+  </p>
+  <div class="pro__grid">
+    <div class="pro__item"><b>No limit on entries</b><span>File a whole year, not six highlights — the free desk stops at six.</span></div>
+    <div class="pro__item"><b>All 40 statements</b><span>Six families in six forms plus four universal ones: the form box, the story, number-first, the promotion packet, the CV line, the ask, the one-liner, thirty seconds out loud, the check-back and the forward line.</span></div>
+    <div class="pro__item"><b>The promotion packet</b><span>The eight answers, the three claims and the six-family table as a DOCX you can attach to the form or send upward.</span></div>
+    <div class="pro__item"><b>The ledger and the runway</b><span>An XLSX where the evidence score is a formula you can audit, a CSV of every entry, and the six-week checklist as a PDF.</span></div>
+  </div>
+  <div class="pro__row">
+    <span class="pro__price"><b>$19</b> once · <a id="proBuy" href="https://kismet43.gumroad.com/l/docket-kit" target="_blank" rel="noopener">Get The Docket Kit on Gumroad</a></span>
+    <span class="preview__note" style="margin:0">Card handled by Gumroad. Thirty-day refund if the kit does not do what this page says.</span>
+  </div>
+  <div class="unlock">
+    <input type="text" id="licKey" placeholder="Paste your Gumroad licence key" autocomplete="off" spellcheck="false" />
+    <button class="btn btn--quiet" id="licBtn" type="button">Unlock this browser</button>
+    <button class="btn btn--quiet" id="licOff" type="button" hidden>Lock again</button>
+  </div>
+  <p class="msg" id="licMsg" role="status"></p>
+</section>
+
+<section class="how wrap" id="how">
+  <h2>Why the year disappears, and what this desk does about it</h2>
+  <ol class="steps">
+    <li><b>The recency trick</b>Six weeks of December crowd out eleven months of work, so the review gets written by whatever is closest instead of whatever mattered. Filing in the week it happens is the only fix that does not need willpower in December.</li>
+    <li><b>Shipping erases itself</b>A thing that shipped becomes the new normal within a month, and from the inside it stops looking like an achievement. The record has to be written while the change is still visible — that is what the "before" field is for.</li>
+    <li><b>The work without an artefact</b>Unblocking a person, catching a bad migration, rewriting a process: none of it leaves a ticket behind. Those are three of the six families, and they are the ones that go missing from every review.</li>
+    <li><b>A claim is not an argument</b>The sheet does not claim you deserve anything. It puts the number, the witness and the question in front of the person who decides, which is the only part of the conversation you control.</li>
+  </ol>
+</section>
+
+<section class="faq wrap" id="faq" aria-label="Questions">
+  <h2>Questions people ask before filing an entry</h2>
+  <details><summary>I do not have numbers for most of my work.</summary>
+    <p>Then the honest move is to record it anyway and let the score tell you it is thin. Eight of ten entries without a number is normal in support, design, research and management, and it is itself useful information: it tells you which three things this year are worth measuring next year. The desk never invents a number, and it never calls an entry weak because it lacks one — it says what is missing and leaves the rest to you.</p></details>
+  <details><summary>What if my manager disagrees with an entry?</summary>
+    <p>Then the entry was worth having: you found out in December rather than in the meeting. The witness and the artefact fields exist for exactly this — a claim someone else saw and a place it is written down is a claim that can be checked instead of argued. Nothing on this page asserts a rating.</p></details>
+  <details><summary>Is this only for annual reviews?</summary>
+    <p>No. The same docket works for a quarterly check-in, a promotion case, a CV rewrite or a portfolio, and the forms are built that way — the CV line and the thirty-second version are for the same fact in other rooms. Set the cycle dates to whatever period you are being judged on.</p></details>
+  <details><summary>Does it work without a network?</summary>
+    <p>Yes, once the page has loaded. Everything except the optional licence check happens in the tab: no server holds an entry, and there is no analytics or third-party script on the page.</p></details>
+  <details><summary>Will my employer see this?</summary>
+    <p>Only if you print it or paste a sentence from it. The docket lives in this browser's storage, and the exports are files in your downloads folder. On a shared or managed machine, assume the browser profile is readable and use the JSON backup plus "Start empty" when you are done.</p></details>
+  <details><summary>What happens to the entries if I stop using it?</summary>
+    <p>They stay in this browser until you clear site data. Export the JSON backup first — it restores everything, including the cycle dates. The CSV is part of the kit; the JSON backup is free and always will be.</p></details>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <b>Docket</b>
+        <p class="line">A record of the year, and the page that makes a review conversation possible. Built by hand, no accounts.</p>
+      </div>
+      <div>
+        <b>Pairs with</b>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra</a> — when the extra work needs a change order, not a review.</p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/resume/">Folio</a> — the same facts, in the shape a hiring manager reads.</p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All the tools in one page</a></p>
+      </div>
+      <div>
+        <b>Read</b>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/self-review-without-evidence/">The self-review with nothing to show</a></p>
+        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hours-against-a-retainer/">Hours against a retainer</a></p>
+      </div>
+    </div>
+    <p class="line">No cookies, no analytics, no third-party scripts. <a href="./privacy.html">Privacy</a> · <a href="https://kismet43.gumroad.com/l/docket-kit">The kit</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./core.js?v=20261216a"></script>
+<script src="./app.js?v=20261216a"></script>
+</body>
+</html>

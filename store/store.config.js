@@ -41,6 +41,11 @@ window.STORE_CONFIG = {
       title: "The Unsent Kit — say the hard thing without starting the fight",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/unsent-kit"
+    },
+    p8: {
+      title: "The Docket Kit — the year of work, written down",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/docket-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."

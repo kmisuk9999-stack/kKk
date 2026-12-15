@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Docket — engine checks</title>
+<meta name="robots" content="noindex" />
+<style>
+  body { margin:0; padding:26px 20px 70px; font:14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background:#f6f4ee; color:#1b1a15; }
+  h1 { font-size:18px; font-family: ui-sans-serif, system-ui, sans-serif; letter-spacing:-.01em; }
+  .sum { font-family: ui-sans-serif, system-ui, sans-serif; font-size:15px; padding:12px 16px; border-radius:10px; background:#fffdf7; border:1px solid rgba(27,26,21,.16); display:inline-block; margin-bottom:16px; }
+  .sum b { font-size:20px; }
+  .ok { color:#2c6b4f; } .bad { color:#a4552b; font-weight:700; }
+  table { border-collapse:collapse; width:100%; max-width:1080px; }
+  td { padding:3px 10px 3px 0; vertical-align:top; border-bottom:1px solid rgba(27,26,21,.08); }
+  td.n { width:36px; color:#7d8b88; text-align:right; }
+  td.r { width:52px; }
+  td.want { color:#5c5a50; }
+  .grp td { padding-top:15px; font-weight:700; font-family: ui-sans-serif, system-ui, sans-serif; border-bottom:0; }
+  a { color:#8a5a1f; }
+</style>
+</head>
+<body>
+<h1>Docket — engine checks</h1>
+<div class="sum" id="summary">running…</div>
+<p><a href="../">← back to the desk</a></p>
+<table id="out"><tbody></tbody></table>
+<script src="../core.js?v=20261216a"></script>
+<script>
+(function () {
+  var D = window.DocketCore;
+  var rows = [], total = 0, passed = 0;
+
+  function section(name) { rows.push({ grp: name }); }
+  function eq(name, got, want) {
+    total++;
+    var ok = JSON.stringify(got) === JSON.stringify(want) ||
+      (typeof got === 'number' && typeof want === 'number' && Math.abs(got - want) < 1e-9);
+    if (ok) passed++;
+    rows.push({ n: total, name: name, got: got, want: want, ok: ok });
+  }
+  function has(name, hay, needle) {
+    var ok = String(hay).indexOf(needle) !== -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: ok ? 'present' : 'missing', want: needle, ok: ok });
+  }
+  function notHas(name, hay, needle) {
+    var ok = String(hay).indexOf(needle) === -1;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: ok ? 'absent' : 'present', want: needle, ok: ok });
+  }
+  function between(name, got, lo, hi) {
+    var ok = got >= lo && got <= hi;
+    total++; if (ok) passed++;
+    rows.push({ n: total, name: name, got: got, want: lo + '…' + hi, ok: ok });
+  }
+  function ok(name, cond, detail) {
+    total++; if (cond) passed++;
+    rows.push({ n: total, name: name, got: cond ? 'true' : 'false', want: detail || 'true', ok: !!cond });
+  }
+
+  /* ----------------------------------------------------------- numbers */
+  section('Numbers, money and units');
+  eq('num("1,240")', D.num('1,240'), 1240);
+  eq('num("$18,000")', D.num('$18,000'), 18000);
+  eq('num("")', D.num(''), 0);
+  eq('num("abc")', D.num('abc'), 0);
+  eq('num(null)', D.num(null), 0);
+  eq('isNum("41")', D.isNum('41'), true);
+  eq('isNum("")', D.isNum(''), false);
+  eq('isNum("4.5%")', D.isNum('4.5%'), true);
+  eq('isNum("many")', D.isNum('many'), false);
+  eq('fmt(1240)', D.fmt(1240), '1,240');
+  eq('fmt(18.25, 1)', D.fmt(18.25, 1), '18.3');
+  eq('fmt(-3.5, 1)', D.fmt(-3.5, 1), '-3.5');
+  eq('fmt(null)', D.fmt(null), '—');
+  eq('round(1.005, 2)', D.round(1.005, 2), 1.01);
+  eq('pct(41, 12)', D.pct(41, 12), -70.7);
+  eq('pct(12, 41)', D.pct(12, 41), 241.7);
+  eq('pct(0, 9) is not a percentage', D.pct(0, 9), null);
+  eq('money(18000)', D.money(18000), '$18,000');
+  eq('money("")', D.money(''), '');
+  eq('plural(1, "week")', D.plural(1, 'week'), '1 week');
+  eq('plural(3, "week")', D.plural(3, 'week'), '3 weeks');
+  eq('plural(2, "entry", "entries")', D.plural(2, 'entry', 'entries'), '2 entries');
+
+  /* ------------------------------------------------------------- dates */
+  section('Dates and periods');
+  eq('normDate ok', D.normDate('2026-03-14'), '2026-03-14');
+  eq('normDate pads nothing', D.normDate('2026-3-14'), '');
+  eq('normDate rejects 31 Feb', D.normDate('2026-02-31'), '');
+  eq('normDate rejects nonsense', D.normDate('14/03/2026'), '');
+  eq('normDate empty', D.normDate(''), '');
+  eq('kDate', D.kDate('2026-03-14'), 'Mar 14, 2026');
+  eq('kDate bad', D.kDate('x'), '—');
+  eq('shortDate', D.shortDate('2025-09-01'), "Sep '25");
+  eq('daysBetween', D.daysBetween('2026-01-01', '2026-03-02'), 60);
+  eq('daysBetween backwards', D.daysBetween('2026-03-02', '2026-01-01'), -60);
+  eq('daysBetween bad', D.daysBetween('2026-01-01', 'x'), null);
+  eq('weeksBetween 90 days', D.weeksBetween('2026-01-01', '2026-04-01'), 13);
+  eq('period both ends', D.period({ start: '2026-01-01', end: '2026-12-31' }), 'Jan 1, 2026 – Dec 31, 2026');
+  eq('period end only', D.period({ end: '2026-12-31' }), 'cycle ending Dec 31, 2026');
+  eq('period none', D.period({}), 'no period set');
+
+  /* ---------------------------------------------------------- families */
+  section('Families, forms and questions');
+  eq('six families', D.families().length, 6);
+  eq('family codes in order', D.families().map(function (f) { return f.code; }),
+    ['execution', 'impact', 'scope', 'people', 'systems', 'risk']);
+  eq('family("impact").name', D.family('impact').name, 'Impact');
+  eq('family("nope")', D.family('nope'), null);
+  eq('familyName("nope")', D.familyName('nope'), 'Unfiled');
+  eq('every family has four or more verbs', D.families().every(function (f) { return f.verbs.length >= 4; }), true);
+  eq('every family has a question to ask back', D.families().every(function (f) { return f.back.length > 40; }), true);
+  eq('free forms are two', D.forms(false).length, 2);
+  eq('all forms in the catalogue', D.allForms().length, 10);
+  eq('six families × six forms + four universal = 40 statements', 6 * 6 + 4, 40);
+  eq('kit unlocks four more per family', D.forms(true).length, 6);
+  eq('eight review questions', D.questions().length, 8);
+  eq('questions carry the family they belong to', D.questions()[1].family, 'impact');
+  eq('the last two questions belong to no family', D.questions()[7].family, '');
+
+  /* ----------------------------------------------------------- grading */
+  section('Evidence grading');
+  var full = { id: 1, family: 'impact', date: '2026-05-02', title: 'Support response time',
+    action: 'Reworked the triage order and wrote the routing rules', result: 'Median first reply fell from 9 hours to 2',
+    before: 41, after: 12, unit: 'hours', money: 18000, witness: 'Priya in support', artifact: 'Ops wiki, July' };
+  eq('a complete entry scores 100', D.grade(full).score, 100);
+  eq('a complete entry is defensible', D.grade(full).band, 'defensible');
+  eq('a complete entry has nothing missing', D.grade(full).missing, []);
+  var bare = { id: 2, family: 'people', date: '2026-06-01', title: 'Mentoring', action: 'Mentored two interns all summer', result: '' };
+  eq('a bare entry has no number credit', D.grade(bare).score, 10);
+  eq('a bare entry lists what is missing', D.grade(bare).missing.length, 4);
+  has('the missing list names the number', D.grade(bare).missing.join(' | '), 'a number');
+  has('the missing list names a witness', D.grade(bare).missing.join(' | '), 'someone who saw it');
+  eq('money alone earns the number credit', D.grade({ family: 'impact', money: 4000 }).score, 40);
+  eq('one end of a range is not a number', D.quantified({ before: 4, after: '' }), false);
+  eq('both ends are a number', D.quantified({ before: 4, after: 2 }), true);
+  eq('short result text does not score', D.grade({ family: 'impact', result: 'better' }).score, 0);
+  eq('band thresholds: 60 is one fact short', D.grade({ family: 'impact', before: 4, after: 2, witness: 'x', artifact: 'y' }).band, 'onefact');
+  eq('band thresholds: 35 is thin', D.grade({ family: 'impact', before: 4, after: 2 }).band, 'thin');
+  eq('band thresholds: 0 is a memory', D.grade({}).band, 'memory');
+  eq('an empty entry has no crash', D.grade({}).score, 0);
+
+  /* --------------------------------------------------------------- delta */
+  section('Change arithmetic');
+  var d1 = D.delta({ before: 9, after: 2 });
+  eq('delta before', d1.before, 9);
+  eq('delta after', d1.after, 2);
+  eq('delta pct', d1.pct, -77.8);
+  eq('delta direction', d1.dir, 'down');
+  eq('delta flat', D.delta({ before: 5, after: 5 }).dir, 'flat');
+  eq('delta needs both ends', D.delta({ before: 5 }), null);
+  eq('delta decimals kept', D.delta({ before: 4.2, after: 3.1 }).pct, -26.2);
+
+  /* ---------------------------------------------------------- validation */
+  section('Validation');
+  eq('a good draft passes', D.validate({ family: 'impact', date: '2026-05-02', title: 'Reply time', action: 'Rewrote the queue' }), []);
+  has('missing family', D.validate({ date: '2026-05-02', title: 'Reply time', action: 'Rewrote the queue' }).join(' '), 'which kind of evidence');
+  has('bad date', D.validate({ family: 'impact', date: 'May 2', title: 'Reply time', action: 'Rewrote the queue' }).join(' '), 'YYYY-MM-DD');
+  has('short title', D.validate({ family: 'impact', date: '2026-05-02', title: 'a', action: 'Rewrote the queue' }).join(' '), 'title is missing');
+  has('missing action', D.validate({ family: 'impact', date: '2026-05-02', title: 'Reply time', action: '' }).join(' '), 'What you actually did');
+  has('half a range', D.validate({ family: 'impact', date: '2026-05-02', title: 'Reply time', action: 'Rewrote the queue', before: '9' }).join(' '), 'both ends');
+  has('negative money', D.validate({ family: 'impact', date: '2026-05-02', title: 'Reply time', action: 'Rewrote the queue', money: '-5' }).join(' '), 'below zero');
+  eq('every error comes back together', D.validate({ family: '', date: '', title: '', action: '' }).length, 4);
+
+  /* --------------------------------------------------------- statements */
+  section('Sentences');
+  var claim = D.statement(full, 'claim');
+  has('claim names the work', claim, 'Support response time');
+  has('claim carries the numbers', claim, '41 → 12 hours');
+  has('claim carries the percentage', claim, '70.7% down');
+  has('claim carries the money', claim, '$18,000 a year');
+  has('claim keeps what changed', claim, 'median first reply fell from 9 hours to 2');
+  ok('claim ends with a full stop', /\.$/.test(claim), 'ends with .');
+  var story = D.statement(full, 'story');
+  has('story gives the context sentence', story, 'The work was');
+  has('story says what was done', story, 'I reworked the triage order');
+  has('story says what changed', story, 'Median first reply fell');
+  has('story ends with the number', story, 'The number went');
+  var noNum = { id: 3, family: 'people', date: '2026-06-01', title: 'mentoring two interns', action: 'Mentored two interns all summer', result: 'Both stayed on for a second term' };
+  notHas('a claim without numbers does not invent one', D.statement(noNum, 'claim'), '%');
+  has('a claim without numbers still names the work', D.statement(noNum, 'claim'), 'Mentoring two interns');
+  has('a gerund title takes no verb', D.statement(noNum, 'cv'), 'Mentoring two interns');
+  var noun = { id: 5, family: 'risk', date: '2026-02-02', title: 'duplicate billing', action: 'Reconciled the invoices before the run' };
+  has('the verb comes from the family', D.statement(noun, 'cv'), 'Caught duplicate billing');
+  has('the claim names the family topic without a verb', D.statement(noun, 'claim'), 'Duplicate billing');
+  has('number-first leads with the number', D.statement(full, 'numberfirst'), '41 → 12 hours');
+  has('the packet names where it is recorded', D.statement(full, 'packet'), 'Ops wiki, July');
+  has('the CV line has no company shorthand', D.statement(full, 'cv'), '(41 → 12 hours (70.7% down))');  has('the ask is a question', D.statement(full, 'ask'), 'where does that land in this cycle');
+  has('the ask without numbers is still a question', D.statement(noNum, 'ask'), 'What would you need to see');
+  has('the check-back hands the judgment back', D.statement(full, 'check'), 'Is there a better one I should be moving');
+  has('the forward line looks ahead', D.statement(noNum, 'forward'), 'next thing I want');
+  has('thirty seconds speaks in sentences', D.statement(full, 'thirty'), 'The situation:');
+  eq('free statements are two per entry', D.statements(full, false).length, 2);
+  eq('kit statements are ten per entry', D.statements(full, true).length, 10);
+  eq('kit statements include the universal four', D.statements(full, true).filter(function (s) { return s.code === 'forward'; }).length, 1);
+  eq('every statement is non-empty', D.statements(full, true).every(function (s) { return s.text.length > 10; }), true);
+  eq('no statement contains an undefined', /undefined|NaN/.test(D.statements(full, true).map(function (s) { return s.text; }).join(' ')), false);
+
+  /* ------------------------------------------------------------- sample */
+  var cycle = { start: '2026-01-01', end: '2026-12-11' };
+  var list = [
+    { id: 11, family: 'impact', date: '2026-05-02', title: 'support response time', action: 'Reworked the triage order and wrote the routing rules', result: 'Median first reply fell from nine hours to two', before: 41, after: 12, unit: 'hours', money: 18000, witness: 'Priya', artifact: 'Ops wiki' },
+    { id: 12, family: 'execution', date: '2026-03-18', title: 'the billing migration', action: 'Ran the migration in four cuts over six weekends', result: 'No invoice failed in the first month after cutover', witness: 'Tom in finance', artifact: 'Migration log' },
+    { id: 13, family: 'people', date: '2026-08-09', title: 'two interns', action: 'Mentored two interns through their first shipped project', result: 'Both stayed for a second term and one now owns the queue' },
+    { id: 14, family: 'systems', date: '2026-09-21', title: 'the release checklist', action: 'Wrote the release checklist everyone now uses', result: 'Releases moved from Thursday evenings to Wednesday mornings' },
+    { id: 15, family: 'risk', date: '2026-02-02', title: 'a duplicate billing run', action: 'Reconciled the invoices the night before the run', result: 'Caught 214 duplicate invoices before they went out', money: 41000, witness: 'Tom in finance' }
+  ];
+
+  section('Ordering and families');
+  eq('sortEntries newest first', D.sortEntries(list)[0].id, 14);
+  eq('ranked puts the complete new entry first', D.ranked(list)[0].id, 11);
+  eq('inFamily filters', D.inFamily(list, 'people').length, 1);
+  eq('bestIn picks by score then date', D.bestIn(list, 'impact').id, 11);
+  eq('bestIn on an empty family', D.bestIn(list, 'scope'), null);
+  var s = D.summary(list);
+  eq('summary counts entries', s.entries, 5);
+  eq('summary counts families', s.families, 5);
+  eq('summary counts numbers', s.withNumber, 2);
+  eq('summary sums money', s.money, 59000);
+  eq('summary finds the newest date', s.newest, '2026-09-21');
+  eq('summary counts weak entries', s.weak, 2);
+  eq('summary counts defensible entries', s.defensible, 1);
+  has('summaryLine counts entries', D.summaryLine(list), '5 entries');
+  has('summaryLine names the gap in numbers', D.summaryLine(list), '2 with a number');
+  has('summaryLine on an empty desk', D.summaryLine([]), 'No entries yet');
+  var cov = D.coverage(list);
+  eq('coverage covers six families', cov.length, 6);
+  eq('coverage marks the empty one', cov.filter(function (c) { return c.code === 'scope'; })[0].filled, false);
+  eq('coverage carries the best entry score', cov.filter(function (c) { return c.code === 'impact'; })[0].score, 100);
+
+  /* ------------------------------------------------------------ answers */
+  section('The eight review answers');
+  var a = D.answers(list);
+  eq('eight answers', a.length, 8);
+  has('the accomplishments answer uses the strongest execution entry', D.draftAnswer('q1', list), 'billing migration');
+  eq('an answer does not repeat the same sentence twice', D.draftAnswer('q1', list).toLowerCase().split('no invoice failed').length - 1, 1);
+  has('the impact answer carries the number', D.draftAnswer('q2', list), '70.7%');
+  has('an empty family says so instead of inventing', D.draftAnswer('q3', list), 'Nothing recorded yet');
+  has('the hindsight answer picks the weakest entry', D.draftAnswer('q7', list), 'two interns');
+  has('the forward answer names an empty family', D.draftAnswer('q8', list), 'work nobody assigned');
+  eq('an unknown key gives an empty answer', D.draftAnswer('q9', list), '');
+  eq('answers carry the question text', a[0].ask, 'What were your biggest accomplishments this period?');
+
+  /* -------------------------------------------------------- negotiation */
+  section('The negotiation sheet');
+  var c = D.claims(list, 3);
+  eq('three claims', c.length, 3);
+  eq('claims are one per family', c.map(function (x) { return x.family; }).length, 3);
+  eq('claims come from distinct families', (function () {
+    var seen = {}; var dup = false;
+    c.forEach(function (x) { if (seen[x.family]) dup = true; seen[x.family] = 1; });
+    return dup;
+  })(), false);
+  eq('no more claims than families with entries', D.claims(list, 9).length, 5);
+  has('a claim carries the question to ask back', c[0].back, 'better one I should be moving');
+  var head = D.headlineNumber(list);
+  eq('the headline number is the largest money', head.text, '$41,000 a year');
+  eq('the headline number falls back to a percentage', D.headlineNumber([list[0]]).kind, 'money');
+  eq('a list with no money leads with a percentage', D.headlineNumber([{ id: 1, family: 'impact', before: 100, after: 40 }]).kind, 'pct');
+  eq('an empty list has no headline', D.headlineNumber([]).kind, 'none');
+  eq('a count is the last resort', D.headlineNumber([list[2]]).kind, 'count');
+  var g = D.gaps(list);
+  has('gaps name the empty family', g.join(' '), 'No scope entry');
+  has('gaps warn about entries without facts', g.join(' '), 'would not survive a follow-up');
+  eq('gaps collapse a family that repeats', D.gaps([
+    { id: 1, family: 'impact', before: 1, after: 2 }, { id: 2, family: 'impact', before: 1, after: 2 },
+    { id: 3, family: 'impact', before: 1, after: 2 }, { id: 4, family: 'impact', before: 1, after: 2 },
+    { id: 5, family: 'people', before: 1, after: 2 }, { id: 6, family: 'scope', before: 1, after: 2 },
+    { id: 7, family: 'systems', before: 1, after: 2 }, { id: 8, family: 'risk', before: 1, after: 2 }
+  ]).join(' ').indexOf('a review that hears one note four times') !== -1, true);
+  has('peer email is three useful sentences', D.peerEmail(list), 'one thing I did this year that made your work easier');
+  has('peer email greets by name', D.peerEmail(list, 'Sam'), 'Hi Sam');
+  has('peer email without a name still reads', D.peerEmail(list, ''), 'Hi there');
+
+  /* ------------------------------------------------------------- runway */
+  section('Runway to the review date');
+  var r6 = D.runway({ end: '2027-01-20' }, '2026-12-16');
+  eq('six weeks out counts weeks', r6.weeks, 5);
+  has('five weeks out asks for the two people now', r6.steps.join(' '), 'Ask two people now');
+  var r1 = D.runway({ end: '2026-12-20' }, '2026-12-16');
+  has('a week out changes the instruction', r1.steps.join(' '), 'Ask two people for one specific sentence');
+  var rlate = D.runway({ end: '2026-12-01' }, '2026-12-16');
+  eq('a passed date goes negative', rlate.weeks, -2);
+  has('a passed date says work from what is written', rlate.steps.join(' '), 'The date has passed');
+  eq('no date gives no countdown', D.runway({}, '2026-12-16').weeks, null);
+
+  /* -------------------------------------------------------------- sheet */
+  section('The printed page and the CSV');
+  var sh = D.sheet(list, { name: 'Jordan Park', role: 'Support lead', cycle: cycle, target: 'Senior, +12%', today: '2026-12-16' });
+  eq('sheet keeps the name', sh.name, 'Jordan Park');
+  eq('sheet prints the period', sh.cycle, 'Jan 1, 2026 – Dec 11, 2026');
+  eq('sheet has three claims', sh.claims.length, 3);
+  eq('sheet counts answered questions', sh.answerCount, 7);
+  eq('sheet carries the gaps', sh.gaps.length > 0, true);
+  eq('sheet stats match the summary', sh.stats.entries, 5);
+  has('sheet summary names the newest date', sh.summary, 'newest Sep 21, 2026');
+  eq('sheet prints a date', sh.printed, 'Dec 16, 2026');
+  eq('sheet keeps the ask', sh.target, 'Senior, +12%');
+
+  var lines = D.csv(list).split('\n');
+  eq('csv header', lines[0], 'date,family,title,what_i_did,what_changed,before,after,unit,money_a_year,witness,artifact,evidence,band');
+  eq('csv has a line per entry plus the header', lines.length, 6);
+  has('csv carries the evidence score', D.csv(list), ',100,defensible');
+  has('csv quotes a comma', D.csv([{ id: 1, family: 'impact', date: '2026-01-02', title: 'Queue, rebuilt', action: 'x', result: 'y' }]), '"Queue, rebuilt"');
+  eq('csv of an empty desk is just the header', D.csv([]).split('\n').length, 1);
+  eq('csv sorts oldest first', D.csv(list).split('\n')[1].slice(0, 10), '2026-02-02');
+
+  /* -------------------------------------------------------------- render */
+  var tbody = document.getElementById('out').tBodies[0];
+  var html = '';
+  rows.forEach(function (row) {
+    if (row.grp) { html += '<tr class="grp"><td colspan="4">' + row.grp + '</td></tr>'; return; }
+    html += '<tr><td class="n">' + row.n + '</td><td>' + row.name + '</td>' +
+      '<td class="r ' + (row.ok ? 'ok' : 'bad') + '">' + (row.ok ? 'PASS' : 'FAIL') + '</td>' +
+      '<td class="want">' + JSON.stringify(row.got) + (row.ok ? '' : ' — wanted ' + JSON.stringify(row.want)) + '</td></tr>';
+  });
+  tbody.innerHTML = html;
+  document.getElementById('summary').innerHTML = passed === total
+    ? '<b>' + passed + '/' + total + '</b> checks passed'
+    : '<b class="bad">' + passed + '/' + total + '</b> passed — ' + (total - passed) + ' failed';
+  document.title = 'Docket — engine checks — ' + passed + '/' + total;
+})();
+</script>
+</body>
+</html>

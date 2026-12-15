@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy — Docket</title>
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/docket/privacy.html" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<style>
+  :root { --ink:#1b1a15; --ink2:#55534a; --rule:rgba(27,26,21,.16); --accent:#2c3a66; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#ece9df; --ink2:#b3afa2; --rule:rgba(236,233,223,.18); --accent:#93a3d8; } body { background:#14130f; } }
+  body { margin:0; font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height:1.62; color:var(--ink); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 72px; }
+  h1 { font-size: 30px; letter-spacing: -.025em; margin: 0 0 8px; }
+  h2 { font-size: 17px; margin: 30px 0 6px; }
+  p, li { color: var(--ink2); font-size: 15px; }
+  .back { display:inline-block; margin-bottom: 26px; font-size: 13px; color: var(--accent); text-decoration: none; }
+  .box { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 22px 0; }
+  ul { padding-left: 20px; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Docket</a>
+  <h1>Privacy</h1>
+  <p>Short version: your year of work lives in this browser and nowhere else. No account in front of it, no server holding it, no analytics watching what you type. A review record is one of the more personal work documents a person keeps, and this page is built for that.</p>
+
+  <div class="box">
+    <p><strong>What leaves your device:</strong> nothing you type. Titles, numbers, names of colleagues, dates, where things are recorded, your name and your ask all stay in this browser. The page works with the network switched off, except for the one optional moment described below.</p>
+  </div>
+
+  <h2>What is stored, and where</h2>
+  <ul>
+    <li><strong>Your docket</strong> — every entry, the cycle dates, the name and role on the sheet, the ask, and the unlock — is kept in this browser's <code>localStorage</code> under the key <code>docket.state.v1</code>. Only this browser can read it.</li>
+    <li><strong>How to remove it:</strong> "Start empty" removes the entries and the header fields; clearing this site's data in the browser removes everything. Export the JSON backup first if the year matters.</li>
+    <li><strong>Backups, CSVs and the standalone sheet</strong> are files your own browser writes to your own downloads folder. They do not pass through any server, and Docket keeps no copy.</li>
+  </ul>
+
+  <h2>Other people's names</h2>
+  <p>The witness field is for whoever saw the work happen — a colleague, a manager, a client. That is a name of someone who is not you, so two rules: ask before you quote them, and keep the docket on a device you control. The desk does not look anyone up, does not verify a name, and does not send anything to the person named.</p>
+
+  <h2>The one network call</h2>
+  <p>If you paste a licence key to unlock the kit, the page asks Gumroad — <code>api.gumroad.com/v2/licenses/verify</code> — whether that key is real. The request carries the key and this product's name, and nothing else: no entry, no number, no name, no cycle date. If you never unlock, or you paste the member code instead, the page makes no network request at all.</p>
+
+  <h2>What this page does not do</h2>
+  <ul>
+    <li>No accounts, no sign-in, no email collection, no mailing list.</li>
+    <li>No analytics, no pixels, no advertising or affiliate scripts, no third-party fonts or CDNs. Every file is served from this domain.</li>
+    <li>No cookies set by this page.</li>
+    <li>No upload of entries, because there is no upload field for them. The only file picker is "restore backup", which reads a file you choose, in the tab.</li>
+    <li>No rating, no ranking, no comparison with anyone else, and no prediction of what a manager will decide.</li>
+  </ul>
+
+  <h2>If this device is shared</h2>
+  <p>Anyone who can open this browser profile can open the docket. On a work machine that may include IT, so treat it as you would a document in your own folder rather than as a secret. Export a backup and press "Start empty" before you hand the device on.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this page, or a request to know what the product does with data: reply to your Gumroad receipt. The answer will be that nothing was collected.</p>
+
+  <p style="margin-top:34px;font-size:13px">Last updated 16 December 2026. Docket records work; it does not rate it, and it is not advice about your employment.</p>
+</main>
+</body>
+</html>

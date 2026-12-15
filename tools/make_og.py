@@ -136,6 +136,11 @@ def main():
          "Newest value first, the test before beside it, the change between them, "
          "and the range your own lab printed. Plus the five questions the visit is for.",
          ["Panel — lab results", "Free · no upload"], accent=(31, 107, 94))
+    card(f"{ROOT}/apps/docket/assets/og.png", "Docket",
+         "The year, written down before the review asks.",
+         "File each entry while it is still checkable. The desk grades whether a claim survives a follow-up, "
+         "drafts the eight review answers, and prints three claims, one number and what to ask back.",
+         ["Docket — the year, filed", "Free · nothing leaves the tab"], accent=(44, 58, 102))
     card(f"{ROOT}/apps/unsent/assets/og.png", "Unsent",
          "Say the hard thing without starting the fight.",
          "Write what you actually want to say. Unsent marks the lines that will land "
