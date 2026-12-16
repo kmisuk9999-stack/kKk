@@ -29,7 +29,8 @@
 <link rel="apple-touch-icon" href="./assets/icon-192.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="stylesheet" href="../../shared/kkk.css" />
-<link rel="stylesheet" href="./app.css?v=20261216d" />
+<link rel="stylesheet" href="./app.css?v=20261216e" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
 
 <script type="application/ld+json">
 {
@@ -88,7 +89,8 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
 <a class="skip" href="#desk">Skip to the desk</a>
 
 <header class="top">
@@ -110,20 +112,28 @@
 </header>
 
 <main>
-<section class="hero wrap">
-  <p class="kicker">Month-end reports, without the month-end evening</p>
-  <h1>Every client gets one page by the fifth.</h1>
-  <p class="lede">
+<section class="hero sx-hero">
+  <canvas class="sx-shader" data-sx-shader="wash" data-ink="#24606b" data-paper="#f2f0e9" data-ink-dark="#74b9c2" data-paper-dark="#14171a" data-alpha="0.30" aria-hidden="true"></canvas>
+  <div class="wrap hero__inner">
+    <p class="kicker sx-rise">Month-end reports, without the month-end evening</p>
+    <h1 class="sx-rise" style="--sx-d:1">Every client gets one page by the fifth.</h1>
+    <p class="lede sx-rise" style="--sx-d:2">
     Bulletin takes the month you just finished — the work, the numbers, the hours their retainer paid for, the
     extra you quoted — and lays it out as a single page a client reads in ninety seconds. The verdict sentence,
     the tables and the covering email are written from what you type. Nothing is uploaded; there is no account
     to make before the desk works.
   </p>
-  <ul class="facts">
+    <div class="sx-cta-row sx-rise" style="--sx-d:3">
+      <a class="sx-btn sx-btn--primary" href="#desk">Open the desk<span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+      <a class="sx-btn sx-btn--ghost" href="#pro">See Pro — $19/mo</a>
+    </div>
+    <p class="sx-micro sx-rise" style="--sx-d:4">Free for two clients · no account · nothing is uploaded.</p>
+    <ul class="facts">
     <li><b>2–3 hours</b> per client per month is what assembling these reports usually costs</li>
     <li><b>$20 per client</b> a month is what the cheapest reporting suite charges for the smallest book</li>
     <li><b>$19 a month</b> here, flat, any number of clients, no data connection to grant</li>
   </ul>
+  </div>
 </section>
 
 <section class="desk wrap" id="desk" aria-label="Report desk">
@@ -279,7 +289,7 @@
   </div>
 </section>
 
-<section class="pro wrap" id="pro" aria-label="Pro">
+<section class="pro wrap" id="pro" aria-label="Pro" data-sx-reveal>
   <h2>Pro — unlimited clients, your name on the page</h2>
   <p>
     The free desk is a real desk: two clients, this month and last, printed with a small credit line at the
@@ -304,7 +314,7 @@
   <p class="msg" id="licMsg" role="status"></p>
 </section>
 
-<section class="how wrap" id="how">
+<section class="how wrap" id="how" data-sx-reveal>
   <h2>The order that makes a report worth sending</h2>
   <ol class="steps">
     <li><b>Fill the numbers before the words</b>The numbers are what the client already suspects. Put last month beside this month and the direction of the month answers itself.</li>
@@ -314,7 +324,7 @@
   </ol>
 </section>
 
-<section class="faq wrap" id="faq" aria-label="Questions">
+<section class="faq wrap" id="faq" aria-label="Questions" data-sx-reveal>
   <h2>Questions people ask before they type anything in</h2>
   <details><summary>What belongs on a monthly client report?</summary>
     <p>Five blocks: work delivered, the numbers that moved with last month beside them, hours used against the retainer's included hours, work quoted outside the retainer, and what is waiting on the client. Anything else is decoration. The page here is built in that order, and each block disappears if you leave it empty.</p></details>
@@ -331,32 +341,61 @@
 </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="cols">
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
       <div>
-        <b>Bulletin</b>
-        <p class="line">A month-end report desk for people who bill by the month. Built by hand, one page, no accounts.</p>
+        <p class="sx-mega__kicker">Bulletin · ink on report paper</p>
+        <h2 class="sx-mega__head">Every client gets one page by the fifth.</h2>
+        <p class="sx-mega__pitch">A month-end report desk for people who bill by the month: the work, the numbers, the hours against the retainer, the extras quoted, and the email that goes with it. Written while you type.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="https://kismet43.gumroad.com/l/bulletin-pro" target="_blank" rel="noopener">Subscribe to Pro — $19/mo<span class="sx-arrow" aria-hidden="true">→</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#desk">Back to the desk</a>
+        </div>
+        <p class="sx-micro">Card handled by Gumroad · cancel any time · the free desk stays free.</p>
       </div>
-      <div>
-        <b>Pairs with</b>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra</a> — price the request that arrived after the scope was signed.</p>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/invoice/">Ledger</a> — the invoice that follows the report.</p>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/">Sieve</a> — query the CSV of your own month.</p>
-      </div>
-      <div>
-        <b>Read</b>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/monthly-client-report/">The monthly client report, block by block</a></p>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/handle-the-one-small-extra/">The "one small extra" that is not small</a></p>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All the tools in one page</a></p>
-      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3>The desk</h3>
+          <ul>
+            <li><a href="#desk">Monthly report</a><span>One page per client</span></li>
+            <li><a href="#pro">Pro</a><span>Unlimited clients · $19/mo</span></li>
+            <li><a href="#how">How it works</a><span>Four steps</span></li>
+            <li><a href="#faq">Questions</a><span>Six things worth asking</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra</a><span>Price the request after scope</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/invoice/">Ledger</a><span>The invoice that follows</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/docket/">Docket</a><span>The year's evidence</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a><span>Twenty-one in one page</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Read</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/monthly-client-report/">The monthly client report</a><span>Block by block</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/handle-the-one-small-extra/">The “one small extra”</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-    <p class="line">No cookies, no analytics, no third-party scripts. <a href="./privacy.html">Privacy</a> · <a href="https://kismet43.gumroad.com/l/bulletin-pro">Pro</a></p>
+    <div class="sx-mega__word" aria-hidden="true">Bulletin</div>
+    <div class="sx-mega__base">
+      <p>No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Bulletin · a tool from Halftone Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="../../shared/studio-shader.js?v=20261216" defer></script>
+<script src="../../shared/studio-motion.js?v=20261216" defer></script>
 <script src="./core.js?v=20261216d"></script>
 <script src="./app.js?v=20261216e"></script>
 </body>

@@ -29,7 +29,8 @@
 <link rel="apple-touch-icon" href="./assets/icon-192.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="stylesheet" href="../../shared/kkk.css" />
-<link rel="stylesheet" href="./app.css?v=20261216a" />
+<link rel="stylesheet" href="./app.css?v=20261216b" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
 
 <script type="application/ld+json">
 {
@@ -88,7 +89,8 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
 <a class="skip" href="#desk">Skip to the desk</a>
 
 <header class="top">
@@ -110,20 +112,28 @@
 </header>
 
 <main>
-<section class="hero wrap">
-  <p class="kicker">The year, filed · every claim graded · nothing uploaded</p>
-  <h1>Every review starts with a year nobody wrote down.</h1>
-  <p class="lede">
+<section class="hero sx-hero">
+  <canvas class="sx-shader" data-sx-shader="wash" data-ink="#2c3a66" data-paper="#f7f5ef" data-ink-dark="#93a3d8" data-paper-dark="#14130f" data-alpha="0.28" aria-hidden="true"></canvas>
+  <div class="wrap hero__inner">
+    <p class="kicker sx-rise">The year, filed · every claim graded · nothing uploaded</p>
+    <h1 class="sx-rise" style="--sx-d:1">Every review starts with a year nobody wrote down.</h1>
+    <p class="lede sx-rise" style="--sx-d:2">
     In December the last six weeks feel like the whole year, and the thing you shipped in March has quietly become
     "how things are now". Docket is a docket: you file each piece of work in about ninety seconds while it is still
     checkable, it tells you which entries would survive a follow-up question, and it writes the page — three claims,
     one number, and the questions worth asking back.
   </p>
-  <ul class="facts">
+    <div class="sx-cta-row sx-rise" style="--sx-d:3">
+      <a class="sx-btn sx-btn--primary" href="#desk">Open the desk<span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+      <a class="sx-btn sx-btn--ghost" href="#pro">The Docket Kit — $19</a>
+    </div>
+    <p class="sx-micro sx-rise" style="--sx-d:4">Free desk · no account · entries stay in this browser.</p>
+    <ul class="facts">
     <li><b>6 families</b>shipped work, a number moved, outside the role, people, systems, and the risk that never landed</li>
     <li><b>4 facts</b>a number, a witness, a place it is recorded, and what changed — the score is those four, nothing else</li>
     <li><b>40 statements</b>one fact in ten forms, from the box on the form to the sentence you say out loud</li>
   </ul>
+  </div>
 </section>
 
 <section class="desk wrap" id="desk" aria-label="The docket">
@@ -216,7 +226,7 @@
 
 </section>
 
-<section class="answers wrap" id="answers" aria-label="The eight review answers">
+<section class="answers wrap" data-sx-reveal id="answers" aria-label="The eight review answers">
   <h2>The eight answers, drafted from what you filed</h2>
   <p>
     Every review form asks roughly the same eight questions, and the blank box is where good work turns into vague
@@ -226,7 +236,7 @@
   <div class="a-grid" id="aGrid"></div>
 </section>
 
-<section class="runway wrap" aria-label="Runway and the peer note">
+<section class="runway wrap" data-sx-reveal aria-label="Runway and the peer note">
   <div class="rw">
     <div class="rw__card">
       <h2 style="font-size:23px">What to do this week</h2>
@@ -245,7 +255,7 @@
   </div>
 </section>
 
-<section class="pro wrap" id="pro" aria-label="The Docket Kit">
+<section class="pro wrap" data-sx-reveal id="pro" aria-label="The Docket Kit">
   <h2>The kit — for the year that has to hold up in a room</h2>
   <p>
     The desk is free and stays free: six entries, all six families, the evidence grade, the eight answers, the sheet and
@@ -270,7 +280,7 @@
   <p class="msg" id="licMsg" role="status"></p>
 </section>
 
-<section class="how wrap" id="how">
+<section class="how wrap" data-sx-reveal id="how">
   <h2>Why the year disappears, and what this desk does about it</h2>
   <ol class="steps">
     <li><b>The recency trick</b>Six weeks of December crowd out eleven months of work, so the review gets written by whatever is closest instead of whatever mattered. Filing in the week it happens is the only fix that does not need willpower in December.</li>
@@ -280,7 +290,7 @@
   </ol>
 </section>
 
-<section class="faq wrap" id="faq" aria-label="Questions">
+<section class="faq wrap" data-sx-reveal id="faq" aria-label="Questions">
   <h2>Questions people ask before filing an entry</h2>
   <details><summary>I do not have numbers for most of my work.</summary>
     <p>Then the honest move is to record it anyway and let the score tell you it is thin. Eight of ten entries without a number is normal in support, design, research and management, and it is itself useful information: it tells you which three things this year are worth measuring next year. The desk never invents a number, and it never calls an entry weak because it lacks one — it says what is missing and leaves the rest to you.</p></details>
@@ -297,31 +307,61 @@
 </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="cols">
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
       <div>
-        <b>Docket</b>
-        <p class="line">A record of the year, and the page that makes a review conversation possible. Built by hand, no accounts.</p>
+        <p class="sx-mega__kicker">Docket · the year, filed</p>
+        <h2 class="sx-mega__head">Every review starts with a year nobody wrote down.</h2>
+        <p class="sx-mega__pitch">A record of the year, and the page that makes a review conversation possible. File each piece of work while it is still checkable; Docket grades what would survive a follow-up question and drafts the answers.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="https://kismet43.gumroad.com/l/docket-kit" target="_blank" rel="noopener">Get the Docket Kit — $19<span class="sx-arrow" aria-hidden="true">→</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#desk">Back to the desk</a>
+        </div>
+        <p class="sx-micro">One payment on Gumroad · no subscription, no account · the free desk stays free.</p>
       </div>
-      <div>
-        <b>Pairs with</b>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra</a> — when the extra work needs a change order, not a review.</p>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/resume/">Folio</a> — the same facts, in the shape a hiring manager reads.</p>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All the tools in one page</a></p>
-      </div>
-      <div>
-        <b>Read</b>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/self-review-without-evidence/">The self-review with nothing to show</a></p>
-        <p class="line"><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hours-against-a-retainer/">Hours against a retainer</a></p>
-      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3>The desk</h3>
+          <ul>
+            <li><a href="#desk">File an entry</a><span>About ninety seconds</span></li>
+            <li><a href="#answers">The eight answers</a><span>Review questions, drafted</span></li>
+            <li><a href="#pro">The Docket Kit</a><span>6 families · 40 statements · $19</span></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra</a><span>When the extra work needs a change order</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/">Bulletin</a><span>The month-end client report</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/resume/">Folio</a><span>The same facts, ATS-ready</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a><span>Twenty-one in one page</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Read</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/self-review-without-evidence/">The self-review with nothing to show</a></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hours-against-a-retainer/">Hours against a retainer</a></li>
+            <li><a href="./privacy.html">Privacy</a><span>Nothing leaves the tab</span></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-    <p class="line">No cookies, no analytics, no third-party scripts. <a href="./privacy.html">Privacy</a> · <a href="https://kismet43.gumroad.com/l/docket-kit">The kit</a></p>
+    <div class="sx-mega__word" aria-hidden="true">Docket</div>
+    <div class="sx-mega__base">
+      <p>No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Docket · a tool from Halftone Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="../../shared/studio-shader.js?v=20261216" defer></script>
+<script src="../../shared/studio-motion.js?v=20261216" defer></script>
 <script src="./core.js?v=20261216a"></script>
 <script src="./app.js?v=20261216a"></script>
 </body>

@@ -29,7 +29,8 @@
 <link rel="apple-touch-icon" href="./assets/icon-192.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="stylesheet" href="../../shared/kkk.css" />
-<link rel="stylesheet" href="./app.css" />
+<link rel="stylesheet" href="./app.css?v=20261216" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
 
 <script type="application/ld+json">
 {
@@ -87,7 +88,8 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
 <a class="skip" href="#work">Skip to the tool</a>
 
 <header class="top">
@@ -109,11 +111,18 @@
 </header>
 
 <main>
-  <section class="hero wrap">
-    <p class="kicker">Scope, priced</p>
-    <h1>The fifth “one small thing” is not small.</h1>
-    <p class="lede">It is the fourth, third and second one too. Enter what you agreed and what just landed in your inbox, and Extra puts a number on it at the rate the project was actually sold at — then gives you the reply, the change order, and the record.</p>
-    <p class="hero__note">Nothing leaves this tab. No account, no upload, no tracker.</p>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#b4432e" data-paper="#f6f4ef" data-ink-dark="#e2705a" data-paper-dark="#15161a" data-alpha="0.34" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise">Scope, priced</p>
+      <h1 class="sx-rise" style="--sx-d:1">The fifth “one small thing” is not small.</h1>
+      <p class="lede sx-rise" style="--sx-d:2">It is the fourth, third and second one too. Enter what you agreed and what just landed in your inbox, and Extra puts a number on it at the rate the project was actually sold at — then gives you the reply, the change order, and the record.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#work">Price the request I just got<span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#kit">See the $19 kit</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4">Free · no account · nothing leaves this tab.</p>
+    </div>
   </section>
 
   <section class="work wrap" id="work">
@@ -248,7 +257,94 @@
     </aside>
   </section>
 
-  <section class="wrap block" id="scripts">
+  <section class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Extra prices the fifth request">
+    <div class="sx-film__pin">
+      <div class="sx-film__copy">
+        <p class="sx-film__kicker">How the fifth request gets priced</p>
+        <ol class="sx-film__list">
+          <li data-slide="0">
+            <span class="sx-film__no">01</span>
+            <h3>The ask lands on a Friday.</h3>
+            <p>It arrives as one line in a message: “can you also just…?” Small enough to say yes to without thinking. That is exactly what makes it expensive.</p>
+          </li>
+          <li data-slide="1">
+            <span class="sx-film__no">02</span>
+            <h3>The rate answers before you do.</h3>
+            <p>Extra divides the fee by the hours the project was priced at, then prices the extra at that same rate — and shows what absorbing it does to your hourly rate.</p>
+          </li>
+          <li data-slide="2">
+            <span class="sx-film__no">03</span>
+            <h3>The change order goes out with the reply.</h3>
+            <p>One number, four replies written to keep the relationship, and a change order that turns the fifth “small thing” into item 2 of the agreement.</p>
+          </li>
+        </ol>
+        <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="sx-film__stage" aria-hidden="true">
+        <figure class="sx-film__art" data-slide="0">
+          <svg viewBox="0 0 520 420" role="presentation">
+            <rect x="36" y="42" width="288" height="76" rx="18" fill="var(--card)" stroke="var(--rule)"/>
+            <rect x="86" y="130" width="288" height="76" rx="18" fill="var(--card)" stroke="var(--rule)"/>
+            <rect x="50" y="218" width="288" height="76" rx="18" fill="var(--card)" stroke="var(--rule)"/>
+            <rect x="96" y="306" width="340" height="76" rx="18" fill="var(--card)" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="7 6"/>
+            <text x="58" y="72" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2" fill="var(--ink-3)">REQUEST 01</text>
+            <text x="58" y="94" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink-2)">“one small thing”</text>
+            <text x="108" y="160" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2" fill="var(--ink-3)">REQUEST 02</text>
+            <text x="108" y="182" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink-2)">“quick tweak”</text>
+            <text x="72" y="248" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2" fill="var(--ink-3)">REQUEST 03</text>
+            <text x="72" y="270" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink-2)">“while you’re in there”</text>
+            <text x="118" y="336" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2" fill="var(--accent)">REQUEST 05</text>
+            <text x="118" y="358" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="var(--ink)">not small anymore</text>
+            <circle cx="424" cy="120" r="58" fill="var(--accent)"/>
+            <text x="424" y="108" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="var(--on-accent, #fff)">the</text>
+            <text x="424" y="146" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="var(--on-accent, #fff)">5th</text>
+          </svg>
+        </figure>
+        <figure class="sx-film__art" data-slide="1">
+          <svg viewBox="0 0 520 420" role="presentation">
+            <rect x="52" y="52" width="416" height="316" rx="18" fill="var(--card)" stroke="var(--rule)"/>
+            <text x="84" y="94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.2" fill="var(--ink-3)">THE SAME-BASIS RATE</text>
+            <line x1="84" y1="112" x2="436" y2="112" stroke="var(--rule)"/>
+            <text x="84" y="150" font-family="system-ui, sans-serif" font-size="14" fill="var(--ink-2)">Project fee</text>
+            <text x="436" y="150" text-anchor="end" font-family="ui-monospace, monospace" font-size="14" fill="var(--ink)">$9,600</text>
+            <text x="84" y="188" font-family="system-ui, sans-serif" font-size="14" fill="var(--ink-2)">Hours it was priced at</text>
+            <text x="436" y="188" text-anchor="end" font-family="ui-monospace, monospace" font-size="14" fill="var(--ink)">104 h</text>
+            <line x1="84" y1="210" x2="436" y2="210" stroke="var(--rule)"/>
+            <text x="84" y="256" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Rate the client agreed to</text>
+            <text x="436" y="256" text-anchor="end" font-family="Georgia, serif" font-size="38" fill="var(--ink)">$92</text>
+            <rect x="84" y="292" width="352" height="48" rx="24" fill="var(--accent)"/>
+            <text x="108" y="322" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600" fill="var(--on-accent, #fff)">Absorb it instead</text>
+            <text x="412" y="322" text-anchor="end" font-family="ui-monospace, monospace" font-size="13.5" fill="var(--on-accent, #fff)">$78 / hr ↓</text>
+          </svg>
+        </figure>
+        <figure class="sx-film__art" data-slide="2">
+          <svg viewBox="0 0 520 420" role="presentation">
+            <rect x="112" y="30" width="296" height="360" rx="12" fill="var(--card)" stroke="var(--rule)"/>
+            <rect x="112" y="30" width="296" height="8" rx="4" fill="var(--accent)"/>
+            <text x="140" y="82" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.2" fill="var(--accent)">CHANGE ORDER</text>
+            <text x="140" y="116" font-family="Georgia, serif" font-size="25" fill="var(--ink)">Item 2</text>
+            <line x1="140" y1="134" x2="380" y2="134" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="140" y="162" font-family="system-ui, sans-serif" font-size="12.5" fill="var(--ink-2)">Additional fee</text>
+            <text x="380" y="162" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" fill="var(--ink)">$1,380</text>
+            <line x1="140" y1="178" x2="380" y2="178" stroke="var(--rule)"/>
+            <text x="140" y="204" font-family="system-ui, sans-serif" font-size="12.5" fill="var(--ink-2)">Revised project total</text>
+            <text x="380" y="204" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" fill="var(--ink)">$10,980</text>
+            <line x1="140" y1="220" x2="380" y2="220" stroke="var(--rule)"/>
+            <text x="140" y="246" font-family="system-ui, sans-serif" font-size="12.5" fill="var(--ink-2)">Effect on delivery</text>
+            <text x="380" y="246" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" fill="var(--ink)">+ 3 days</text>
+            <line x1="140" y1="264" x2="380" y2="264" stroke="var(--rule)"/>
+            <path d="M142 336 C 168 300, 190 356, 214 322 C 234 294, 252 346, 284 318 C 300 304, 316 316, 342 300" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="140" y1="352" x2="300" y2="352" stroke="var(--rule)"/>
+            <text x="140" y="370" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.6" fill="var(--ink-3)">CLIENT · SIGNATURE · DATE</text>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section class="wrap block" id="scripts" data-sx-reveal>
     <div class="block__head">
       <h2>Four replies, one decision each</h2>
       <p>Pick the one that matches the relationship, not your mood. The numbers are already in.</p>
@@ -321,7 +417,7 @@
     <pre id="order-body" hidden></pre>
   </section>
 
-  <section class="wrap block kit" id="kit">
+  <section class="wrap block kit" id="kit" data-sx-reveal>
     <div class="kit__text">
       <p class="kicker">The Extra Kit · one-time $19</p>
       <h2>The same desk, on paper, for the rest of the project.</h2>
@@ -341,7 +437,7 @@
     </div>
   </section>
 
-  <section class="wrap block faq">
+  <section class="wrap block faq" data-sx-reveal>
     <h2>Questions it is fair to ask</h2>
     <details><summary>Where does my data go?</summary><p>Nowhere. This is one page of JavaScript running in your tab, and it works with the network off. The project you type is kept in your own browser’s local storage so a refresh does not lose it; clear the fields and it is gone.</p></details>
     <details><summary>Why price at fee ÷ hours and not my rate card?</summary><p>Because that is the number the client already agreed to. A rate card invites a negotiation about your worth; fee ÷ hours only asks whether the extra work belongs in this project.</p></details>
@@ -350,13 +446,59 @@
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <p><b>Extra</b> · a tool from Halftone Studio. <a href="./privacy.html">Privacy</a> · <a href="../../store/">Workbooks</a> · <a href="../../hub/">All tools</a></p>
-    <p class="fine">Free to use, no account. The paid kit is a separate download; this page never asks for payment details.</p>
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker">Extra · scope, priced</p>
+        <h2 class="sx-mega__head">The fifth “one small thing” is never small.</h2>
+        <p class="sx-mega__pitch">A tool from Halftone Studio: price the extra at the rate the project was sold at, send the reply that holds the line, and print the change order to get it signed.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="https://kismet43.gumroad.com/l/extra-kit" rel="noopener">Get the Extra Kit — $19<span class="sx-arrow" aria-hidden="true">→</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#scripts">Open the replies</a>
+        </div>
+        <p class="sx-micro">One-time $19 · no subscription, no account · instant download on Gumroad.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3>The desk</h3>
+          <ul>
+            <li><a href="#work">Price a request</a><span>Rate, hours, overrun</span></li>
+            <li><a href="#scripts">Four replies</a><span>One decision each</span></li>
+            <li><a href="#order">Change order</a><span>Print or save as PDF</span></li>
+            <li><a href="#kit">The Extra Kit</a><span>31 pages · $19</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/">Bulletin</a><span>Month-end client report</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/docket/">Docket</a><span>Review evidence</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/store/">Halftone Studio</a><span>Workbooks, from $7</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a><span>Twenty-one in one page</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Small print</h3>
+          <ul>
+            <li><a href="./privacy.html">Privacy</a><span>Nothing leaves the tab</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/handle-the-one-small-extra/">Read: the one small extra</a></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/">Free · no account</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word" aria-hidden="true">Extra</div>
+    <div class="sx-mega__base">
+      <p><b>Extra</b> · a tool from Halftone Studio.</p>
+      <p>Free to use, no account. The paid kit is a separate download; this page never asks for payment details.</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
   </div>
 </footer>
 
+<script src="../../shared/studio-shader.js?v=20261216" defer></script>
+<script src="../../shared/studio-motion.js?v=20261216" defer></script>
 <script src="./core.js"></script>
 <script src="./app.js"></script>
 </body>
