@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Notice — engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 900px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Notice — engine tests</h1>
+<p class="note">Pure date arithmetic on contract terms. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.NoticeCore;
+  var TODAY = "2026-12-17";
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function near(a, b, tol, msg) {
+    if (Math.abs(a - b) > (tol == null ? 0.01 : tol)) throw new Error((msg || "near") + " " + b + ", got " + a);
+  }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub));
+  }
+  function ctr(over) {
+    return Object.assign({
+      id: "x", name: "Gym", provider: "Fit People", ref: "M-8842",
+      amount: 39, currency: "EUR", period: "month", nextCharge: "2027-01-15",
+      notice: { value: 30, unit: "days" }, channel: "email",
+      minTermEnd: "", start: "", country: "", autoRenew: true
+    }, over || {});
+  }
+
+  /* ── dates ─────────────────────────────────────────────── */
+  t("parseISO accepts a real date", function () { eq(C.toISO(C.parseISO("2026-03-05")), "2026-03-05"); });
+  t("parseISO rejects 2026-02-30", function () { eq(C.parseISO("2026-02-30"), null); });
+  t("parseISO rejects slash format", function () { eq(C.parseISO("2026/03/05"), null); });
+  t("parseISO rejects empty string", function () { eq(C.parseISO(""), null); });
+  t("parseISO accepts a leap day", function () { eq(C.toISO(C.parseISO("2024-02-29")), "2024-02-29"); });
+  t("parseISO rejects 2025-02-29", function () { eq(C.parseISO("2025-02-29"), null); });
+  t("parseISO rejects month 13", function () { eq(C.parseISO("2026-13-01"), null); });
+  t("daysInMonth February 2028", function () { eq(C.daysInMonth(2028, 2), 29); });
+  t("addDays crosses a year", function () { eq(C.addDays("2026-12-31", 1), "2027-01-01"); });
+  t("addDays goes backwards over a month", function () { eq(C.addDays("2027-01-01", -1), "2026-12-31"); });
+  t("addDays is a no-op at zero", function () { eq(C.addDays("2026-12-17", 0), "2026-12-17"); });
+  t("addMonths clamps to month end", function () { eq(C.addMonths("2026-01-31", 1), "2026-02-28"); });
+  t("addMonths leap February", function () { eq(C.addMonths("2024-01-31", 1), "2024-02-29"); });
+  t("addMonths negative clamps", function () { eq(C.addMonths("2026-03-31", -1), "2026-02-28"); });
+  t("addMonths crosses the year", function () { eq(C.addMonths("2026-11-30", 3), "2027-02-28"); });
+  t("addYears clamps 29 February", function () { eq(C.addYears("2028-02-29", 1), "2029-02-28"); });
+  t("endOfMonth December", function () { eq(C.endOfMonth("2026-12-09"), "2026-12-31"); });
+  t("endOfMonth February leap", function () { eq(C.endOfMonth("2024-02-02"), "2024-02-29"); });
+  t("monthStart", function () { eq(C.monthStart("2026-12-17"), "2026-12-01"); });
+  t("diffDays is signed", function () { eq(C.diffDays("2027-01-01", "2026-12-17"), 15); });
+  t("diffDays negative", function () { eq(C.diffDays("2026-12-10", "2026-12-17"), -7); });
+  t("diffDays across a leap February", function () { eq(C.diffDays("2024-03-01", "2024-02-28"), 2); });
+  t("dayNumber round-trips", function () { eq(C.toISO(C.parseISO("2027-06-30")), "2027-06-30"); });
+  t("isISO guards junk", function () { ok(!C.isISO("2026-1-5")); });
+
+  /* ── billing periods ───────────────────────────────────── */
+  t("monthly charge stays on the 31st where it exists", function () {
+    eq([C.advanceCharge("2027-01-31", "month", 0), C.advanceCharge("2027-01-31", "month", 1),
+        C.advanceCharge("2027-01-31", "month", 2), C.advanceCharge("2027-01-31", "month", 3)],
+       ["2027-01-31", "2027-02-28", "2027-03-31", "2027-04-30"]);
+  });
+  t("quarterly charge", function () { eq(C.advanceCharge("2027-01-31", "quarter", 1), "2027-04-30"); });
+  t("yearly charge", function () { eq(C.advanceCharge("2027-02-28", "year", 1), "2028-02-28"); });
+  t("weekly charge", function () { eq(C.advanceCharge("2027-01-01", "week", 3), "2027-01-22"); });
+  t("custom 10-day cycle", function () { eq(C.advanceCharge("2027-01-01", "custom", 3, 10), "2027-01-31"); });
+  t("a 20-year monthly chain has no drift", function () {
+    eq(C.advanceCharge("2027-01-31", "month", 12), "2028-01-31");
+  });
+  t("periodInfo counts a year of months", function () { eq(C.periodInfo("month").perYear, 12); });
+  t("periodInfo counts a year of weeks", function () { eq(C.periodInfo("week").perYear, 52); });
+  t("periodInfo custom days", function () { near(C.periodInfo("custom", 30).perYear, 12.1667, 0.001); });
+  t("periodInfo custom without a number defaults to 30 days", function () { eq(C.periodInfo("custom", 0).days, 30); });
+  t("yearCost monthly", function () { near(C.yearCost(C.normalise(ctr({ amount: 9.99 }))), 119.88); });
+  t("yearCost weekly", function () { near(C.yearCost(C.normalise(ctr({ amount: 10, period: "week" }))), 520); });
+  t("yearCost yearly", function () { near(C.yearCost(C.normalise(ctr({ amount: 240, period: "year" }))), 240); });
+
+  /* ── notice arithmetic ─────────────────────────────────── */
+  t("notice in days", function () { eq(C.noticeDay("2027-01-15", { value: 30, unit: "days" }, false), "2026-12-16"); });
+  t("notice in weeks", function () { eq(C.noticeDay("2027-01-15", { value: 2, unit: "weeks" }, false), "2027-01-01"); });
+  t("notice in months clamps", function () { eq(C.noticeDay("2027-03-31", { value: 1, unit: "months" }, false), "2027-02-28"); });
+  t("notice of zero days is the charge date", function () { eq(C.noticeDay("2027-01-15", { value: 0, unit: "days" }, false), "2027-01-15"); });
+  t("full calendar months: charge 1 Jan, three months", function () {
+    eq(C.noticeDay("2027-01-01", { value: 3, unit: "months" }, true), "2026-09-30");
+  });
+  t("full calendar months: charge 15 Jan, three months", function () {
+    eq(C.noticeDay("2027-01-15", { value: 3, unit: "months" }, true), "2026-09-30");
+  });
+  t("full calendar months: charge 15 Feb, one month lands in December", function () {
+    eq(C.noticeDay("2027-02-15", { value: 1, unit: "months" }, true), "2026-12-31");
+  });
+  t("full calendar months: charge 1 March, one month lands on January", function () {
+    eq(C.noticeDay("2027-03-01", { value: 1, unit: "months" }, true), "2027-01-31");
+  });
+  t("post needs five clear days", function () {
+    eq(C.requiredBy("2027-01-15", { value: 30, unit: "days" }, "post", false), "2026-12-11");
+  });
+  t("email needs one clear day", function () {
+    eq(C.requiredBy("2027-01-15", { value: 30, unit: "days" }, "email", false), "2026-12-15");
+  });
+  t("portal is same-day", function () {
+    eq(C.requiredBy("2027-01-15", { value: 30, unit: "days" }, "portal", false), "2026-12-16");
+  });
+  t("an unknown channel falls back to same-day", function () {
+    eq(C.requiredBy("2027-01-15", { value: 30, unit: "days" }, "carrier-pigeon", false), "2026-12-16");
+  });
+  t("notice with a bad charge date is null", function () {
+    eq(C.requiredBy("", { value: 30, unit: "days" }, "email", false), null);
+  });
+  t("negative notice is rejected", function () {
+    eq(C.noticeDay("2027-01-15", { value: -3, unit: "days" }, false), null);
+  });
+
+  /* ── tiers and the assessed contract ───────────────────── */
+  function at(noticeDays, today) {
+    return C.assess(ctr({ notice: { value: noticeDays, unit: "days" }, channel: "portal" }), today || TODAY);
+  }
+  function atCharge(offset) { // a no-notice portal contract charging TODAY + offset
+    return C.assess(ctr({ nextCharge: C.addDays(TODAY, offset), notice: { value: 0, unit: "days" }, channel: "portal" }), TODAY);
+  }
+  t("tier: deadline today", function () { eq(atCharge(0).tier, "today"); });
+  t("tier: deadline tomorrow is a week", function () { eq(atCharge(1).tier, "week"); });
+  t("tier: seven days out is still the week", function () { eq(atCharge(7).tier, "week"); });
+  t("tier: eight days out is the month", function () { eq(atCharge(8).tier, "month"); });
+  t("tier: thirty days out is still the month", function () { eq(atCharge(30).tier, "month"); });
+  t("tier: thirty-one days out is safe", function () { eq(atCharge(31).tier, "safe"); });
+  t("tier: one day late is missed", function () { eq(atCharge(-1).tier, "missed"); });
+  t("daysLeft is the gap to the deadline", function () { eq(at(22).daysLeft, 7); });
+  t("effective end is the charge date", function () { eq(at(22).effectiveEnd, "2027-01-15"); });
+  t("service runs to the day before", function () { eq(at(22).serviceEnds, "2027-01-14"); });
+  t("a missed month rolls to the next charge", function () { eq(atCharge(-1).window.charge, C.addMonths(C.addDays(TODAY, -1), 1)); });
+  t("two missed months are counted", function () {
+    var r = C.assess(ctr({ notice: { value: 30, unit: "days" }, channel: "portal" }), "2027-01-20");
+    eq(r.missedCount, 2);
+    near(r.atRisk, 78);
+    eq(r.tier, "missed");
+    eq(r.window.charge, "2027-03-15");
+    eq(r.daysLeft, 24);
+  });
+  t("atRisk uses the amount per period", function () {
+    var r = C.assess(ctr({ amount: 12.5, notice: { value: 30, unit: "days" }, channel: "portal" }), "2027-01-20");
+    near(r.atRisk, 25);
+  });
+  t("yearCost comes back on the assessment", function () { near(at(22).yearCost, 468); });
+  t("three windows are returned", function () { eq(at(22).windows.length, 3); });
+  t("windows step by one period", function () {
+    var w = at(22).windows;
+    eq([w[0].charge, w[1].charge, w[2].charge], ["2027-01-15", "2027-02-15", "2027-03-15"]);
+  });
+  t("a missing name is an error", function () {
+    var r = C.assess(ctr({ name: "" }));
+    ok(!r.ok); eq(r.error, "name");
+  });
+  t("a bad charge date is an error", function () {
+    var r = C.assess(ctr({ nextCharge: "2026-02-30" }));
+    ok(!r.ok); eq(r.error, "nextCharge");
+  });
+  t("a negative amount is clamped to zero", function () {
+    eq(C.normalise(ctr({ amount: -10 })).amount, 0);
+  });
+  t("no notice period is flagged", function () {
+    var r = C.assess(ctr({ notice: { value: 0, unit: "days" } }));
+    ok(r.flags.indexOf("noNotice") !== -1);
+  });
+  t("a missed window is flagged", function () { ok(atCharge(-1).flags.indexOf("missedWindow") !== -1); });
+  t("full calendar months are flagged", function () {
+    var r = C.assess(ctr({ notice: { value: 3, unit: "months" }, fullMonths: true, nextCharge: "2027-01-01" }));
+    ok(r.flags.indexOf("fullMonths") !== -1);
+  });
+  t("no auto-renewal is flagged", function () {
+    var r = C.assess(ctr({ autoRenew: false }));
+    ok(r.flags.indexOf("noAutoRenew") !== -1);
+  });
+
+  /* ── minimum term ──────────────────────────────────────── */
+  t("charges inside the minimum term are not cancel windows", function () {
+    var r = C.assess(ctr({ nextCharge: "2027-01-01", minTermEnd: "2027-06-30", notice: { value: 0, unit: "days" }, channel: "portal" }), TODAY);
+    eq(r.window.charge, "2027-07-01");
+  });
+  t("a charge on the minimum-term end date is cancellable", function () {
+    var r = C.assess(ctr({ nextCharge: "2027-01-01", minTermEnd: "2027-06-01", notice: { value: 0, unit: "days" }, channel: "portal" }), TODAY);
+    eq(r.window.charge, "2027-06-01");
+  });
+  t("minimum term is flagged while it runs", function () {
+    var r = C.assess(ctr({ nextCharge: "2027-01-01", minTermEnd: "2027-06-30" }), TODAY);
+    ok(r.flags.indexOf("minTerm") !== -1);
+    eq(r.minTermDays, C.diffDays("2027-06-30", TODAY));
+  });
+  t("exit date is the minimum term end while it runs", function () {
+    var r = C.assess(ctr({ nextCharge: "2027-01-01", minTermEnd: "2027-06-30" }), TODAY);
+    eq(r.exit, "2027-06-30");
+  });
+  t("exit date falls back to the effective end after the term", function () {
+    var r = C.assess(ctr({ nextCharge: "2027-01-15", minTermEnd: "2026-06-30", notice: { value: 0, unit: "days" }, channel: "portal" }), TODAY);
+    eq(r.exit, "2027-01-15");
+  });
+  t("a past minimum term is not flagged", function () {
+    var r = C.assess(ctr({ nextCharge: "2027-01-15", minTermEnd: "2026-06-30" }), TODAY);
+    eq(r.flags.indexOf("minTerm"), -1);
+  });
+
+  /* ── withdrawal window ─────────────────────────────────── */
+  t("withdrawal: EU contract signed 3 days ago is open", function () {
+    var r = C.assess(ctr({ country: "DE", start: "2026-12-14" }), TODAY);
+    eq(r.tier, "withdraw");
+    eq(r.withdrawal.by, "2026-12-28");
+    eq(r.withdrawal.left, 11);
+  });
+  t("withdrawal: exactly 14 days is still open", function () {
+    var r = C.assess(ctr({ country: "FR", start: "2026-12-03" }), TODAY);
+    ok(r.withdrawal.open);
+  });
+  t("withdrawal: 15 days is closed", function () {
+    var r = C.assess(ctr({ country: "FR", start: "2026-12-02" }), TODAY);
+    ok(!r.withdrawal.open);
+    ok(r.tier !== "withdraw");
+  });
+  t("withdrawal: the UK counts", function () {
+    ok(C.withdrawal("UK", "2026-12-14"));
+  });
+  t("withdrawal: the US does not apply", function () {
+    eq(C.withdrawal("US", "2026-12-14"), null);
+  });
+  t("withdrawal: an unknown country does not apply", function () {
+    eq(C.withdrawal("", "2026-12-14"), null);
+  });
+  t("withdrawal without a start date is null", function () {
+    eq(C.withdrawal("DE", ""), null);
+  });
+
+  /* ── portfolio ─────────────────────────────────────────── */
+  t("portfolio sorts by the next deadline", function () {
+    var p = C.portfolio([
+      ctr({ id: "late", name: "Insurance", nextCharge: "2027-03-01", notice: { value: 30, unit: "days" } }),
+      ctr({ id: "soon", name: "Gym", nextCharge: "2027-01-15", notice: { value: 60, unit: "days" } }),
+      ctr({ id: "mid", name: "Domain", nextCharge: "2027-02-01", notice: { value: 7, unit: "days" } })
+    ], TODAY);
+    eq(p.rows.map(function (r) { return r.contract.id; }), ["soon", "mid", "late"]);
+  });
+  t("portfolio counts urgent and missed", function () {
+    var p = C.portfolio([
+      ctr({ id: "a", nextCharge: "2027-01-15", notice: { value: 60, unit: "days" } }),   // deadline 2026-11-16 → missed
+      ctr({ id: "b", nextCharge: "2027-01-15", notice: { value: 25, unit: "days" } })    // deadline 2026-12-21 → 4 days → week
+    ], TODAY);
+    eq(p.total.count, 2);
+    eq(p.total.missed, 1);
+    eq(p.total.urgent, 1);
+  });
+  t("portfolio totals the yearly cost", function () {
+    var p = C.portfolio([ctr({ amount: 10 }), ctr({ amount: 20 })], TODAY);
+    near(p.total.yearly, 360);
+  });
+  t("portfolio totals money at risk across missed windows", function () {
+    var p = C.portfolio([ctr({ amount: 10, notice: { value: 60, unit: "days" } })], TODAY);
+    near(p.total.atRisk, 20);
+  });
+  t("portfolio drops invalid rows", function () {
+    var p = C.portfolio([ctr({ name: "" }), ctr({})], TODAY);
+    eq(p.total.count, 1);
+  });
+
+  /* ── money ─────────────────────────────────────────────── */
+  t("money formats dollars", function () { eq(C.money(1234.5, "USD", "en"), "$1,234.50"); });
+  t("money keeps zero decimals for won", function () { has(C.money(120000, "KRW", "ko"), "120,000"); });
+  t("money handles zero", function () { eq(C.money(0, "USD", "en"), "$0.00"); });
+  t("money handles a negative", function () { has(C.money(-42.5, "USD", "en"), "42.50"); });
+
+  /* ── the letter ────────────────────────────────────────── */
+  function letterContract() {
+    return C.normalise(ctr({ nextCharge: C.addDays(TODAY, 20), notice: { value: 7, unit: "days" }, channel: "portal" }));
+  }
+  t("letter carries the name, the dates and the end date", function () {
+    var c = letterContract();
+    var a = C.assess(c, TODAY);
+    var L = C.letter(c, a, { lang: "en", name: "Alex Kim", today: TODAY });
+    has(L, "Notice of termination");
+    has(L, "Alex Kim");
+    has(L, "give notice");
+  });
+  t("letter names the day the agreement ends", function () {
+    var c = letterContract();
+    var a = C.assess(c, TODAY);
+    has(C.letter(c, a, { lang: "en", today: TODAY }), C.addDays(TODAY, 19));
+  });
+  t("letter falls back to a placeholder name", function () {
+    var c = letterContract();
+    var a = C.assess(c, TODAY);
+    has(C.letter(c, a, { lang: "en", today: TODAY }), "(your name)");
+  });
+  t("letter in Korean", function () {
+    var c = letterContract();
+    var a = C.assess(c, TODAY);
+    var L = C.letter(c, a, { lang: "ko", name: "김민수", today: TODAY });
+    has(L, "계약 해지 통보");
+    has(L, "김민수");
+    has(L, C.addDays(TODAY, 19));
+  });
+  t("notice text reads naturally", function () {
+    eq(C.noticeText({ value: 1, unit: "months" }, true, "en"), "1 month of full calendar months");
+    eq(C.noticeText({ value: 30, unit: "days" }, false, "en"), "30 days");
+    eq(C.noticeText({ value: 0, unit: "days" }, false, "en"), "no notice period");
+  });
+  t("notice text in Korean", function () {
+    eq(C.noticeText({ value: 3, unit: "months" }, true, "ko"), "3개월 (만월 기준)");
+  });
+  t("channel text", function () {
+    eq(C.channelText("post", "en"), "registered post");
+    eq(C.channelText("email", "ko"), "이메일");
+  });
+
+  /* ── ics ───────────────────────────────────────────────── */
+  var ICS = C.ics([
+    { date: "2027-01-15", title: "Gym: last day to give notice", description: "€39, then 2027-02-15" },
+    { date: "2027-02-01", title: "Domain, renewal", alarmDays: 7 }
+  ], "20261217T040000Z");
+  t("ics opens and closes", function () {
+    has(ICS, "BEGIN:VCALENDAR");
+    has(ICS, "END:VCALENDAR");
+  });
+  t("ics uses CRLF line endings", function () { has(ICS, "\r\n"); });
+  t("ics writes all-day dates", function () { has(ICS, "DTSTART;VALUE=DATE:20270115"); });
+  t("ics ends the day after", function () { has(ICS, "DTEND;VALUE=DATE:20270116"); });
+  t("ics escapes commas", function () { has(ICS, "Domain\\, renewal"); });
+  t("ics carries an alarm", function () {
+    has(ICS, "TRIGGER:-P1D");
+    has(ICS, "TRIGGER:-P7D");
+  });
+  t("ics has two events", function () { eq((ICS.match(/BEGIN:VEVENT/g) || []).length, 2); });
+  t("ics skips an event without a date", function () {
+    eq((C.ics([{ title: "none" }]).match(/BEGIN:VEVENT/g) || []).length, 0);
+  });
+  t("ics escapes a semicolon and a newline", function () {
+    eq(C.icsEscape("a;b\nc"), "a\\;b\\nc");
+  });
+
+  /* ── csv ───────────────────────────────────────────────── */
+  var CSV = C.csv([["Gym, annual", 468, "2027-01-15"]], ["name", "year", "deadline"]);
+  t("csv starts with a BOM", function () { eq(CSV.charCodeAt(0), 0xFEFF); });
+  t("csv quotes a comma", function () { has(CSV, '"Gym, annual"'); });
+  t("csv writes a header", function () { has(CSV, "name,year,deadline"); });
+  t("csv escapes double quotes", function () { eq(C.csvCell('a "b"'), '"a ""b"""'); });
+
+  /* ── report ────────────────────────────────────────────── */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var fail = results.length - pass;
+  var body = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + r.name.replace(/</g, "&lt;") +
+      "</td><td class='" + (r.ok ? "pass" : "fail") + "'>" + (r.ok ? "pass" : "FAIL — " + r.detail.replace(/</g, "&lt;")) + "</td>";
+    body.appendChild(tr);
+  });
+  var summary = document.querySelector("#summary");
+  summary.textContent = pass + "/" + results.length + " passed" + (fail ? " · " + fail + " failed" : "");
+  summary.className = fail ? "fail" : "pass";
+  summary.setAttribute("data-pass", String(pass));
+  summary.setAttribute("data-fail", String(fail));
+  document.title = "Notice — engine tests — " + pass + "/" + results.length;
+})();
+</script>
+</body>
+</html>

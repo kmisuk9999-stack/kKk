@@ -46,6 +46,11 @@ window.STORE_CONFIG = {
       title: "The Docket Kit — the year of work, written down",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/docket-kit"
+    },
+    p9: {
+      title: "The Notice Kit — the last day to cancel, and the letter that says so",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/notice-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."
