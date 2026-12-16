@@ -116,7 +116,7 @@
 <p>I exported the same 20 images five ways and recorded the byte count of each result. The images were ordinary desktop captures at 1920×945, 2133×1050 and 2400×1181 — the mix you get from one working day. As PNG they total 8,038,460 bytes (7.67 MiB).</p>
 
 <h2 id="measured">What the exports weighed</h2>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Export</th><th>Bytes</th><th>Size</th><th>Per page</th></tr></thead>
   <tbody>
     <tr><td>Native pixels, JPEG inside the PDF</td><td>2,173,316</td><td>2.07 MiB</td><td>109 KB</td></tr>
@@ -124,7 +124,7 @@
     <tr><td>Normalised to A4 at 150 dpi</td><td>1,592,807</td><td>1.52 MiB</td><td>78 KB</td></tr>
     <tr><td>Normalised to A4 at 100 dpi</td><td>752,259</td><td>0.72 MiB</td><td>37 KB</td></tr>
   </tbody>
-</table>
+</table></div>
 <p>The widest gap is inside one setting. Native pixels gave 2.07 MiB with every detail of the capture intact. The 300 dpi export gave 4.82 MiB — 2.3 times more — for the same picture, at the same size on the page.</p>
 
 <h2 id="why">Why 300 dpi adds bytes and no detail</h2>
@@ -134,7 +134,7 @@
 
 <h2 id="budget">What a 10 MB limit actually holds</h2>
 <p>With 10 MB read as 10,485,760 bytes, the same 20 images fit as follows:</p>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Page setting</th><th>Bytes per page</th><th>Screenshots in 10 MB</th><th>100 pages would weigh</th></tr></thead>
   <tbody>
     <tr><td>A4 300 dpi</td><td>246 KB</td><td>about 40</td><td>24 MB — over the limit</td></tr>
@@ -142,12 +142,12 @@
     <tr><td>A4 100 dpi</td><td>37 KB</td><td>about 280</td><td>3.76 MB — fits twice</td></tr>
     <tr><td>Native pixels</td><td>109 KB</td><td>about 94</td><td>10.9 MB — just over</td></tr>
   </tbody>
-</table>
+</table></div>
 <p>A 100-page scanned bundle is the case that breaks most often. At 300 dpi it is a 24 MB file that no single-file form will take; at native pixels it is 10.9 MB, just over; at 150 dpi it is 7.96 MB and goes through first time. That is the trade to make deliberately: 7.96 MB of slightly soft text clears the form, while the sharp 24 MB version never leaves your desk.</p>
 
 <h2 id="formats">Changing format instead of dpi</h2>
 <p>The same 20 images, converted rather than paginated:</p>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Format</th><th>Total bytes</th><th>Size</th><th>Against PNG</th></tr></thead>
   <tbody>
     <tr><td>PNG (original)</td><td>8,038,460</td><td>7.67 MiB</td><td>—</td></tr>
@@ -157,19 +157,19 @@
     <tr><td>WebP, quality 80</td><td>1,007,528</td><td>0.96 MiB</td><td>13%</td></tr>
     <tr><td>WebP, quality 60</td><td>788,932</td><td>0.75 MiB</td><td>10%</td></tr>
   </tbody>
-</table>
+</table></div>
 <p>One capture out of 20 broke the pattern: as JPEG at quality 85 it came out at 153,754 bytes against 134,775 as PNG, 14% larger. Flat interface panels with large areas of one colour are what PNG is built for; JPEG spends bytes describing the noise it adds around them. So a blanket "convert everything to JPEG" can make a set bigger, and it always softens the edges of text. When the content is text, WebP at quality 80 is the safer conversion: it kept the set at 13% of the PNG size here and holds glyph edges better than JPEG at the same weight.</p>
 
 <h2 id="limits">The limits are not all 25 MB</h2>
 <p>Korean services differ enough that the same folder can pass one and fail another. Checked in December 2026:</p>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Service</th><th>Ordinary attachment</th><th>What happens past it</th></tr></thead>
   <tbody>
     <tr><td>Naver Mail</td><td>10 MB per file</td><td>Becomes a large attachment: 2 GB per file, 10 per mail, 10 mails a day, downloadable for 30 days and 100 times</td></tr>
     <tr><td>Daum Mail</td><td>25 MB in total per mail</td><td>Large attachment: 4 GB per file, 30 days and 100 downloads</td></tr>
     <tr><td>Gmail</td><td>25 MB per mail</td><td>Sends a Drive link instead</td></tr>
   </tbody>
-</table>
+</table></div>
 <p>That Naver rule is per file, not per mail, which is why 7.67 MB of PNGs passes Gmail and turns into a large attachment on Naver even though the total is under 10 MB — each of the 20 files is small, but the limit is counted file by file and the whole set is what a mail carries. Merging the set into one PDF ends the argument: 2.07 MiB at native pixels, one ordinary attachment.</p>
 
 <h2 id="order">The order to do it in</h2>

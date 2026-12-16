@@ -117,7 +117,7 @@
 
 <h2 id="rules">The seven conventions</h2>
 <p>Korea's Ministry of Government Legislation (법제처) publishes the practice in its legislative drafting notes. The essentials:</p>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th></th><th>Rule</th></tr></thead>
   <tbody>
     <tr><td>1</td><td>Two columns: current text (현행) and amended text (개정안).</td></tr>
@@ -128,7 +128,7 @@
     <tr><td>6</td><td>A new provision leaves the current column blank; a deleted provision leaves the amended column blank. Both are underlined.</td></tr>
     <tr><td>7</td><td>If article numbers move, rows follow the <b>current</b> order, not the amended one.</td></tr>
   </tbody>
-</table>
+</table></div>
 <p>Rule 7 is the one that trips up software. An article renumbered from 2 to 5 and edited at the same time belongs in row 2 on the left and row 2 on the right. Sort by the amended text and the table looks tidy while the two columns no longer line up — and the reader's only tool was lining them up.</p>
 
 <h2 id="format">The type is specified too</h2>
@@ -147,21 +147,21 @@
 <h2 id="numbers">Where a character diff stops being readable</h2>
 <p>The second hard part is numbers. I ran 12 realistic Korean pairs through three display strategies: a character-level diff (difflib), a whitespace-token diff that then diffs characters inside a changed token, and a number-aware diff that aligns digits by place value.</p>
 <p>Three of the 12 pairs came out like this under the character diff:</p>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Before → after</th><th>Character diff shows</th><th>What the reader has to work out</th></tr></thead>
   <tbody>
     <tr><td>3,000,000원 → 30,000,000원</td><td>3[→0],000,000원</td><td>A zero was inserted; is the amount ten times bigger, or did 3 become 30?</td></tr>
     <tr><td>5% → 7.5%</td><td>[→7.]5%</td><td>"7." was inserted before the 5 — readable only if you re-read the whole number.</td></tr>
     <tr><td>100만원 → 1,000만원</td><td>1[→,0]00만원</td><td>A comma and a zero were inserted in the middle of the number.</td></tr>
   </tbody>
-</table>
+</table></div>
 <p>The other nine pairs came out as replacements (5→7, 14→30, 0→5) and read fine. So the failure is not random: it appears exactly when the length of a number changes, which is also when the change matters most — amounts, percentages, areas, dates.</p>
 <p>Place-value alignment looked like the fix and was worse. It marked 14일 → 30일 as two changes (<code>[1→3][4→0]</code>) and 9인 → 11인 as an insertion plus a replacement (<code>[→1][9→1]</code>). One changed value displayed as two changes makes a reviewer slower, not faster.</p>
 <p>The strategy that survives all 12 pairs is the least clever one: treat a number as a single token and print the old and new values whole — <code>3,000,000원 → 30,000,000원</code>. Underline the whole token. Do not split digits.</p>
 
 <h2 id="speed">Speed decides the architecture</h2>
 <p>The same experiment also explains why a document comparison cannot simply diff the whole file at once. Diffing every token of a document against every token of its revision grows far faster than the document does, because a repetitive document (every article begins with 제N조) gives the matcher thousands of equally good anchor points.</p>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Document size</th><th>Tokens compared</th><th>Whole-document token diff</th></tr></thead>
   <tbody>
     <tr><td>100 paragraphs</td><td>1,399</td><td>0.63 s</td></tr>
@@ -169,7 +169,7 @@
     <tr><td>400 paragraphs</td><td>5,599</td><td>41.6 s</td></tr>
     <tr><td>1,000 paragraphs</td><td>~14,000</td><td>did not finish within 60 s</td></tr>
   </tbody>
-</table>
+</table></div>
 <p>Four times the document cost 66 times the time. The way out is to spend the effort on pairing first: match paragraphs and table cells by structure (same article that moved, same cell address), then diff only inside a matched pair. The engine behind the tool does 900 paragraphs in 21 ms that way, because almost every pair is identical and the character diff runs on the handful that are not.</p>
 
 <h2 id="limits">Limits, stated plainly</h2>
