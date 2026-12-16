@@ -432,7 +432,7 @@
         '<div class="row__sub">' + esc([c.provider, C.noticeText(c.notice, c.fullMonths, lang), T[lang].channels[c.channel]].filter(Boolean).join(" · ")) + "</div></div>" +
         '<div class="row__mono row__mono--yearly">' + esc(money(c.amount, c.currency)) + '<div class="row__sub">' + esc(t("per")(T[lang].periods[c.period] || c.period) + (c.period === "year" ? "" : " · " + money(r.yearCost, c.currency) + " " + t("aYear"))) + "</div></div>" +
         '<div class="row__when"><b>' + esc(whenText) + "</b><div class=\"row__sub\">" + esc(tierName(r) + (daysText ? " · " + daysText : "")) + "</div></div>" +
-        '<div class="row__mono">' + (r.atRisk ? esc("−" + money(r.atRisk, c.currency)) : '<span class="muted">—</span>') + "</div>" +
+        '<div class="row__mono row__risk' + (r.atRisk ? "" : " is-empty") + '">' + (r.atRisk ? esc("−" + money(r.atRisk, c.currency)) : '<span class="muted">—</span>') + "</div>" +
         '<div class="row__actions">' +
           '<button type="button" class="iconbtn" data-act="open" title="' + esc(t("letters").open) + '">' + esc(t("letters").open) + "</button>" +
           '<button type="button" class="iconbtn" data-act="letter" title="' + esc(t("letters").letter) + '">✎</button>' +
