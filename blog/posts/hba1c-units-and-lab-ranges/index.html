@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HbA1c: % and mmol/mol on the same report — reading both without guessing</title>
+<meta name="description" content="One HbA1c result is printed as two numbers: 5.9% and 41 mmol/mol. The exact conversion, a table from 4 to 10 percent with estimated average glucose, why 6.5% is 48, why each lab prints a different range, and when the number does not match your meter.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hba1c-units-and-lab-ranges/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="HbA1c: % and mmol/mol on the same report">
+<meta property="og:description" content="The exact conversion between the two units, a table from 4% to 10%, why 6.5% equals 48 mmol/mol, why two labs print two ranges, and the four conditions that make the number lie about your glucose.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/hba1c-units-and-lab-ranges/">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HbA1c: two units, one number">
+<meta name="twitter:description" content="5.9% is 41 mmol/mol. The formula, the table, the cutoffs, the lab's own range, and when to doubt the result.">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "HbA1c: % and mmol/mol on the same report — reading both without guessing",
+      "description": "An HbA1c result appears in two units, NGSP percent and IFCC mmol/mol, and the report also prints a reference range that belongs to the laboratory rather than to medicine. The exact conversion, a table from 4% to 10% with estimated average glucose, why 6.5% is 48, why two labs disagree about the range, how to do the delta arithmetic on two results, and the conditions that make the number disagree with your meter.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Health",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Organization", "name": "Offprint", "url": "https://kmisuk9999-stack.github.io/kKk/blog/" },
+      "publisher": { "@type": "Organization", "name": "Offprint", "url": "https://kmisuk9999-stack.github.io/kKk/blog/" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/hba1c-units-and-lab-ranges/" },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/hba1c-units-and-lab-ranges/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Offprint", "item": "https://kmisuk9999-stack.github.io/kKk/blog/" },
+        { "@type": "ListItem", "position": 2, "name": "Health", "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides" },
+        { "@type": "ListItem", "position": 3, "name": "HbA1c: two units, one number", "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/hba1c-units-and-lab-ranges/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you convert HbA1c from % to mmol/mol?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Multiply the percentage minus 2.15 by 10.929. So 5.9% becomes (5.9 − 2.15) × 10.929 = 41.0 mmol/mol, and 6.5% becomes 47.5, which is reported as 48. To go the other way, divide mmol/mol by 10.929 and add 2.15: 48 mmol/mol becomes 6.54%, printed as 6.5%." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 6.5% the same as 48 mmol/mol?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both are the same measurement in different units, and both are the level at which diabetes is usually considered for diagnosis. The exact conversion is 47.5 mmol/mol, which is rounded to 48; 42 mmol/mol is 6.0%, and 53 mmol/mol is 7.0%. A report that shows 6.5% and 48 mmol/mol side by side is showing one result twice, not two results." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my lab's HbA1c reference range differ from another lab's?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Each laboratory builds its reference interval from its own method, instrument and local population, so a range can be 4.0–5.6% at one lab and 4.3–5.8% at another — and the equivalent in mmol/mol will differ too. The range on your report is the one your number was measured against. A change of laboratory is itself a reason to compare the printed ranges before comparing the numbers." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can HbA1c be normal when my blood glucose is high?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It can, because HbA1c is an average over the life of red blood cells and depends on those cells being ordinary. A recent transfusion, haemolysis, iron deficiency, pregnancy, chronic kidney disease or a haemoglobin variant can all pull the result away from your actual glucose. If a meter average and an HbA1c disagree by more than about one percentage point, that is a question for the clinician who ordered the test rather than a reason to trust the smaller number." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/panel/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="https://kmisuk9999-stack.github.io/kKk/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/docket/">Docket</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Health</a></p>
+  <h1>HbA1c: two units, one number</h1>
+  <p class="standfirst">A report prints 5.9% on one line and 41 mmol/mol on the next. They are the same measurement, and the small table that converts one to the other is the reason two people can argue about a result that never changed.</p>
+  <div class="article-meta">
+    <span>Published 16 December 2026</span>
+    <span>7 min read</span>
+    <span>Two units · one table · four things that move it</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+
+<p>Most lab reports now show glycated haemoglobin twice: as a percentage, and in millimoles per mole. The two numbers look unrelated — 5.9 and 41 — and patients reasonably assume one is a second test. It is not. It is the same value in the two units that laboratories have used to describe it, and knowing the conversion turns a confusing page into one number and a trend.</p>
+
+<p>This article is about reading that page: the conversion, the table worth keeping, the difference between the range your lab prints and the cutoffs a clinician uses, and the handful of situations where the number is not telling the truth about your glucose. It is not medical advice and it does not decide anything — that belongs to the person who ordered the test.</p>
+
+<h2 id="two-units">Why there are two units at all</h2>
+<p>HbA1c is the share of your haemoglobin that has glucose stuck to it, and it reflects average glucose over roughly the previous two to three months, because that is how long a red blood cell lives. Two ways of expressing that share became standards in different places and for different reasons:</p>
+<ul>
+  <li><b>Percent (NGSP):</b> the older, widely used number — the percentage of haemoglobin that is glycated. It is what most patient-facing reports and most published cutoffs still use, and it is anchored to the reference method of a long-running American study.</li>
+  <li><b>mmol/mol (IFCC):</b> the newer, internationally standardised number — millimoles of glycated haemoglobin per mole of total haemoglobin. It is a real physical quantity rather than a percentage tied to an assay, which is why laboratories moved toward it.</li>
+</ul>
+<p>Since the two were formally aligned, reports in many countries print both, which is exactly why a single result arrives as two numbers. Neither is more true. The percentage is the one you are likely to see quoted in an old article; mmol/mol is the one a laboratory instrument actually reports first.</p>
+
+<h2 id="formula">The conversion, exactly</h2>
+<p>One formula, and it is worth writing down once:</p>
+<p><b>mmol/mol = (% − 2.15) × 10.929</b></p>
+<p><b>% = mmol/mol ÷ 10.929 + 2.15</b></p>
+<p>Run the two numbers from the top of this article through it: (5.9 − 2.15) × 10.929 = 3.75 × 10.929 = <b>41.0</b>. So 5.9% and 41 mmol/mol are one measurement. A useful rule of thumb for reading trends: <b>one percentage point is about 10.9 mmol/mol</b>, so a careless comparison of the two units is the same size as a year of real change.</p>
+
+<h2 id="table">The table worth keeping</h2>
+<p>Percent across the range most results fall in, the same value in mmol/mol, and the estimated average glucose (eAG) those correspond to, computed from the published regression eAG (mg/dL) = 28.7 × A1c − 46.7. The eAG column is the one that makes a percentage mean something: it is roughly the number your meter would show on average.</p>
+<table>
+  <thead><tr><th>HbA1c (%)</th><th>HbA1c (mmol/mol)</th><th>eAG (mg/dL)</th><th>eAG (mmol/L)</th></tr></thead>
+  <tbody>
+    <tr><td>4.0</td><td>20</td><td>68</td><td>3.8</td></tr>
+    <tr><td>5.0</td><td>31</td><td>97</td><td>5.4</td></tr>
+    <tr><td>5.6</td><td>38</td><td>114</td><td>6.3</td></tr>
+    <tr><td>5.7</td><td>39</td><td>117</td><td>6.5</td></tr>
+    <tr><td>6.0</td><td>42</td><td>126</td><td>7.0</td></tr>
+    <tr><td>6.5</td><td>48</td><td>140</td><td>7.8</td></tr>
+    <tr><td>7.0</td><td>53</td><td>154</td><td>8.5</td></tr>
+    <tr><td>8.0</td><td>64</td><td>183</td><td>10.1</td></tr>
+    <tr><td>9.0</td><td>75</td><td>212</td><td>11.7</td></tr>
+    <tr><td>10.0</td><td>86</td><td>240</td><td>13.3</td></tr>
+  </tbody>
+</table>
+<p>Two properties of the table are worth noticing, because they are what people get wrong. First, the conversion is not a percentage scaling: mmol/mol grows faster than the percentage, so 5.9 → 6.5 (a 10% relative rise) is 41 → 48 (a 17% relative rise). Second, the eAG column contradicts intuition at the low end — 5.0% is an average of about 97 mg/dL, not 100-and-something alarming. That is why 5.6% (38) is normal and 5.7% (39) is not, even though the two differ by one unit in both columns.</p>
+
+<h2 id="cutoffs">6.5% is 48, and other numbers that are the same</h2>
+<p>Three values appear in almost every conversation about this test, and they are commonly cited as follows: below 5.7% (39 mmol/mol) is usually treated as normal, 5.7–6.4% (39–47) as the in-between range, and 6.5% (48) and above as the level at which diabetes is considered for diagnosis. Where a result sits in those bands changes what a clinician does next; the band itself does not diagnose anything, and diagnosis usually involves more than one test.</p>
+<p>What matters for reading a report is that <b>the cutoffs and the reference range are two different sentences</b>. The cutoffs above are population-level thresholds that appear in guidance. The reference range printed on your sheet is the interval your own laboratory's method and population produce — commonly something like 4.0–5.6% or 20–38 mmol/mol, but not always, and not consistently. So:</p>
+<ul>
+  <li>A value can sit inside your lab's printed range and still be a number worth discussing with a clinician.</li>
+  <li>A value can be flagged "above" at one laboratory and "in range" at another, with no change in you.</li>
+  <li>When you compare two results, the printed range belongs with each one. Saving the number without the range throws away half of what the sheet said.</li>
+</ul>
+
+<h2 id="delta">The arithmetic on two results</h2>
+<p>The most useful thing you can do with two HbA1c values is subtract them properly, in one unit, with the dates. A worked example with invented numbers:</p>
+<p>June: 6.8% (51 mmol/mol). December: 6.1% (43 mmol/mol). The change is <b>0.7 percentage points</b>, which in the other unit is <b>8 mmol/mol</b> — and in the eAG column it is roughly 148 → 128 mg/dL, about <b>20 mg/dL</b> on the average your meter would show. Three statements of one change, all correct, and any of the three can look dramatic or trivial depending on the unit someone chose to write it in.</p>
+<p>Two rules make this comparable: same unit on both sides, and the laboratory noted next to each value. If the two results came from different labs, compare the printed ranges first. If one was reported as 42 and the other as 6.0, they are the same number and the difference is zero.</p>
+
+<h2 id="lies">When the number is not telling the truth about your glucose</h2>
+<p>HbA1c assumes red blood cells with an ordinary lifespan and ordinary haemoglobin. Four common situations break that assumption, and in each the result can move several tenths of a point while your actual glucose did nothing of the sort:</p>
+<ul>
+  <li><b>Haemoglobin variants.</b> Some haemoglobin types are read differently by some methods, shifting the result up or down. A large enough discrepancy between the result and the meter average is one sign that the method and the person disagreed.</li>
+  <li><b>Conditions that change red cell lifespan.</b> Recent blood loss, haemolysis, a transfusion in the previous two to three months, or treatment with erythropoietin all shorten or mix the population these cells came from, and the average is no longer a clean three-month average.</li>
+  <li><b>Iron deficiency and anaemia.</b> Iron deficiency can push the result upward without a matching change in glucose, which is one reason a new low ferritin and a new HbA1c in the same month deserve to be read together.</li>
+  <li><b>Pregnancy and kidney disease.</b> Pregnancy changes red cell turnover, and advanced kidney disease changes both turnover and what is measured; both are routine reasons a result is interpreted with a note rather than against a general range.</li>
+</ul>
+<p>The practical rule: <b>if your meter's average and your HbA1c point in different directions by more than about one percentage point, that gap is a question, not a verdict.</b> The question is "does this method suit this person", and it has a person to ask.</p>
+
+<h2 id="record">What to keep from the sheet</h2>
+<p>A result is only useful later if you keep the five things that make it comparable: the date, the laboratory, the value in both units if it is printed, the range printed beside it, and one line about context (fasting or not, illness, a recent transfusion or a new medication). Five fields turn a folder of PDFs into a trend that survives a change of clinic — and they take about ninety seconds to enter while the sheet is in front of you.</p>
+<p>Which is what <a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel</a> is: a free browser desk where each result is filed with the marker, the value, the unit, the lab's own range and the date; units convert both ways, so a report in % and a report in mmol/mol land on the same line; and markers that have sat outside the printed range twice in a row are listed first, as questions rather than conclusions. It prints one A4 page to take into an appointment. Everything stays in the tab — no account, no upload.</p>
+<p>The free desk holds five tests and all of the reading and printing. <a href="https://kismet43.gumroad.com/l/panel-kit">The Panel Kit</a> ($19, once) lifts the limit, adds a CSV and a standalone HTML sheet, the explainers for all thirty-two markers, and the results ledger as an XLSX. Neither the desk nor the kit diagnoses anything; both are built so that the numbers arrive at the appointment with their ranges attached.</p>
+
+<p class="note">This article explains how to read and convert a laboratory result. It is not medical advice, it does not interpret your result, and it does not replace the clinician who ordered the test. Cutoffs and ranges differ between guidance bodies, laboratories and countries; the numbers cited here are the commonly used ones, and the range printed on your own report is the one your value was measured against.</p>
+
+</div></div>
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">Nothing to install</p>
+  <h2>Panel — lab results with their ranges attached</h2>
+  <p>File a result with the marker, the unit, your lab's printed range and the date. Units convert both ways, the chart shows the band behind the line, and the markers outside the range twice in a row come first. Free in the browser; the $19 kit adds unlimited tests, CSV, the HTML sheet and 32 marker explainers.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Open Panel &rarr;</a>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/lab-results-reference-range/">Your lab's reference range beats any website's<span>7 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/ask-for-a-raise-with-numbers/">Asking for a raise with numbers<span>9 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/say-the-hard-thing/">Saying the hard thing without starting the fight<span>7 min</span></a></li>
+  </ul>
+</nav>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send — and the work around them: photos, spreadsheets, PDFs, docs, and the conversations that follow.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel — lab results, kept in one place.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/docket/">Docket — the year of work, filed and graded.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/unsent/">Unsent — the message before you send it.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">The store</a>
+    </div>
+    <p class="colophon">Written and built by hand. Static HTML and CSS: no cookies, no analytics, no third-party scripts.</p>
+  </div>
+</footer>
+</body>
+</html>
