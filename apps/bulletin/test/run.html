@@ -25,7 +25,7 @@
 <div class="sum" id="summary">running…</div>
 <p><a href="../">← back to the desk</a></p>
 <table id="out"><tbody></tbody></table>
-<script src="../core.js?v=20261216d"></script>
+<script src="../core.js?v=20261218a"></script>
 <script>
 (function () {
   var C = window.BulletinCore;
@@ -194,6 +194,9 @@
   notHas('pro page has no credit line', html, 'Made with Bulletin');
   var freeHtml = C.pageHTML({ client: { name: 'A & B <script>', currency: '$' }, report: rep, studio: {}, free: true });
   has('free credit line', freeHtml, 'Made with Bulletin');
+  has('free credit line links home', freeHtml, '<a href="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/">');
+  has('free credit line shows the address', freeHtml, 'kmisuk9999-stack.github.io/kKk/apps/bulletin/');
+  notHas('pro footer has no link', html, '<a href="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/">');
   has('escapes the ampersand', freeHtml, 'A &amp; B');
   notHas('no raw script tag', freeHtml, '<script>');
   var emptyPage = C.articleHTML({ client: { name: 'X' }, report: { month: '2026-12', metrics: [], did: [] }, studio: {} });

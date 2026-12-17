@@ -13,6 +13,11 @@
 
   var LIMITS = { freeClients: 2, freeMonths: 2 };
 
+  // Where a client who receives a free page can come back to. The printed line is the
+  // only return path an agency's client has, so it carries the address itself.
+  var HOME_URL = 'https://kmisuk9999-stack.github.io/kKk/apps/bulletin/';
+  var HOME_LABEL = 'kmisuk9999-stack.github.io/kKk/apps/bulletin/';
+
   // ── primitives ─────────────────────────────────────────────────────────────
 
   function num(v) {
@@ -476,9 +481,9 @@
       (listHTML(report.decisions) ? '<section class="blk"><h2>Waiting on you</h2>' + listHTML(report.decisions, true) + '</section>' : '') +
       (listHTML(report.next) ? '<section class="blk"><h2>Next month</h2>' + listHTML(report.next) + '</section>' : '') +
       (has(report.note) ? '<section class="blk"><h2>A note</h2><p class="line">' + esc(String(report.note).replace(/\n/g, ' ')) + '</p></section>' : '') +
-      '<footer>' + esc(free
-        ? 'Made with Bulletin — one page per client, every month.'
-        : (has(studio.footer) ? studio.footer : (studio.name || '') + ' · one page, every month.')) + '</footer>' +
+      '<footer>' + (free
+        ? 'Made with Bulletin — one page per client, every month. <a href="' + HOME_URL + '">' + HOME_LABEL + '</a>'
+        : esc(has(studio.footer) ? studio.footer : (studio.name || '') + ' · one page, every month.')) + '</footer>' +
       '</article>';
   }
 
@@ -520,6 +525,7 @@
       '.hbar{height:9px;border-radius:5px;background:#e8e4d8;overflow:hidden;margin:2px 0 0}' +
       '.hbar span{display:block;height:100%}' +
       'footer{margin-top:22px;padding-top:10px;border-top:1px solid #dcd8cd;font-size:11px;color:#7c7f83}' +
+      'footer a{color:inherit;text-decoration:underline}' +
       '@page{size:A4;margin:0}' +
       '@media print{body{background:#fff}.page{box-shadow:none;width:auto;min-height:0;margin:0;padding:14mm 14mm}}';
   }
