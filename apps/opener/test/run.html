@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Opener — engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 900px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Opener — engine tests</h1>
+<p class="note">Text heuristics on the words typed in: clichés, handles, drafts, photo checks, openers. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.OpenerCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 120)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+  function hasId(list, id, msg) {
+    if (!list.some(function (x) { return x.id === id; })) throw new Error((msg || "missing id") + " " + id);
+  }
+
+  /* ── helpers ───────────────────────────────────────────── */
+
+  t("norm collapses whitespace", function () { eq(C.norm("  a   b \n c "), "a b c"); });
+  t("norm normalises curly quotes", function () { eq(C.norm("“don’t”"), "\"don't\""); });
+  t("charCount counts plain letters", function () { eq(C.charCount("abc"), 3); });
+  t("charCount counts Korean syllables", function () { eq(C.charCount("한글"), 2); });
+  t("charCount counts an emoji as one code point", function () { eq(C.charCount("a😀"), 2); });
+  t("wordCount counts whitespace words", function () { eq(C.wordCount("  one  two three "), 3); });
+  t("wordCount of empty is zero", function () { eq(C.wordCount("   "), 0); });
+  t("stripEnd removes trailing stops and quotes", function () { eq(C.stripEnd('  "hello there!" '), "hello there"); });
+  t("escapeHtml escapes the four characters", function () {
+    eq(C.escapeHtml('<a "b" & c>'), "&lt;a &quot;b&quot; &amp; c&gt;");
+  });
+
+  /* ── clichés: English ──────────────────────────────────── */
+
+  var EN_CLICHE_SAMPLES = [
+    ["laugh", "I love to laugh and travel"],
+    ["partner", "Looking for my partner in crime"],
+    ["workhard", "Work hard, play hard"],
+    ["sarcasm", "Fluent in sarcasm"],
+    ["goodvibes", "Good vibes only"],
+    ["nodrama", "No drama please"],
+    ["positive", "A positive person"],
+    ["bestfriend", "Looking for my best friend"],
+    ["family", "Family is everything"],
+    ["foodie", "Total foodie here"],
+    ["travel", "I love to travel"],
+    ["outdoors", "Love the outdoors"],
+    ["gym", "Love the gym"],
+    ["netflix", "Netflix and chill"],
+    ["coffee", "Coffee lover"],
+    ["wine", "Wine lover"],
+    ["dog", "Dog mom"],
+    ["cat", "Cat lover"],
+    ["easy", "Easy going"],
+    ["loyal", "Loyal to a fault"],
+    ["honest", "Honest and kind"],
+    ["ambitious", "Ambitious and driven"],
+    ["spontaneous", "Spontaneous trips"],
+    ["askme", "Ask me anything"],
+    ["badbio", "I'm bad at writing these"],
+    ["makelaugh", "Make me laugh"],
+    ["someonewho", "Looking for someone who gets it"],
+    ["gowithflow", "Let's see where it goes"],
+    ["swiperight", "Swipe right if you like tacos"],
+    ["bestlife", "Living my best life"],
+    ["sunday", "Lazy Sunday"],
+    ["friends", "Love my friends"],
+    ["tall", "Tall guy here"],
+    ["chill", "Chill person"],
+    ["world", "See the world"],
+    ["movies", "Love watching movies"],
+    ["music", "Love music"],
+    ["hobbylist", "Hiking, travel, coffee, gym"]
+  ];
+
+  EN_CLICHE_SAMPLES.forEach(function (pair) {
+    t("cliché EN: " + pair[0], function () {
+      var hits = C.clicheScan(pair[1], "en");
+      hasId(hits, pair[0]);
+      ok(hits[0].swap.length > 10, "a swap suggestion is attached");
+    });
+  });
+
+  t("every cliché entry has both patterns, both swaps and an id", function () {
+    var ids = {};
+    C.CLICHES.forEach(function (c) {
+      ok(c.id && !ids[c.id], "unique id " + c.id);
+      ids[c.id] = 1;
+      ok(c.re instanceof RegExp && c.reKo instanceof RegExp, "patterns for " + c.id);
+      ok(c.swapEn && c.swapKo && c.termEn && c.termKo, "copy for " + c.id);
+    });
+    ok(C.CLICHES.length >= 38, "at least 38 clichés");
+  });
+
+  t("a concrete line has no cliché", function () {
+    eq(C.clicheScan("Ask me about the night market on 5th — best dumplings in the city.", "en"), []);
+  });
+  t("‘on Sunday with my sister’ is not a cliché", function () {
+    eq(C.clicheScan("I went to the river on Sunday with my sister.", "en").length, 0);
+  });
+  t("cliché scan reports the matched words", function () {
+    var hits = C.clicheScan("I love to laugh", "en");
+    eq(hits[0].matched.toLowerCase(), "love to laugh");
+  });
+  t("cliché scan returns Korean copy in Korean", function () {
+    var hits = C.clicheScan("여행 좋아해요", "ko");
+    eq(hits[0].term, "여행 좋아해요");
+    ok(/적어 보세요/.test(hits[0].swap), "Korean swap");
+  });
+
+  /* ── clichés: Korean ───────────────────────────────────── */
+
+  var KO_CLICHE_SAMPLES = [
+    ["laugh", "잘 웃는 사람이 좋아요"],
+    ["partner", "둘도 없는 파트너"],
+    ["goodvibes", "좋은 기운 가득"],
+    ["positive", "긍정적인 사람"],
+    ["family", "가족이 제일이에요"],
+    ["foodie", "맛집 탐방 다녀요"],
+    ["travel", "여행 좋아해요"],
+    ["outdoors", "등산 좋아해요"],
+    ["gym", "헬스 좋아해요"],
+    ["netflix", "넷플릭스 정주행"],
+    ["coffee", "커피 좋아해요"],
+    ["wine", "와인 좋아해요"],
+    ["dog", "강아지 좋아해요"],
+    ["cat", "고양이 좋아해요"],
+    ["easy", "성격 좋은"],
+    ["loyal", "의리 있는"],
+    ["honest", "솔직한"],
+    ["ambitious", "열정적인"],
+    ["spontaneous", "즉흥적인"],
+    ["askme", "아무거나 물어보세요"],
+    ["badbio", "글 재주가 없어서"],
+    ["makelaugh", "날 웃겨 줄 사람"],
+    ["gowithflow", "흘러가는 대로"],
+    ["bestlife", "인생 즐기며 살아요"],
+    ["sunday", "일요일엔 집에서"],
+    ["friends", "친구가 제일"],
+    ["chill", "털털한"],
+    ["movies", "영화 좋아해요"],
+    ["music", "음악 좋아해요"]
+  ];
+
+  KO_CLICHE_SAMPLES.forEach(function (pair) {
+    t("cliché KO: " + pair[0], function () {
+      hasId(C.clicheScan(pair[1], "ko"), pair[0]);
+    });
+  });
+
+  t("‘일요일에 친구를 만났어요’ is not a cliché", function () {
+    eq(C.clicheScan("일요일에 친구를 만났어요.", "ko").length, 0);
+  });
+  t("Korean scan also catches an English cliché", function () {
+    hasId(C.clicheScan("I love to travel", "ko"), "travel");
+  });
+
+  /* ── handles: line signals ─────────────────────────────── */
+
+  t("a number is a time handle", function () { eq(C.lineSignals("I could teach you in 10 minutes", "en").indexOf("time") !== -1, true); });
+  t("a weekday is a time handle", function () { eq(C.lineSignals("Thursdays are for the market", "en").indexOf("time") !== -1, true); });
+  t("a month is a time handle", function () { eq(C.lineSignals("Every October we go north", "en").indexOf("time") !== -1, true); });
+  t("a named place is a proper handle", function () { eq(C.lineSignals("then coffee at Rival", "en").indexOf("proper") !== -1, true); });
+  t("a sentence-initial capital is not a proper handle", function () { eq(C.lineSignals("Normal sunday at home", "en").indexOf("proper") === -1, true); });
+  t("‘or’ is a choice handle", function () { eq(C.lineSignals("coffee or tea at 9", "en").indexOf("choice") !== -1, true); });
+  t("‘versus’ is a choice handle", function () { eq(C.lineSignals("pancakes versus waffles", "en").indexOf("choice") !== -1, true); });
+  t("Korean 아니면 is a choice handle", function () { eq(C.lineSignals("영화 아니면 드라마", "ko").indexOf("choice") !== -1, true); });
+  t("‘best’ is a claim handle", function () { eq(C.lineSignals("the best dumplings in the city", "en").indexOf("claim") !== -1, true); });
+  t("Korean 최고 is a claim handle", function () { eq(C.lineSignals("이 도시 최고다", "ko").indexOf("claim") !== -1, true); });
+  t("‘ask me about’ is a story handle", function () { eq(C.lineSignals("Ask me about the night market", "en").indexOf("story") !== -1, true); });
+  t("Korean 얘기 is a story handle", function () { eq(C.lineSignals("성수동 야시장 얘기부터 해요", "ko").indexOf("story") !== -1, true); });
+  t("a question mark is a question handle", function () { eq(C.lineSignals("Tea or coffee?", "en").indexOf("question") !== -1, true); });
+  t("Korean 한강에서 is a proper handle", function () { eq(C.lineSignals("한강에서 자전거를 타요", "ko").indexOf("proper") !== -1, true); });
+  t("Korean vague 집에서 is not a proper handle", function () { eq(C.lineSignals("집에서 책을 읽어요", "ko").indexOf("proper") === -1, true); });
+  t("Korean 솔직하고 is not a proper handle", function () { eq(C.lineSignals("솔직하고 성격 좋은", "ko").indexOf("proper") === -1, true); });
+  t("a wallpaper line has no signal at all", function () { eq(C.lineSignals("Good vibes only", "en"), []); });
+  t("line signals are in a fixed order", function () { eq(C.lineSignals("5th or 6th?", "en"), ["time", "choice", "question"]); });
+
+  /* ── line splitting ────────────────────────────────────── */
+
+  t("splitLines splits on newlines", function () { eq(C.splitLines("one line\ntwo line").length, 2); });
+  t("splitLines splits sentences in a paragraph", function () { eq(C.splitLines("First thing. Second thing. Third thing.").length, 3); });
+  t("splitLines keeps a question mark", function () { eq(C.splitLines("Tea or coffee?")[0], "Tea or coffee?"); });
+  t("splitLines drops blank lines", function () { eq(C.splitLines("\n\n a \n\n b \n").length, 2); });
+  t("splitLines splits Korean sentences", function () { eq(C.splitLines("여행 좋아해요. 한강에서 자전거를 타요.").length, 2); });
+  t("splitLines keeps a decimal number inside one line", function () { eq(C.splitLines("coffee at 8.5 degrees").length, 1); });
+
+  /* ── audit: bands, score, limits ───────────────────────── */
+
+  t("bandOf boundaries", function () {
+    eq(C.bandOf(0).key, "wallpaper");
+    eq(C.bandOf(24).key, "wallpaper");
+    eq(C.bandOf(25).key, "partly");
+    eq(C.bandOf(49).key, "partly");
+    eq(C.bandOf(50).key, "ready");
+    eq(C.bandOf(74).key, "ready");
+    eq(C.bandOf(75).key, "magnet");
+    eq(C.bandOf(100).key, "magnet");
+  });
+
+  t("empty bio scores 0 and wallpaper", function () {
+    var a = C.auditBio("", "en");
+    eq(a.score, 0); eq(a.band, "wallpaper"); eq(a.chars, 0); eq(a.lineCount, 0);
+  });
+  t("whitespace bio scores 0", function () { eq(C.auditBio("   \n  ", "en").score, 0); });
+
+  t("EN wallpaper example scores in the wallpaper band", function () {
+    var bio = C.exampleBios("en")[0].text;
+    var a = C.auditBio(bio, "en");
+    eq(a.band, "wallpaper");
+    ok(a.score <= 24, "score " + a.score);
+    eq(a.handleLines, 0);
+    ok(a.clicheCount >= 5, "clichés " + a.clicheCount);
+  });
+  t("EN partly-there example lands in partly", function () {
+    var a = C.auditBio(C.exampleBios("en")[1].text, "en");
+    eq(a.band, "partly");
+    eq(a.handleLines, 1);
+  });
+  t("EN built example lands in magnet", function () {
+    var a = C.auditBio(C.exampleBios("en")[2].text, "en");
+    eq(a.band, "magnet");
+    ok(a.score >= 75, "score " + a.score);
+    eq(a.handleLines, a.lineCount);
+    eq(a.clicheCount, 0);
+  });
+  t("KO wallpaper example scores in the wallpaper band", function () {
+    var a = C.auditBio(C.exampleBios("ko")[0].text, "ko");
+    eq(a.band, "wallpaper"); eq(a.handleLines, 0);
+  });
+  t("KO partly example is partly there", function () {
+    eq(C.auditBio(C.exampleBios("ko")[1].text, "ko").band, "partly");
+  });
+  t("KO built example lands in magnet", function () {
+    eq(C.auditBio(C.exampleBios("ko")[2].text, "ko").band, "magnet");
+  });
+  t("clichés pull the same line down", function () {
+    var withCl = C.auditBio("Ask me about the night market on 5th. I love to laugh and travel.", "en");
+    var without = C.auditBio("Ask me about the night market on 5th. I once sold a kayak.", "en");
+    ok(withCl.score < without.score, withCl.score + " vs " + without.score);
+  });
+  t("a handle line is kind handle", function () {
+    eq(C.auditBio("Ask me about the night market on 5th.", "en").lines[0].kind, "handle");
+  });
+  t("a cliché-only line is kind cliche with a swap", function () {
+    var a = C.auditBio("Good vibes only.", "en");
+    eq(a.lines[0].kind, "cliche");
+    ok(a.lines[0].swaps.length >= 1);
+  });
+  t("a plain line is kind plain", function () {
+    eq(C.auditBio("I work in an office.", "en").lines[0].kind, "plain");
+  });
+  t("a line that is both hires the handle and keeps the swap", function () {
+    var a = C.auditBio("On Sundays I love to travel to Rival.", "en");
+    eq(a.lines[0].kind, "handle");
+    ok(a.lines[0].swaps.length >= 1);
+  });
+  t("audit marks count each signal type", function () {
+    var a = C.auditBio("5th or 6th?", "en");
+    eq(a.marks.time, 1); eq(a.marks.choice, 1); eq(a.marks.question, 1);
+  });
+  t("advice mentions the first cliché swap", function () {
+    var a = C.auditBio("I love to laugh.", "en");
+    has(a.advice.join(" "), "love to laugh");
+    has(a.advice.join(" "), "Name the last thing");
+  });
+  t("advice asks for an either/or when there is no question", function () {
+    var a = C.auditBio("Ask me about the night market on 5th.", "en");
+    has(a.advice.join(" "), "either/or");
+  });
+  t("hero bio fits Tinder and Bumble but not one Hinge prompt", function () {
+    var a = C.auditBio(C.exampleBios("en")[2].text, "en");
+    eq(a.fits.tinder, true); eq(a.fits.bumble, true); eq(a.fits.hinge, false);
+  });
+  t("500 characters fits Tinder", function () {
+    var s = new Array(501).join("a");
+    eq(C.charCount(s), 500);
+    eq(C.auditBio(s, "en").fits.tinder, true);
+  });
+  t("501 characters is over Tinder", function () {
+    var s = new Array(502).join("a");
+    var a = C.auditBio(s, "en");
+    eq(a.fits.tinder, false);
+    has(a.advice.join(" "), "500");
+  });
+  t("300 characters fits Bumble, 301 does not", function () {
+    eq(C.auditBio(new Array(301).join("a"), "en").fits.bumble, true);
+    eq(C.auditBio(new Array(302).join("a"), "en").fits.bumble, false);
+  });
+  t("150 characters fits a Hinge prompt, 151 does not", function () {
+    eq(C.auditBio(new Array(151).join("a"), "en").fits.hinge, true);
+    eq(C.auditBio(new Array(152).join("a"), "en").fits.hinge, false);
+  });
+  t("a three-word bio is capped low", function () {
+    ok(C.auditBio("Hi there everyone", "en").score <= 12);
+  });
+  t("a bio with no name and no number gets that advice", function () {
+    var a = C.auditBio("I like walking and talking.", "en");
+    has(a.advice.join(" "), "name or number");
+  });
+  t("Korean audit advice is in Korean", function () {
+    var a = C.auditBio("여행 좋아해요.", "ko");
+    has(a.advice.join(" "), "상투어");
+  });
+
+  /* ── bio builder ───────────────────────────────────────── */
+
+  t("prompt list has six fields", function () { eq(C.PROMPTS.length, 6); });
+  t("prompt labels exist in both languages", function () {
+    has(JSON.stringify(C.promptLabels("en")), "hill");
+    has(JSON.stringify(C.promptLabels("ko")), "hill");
+  });
+  t("empty answers produce no drafts", function () {
+    var b = C.buildBio({}, "en");
+    eq(b.empty, true); eq(b.drafts.length, 0); eq(b.prompts.length, 0); eq(b.missing.length, 6);
+  });
+  t("one answer produces a short and a standard draft, and one prompt", function () {
+    var b = C.buildBio({ place: "the night market on 5th" }, "en");
+    eq(b.drafts.length, 2);
+    eq(b.drafts[0].id, "short");
+    eq(b.drafts[1].id, "standard");
+    eq(b.prompts.length, 1);
+    has(b.drafts[0].text, "the night market on 5th");
+  });
+  t("place and hill produce a standard draft as well", function () {
+    var b = C.buildBio({ place: "the night market on 5th", hill: "the dumplings are the best in the city" }, "en");
+    eq(b.drafts.length, 2);
+    eq(b.drafts[1].id, "standard");
+    has(b.drafts[1].text, "Small hill I'll die on:");
+    has(b.drafts[1].text, "Ask me about");
+  });
+  t("example answers produce 2 drafts and 5 prompts", function () {
+    var b = C.buildBio(C.exampleAnswers("en"), "en");
+    eq(b.drafts.length, 2);
+    eq(b.prompts.length, 5);
+    eq(b.missing.length, 0);
+  });
+  t("standard draft fits Bumble's 300 characters", function () {
+    var b = C.buildBio(C.exampleAnswers("en"), "en");
+    ok(b.drafts[1].chars <= 300, "chars " + b.drafts[1].chars);
+    eq(b.drafts[1].fits.bumble, true);
+  });
+  t("a long standard draft drops lines to fit and records them", function () {
+    var long = "a very long answer that keeps going and going and going and going and going on and on";
+    var b = C.buildBio({ place: long, hill: long, sunday: long, person: long }, "en");
+    var d = b.drafts[1];
+    ok(d.chars <= 300, "chars " + d.chars);
+    ok(d.dropped && d.dropped.length >= 1, "dropped recorded");
+  });
+  t("every example prompt fits a Hinge answer", function () {
+    var b = C.buildBio(C.exampleAnswers("en"), "en");
+    b.prompts.forEach(function (p) { eq(p.fitsHinge, true, p.question); eq(p.over, 0); });
+  });
+  t("a long answer is flagged over Hinge's 150, not cut", function () {
+    var s = new Array(171).join("x"); // 170 chars
+    var b = C.buildBio({ hill: s }, "en");
+    var p = b.prompts[0];
+    eq(p.fitsHinge, false);
+    eq(p.over, 20);
+    eq(p.chars, 170);
+    eq(p.answer.length, 170);
+  });
+  t("150 characters is exactly inside a Hinge prompt", function () {
+    var s = new Array(151).join("x");
+    eq(C.buildBio({ hill: s }, "en").prompts[0].fitsHinge, true);
+  });
+  t("a cliché inside an answer is warned about", function () {
+    var b = C.buildBio({ hill: "I love to laugh and travel" }, "en");
+    eq(b.clicheWarn.length, 1);
+    eq(b.clicheWarn[0].field, "hill");
+  });
+  t("answers are trimmed and lose their trailing full stop", function () {
+    var b = C.buildBio({ place: "  the night market on 5th.  " }, "en");
+    eq(b.prompts[0].answer, "the night market on 5th");
+    lacks(b.prompts[0].answer, "..");
+  });
+  t("Korean builder writes Korean templates", function () {
+    var b = C.buildBio(C.exampleAnswers("ko"), "ko");
+    has(b.drafts[0].text, "얘기부터 해요");
+    has(b.drafts[1].text, "평범한 일요일은");
+    has(b.prompts[0].question, "주장");
+  });
+  t("Korean prompt answers are character-checked too", function () {
+    var b = C.buildBio(C.exampleAnswers("ko"), "ko");
+    b.prompts.forEach(function (p) { eq(p.fitsHinge, true); });
+  });
+  t("draft audit matches auditBio on the same text", function () {
+    var b = C.buildBio(C.exampleAnswers("en"), "en");
+    var a = C.auditBio(b.drafts[1].text, "en");
+    eq(b.drafts[1].chars, a.chars);
+    eq(b.drafts[1].score, a.score);
+  });
+  t("unknown fields are ignored", function () {
+    var b = C.buildBio({ nonsense: "hello there" }, "en");
+    eq(b.empty, true);
+  });
+
+  /* ── photo plan ────────────────────────────────────────── */
+
+  t("twelve photo checks, unique ids", function () {
+    var ids = {};
+    C.PHOTO_CHECKS.forEach(function (c) { ok(!ids[c.id], "dup " + c.id); ids[c.id] = 1; });
+    eq(C.PHOTO_CHECKS.length, 12);
+    eq(C.photoChecks("en").length, 12);
+    eq(C.photoChecks("ko")[0].text.indexOf("사진") !== -1, true);
+  });
+  t("six photo slots", function () { eq(C.PHOTO_SLOTS.length, 6); });
+  t("empty photo checks start at reset with 12 gaps", function () {
+    var p = C.photoPlan({}, "en");
+    eq(p.done, 0); eq(p.total, 12); eq(p.tier, "reset"); eq(p.gaps.length, 12); eq(p.slots.length, 6);
+  });
+  t("full photo checks are ready with no gaps", function () {
+    var all = {};
+    C.PHOTO_CHECKS.forEach(function (c) { all[c.id] = true; });
+    var p = C.photoPlan(all, "en");
+    eq(p.done, 12); eq(p.pct, 100); eq(p.tier, "ready"); eq(p.gaps.length, 0);
+    ok(p.slots.every(function (s) { return s.complete; }));
+  });
+  t("slot one is complete only with both of its checks", function () {
+    eq(C.photoPlan({ a: true }, "en").slots[0].complete, false);
+    eq(C.photoPlan({ a: true, b: true }, "en").slots[0].complete, true);
+  });
+  t("three checks is a quarter and tier reset", function () {
+    var p = C.photoPlan({ a: true, b: true, c: true }, "en");
+    eq(p.done, 3); eq(p.pct, 25); eq(p.tier, "reset");
+  });
+  t("nine checks is almost there", function () {
+    var p = C.photoPlan({ a: true, b: true, c: true, d: true, e: true, f: true, g: true, h: true, i: true }, "en");
+    eq(p.done, 9); eq(p.tier, "almost"); eq(p.gaps.length, 3);
+  });
+  t("five checks is halfway", function () {
+    eq(C.photoPlan({ a: true, b: true, c: true, d: true, e: true }, "en").tier, "half");
+  });
+  t("a gap carries the fix text", function () {
+    var p = C.photoPlan({}, "en");
+    has(p.gaps[0].text, "Photo 1");
+  });
+  t("Korean photo plan is Korean", function () {
+    var p = C.photoPlan({ a: true }, "ko");
+    has(p.gaps[0].text, "사진");
+    eq(p.tierLabel.length > 0, true);
+  });
+
+  /* ── openers ───────────────────────────────────────────── */
+
+  t("cleanDetail trims quotes and stops", function () {
+    eq(C.cleanDetail('  "ceramic bowls." '), "ceramic bowls");
+  });
+  t("empty detail produces no openers", function () { eq(C.openers("   ", "plain", "en"), []); });
+  t("three openers per tone", function () {
+    C.TONES.forEach(function (tone) { eq(C.openers("ceramic bowls", tone, "en").length, 3); });
+  });
+  t("every opener contains the detail", function () {
+    C.TONES.forEach(function (tone) {
+      C.openers("ceramic bowls", tone, "en").forEach(function (o) { has(o.text, "ceramic bowls"); });
+    });
+  });
+  t("every opener passes its own checker (EN)", function () {
+    C.TONES.forEach(function (tone) {
+      C.openers("ceramic bowls", tone, "en").forEach(function (o) {
+        eq(o.check.pass, true, tone + ": " + o.text + " " + o.check.issues);
+      });
+    });
+  });
+  t("every opener passes its own checker (KO)", function () {
+    C.TONES.forEach(function (tone) {
+      C.openers("성수동 야시장", tone, "ko").forEach(function (o) {
+        eq(o.check.pass, true, tone + ": " + o.text + " " + o.check.issues);
+      });
+    });
+  });
+  t("every opener is within 25 words", function () {
+    C.TONES.forEach(function (tone) {
+      C.openers("the paragliding photo from a trip to Turkey last summer", tone, "en").forEach(function (o) {
+        ok(o.check.words <= 25, o.check.words + " words");
+      });
+    });
+  });
+  t("openers are deterministic", function () {
+    eq(C.openers("ceramic bowls", "curious", "en"), C.openers("ceramic bowls", "curious", "en"));
+  });
+  t("an unknown tone falls back to plain", function () {
+    eq(C.openers("ceramic bowls", "wild", "en"), C.openers("ceramic bowls", "plain", "en"));
+  });
+  t("Korean openers are Korean", function () {
+    has(C.openers("성수동 야시장", "plain", "ko")[0].text, "어떻게");
+  });
+
+  /* ── opener checker ────────────────────────────────────── */
+
+  t("‘hey’ fails as a greeting", function () {
+    var r = C.checkOpener("hey", "en");
+    eq(r.pass, false); has(r.issues.join(","), "greeting");
+  });
+  t("‘hi!’ fails as a greeting", function () { eq(C.checkOpener("hi!", "en").pass, false); });
+  t("‘hello’ fails as a greeting", function () { eq(C.checkOpener("hello", "en").pass, false); });
+  t("‘안녕하세요’ fails as a greeting", function () {
+    var r = C.checkOpener("안녕하세요", "ko");
+    eq(r.pass, false); has(r.issues.join(","), "greeting");
+  });
+  t("‘you are so hot’ fails as a looks-only message", function () {
+    var r = C.checkOpener("you are so hot", "en");
+    eq(r.pass, false); has(r.issues.join(","), "looks");
+  });
+  t("a question passes", function () {
+    eq(C.checkOpener("How was the night market on 5th?", "en").pass, true);
+  });
+  t("a choice passes without a question mark", function () {
+    eq(C.checkOpener("Tea or coffee after work", "en").pass, true);
+  });
+  t("a Korean question passes", function () {
+    eq(C.checkOpener("성수동 야시장 어땠어요?", "ko").pass, true);
+  });
+  t("a statement with no question or choice fails", function () {
+    var r = C.checkOpener("I liked your photo of the bowls.", "en");
+    eq(r.pass, false); has(r.issues.join(","), "no_ask");
+  });
+  t("a 26-word message is too long", function () {
+    var w = [];
+    for (var i = 0; i < 26; i++) w.push("word");
+    var long = w.join(" ") + "?";
+    eq(C.wordCount(long), 26);
+    var r = C.checkOpener(long, "en");
+    eq(r.pass, false); has(r.issues.join(","), "long");
+  });
+  t("a 24-word message is inside the limit", function () {
+    var w = [];
+    for (var i = 0; i < 24; i++) w.push("word");
+    var s = w.join(" ") + "?";
+    eq(C.wordCount(s), 24);
+    eq(C.checkOpener(s, "en").long, false);
+  });
+  t("empty text fails as empty", function () {
+    var r = C.checkOpener("   ", "en");
+    eq(r.pass, false); has(r.issues.join(","), "empty");
+  });
+  t("checker reports word count", function () {
+    eq(C.checkOpener("one two three?", "en").words, 3);
+  });
+
+  /* ── plan invite ───────────────────────────────────────── */
+
+  t("invite needs at least a place or a day", function () { eq(C.planInvite("", "", "en"), []); });
+  t("invite with both place and day", function () {
+    var out = C.planInvite("the night market", "Thursday", "en");
+    eq(out.length, 2);
+    has(out[0], "the night market"); has(out[0], "Thursday");
+    ok(/\?$/.test(out[0]) && /\?$/.test(out[1]), "both end in a question");
+  });
+  t("invite with a place only", function () {
+    var out = C.planInvite("the night market", "", "en");
+    has(out[0], "the night market"); has(out[0], "this week");
+  });
+  t("invite with a day only", function () {
+    var out = C.planInvite("", "Thursday", "en");
+    has(out[0], "Thursday");
+  });
+  t("Korean invite", function () {
+    var out = C.planInvite("성수동 야시장", "목요일", "ko");
+    has(out[0], "목요일"); has(out[0], "성수동 야시장"); has(out[0], "같이 갈래요");
+  });
+
+  /* ── examples & shape ──────────────────────────────────── */
+
+  t("three example bios in both languages", function () {
+    eq(C.exampleBios("en").length, 3); eq(C.exampleBios("ko").length, 3);
+    ok(C.exampleBios("en")[0].text !== C.exampleBios("ko")[0].text);
+  });
+  t("six example answers in both languages", function () {
+    eq(Object.keys(C.exampleAnswers("en")).length, 6);
+    eq(Object.keys(C.exampleAnswers("ko")).length, 6);
+  });
+  t("limits match the apps", function () {
+    eq(C.LIMITS.tinder, 500); eq(C.LIMITS.bumble, 300); eq(C.LIMITS.hinge, 150);
+  });
+
+  /* ── report ────────────────────────────────────────────── */
+
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var fail = results.length - pass;
+  var body = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + r.name.replace(/</g, "&lt;") +
+      "</td><td class='" + (r.ok ? "pass" : "fail") + "'>" + (r.ok ? "pass" : "FAIL — " + r.detail.replace(/</g, "&lt;")) + "</td>";
+    body.appendChild(tr);
+  });
+  var summary = document.querySelector("#summary");
+  summary.textContent = pass + "/" + results.length + " passed" + (fail ? " · " + fail + " failed" : "");
+  summary.className = fail ? "fail" : "pass";
+  summary.setAttribute("data-pass", String(pass));
+  summary.setAttribute("data-fail", String(fail));
+  document.title = "Opener — engine tests — " + pass + "/" + results.length;
+})();
+</script>
+</body>
+</html>

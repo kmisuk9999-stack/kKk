@@ -51,6 +51,11 @@ window.STORE_CONFIG = {
       title: "The Notice Kit — the last day to cancel, and the letter that says so",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/notice-kit"
+    },
+    p10: {
+      title: "The Opener Kit — a dating profile a stranger can reply to",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/opener-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."

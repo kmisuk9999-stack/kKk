@@ -1,0 +1,16 @@
+{
+  "name": "Opener — a dating profile a stranger can reply to",
+  "short_name": "Opener",
+  "description": "Marks every line of a dating bio for what a stranger can reply to, swaps the clichés, builds three drafts from six answers, checks photo order and writes the first message.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6f2",
+  "theme_color": "#8c2f45",
+  "lang": "en",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

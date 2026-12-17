@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Opener">
+  <rect width="512" height="512" rx="112" fill="#faf6f2"/>
+  <path d="M112 112h288a48 48 0 0 1 48 48v128a48 48 0 0 1-48 48H304l-84 72v-72h-108a48 48 0 0 1-48-48V160a48 48 0 0 1 48-48Z" fill="#8c2f45"/>
+  <g stroke="#faf6f2" stroke-width="24" stroke-linecap="round">
+    <path d="M152 184h208"/>
+    <path d="M152 240h132"/>
+  </g>
+  <circle cx="352" cy="276" r="24" fill="#faf6f2"/>
+</svg>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Opener — a dating profile a stranger can reply to</title>
+<meta name="description" content="Paste your dating bio: Opener marks every line for what a stranger can reply to — a place, an opinion, a story, a question — flags 40 clichés with a concrete swap, rebuilds the bio from six answers, checks your photos in order and writes the first message. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/opener/" />
+<meta name="theme-color" content="#faf6f2" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#141012" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Opener" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Opener — a dating profile a stranger can reply to" />
+<meta property="og:description" content="Most bios give a stranger nothing to grab. Opener marks every line for what can be replied to, swaps the clichés, rebuilds the bio from six answers and writes the first message." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/opener/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/opener/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Opener — a dating profile a stranger can reply to" />
+<meta name="twitter:description" content="Audit a dating bio line by line, rebuild it from six specifics, check the photo order and write the first message. Free, in the tab, nothing uploaded." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/opener/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261218a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Opener — a dating profile a stranger can reply to",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/opener/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free desk", "price": "0", "priceCurrency": "USD", "description": "Line-by-line bio audit, six-answer bio builder, photo-order checklist, opener writer and checker, one-page print sheet." },
+    { "@type": "Offer", "name": "The Opener Kit", "price": "19", "priceCurrency": "USD", "description": "The 24-page playbook, 40 cliché swaps, 45 prompt answers, 40 openers, the twelve-photo brief, a 14-day reset plan and a spreadsheet." }
+  ],
+  "description": "Marks every line of a dating profile for the six kinds of handle a stranger can reply to, flags 40 clichés with a concrete swap, builds three drafts from six answers, checks photo order and writes the first message. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Opener read my photos or upload my profile?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It works on the words you type or paste, in this tab. No account, no upload, no analytics script, and no AI model on a server. The photo section is a checklist you tick yourself." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the score a prediction of how many matches I will get?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It counts what a stranger can reply to — lines with a named place, number, claim, choice, story hook or question, minus clichés — and turns that into a 0–100 reading. It is a heuristic on text, not a forecast." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is 'I love to laugh' treated as a cliché?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because it fits millions of profiles and gives a reader nothing to ask about. The fix is not to be funnier; it is to name the thing that actually made you laugh. Every flagged cliché gets a concrete prompt for that detail." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the character limits match the apps?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Tinder allows 500 characters, Bumble 300, and Hinge 150 per prompt answer, as checked in late 2026. Apps change their fields without notice, so the counter in your app is the final word." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it write messages for me?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It assembles three lines from a detail you typed, and checks any message for the four things that sink a first line: a bare greeting, a body comment, no question or choice, or more than 25 words. You still press send." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#audit" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Opener">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 8.5h20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5.5 4.5V21.5H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" />
+        <path d="M10 14h12" />
+        <path d="M10 17.5h7" />
+      </svg>
+      <span>Opener</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#8c2f45" data-paper="#faf6f2" data-ink-dark="#e2869c" data-paper-dark="#141012" data-alpha="0.28" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The dating profile, read the way a stranger reads it" data-ko="낯선 사람의 눈으로 읽는 데이팅 프로필">The dating profile, read the way a stranger reads it</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="A profile a stranger can reply to." data-ko="낯선 사람이 답장할 수 있는 프로필.">A profile a stranger can reply to.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="Most bios give a stranger nothing to grab. Opener marks every line for what can actually be replied to, swaps the clichés, rebuilds the bio from six things only you know, and writes the first message — free, in this tab." data-ko="대부분의 소개글은 상대가 잡을 것이 하나도 없습니다. Opener는 문장마다 실제로 답장할 수 있는 부분을 표시하고, 상투어를 구체적인 말로 바꾸고, 당신만 아는 여섯 가지로 소개글을 다시 짓고, 첫마디까지 씁니다. 이 탭 안에서 무료로.">Most bios give a stranger nothing to grab. Opener marks every line for what can actually be replied to, swaps the clichés, rebuilds the bio from six things only you know, and writes the first message — free, in this tab.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#audit"><span data-en="Audit my bio" data-ko="내 소개글 진단">Audit my bio</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#pro" data-en="The Opener Kit — $19" data-ko="The Opener Kit — $19">The Opener Kit — $19</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no photo upload · nothing leaves this browser." data-ko="무료 · 계정 없음 · 사진 업로드 없음 · 이 브라우저 밖으로 나가지 않습니다.">Free · no account · no photo upload · nothing leaves this browser.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="hero__facts" data-sx-reveal>
+      <div>
+        <b>380M</b>
+        <span data-en="people use dating apps worldwide (Statista, 2026 estimate)" data-ko="전 세계 데이팅 앱 사용자 (Statista, 2026 추정)">people use dating apps worldwide (Statista, 2026 estimate)</span>
+      </div>
+      <div>
+        <b>48%</b>
+        <span data-en="more conversations start when a profile carries written detail (Hinge)" data-ko="프로필에 글로 된 구체적 내용이 있을 때 대화가 시작될 확률 (Hinge)">more conversations start when a profile carries written detail (Hinge)</span>
+      </div>
+      <div>
+        <b>2×</b>
+        <span data-en="more likely to lead to a date when a like arrives with a comment (Hinge, 2025)" data-ko="댓글을 달아 보낸 좋아요가 데이트로 이어질 확률 (Hinge, 2025)">more likely to lead to a date when a like arrives with a comment (Hinge, 2025)</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Opener reads a bio">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Opener reads a bio" data-ko="Opener가 소개글을 읽는 법">How Opener reads a bio</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="The line fits four million people." data-ko="그 문장은 400만 명에게 다 맞습니다.">The line fits four million people.</h3>
+                <p data-en="“I love to laugh and travel. Looking for my partner in crime.” Six clichés, zero details. A stranger reads it in one second and has nothing to type back. It is not a bad person — it is wallpaper." data-ko="“여행 좋아해요. 잘 웃고 긍정적인 사람이 좋아요. 파트너를 찾아요.” 상투어 여섯 개, 구체적인 것 zero. 상대는 1초 만에 읽고, 답장할 말이 하나도 없습니다. 나쁜 사람이 아니라 배경지일 뿐입니다.">“I love to laugh and travel. Looking for my partner in crime.” Six clichés, zero details. A stranger reads it in one second and has nothing to type back.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="A handle is anything a stranger can grab." data-ko="핸들은 상대가 잡을 수 있는 것입니다.">A handle is anything a stranger can grab.</h3>
+                <p data-en="A named place. A number. A small claim. A choice. A story with stakes. A question. Every one is a place for the other person's thumb to land. Hinge's own data: written detail lifts conversations by 48%." data-ko="이름이 붙은 장소, 숫자, 작은 주장, 선택지, 사연, 질문. 하나하나가 상대가 첫마디를 얹을 자리입니다. Hinge 자체 데이터로도 글로 된 디테일이 대화를 48% 늘립니다.">A named place. A number. A small claim. A choice. A story with stakes. A question. Every one is a place for the other person's thumb to land.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="The first message is already in the profile." data-ko="첫마디는 이미 프로필 안에 있습니다.">The first message is already in the profile.</h3>
+                <p data-en="One detail from their profile, one question, under 25 words. No “hey”, no body comment, no essay. Opener builds three lines from the detail you noticed — and checks the one you wrote yourself." data-ko="상대 프로필에서 눈에 들어온 것 하나, 질문 하나, 25단어 이내. “안녕”도, 몸매 칭찬도, 장문도 없이. Opener가 그 디테일로 세 문장을 만들고, 직접 쓴 문장도 검사해 줍니다.">One detail from their profile, one question, under 25 words. No “hey”, no body comment, no essay.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="70" y="28" width="380" height="364" rx="14" fill="var(--card)" stroke="var(--rule)" />
+                <circle cx="118" cy="76" r="24" fill="var(--paper-2)" stroke="var(--rule)" />
+                <rect x="154" y="64" width="120" height="9" rx="4.5" fill="var(--rule)" />
+                <rect x="154" y="82" width="74" height="7" rx="3.5" fill="var(--rule)" />
+                <text x="100" y="138" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8" fill="var(--ink-3)">ABOUT ME · 143 CHARS</text>
+                <g font-family="system-ui, sans-serif" font-size="13.5" fill="var(--ink-3)">
+                  <text x="100" y="172">I love to laugh and travel.</text>
+                  <text x="100" y="200">Looking for my partner in crime.</text>
+                  <text x="100" y="228">Work hard, play hard.</text>
+                  <text x="100" y="256">Good vibes only — no drama.</text>
+                  <text x="100" y="284">Love my dog and a glass of wine.</text>
+                </g>
+                <g stroke="var(--accent)" stroke-width="1.4" opacity=".85">
+                  <line x1="100" y1="167" x2="283" y2="167" />
+                  <line x1="100" y1="195" x2="291" y2="195" />
+                  <line x1="100" y1="223" x2="222" y2="223" />
+                  <line x1="100" y1="251" x2="258" y2="251" />
+                  <line x1="100" y1="279" x2="287" y2="279" />
+                </g>
+                <rect x="100" y="320" width="200" height="38" rx="19" fill="var(--accent-wash)" stroke="var(--accent)" stroke-dasharray="5 4" />
+                <text x="200" y="344" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4" fill="var(--accent)">HANDLES · 0 OF 5 LINES</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="70" y="28" width="380" height="364" rx="14" fill="var(--card)" stroke="var(--rule)" />
+                <text x="100" y="70" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8" fill="var(--accent)">BUILT · 5 OF 5 LINES HAVE A HANDLE</text>
+                <g font-family="system-ui, sans-serif" font-size="13.5" fill="var(--ink)">
+                  <text x="100" y="108">Ask me about the <tspan fill="var(--accent)" font-weight="600">night market on 5th</tspan> —</text>
+                  <text x="100" y="128">I will argue the <tspan fill="var(--accent)" font-weight="600">best dumplings</tspan>.</text>
+                  <text x="100" y="166">Normal Sunday: the river loop,</text>
+                  <text x="100" y="186">then coffee at <tspan fill="var(--accent)" font-weight="600">Rival</tspan>.</text>
+                  <text x="100" y="224">We'll get along if you have</text>
+                  <text x="100" y="244">opinions about movies — <tspan fill="var(--accent)" font-weight="600">or</tspan> a terrible one.</text>
+                  <text x="100" y="282">I could teach you to fold a dumpling</text>
+                  <text x="100" y="302">in <tspan fill="var(--accent)" font-weight="600">10 minutes</tspan>.</text>
+                </g>
+                <g font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.2">
+                  <rect x="100" y="322" width="70" height="24" rx="12" fill="var(--accent-wash)" stroke="var(--accent)" /><text x="135" y="338" text-anchor="middle" fill="var(--accent)">STORY</text>
+                  <rect x="176" y="322" width="64" height="24" rx="12" fill="var(--accent-wash)" stroke="var(--accent)" /><text x="208" y="338" text-anchor="middle" fill="var(--accent)">CLAIM</text>
+                  <rect x="246" y="322" width="58" height="24" rx="12" fill="var(--accent-wash)" stroke="var(--accent)" /><text x="275" y="338" text-anchor="middle" fill="var(--accent)">TIME</text>
+                  <rect x="310" y="322" width="70" height="24" rx="12" fill="var(--accent-wash)" stroke="var(--accent)" /><text x="345" y="338" text-anchor="middle" fill="var(--accent)">CHOICE</text>
+                  <rect x="386" y="322" width="40" height="24" rx="12" fill="var(--accent-wash)" stroke="var(--accent)" /><text x="406" y="338" text-anchor="middle" fill="var(--accent)">?</text>
+                </g>
+                <text x="100" y="376" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.4" fill="var(--ink-3)">REPLY SCORE 96 · WALLPAPER 0</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="56" y="44" width="304" height="76" rx="16" fill="var(--card)" stroke="var(--rule)" />
+                <text x="78" y="76" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink)">“ceramic bowls” — okay, I'll bite.</text>
+                <text x="78" y="98" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink)">What's the story there?</text>
+                <text x="78" y="112" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1.3" fill="var(--ink-3)">10 WORDS · ONE DETAIL · ONE QUESTION</text>
+
+                <rect x="160" y="148" width="304" height="76" rx="16" fill="var(--accent)" />
+                <text x="182" y="180" font-family="system-ui, sans-serif" font-size="13" fill="#fff">Three options for “ceramic bowls” —</text>
+                <text x="182" y="202" font-family="system-ui, sans-serif" font-size="13" fill="#fff">you rank them, or I guess. Go.</text>
+                <text x="182" y="216" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1.3" fill="rgba(255,255,255,.75)">13 WORDS · ONE CHOICE · PASS</text>
+
+                <rect x="56" y="252" width="304" height="60" rx="16" fill="var(--card)" stroke="var(--rule)" />
+                <text x="78" y="286" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink)">Thursday, the night market — in?</text>
+
+                <g font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.3" fill="var(--ink-3)">
+                  <text x="56" y="352">CHECKED: 25 WORDS MAX · QUESTION OR CHOICE</text>
+                  <text x="56" y="370">NOT A GREETING · NOT A BODY COMMENT</text>
+                </g>
+                <rect x="56" y="382" width="112" height="24" rx="12" fill="var(--accent-wash)" stroke="var(--accent)" />
+                <text x="112" y="398" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="var(--accent)">READY TO SEND</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="audit">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Paste the bio." data-ko="소개글을 붙여넣으세요.">Paste the bio.</h2>
+        <p data-en="Anything you have now — Tinder, Bumble, a Hinge prompt, a note on your phone. Every sentence is checked for six kinds of handle, and every cliché gets a concrete swap." data-ko="지금 쓰고 있는 거면 됩니다 — Tinder, Bumble, Hinge 프롬프트, 메모장 초안. 문장마다 여섯 가지 핸들이 있는지 보고, 상투어에는 구체적인 대체 문장을 붙여 줍니다.">Anything you have now — Tinder, Bumble, a Hinge prompt, a note on your phone. Every sentence is checked for six kinds of handle, and every cliché gets a concrete swap.</p>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="Your bio" data-ko="내 소개글">Your bio</h3>
+            <span data-en="Nothing is sent anywhere" data-ko="어디로도 전송되지 않습니다">Nothing is sent anywhere</span>
+          </div>
+          <div class="examples" id="bioExamples">
+            <span class="examples__label" data-en="Try one" data-ko="예시 하나">Try one</span>
+            <button type="button" class="chip" data-example="wallpaper" data-en="Wallpaper" data-ko="배경지">Wallpaper</button>
+            <button type="button" class="chip" data-example="partly" data-en="Partly there" data-ko="반쯤">Partly there</button>
+            <button type="button" class="chip" data-example="built" data-en="Built" data-ko="고친 예시">Built</button>
+          </div>
+          <label class="field">
+            <span class="field__label" data-en="Paste your bio exactly as it appears" data-ko="지금 보이는 그대로 붙여넣으세요">Paste your bio exactly as it appears</span>
+            <textarea id="bioInput" maxlength="2000" spellcheck="false" placeholder="I love to laugh and travel. Looking for my partner in crime…" data-en-ph="I love to laugh and travel. Looking for my partner in crime…" data-ko-ph="여행 좋아해요. 잘 웃고 긍정적인 사람이 좋아요…"></textarea>
+            <span class="field__hint" id="bioCount" role="status" aria-live="polite">0 characters · 0 words</span>
+          </label>
+          <div class="actions">
+            <button type="button" class="btn btn--quiet" id="auditClear" data-en="Clear" data-ko="지우기">Clear</button>
+            <button type="button" class="btn btn--small js-print" data-en="Print my one-page sheet" data-ko="한 장 시트 인쇄">Print my one-page sheet</button>
+          </div>
+        </div>
+
+        <aside class="card card--pad-lg verdict" id="verdict" aria-live="polite">
+          <div class="verdict__empty" data-en="Paste a bio or press an example chip. Nothing on this page is uploaded — the reading happens in your browser." data-ko="소개글을 붙여넣거나 예시를 눌러 보세요. 이 페이지의 어떤 것도 업로드되지 않습니다. 읽기는 브라우저 안에서 일어납니다.">Paste a bio or press an example chip.</div>
+        </aside>
+      </div>
+
+      <div class="lineList" id="lineList"></div>
+      <div class="swaps hidden" id="swaps"></div>
+      <p class="field__hint" style="margin-top:18px" data-en="No bio yet? The builder below turns six answers into a draft. ↓" data-ko="아직 소개글이 없나요? 아래 빌더가 여섯 답을 초안으로 바꿔 줍니다. ↓">No bio yet? The builder below turns six answers into a draft. ↓</p>
+    </div>
+  </section>
+
+  <section class="band" id="build">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Six answers in. Three drafts out." data-ko="여섯 답을 넣으면 세 가지 초안이 나옵니다.">Six answers in. Three drafts out.</h2>
+        <p data-en="The builder does not invent sentences. It takes six things you already know about yourself, puts them in an order a stranger can reply to, checks them against the character limits and flags any cliché that snuck back in." data-ko="빌더는 문장을 지어내지 않습니다. 당신이 이미 아는 여섯 가지를, 상대가 답장할 수 있는 순서로 놓고, 글자 수 제한에 맞는지 확인하며, 다시 들어온 상투어를 표시합니다.">The builder does not invent sentences. It takes six things you already know about yourself, puts them in an order a stranger can reply to, checks them against the character limits and flags any cliché that snuck back in.</p>
+      </div>
+
+      <div class="builder">
+        <form class="card card--pad-lg" id="buildForm" autocomplete="off" novalidate>
+          <div class="examples">
+            <span class="examples__label" data-en="Quick start" data-ko="빠른 시작">Quick start</span>
+            <button type="button" class="chip" id="buildExample" data-en="Fill the example" data-ko="예시로 채우기">Fill the example</button>
+            <button type="button" class="chip" id="buildClear" data-en="Clear all six" data-ko="여섯 칸 지우기">Clear all six</button>
+          </div>
+          <div class="grid">
+            <label class="field field--wide">
+              <span class="field__label" data-en="A place you would take someone by week two" data-ko="2주 안에 데려가고 싶은 곳">A place you would take someone by week two</span>
+              <input type="text" id="q-place" maxlength="120" data-answer="place" placeholder="the night market on 5th" data-en-ph="the night market on 5th" data-ko-ph="성수동 야시장" />
+              <span class="field__hint" data-en="A shop, a street, a park, a town — the more specific, the easier it is to ask about." data-ko="가게, 거리, 공원, 동네 — 구체적일수록 물어보기 쉽습니다.">A shop, a street, a park, a town.</span>
+            </label>
+            <label class="field field--wide">
+              <span class="field__label" data-en="A small opinion you will defend" data-ko="작게라도 끝까지 주장하는 의견">A small opinion you will defend</span>
+              <input type="text" id="q-hill" maxlength="160" data-answer="hill" placeholder="the best dumplings in the city are at that night market" data-en-ph="the best dumplings in the city are at that night market" data-ko-ph="성수동 만두가 이 도시 최고다" />
+              <span class="field__hint" data-en="Small and harmless beats big and political. It should invite a reply, not a fight." data-ko="크고 정치적인 것보다 작고 무해한 편이 좋습니다. 싸움이 아니라 답장을 부르는 쪽으로.">Small and harmless beats big and political.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="The last thing that made you laugh" data-ko="최근에 제일 웃겼던 일">The last thing that made you laugh</span>
+              <input type="text" id="q-laugh" maxlength="140" data-answer="laugh" placeholder="my neighbour's cat missing the sofa by a metre" data-en-ph="my neighbour's cat missing the sofa by a metre" data-ko-ph="옆집 고양이가 소파에서 한 뼘 빗나간 것" />
+              <span class="field__hint" data-en="Used in the prompt pack, not the short bio." data-ko="짧은 소개글이 아니라 프롬프트 팩에 들어갑니다.">Used in the prompt pack.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="What a normal Sunday looks like" data-ko="평범한 일요일의 모습">What a normal Sunday looks like</span>
+              <input type="text" id="q-sunday" maxlength="140" data-answer="sunday" placeholder="a river loop, then coffee at Rival" data-en-ph="a river loop, then coffee at Rival" data-ko-ph="한강 자전거 한 바퀴, 그다음 단골 카페" />
+              <span class="field__hint" data-en="Two details are enough — one place, one thing." data-ko="장소 하나, 행동 하나면 충분합니다.">One place, one thing.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Finish the line: “We'll get along if…”" data-ko="이 문장을 완성해 보세요: “나와 잘 맞는 사람은…”">Finish the line: “We'll get along if…”</span>
+              <input type="text" id="q-person" maxlength="140" data-answer="person" placeholder="you have opinions about movies — or a favourite terrible one" data-en-ph="you have opinions about movies — or a favourite terrible one" data-ko-ph="영화 얘기를 좋아하는 사람" />
+              <span class="field__hint" data-en="One shared thing you would want a first date to test." data-ko="첫 데이트에서 확인해 보고 싶은 것 하나.">One shared thing to test.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Something you could teach in ten minutes" data-ko="10분이면 가르쳐 줄 수 있는 것">Something you could teach in ten minutes</span>
+              <input type="text" id="q-teach" maxlength="140" data-answer="teach" placeholder="how to fold a dumpling that stays shut" data-en-ph="how to fold a dumpling that stays shut" data-ko-ph="만두를 예쁘게 접는 법" />
+              <span class="field__hint" data-en="Concrete beats impressive. A dumpling fold beats “conversation”." data-ko="대단한 것보다 구체적인 것. “대화”보다 만두 접기가 낫습니다.">Concrete beats impressive.</span>
+            </label>
+          </div>
+        </form>
+
+        <div class="card card--pad-lg" id="drafts" aria-live="polite">
+          <div class="empty" data-en="Fill a couple of answers — the drafts appear here as you type." data-ko="두어 칸만 채우면 입력하는 대로 초안이 여기 나타납니다.">Fill a couple of answers — the drafts appear here as you type.</div>
+        </div>
+      </div>
+      <p class="disclaimer" data-en="Limits: Tinder 500 characters · Bumble 300 · Hinge 150 per prompt answer (checked late 2026). Apps change them without notice — the counter in your app is the final word." data-ko="제한: Tinder 500자 · Bumble 300자 · Hinge 프롬프트 답변당 150자 (2026년 말 확인). 앱은 예고 없이 바꾸니, 앱 안의 숫자가 최종 기준입니다.">Limits: Tinder 500 characters · Bumble 300 · Hinge 150 per prompt answer (checked late 2026).</p>
+    </div>
+  </section>
+
+  <section class="band" id="photos">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Six photos, six jobs." data-ko="사진 여섯 장, 여섯 가지 역할.">Six photos, six jobs.</h2>
+        <p data-en="Each slot in the grid has one thing it has to prove. Tick what your set already does; the desk shows what is missing and which slot to reshoot. No photos are uploaded — this is a checklist on paper." data-ko="그리드의 각 칸에는 꼭 보여 줘야 하는 것이 하나씩 있습니다. 지금 사진이 하는 것만 체크하세요. 빠진 것과 어느 칸을 다시 찍어야 하는지 보여 줍니다. 사진은 업로드하지 않습니다 — 종이 위 체크리스트입니다.">Each slot in the grid has one thing it has to prove. Tick what your set already does; the desk shows what is missing and which slot to reshoot.</p>
+      </div>
+      <div class="photoGrid">
+        <div class="card card--pad-lg">
+          <ul class="checklist" id="photoChecks"></ul>
+        </div>
+        <div class="card card--pad-lg" id="photoVerdict" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="opener">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="One detail. One question. Under 25 words." data-ko="디테일 하나. 질문 하나. 25단어 이내.">One detail. One question. Under 25 words.</h2>
+        <p data-en="Type the one thing on their profile you actually noticed — the ceramic bowls, the paragliding photo, the marathon costume. Opener returns three lines built from that detail, and checks any message you write yourself." data-ko="상대 프로필에서 실제로 눈에 들어온 것 하나를 적으세요 — 도자기 그릇, 패러글라이딩 사진, 마라톤 코스튬. Opener가 그 디테일로 세 문장을 만들고, 직접 쓴 문장도 검사합니다.">Type the one thing on their profile you actually noticed. Opener returns three lines built from that detail, and checks any message you write yourself.</p>
+      </div>
+      <div class="openerGrid">
+        <div class="card card--pad-lg">
+          <div class="grid">
+            <label class="field">
+              <span class="field__label" data-en="One detail from their profile" data-ko="상대 프로필에서 본 것 하나">One detail from their profile</span>
+              <input type="text" id="opDetail" maxlength="90" placeholder="their ceramic bowls" data-en-ph="their ceramic bowls" data-ko-ph="성수동 야시장" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Tone" data-ko="말투">Tone</span>
+              <select id="opTone">
+                <option value="playful" data-en="Playful" data-ko="장난스럽게">Playful</option>
+                <option value="plain" data-en="Plain" data-ko="담백하게">Plain</option>
+                <option value="curious" data-en="Curious" data-ko="궁금한 듯">Curious</option>
+              </select>
+            </label>
+          </div>
+          <div class="openerList" id="openerList"></div>
+        </div>
+
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="Check a message before you send it" data-ko="보내기 전에 문장 검사">Check a message before you send it</h3>
+          </div>
+          <label class="field">
+            <span class="field__label sr" data-en="Your message" data-ko="내 문장">Your message</span>
+            <textarea id="opCheck" maxlength="400" style="min-height:110px" placeholder="Hey! How was the night market?" data-en-ph="Hey! How was the night market?" data-ko-ph="안녕하세요! 야시장 어땠어요?"></textarea>
+          </label>
+          <div id="opCheckOut" class="verdictLine" aria-live="polite"></div>
+
+          <div class="form__head" style="margin-top:22px">
+            <h3 data-en="Turn it into a plan" data-ko="약속으로 바꾸기">Turn it into a plan</h3>
+          </div>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label" data-en="The place" data-ko="장소">The place</span>
+              <input type="text" id="planPlace" maxlength="60" placeholder="the night market" data-en-ph="the night market" data-ko-ph="성수동 야시장" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="The day (optional)" data-ko="요일 (선택)">The day (optional)</span>
+              <input type="text" id="planDay" maxlength="30" placeholder="Thursday" data-en-ph="Thursday" data-ko-ph="목요일" />
+            </label>
+          </div>
+          <div class="planOut" id="planOut"></div>
+        </div>
+      </div>
+      <p class="disclaimer" data-en="Opener is a text heuristic, not a verdict on a person. It does not read photos or predict replies, and it cannot tell you whether someone is right for you. No means no — meet in public and tell a friend where you are." data-ko="Opener는 문장에 대한 휴리스틱일 뿐, 사람에 대한 판정이 아닙니다. 사진을 읽지 않고 답장 여부를 예측하지 않으며, 누가 당신에게 맞는지 알려 주지 않습니다. 거절은 거절입니다 — 첫 만남은 공공장소에서, 어디에 가는지 친구에게 알리세요.">Opener is a text heuristic, not a verdict on a person. It does not read photos or predict replies.</p>
+    </div>
+  </section>
+
+  <section class="band" id="pro">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The Opener Kit." data-ko="The Opener Kit.">The Opener Kit.</h2>
+        <p data-en="The desk handles the bio in front of you. The kit is the whole drawer: every cliché swap worked out, five prompt patterns with answers to adapt, the twelve-photo brief, forty openers, and a 14-day reset." data-ko="데스크는 눈앞의 소개글 하나를 처리합니다. 키트는 서랍 전체입니다. 상투어 40개의 대체 문장, 프롬프트 패턴 다섯 가지와 응용할 답 45개, 사진 12체크 브리프, 첫마디 40개, 14일 리셋 계획까지.">The desk handles the bio in front of you. The kit is the whole drawer.</p>
+      </div>
+      <div class="kit">
+        <ul class="kit__list card card--pad-lg" style="list-style:none">
+          <li><span class="kit__no">01</span><div><b data-en="Forty cliché swaps" data-ko="상투어 40개의 대체 문장">Forty cliché swaps</b><span data-en="The line, why it fails, and a concrete version for each — love to laugh, partner in crime, foodie, travel, good vibes, and the rest." data-ko="문장, 왜 통하지 않는지, 그리고 구체적인 대체 문장 — 잘 웃는, 파트너, 맛집, 여행, 좋은 기운까지 전부.">The line, why it fails, and a concrete version for each.</span></div></li>
+          <li><span class="kit__no">02</span><div><b data-en="Twenty-four pages, from the handle test to the first date" data-ko="핸들 테스트부터 첫 데이트까지 24쪽">Twenty-four pages, from the handle test to the first date</b><span data-en="The six handles, the short/standard/prompt formats, five prompt patterns (claim, contrarian take, story with stakes, opinion with tension, the line that lands) and 45 answers to adapt." data-ko="여섯 가지 핸들, 짧게·표준·프롬프트 형식, 프롬프트 패턴 다섯 가지(확인 가능한 주장, 반대 의견, 걸린 이야기, 긴장 있는 의견, 웃기는 한 줄)와 응용할 답 45개.">The six handles, three formats, five prompt patterns and 45 answers.</span></div></li>
+          <li><span class="kit__no">03</span><div><b data-en="The twelve-photo brief" data-ko="사진 12체크 브리프">The twelve-photo brief</b><span data-en="What each of the six slots must prove, the 12 checks, and what to shoot instead for mirror selfies, group shots and car photos." data-ko="여섯 칸이 각각 증명해야 하는 것, 12개 체크, 거울 셀카·단체 사진·차 사진 대신 찍을 것.">What each of the six slots must prove, and what to shoot instead.</span></div></li>
+          <li><span class="kit__no">04</span><div><b data-en="Forty openers and the 25-word rule" data-ko="첫마디 40개와 25단어 규칙">Forty openers and the 25-word rule</b><span data-en="Three tones across twelve kinds of detail, the opener checker, and the second-message ladder that ends in a concrete plan." data-ko="열두 가지 디테일 × 세 가지 말투, 문장 검사기, 그리고 구체적인 약속으로 이어지는 두 번째 메시지 사다리.">Three tones across twelve kinds of detail, and the ladder to a plan.</span></div></li>
+          <li><span class="kit__no">05</span><div><b data-en="The 14-day reset" data-ko="14일 리셋">The 14-day reset</b><span data-en="A two-week plan for the bio, the photos, the openers and the first date — one task a day, no streaks to keep." data-ko="소개글, 사진, 첫마디, 첫 데이트를 위한 2주 계획 — 하루에 하나, 연속 기록 압박 없이.">A two-week plan for the bio, the photos, the openers and the date.</span></div></li>
+          <li><span class="kit__no">06</span><div><b data-en="The spreadsheet and the sheet" data-ko="스프레드시트와 한 장 시트">The spreadsheet and the sheet</b><span data-en="XLSX: bio audit checklist, photo tracker, opener bank and message log — plus a one-page A4 sheet to fill by hand." data-ko="XLSX: 소개글 점검표, 사진 트래커, 첫마디 보관함, 메시지 기록 — 손으로 쓰는 A4 한 장 시트 포함.">XLSX checklist, tracker, opener bank and message log, plus an A4 sheet.</span></div></li>
+        </ul>
+
+        <div class="card card--pad-lg">
+          <p class="verdict__label" data-en="One payment, no subscription" data-ko="1회 결제, 구독 아님">One payment, no subscription</p>
+          <div class="price"><b>$19</b><span data-en="on Gumroad · PDF + XLSX + DOCX" data-ko="Gumroad · PDF + XLSX + DOCX">on Gumroad · PDF + XLSX + DOCX</span></div>
+          <p style="color:var(--ink-2);font-size:14px" data-en="A dating app costs more than this in a month of boosts. The kit is the part that stays after you stop swiping." data-ko="데이팅 앱 부스트 한 달 값이면 이 키트보다 비쌉니다. 키트는 스와이프를 멈춘 뒤에도 남는 부분입니다.">A dating app costs more than this in a month of boosts. The kit is the part that stays after you stop swiping.</p>
+          <div class="sx-cta-row" style="margin-top:16px">
+            <a class="sx-btn sx-btn--primary" id="kitLink" href="https://kismet43.gumroad.com/l/opener-kit" target="_blank" rel="noopener"><span data-en="Get the Opener Kit — $19" data-ko="The Opener Kit 구매 — $19">Get the Opener Kit — $19</span><span class="sx-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <p class="sx-micro" data-en="Instant download · 30-day refund, no questions · the free desk stays free." data-ko="즉시 다운로드 · 30일 환불, 질문 없음 · 무료 데스크는 계속 무료.">Instant download · 30-day refund, no questions · the free desk stays free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions before you paste a bio" data-ko="소개글을 붙여넣기 전에">Questions before you paste a bio</h2>
+      </div>
+      <div data-sx-reveal>
+        <details open>
+          <summary data-en="Does Opener read my photos or upload my profile?" data-ko="사진을 읽거나 프로필을 업로드하나요?">Does Opener read my photos or upload my profile?</summary>
+          <p data-en="No. It works on the words you type or paste, in this tab. No account, no upload, no analytics script, and no AI model on a server. The photo section is a checklist you tick yourself." data-ko="아니요. 이 탭에서 입력하거나 붙여넣은 글만 다룹니다. 계정도, 업로드도, 분석 스크립트도, 서버의 AI 모델도 없습니다. 사진 항목은 직접 체크하는 체크리스트입니다.">No. It works on the words you type or paste, in this tab. No account, no upload, no analytics script, and no AI model on a server.</p>
+        </details>
+        <details>
+          <summary data-en="Is the score a prediction of how many matches I will get?" data-ko="점수가 매치 수를 예측하나요?">Is the score a prediction of how many matches I will get?</summary>
+          <p data-en="No. It counts what a stranger can reply to — lines with a named place, number, claim, choice, story hook or question, minus clichés — and turns that into a 0–100 reading. It is a heuristic on text, not a forecast." data-ko="아니요. 상대가 답장할 수 있는 것 — 이름 붙은 장소, 숫자, 주장, 선택지, 사연, 질문이 있는 문장에서 상투어를 뺀 것 — 을 세어 0~100으로 읽어 줍니다. 문장에 대한 휴리스틱이지 예측이 아닙니다.">No. It counts what a stranger can reply to, minus clichés, and turns that into a 0–100 reading. It is a heuristic on text, not a forecast.</p>
+        </details>
+        <details>
+          <summary data-en="Why is “I love to laugh” treated as a cliché?" data-ko="“잘 웃는 사람이 좋아요”는 왜 상투어인가요?">Why is “I love to laugh” treated as a cliché?</summary>
+          <p data-en="Because it fits millions of profiles and gives a reader nothing to ask about. The fix is not to be funnier; it is to name the thing that actually made you laugh. Every flagged cliché gets a concrete prompt for that detail." data-ko="수백만 개의 프로필에 다 들어가고, 읽는 사람이 물어볼 거리가 하나도 없기 때문입니다. 더 웃기려고 할 필요는 없습니다. 실제로 웃겼던 일을 적으면 됩니다. 표시된 상투어마다 그 디테일을 묻는 구체적인 질문이 붙습니다.">Because it fits millions of profiles and gives a reader nothing to ask about. The fix is to name the thing that actually made you laugh.</p>
+        </details>
+        <details>
+          <summary data-en="Do the character limits match the apps?" data-ko="글자 수 제한은 실제 앱과 같나요?">Do the character limits match the apps?</summary>
+          <p data-en="Tinder allows 500 characters, Bumble 300, and Hinge 150 per prompt answer, as checked in late 2026. Apps change their fields without notice, so the counter in your app is the final word." data-ko="Tinder 500자, Bumble 300자, Hinge 프롬프트 답변당 150자입니다(2026년 말 확인). 앱은 예고 없이 바꾸므로, 앱 안의 글자 수 표시가 최종 기준입니다.">Tinder allows 500 characters, Bumble 300, and Hinge 150 per prompt answer, as checked in late 2026.</p>
+        </details>
+        <details>
+          <summary data-en="Does it write messages for me?" data-ko="메시지를 대신 써 주나요?">Does it write messages for me?</summary>
+          <p data-en="It assembles three lines from a detail you typed, and checks any message for the four things that sink a first line: a bare greeting, a body comment, no question or choice, or more than 25 words. You still press send." data-ko="직접 적은 디테일로 세 문장을 조립하고, 첫마디를 망치는 네 가지 — 인사만 있는 문장, 몸매 칭찬, 질문·선택지 없음, 25단어 초과 — 를 검사합니다. 보내는 건 직접 하시면 됩니다.">It assembles three lines from a detail you typed, and checks any message for the four things that sink a first line. You still press send.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="sheet" id="sheet" aria-hidden="true">
+  <h1 data-en="Opener — the one-page profile sheet" data-ko="Opener — 한 장 프로필 시트">Opener — the one-page profile sheet</h1>
+  <p class="meta" id="sheetMeta"></p>
+  <h2 data-en="The bio" data-ko="소개글">The bio</h2>
+  <div class="bio" id="sheetBio"></div>
+  <h2 data-en="Prompt answers" data-ko="프롬프트 답변">Prompt answers</h2>
+  <div id="sheetPrompts"></div>
+  <div class="cols2">
+    <div>
+      <h2 data-en="Photo checks still open" data-ko="아직 비어 있는 사진 체크">Photo checks still open</h2>
+      <ul id="sheetPhotos"></ul>
+    </div>
+    <div>
+      <h2 data-en="Openers" data-ko="첫마디">Openers</h2>
+      <div id="sheetOpeners"></div>
+    </div>
+  </div>
+  <h2 data-en="Before you send" data-ko="보내기 전에">Before you send</h2>
+  <ul>
+    <li data-en="One detail from their profile, one question or choice, under 25 words. No bare “hey”, no body comment." data-ko="상대 프로필의 디테일 하나, 질문이나 선택지 하나, 25단어 이내. “안녕”만, 몸매 칭찬은 금지.">One detail from their profile, one question or choice, under 25 words.</li>
+    <li data-en="Ask once. No reply is an answer — do not send a second message to the same match." data-ko="한 번만 묻기. 답이 없으면 그것도 답입니다 — 같은 상대에게 두 번째 메시지를 보내지 않습니다.">Ask once. No reply is an answer.</li>
+    <li data-en="Turn it into a plan within a few messages: a place, a day, a time. Public place; tell a friend where you are." data-ko="몇 마디 안에 약속으로: 장소, 요일, 시간. 공공장소에서, 어디에 가는지 친구에게 알리고.">Turn it into a plan within a few messages: a place, a day, a time.</li>
+  </ul>
+  <p class="foot" id="sheetFoot"></p>
+</section>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Opener · the profile a stranger can reply to" data-ko="Opener · 낯선 사람이 답장할 수 있는 프로필">Opener · the profile a stranger can reply to</p>
+        <h2 class="sx-mega__head" data-en="The bio was never the problem. The handle was missing." data-ko="소개글이 문제가 아니었습니다. 상대가 잡을 핸들이 없었을 뿐.">The bio was never the problem. The handle was missing.</h2>
+        <p class="sx-mega__pitch" data-en="Opener marks each line for what a stranger can reply to, swaps the clichés, rebuilds the bio from six answers, checks the photos in order and writes the first message. Free, in the tab, with nothing uploaded." data-ko="Opener는 문장마다 상대가 답장할 수 있는 부분을 표시하고, 상투어를 바꾸고, 여섯 답으로 소개글을 다시 짓고, 사진 순서를 점검하고, 첫마디를 씁니다. 탭 안에서 무료로, 아무것도 업로드하지 않습니다.">Opener marks each line for what a stranger can reply to, swaps the clichés, rebuilds the bio from six answers, checks the photos in order and writes the first message.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="https://kismet43.gumroad.com/l/opener-kit" target="_blank" rel="noopener"><span data-en="Get the Opener Kit — $19" data-ko="The Opener Kit 구매 — $19">Get the Opener Kit — $19</span><span class="sx-arrow" aria-hidden="true">→</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#audit" data-en="Back to the desk" data-ko="데스크로 돌아가기">Back to the desk</a>
+        </div>
+        <p class="sx-micro" data-en="One payment on Gumroad · no subscription, no account · the free desk stays free." data-ko="Gumroad 1회 결제 · 구독·계정 없음 · 무료 데스크는 계속 무료.">One payment on Gumroad · no subscription, no account · the free desk stays free.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#audit" data-en="Audit a bio" data-ko="소개글 진단">Audit a bio</a><span data-en="Six handles, forty clichés" data-ko="핸들 여섯, 상투어 40">Six handles, forty clichés</span></li>
+            <li><a href="#build" data-en="Build a bio" data-ko="소개글 짓기">Build a bio</a><span data-en="Six answers, three drafts" data-ko="여섯 답, 세 초안">Six answers, three drafts</span></li>
+            <li><a href="#photos" data-en="Photo order" data-ko="사진 순서">Photo order</a><span data-en="Six slots, twelve checks" data-ko="여섯 칸, 열두 체크">Six slots, twelve checks</span></li>
+            <li><a href="#opener" data-en="First message" data-ko="첫마디">First message</a><span data-en="One detail, one question" data-ko="디테일 하나, 질문 하나">One detail, one question</span></li>
+            <li><a href="#pro" data-en="The Opener Kit" data-ko="The Opener Kit">The Opener Kit</a><span data-en="24 pages · 40 openers · $19" data-ko="24쪽 · 첫마디 40개 · $19">24 pages · 40 openers · $19</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/unsent/">Unsent</a><span data-en="The message before you send it" data-ko="보내기 전에 읽는 어려운 메시지">The message before you send it</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel</a><span data-en="Lab results, kept and read properly" data-ko="검진 수치를 제대로 보관하고 읽기">Lab results, kept and read properly</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/docket/">Docket</a><span data-en="The year of work, written down" data-ko="1년의 성과를 기록으로">The year of work, written down</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Twenty-three in one page" data-ko="한 페이지에 23개">Twenty-three in one page</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/dating-profile-bio-that-gets-replies/">The bio that gets replies</a><span data-en="Handles, cliché swaps, the 25-word opener" data-ko="핸들, 상투어 교체, 25단어 첫마디">Handles, cliché swaps, the 25-word opener</span></li>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word" aria-hidden="true">Opener</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Opener · a tool from Halftone Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

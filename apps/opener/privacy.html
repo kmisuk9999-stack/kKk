@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy — Opener</title>
+<meta name="description" content="What Opener stores, where it stores it, and what it never does: no account, no upload, no photo reading, no analytics, no third-party scripts." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/opener/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#faf6f2" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#141012" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261218a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Opener · privacy</p>
+  <h1>Nothing leaves the tab.</h1>
+  <p class="sub">Last updated 18 December 2026 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>The words you type: the bio you paste for the audit, the six answers you fill in the bio builder, the ticks you make on the twelve photo checks, the one detail and tone you use for openers, any message you paste into the checker, the place and day you type for a plan, and your language choice. No photos, no name, no account, no location.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In your own browser's local storage, under the key <code>opener.v1</code>, on this device. A service worker caches the page itself so it opens without a network. There is no account, no server, no database and no backup on our side.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. Nothing you type is sent anywhere, and the page has no network connection to this app's authors.</li>
+    <li>No photo access. The photo section is a checklist you tick; the app never opens your camera or camera roll.</li>
+    <li>No AI model and no prediction. The audit is a fixed set of text rules (six handle types, forty clichés, character limits) running in this tab.</li>
+    <li>No analytics, no cookies, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>Clear any field, or clear this site's data in your browser settings, and everything is gone. In private browsing the desk works for that session only.</li>
+    <li>The printed sheet is written by your own browser to your own device.</li>
+  </ul>
+
+  <h2>Outside the app</h2>
+  <p>The kit is sold on Gumroad, which handles payment and its own data under its own policy. Opener does not send messages, does not contact dating apps, and does not read your dating profile from any service — you paste the words yourself.</p>
+
+  <h2>A heuristic, not a verdict</h2>
+  <p>Opener counts what a stranger can reply to in the text you wrote. It cannot tell you whether someone is right for you, how many matches you will get, or what another person will think. No means no: meet in public and tell a friend where you are.</p>
+
+  <div class="ko" lang="ko">
+    <h2>개인정보 안내 (한국어)</h2>
+    <p><b>저장하는 것</b> — 붙여넣은 소개글, 빌더의 여섯 답, 사진 체크 12개 표시, 첫마디 디테일·말투, 검사할 메시지, 약속 장소·요일, 언어 설정뿐입니다. 사진, 이름, 계정, 위치는 받지 않습니다.</p>
+    <p><b>저장 위치</b> — 이 기기의 브라우저 로컬 저장소(<code>opener.v1</code>)에만 남습니다. 계정도, 서버도, 데이터베이스도 없습니다. 서비스 워커는 페이지 자체를 캐시해 오프라인에서도 열리게 할 뿐, 입력한 내용은 어디로도 보내지 않습니다.</p>
+    <p><b>하지 않는 것</b> — 업로드, 사진 접근, 서버 AI, 분석 스크립트, 쿠키, 외부 글꼴, 추적 픽셀. 모두 없습니다. 이 페이지의 판정은 여섯 가지 핸들·상투어 40개·글자 수 제한이라는 고정 규칙을 브라우저 안에서 돌린 결과입니다.</p>
+    <p><b>직접 통제</b> — 입력칸을 지우거나 브라우저 사이트 데이터를 지우면 모두 사라집니다. 인쇄 시트는 브라우저가 내 기기에 파일로 씁니다.</p>
+    <p><b>앱 밖</b> — 키트 결제는 Gumroad가 처리하며 Gumroad 자체 정책을 따릅니다. Opener는 메시지를 보내지 않고, 데이팅 앱에 접속하지 않으며, 프로필을 읽어 오지 않습니다.</p>
+    <p><b>판정이 아닙니다</b> — Opener는 쓴 문장에서 상대가 답장할 수 있는 부분을 세는 휴리스틱입니다. 누가 당신에게 맞는지, 매치가 얼마나 생길지 예측하지 않습니다. 거절은 거절입니다 — 첫 만남은 공공장소에서, 어디에 가는지 친구에게 알리세요.</p>
+  </div>
+
+  <a class="back" href="./">← Opener</a>
+</main>
+</body>
+</html>
