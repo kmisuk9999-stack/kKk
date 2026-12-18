@@ -56,6 +56,11 @@ window.STORE_CONFIG = {
       title: "The Opener Kit — a dating profile a stranger can reply to",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/opener-kit"
+    },
+    p11: {
+      title: "The Gate Kit — what a delayed flight is worth, and the letter that asks for it",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/gate-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."

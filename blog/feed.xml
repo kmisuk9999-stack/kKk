@@ -5,8 +5,16 @@
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
     <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send, and the money around them.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 04:13:23 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 04:21:21 +0900</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Flight delay compensation: what EU261 pays, what the airline's excuse is worth, and the letter that asks for it</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/flight-delay-compensation-eu261/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/flight-delay-compensation-eu261/</guid>
+    <pubDate>Sat, 19 Dec 2026 04:21:21 +0900</pubDate>
+    <category>Travel</category>
+    <description>A flight that lands three hours late pays a fixed EUR 250, 400 or 600 per passenger under EU261, set by the great-circle distance and not by the fare. Which of four rules covers the route, the distance bands, the 14-day cancellation table, the seventeen excuses airlines give and the cases that decide them, the eight pieces of evidence, and the letter.</description>
+  </item>
   <item>
     <title>The kill fee: what a client owes when they cancel a fixed-price project halfway</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/kill-fee-client-cancels/</link>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gate: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 900px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Gate: engine tests</h1>
+<p class="note">Rule engine on the facts typed in: regimes, great-circle distance, bands, excuse test, amounts, letters. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.GateCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 160)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+
+  var EU = { from: "CDG", to: "LIS", carrier: "eu", event: "delay", delayMin: 190, reason: "technical", passengers: 1 };
+  function base(over) {
+    var o = { from: "CDG", to: "LIS", carrier: "eu", event: "delay", delayMin: 190, reason: "technical", passengers: 1 };
+    for (var k in over) if (Object.prototype.hasOwnProperty.call(over, k)) o[k] = over[k];
+    return o;
+  }
+  function A(over) { return C.assess(base(over)); }
+
+  /* ── airports ─────────────────────────────────────────── */
+
+  t("258 airports loaded", function () { eq(C.AIRPORTS.length, 258); });
+  t("airport codes are unique", function () {
+    var seen = {}, dup = 0;
+    C.AIRPORTS.forEach(function (a) { if (seen[a[0]]) dup += 1; seen[a[0]] = 1; });
+    eq(dup, 0);
+  });
+  t("every code is three uppercase letters", function () {
+    C.AIRPORTS.forEach(function (a) { ok(/^[A-Z]{3}$/.test(a[0]), a[0]); });
+  });
+  t("every code has a city and a country", function () {
+    C.AIRPORTS.forEach(function (a) { ok(a[1] && a[2], a[0]); });
+  });
+  t("regional counts match", function () {
+    var c = { EU: 0, UK: 0, US: 0, CA: 0, "": 0 };
+    C.AIRPORTS.forEach(function (a) { c[a[3]] = (c[a[3]] || 0) + 1; });
+    eq(c.EU, 90); eq(c.UK, 14); eq(c.US, 36); eq(c.CA, 8); eq(c[""], 110);
+  });
+  t("coordinates are inside the world", function () {
+    C.AIRPORTS.forEach(function (a) {
+      ok(a[4] >= -90 && a[4] <= 90, a[0]); ok(a[5] >= -180 && a[5] <= 180, a[0]);
+    });
+  });
+  t("lookup is case-insensitive and trims", function () {
+    eq(C.lookup(" cdg ").code, "CDG"); eq(C.lookup("lhr").city, "London");
+  });
+  t("lookup unknown returns null", function () { eq(C.lookup("ZZZ"), null); eq(C.lookup(""), null); });
+  t("cleanCode strips non-letters and caps at 3", function () { eq(C.cleanCode(" c4g "), "CG"); eq(C.cleanCode("xxxx"), "XXX"); });
+  t("region tags: CDG EU, LHR UK, JFK US, YYZ CA, ICN none", function () {
+    eq(C.lookup("CDG").region, "EU"); eq(C.lookup("LHR").region, "UK");
+    eq(C.lookup("JFK").region, "US"); eq(C.lookup("YYZ").region, "CA"); eq(C.lookup("ICN").region, "");
+  });
+  t("EEA and Swiss airports are tagged EU for the regulation", function () {
+    ["ZRH", "KEF", "OSL", "GVA", "LUX", "MLA"].forEach(function (c) { eq(C.lookup(c).region, "EU", c); });
+  });
+
+  /* ── distance ─────────────────────────────────────────── */
+
+  t("CDG to LIS is 1,470 km", function () { eq(C.distanceKm("CDG", "LIS"), 1470); });
+  t("LHR to JFK is 5,539.6 km", function () { eq(C.distanceKm("LHR", "JFK"), 5539.6); });
+  t("JFK to LAX is 3,974.2 km", function () { eq(C.distanceKm("JFK", "LAX"), 3974.2); });
+  t("same airport is 0 km", function () { eq(C.distanceKm("CDG", "CDG"), 0); });
+  t("unknown airport returns null", function () { eq(C.distanceKm("CDG", "ZZZ"), null); });
+  t("distance is symmetric", function () { eq(C.distanceKm("CDG", "LIS"), C.distanceKm("LIS", "CDG")); });
+  t("one degree of latitude is about 111 km", function () {
+    var d = C.haversineKm(0, 0, 0, 1);
+    ok(d > 111 && d < 111.5, String(d));
+  });
+  t("JFK to CDG is about 5,800 km", function () {
+    var d = C.distanceKm("JFK", "CDG");
+    ok(d > 5750 && d < 5950, String(d));
+  });
+
+  /* ── band ─────────────────────────────────────────────── */
+
+  t("band: 1500 is short", function () { eq(C.bandFor(1500), "short"); });
+  t("band: 1500.1 is medium", function () { eq(C.bandFor(1500.1), "medium"); });
+  t("band: 3500 is medium", function () { eq(C.bandFor(3500), "medium"); });
+  t("band: 3500.1 is long", function () { eq(C.bandFor(3500.1), "long"); });
+  t("band: zero or NaN is null", function () { eq(C.bandFor(0), null); eq(C.bandFor(NaN), null); });
+
+  /* ── regimes ──────────────────────────────────────────── */
+
+  t("CDG to LIS is EU261 only", function () { eq(C.regimesFor("CDG", "LIS", "other"), ["EU"]); });
+  t("LIS to JFK departing the EU: EU + US", function () { eq(C.regimesFor("LIS", "JFK", "other"), ["EU", "US"]); });
+  t("JFK to CDG on an EU airline is EU + US", function () { eq(C.regimesFor("JFK", "CDG", "eu"), ["EU", "US"]); });
+  t("JFK to CDG on any other airline is US only", function () { eq(C.regimesFor("JFK", "CDG", "other"), ["US"]); });
+  t("LHR to JFK is UK + US", function () { eq(C.regimesFor("LHR", "JFK", "uk"), ["UK", "US"]); });
+  t("JFK to LHR on a UK airline is UK + US", function () { eq(C.regimesFor("JFK", "LHR", "uk"), ["UK", "US"]); });
+  t("JFK to LHR on another airline is US only", function () { eq(C.regimesFor("JFK", "LHR", "other"), ["US"]); });
+  t("LHR to CDG on an EU airline is EU + UK", function () { eq(C.regimesFor("LHR", "CDG", "eu"), ["EU", "UK"]); });
+  t("LHR to CDG on another airline is UK only", function () { eq(C.regimesFor("LHR", "CDG", "other"), ["UK"]); });
+  t("CDG to LHR on another airline is EU only", function () { eq(C.regimesFor("CDG", "LHR", "other"), ["EU"]); });
+  t("YYZ to YVR is Canada APPR", function () { eq(C.regimesFor("YYZ", "YVR", "other"), ["CA"]); });
+  t("YYZ to FRA is EU + Canada on an EU airline", function () { eq(C.regimesFor("YYZ", "FRA", "eu"), ["EU", "CA"]); });
+  t("YYZ to FRA is Canada only on another airline", function () { eq(C.regimesFor("YYZ", "FRA", "other"), ["CA"]); });
+  t("ICN to LAX is US only", function () { eq(C.regimesFor("ICN", "LAX", "other"), ["US"]); });
+  t("ICN to NRT has no listed regime", function () { eq(C.regimesFor("ICN", "NRT", "other"), []); });
+  t("SYD to MEL has no listed regime", function () { eq(C.regimesFor("SYD", "MEL", "other"), []); });
+  t("DXB to LHR on a UK airline is UK", function () { eq(C.regimesFor("DXB", "LHR", "uk"), ["UK"]); });
+  t("DXB to LHR on another airline has no listed regime", function () { eq(C.regimesFor("DXB", "LHR", "other"), []); });
+  t("unknown airports mean no regime", function () { eq(C.regimesFor("ZZZ", "CDG", "eu"), []); });
+
+  /* ── validation and normalising ───────────────────────── */
+
+  t("assess without airports fails cleanly", function () {
+    var r = C.assess({ from: "", to: "" });
+    eq(r.ok, false); eq(r.error, "airports");
+  });
+  t("assess with an unknown code fails cleanly", function () {
+    eq(C.assess({ from: "ZZZ", to: "LIS" }).ok, false);
+  });
+  t("normalize clamps passengers to 1..9", function () {
+    eq(C.normalize({ passengers: 0 }).passengers, 1);
+    eq(C.normalize({ passengers: 99 }).passengers, 9);
+    eq(C.normalize({ passengers: "3" }).passengers, 3);
+  });
+  t("normalize caps delay at 72 hours", function () { eq(C.normalize({ delayMin: 999999 }).delayMin, 4320); });
+  t("normalize falls back to the other reason", function () { eq(C.normalize({ reason: "nope" }).reason, "other"); });
+  t("normalize keeps a distance override", function () {
+    var r = A({ distanceKm: 2000 });
+    eq(r.distanceKm, 2000); eq(r.band, "medium");
+  });
+  t("normalize uppercases airport codes", function () { eq(C.normalize({ from: "cdg" }).from, "CDG"); });
+
+  /* ── EU261 delay ──────────────────────────────────────── */
+
+  t("EU delay 2 h 59 min: not eligible", function () {
+    var r = A({ delayMin: 179 });
+    eq(r.mode, "EU"); eq(r.primary.status, "no_delay"); eq(r.primary.perPassenger, 0);
+  });
+  t("EU delay 3 h 00 min: eligible €250 (short)", function () {
+    var r = A({ delayMin: 180 });
+    eq(r.primary.status, "eligible"); eq(r.primary.perPassenger, 250); eq(r.primary.total, 250);
+  });
+  t("EU delay 3 h 10 min technical: eligible €250", function () {
+    var r = A({ delayMin: 190 });
+    eq(r.primary.regime, "EU"); eq(r.primary.perPassenger, 250); eq(r.currency, "EUR");
+  });
+  t("EU medium band is €400", function () {
+    var r = A({ distanceKm: 2000, delayMin: 200 });
+    eq(r.band, "medium"); eq(r.primary.perPassenger, 400); eq(r.primary.article, "Art. 7(1)(b)");
+  });
+  t("EU long band 4 h or more is €600", function () {
+    var r = A({ distanceKm: 4000, delayMin: 240 });
+    eq(r.band, "long"); eq(r.primary.perPassenger, 600); eq(r.primary.status, "eligible");
+  });
+  t("EU long band 3 h to under 4 h is half: €300", function () {
+    var r = A({ distanceKm: 4000, delayMin: 210 });
+    eq(r.primary.status, "half"); eq(r.primary.perPassenger, 300);
+  });
+  t("EU long band 239 min is half, 240 min is full", function () {
+    eq(A({ distanceKm: 4000, delayMin: 239 }).primary.perPassenger, 300);
+    eq(A({ distanceKm: 4000, delayMin: 240 }).primary.perPassenger, 600);
+  });
+  t("EU weather: extraordinary, no fixed amount", function () {
+    var r = A({ reason: "weather" });
+    eq(r.primary.status, "extraordinary"); eq(r.primary.perPassenger, 0);
+  });
+  t("EU no reason given: still eligible", function () {
+    var r = A({ reason: "none" });
+    eq(r.primary.status, "eligible"); eq(r.primary.perPassenger, 250);
+  });
+  t("EU borderline reason: eligible with a maybe note", function () {
+    var r = A({ reason: "medical" });
+    eq(r.primary.status, "eligible");
+    ok(r.primary.notes.indexOf("maybe_extra") !== -1);
+  });
+  t("EU passengers multiply the total", function () {
+    var r = A({ passengers: 3 });
+    eq(r.input.passengers, 3); eq(r.primary.perPassenger, 250); eq(r.primary.total, 750);
+  });
+  t("EU delay notes include care and the five-hour refund", function () {
+    var r = A();
+    ok(r.primary.notes.indexOf("care_due") !== -1);
+    ok(r.primary.notes.indexOf("five_hour_refund") !== -1);
+  });
+  t("EU extraordinary notes carry the burden and care", function () {
+    var r = A({ reason: "weather" });
+    ok(r.primary.notes.indexOf("extraordinary_burden") !== -1);
+    ok(r.primary.notes.indexOf("care_due") !== -1);
+  });
+
+  /* ── UK261 delay ──────────────────────────────────────── */
+
+  t("UK short haul 3 h: £220", function () {
+    var r = A({ from: "LHR", to: "CDG", carrier: "uk", delayMin: 180, reason: "technical" });
+    eq(r.primary.regime, "UK"); eq(r.primary.perPassenger, 220); eq(r.currency, "GBP");
+  });
+  t("UK medium haul 3 h: £350", function () {
+    var r = A({ from: "LHR", to: "IST", carrier: "uk", delayMin: 185, reason: "technical" });
+    eq(r.primary.regime, "UK"); eq(r.primary.perPassenger, 350);
+  });
+  t("UK long haul 3 h 30 min: half £260", function () {
+    var r = A({ from: "LHR", to: "JFK", carrier: "uk", delayMin: 210, reason: "crew" });
+    eq(r.primary.regime, "UK"); eq(r.primary.status, "half"); eq(r.primary.perPassenger, 260);
+  });
+  t("UK long haul 4 h: £520", function () {
+    var r = A({ from: "LHR", to: "JFK", carrier: "uk", delayMin: 240, reason: "crew" });
+    eq(r.primary.perPassenger, 520);
+  });
+  t("UK 2 passengers total doubles", function () {
+    var r = A({ from: "LHR", to: "JFK", carrier: "uk", delayMin: 300, reason: "crew", passengers: 2 });
+    eq(r.primary.total, 1040);
+  });
+
+  /* ── EU cancellation ──────────────────────────────────── */
+
+  t("cancel: told 14 days ahead, no fixed compensation", function () {
+    var r = A({ event: "cancel", noticeDays: 14, rebooked: false, delayMin: 0 });
+    eq(r.primary.status, "no_notice"); eq(r.primary.perPassenger, 0);
+  });
+  t("cancel: 7 to 13 days, re-routed 2 h early, arrived 3 h 59 late: no compensation", function () {
+    var r = A({ event: "cancel", noticeDays: 10, rebooked: true, earlyMin: 120, delayMin: 239 });
+    eq(r.primary.status, "no_reroute"); eq(r.primary.perPassenger, 0);
+  });
+  t("cancel: 7 to 13 days, replacement left 2 h 01 early: half", function () {
+    var r = A({ event: "cancel", noticeDays: 10, rebooked: true, earlyMin: 121, delayMin: 100, distanceKm: 1000 });
+    eq(r.primary.status, "half"); eq(r.primary.perPassenger, 125);
+  });
+  t("cancel: under 7 days, 1 h early and 2 h late: no compensation", function () {
+    var r = A({ event: "cancel", noticeDays: 3, rebooked: true, earlyMin: 60, delayMin: 119, distanceKm: 1000 });
+    eq(r.primary.status, "no_reroute");
+  });
+  t("cancel: under 7 days, 1 h 01 early: half when inside the window", function () {
+    var r = A({ event: "cancel", noticeDays: 3, rebooked: true, earlyMin: 61, delayMin: 100, distanceKm: 1000 });
+    eq(r.primary.status, "half"); eq(r.primary.perPassenger, 125);
+  });
+  t("cancel: long haul re-routed 3 h late: half", function () {
+    var r = A({ event: "cancel", noticeDays: 3, rebooked: true, earlyMin: 0, delayMin: 180, distanceKm: 4000 });
+    eq(r.primary.status, "half"); eq(r.primary.perPassenger, 300);
+  });
+  t("cancel: long haul re-routed 4 h 01 late: full", function () {
+    var r = A({ event: "cancel", noticeDays: 3, rebooked: true, earlyMin: 0, delayMin: 241, distanceKm: 4000 });
+    eq(r.primary.status, "eligible"); eq(r.primary.perPassenger, 600);
+  });
+  t("cancel: refund taken, no re-routing: full amount", function () {
+    var r = A({ event: "cancel", noticeDays: 3, rebooked: false, delayMin: 0 });
+    eq(r.primary.status, "eligible"); eq(r.primary.perPassenger, 250);
+  });
+  t("cancel: weather is extraordinary", function () {
+    var r = A({ event: "cancel", noticeDays: 3, rebooked: false, reason: "weather" });
+    eq(r.primary.status, "extraordinary"); eq(r.primary.perPassenger, 0);
+  });
+  t("cancel: notes include refund or re-routing", function () {
+    var r = A({ event: "cancel", noticeDays: 3, rebooked: false });
+    ok(r.primary.notes.indexOf("refund_or_reroute") !== -1);
+  });
+  t("cancel: reroute half note", function () {
+    var r = A({ event: "cancel", noticeDays: 3, rebooked: true, earlyMin: 61, delayMin: 100, distanceKm: 1000 });
+    eq(r.primary.status, "half");
+    ok(r.primary.notes.indexOf("reroute_half") !== -1);
+  });
+
+  /* ── EU / UK denied boarding ──────────────────────────── */
+
+  t("denied boarding EU: full short-haul €250", function () {
+    var r = A({ event: "denied", reason: "other", rebooked: false, delayMin: 0 });
+    eq(r.primary.status, "eligible"); eq(r.primary.perPassenger, 250);
+  });
+  t("denied boarding: Art. 5(3) does not apply to the fixed amount", function () {
+    var r = A({ event: "denied", reason: "weather", rebooked: false, delayMin: 0 });
+    eq(r.primary.status, "eligible"); eq(r.primary.perPassenger, 250);
+  });
+  t("denied boarding UK medium: £350", function () {
+    var r = A({ from: "LHR", to: "IST", carrier: "uk", event: "denied", reason: "other", rebooked: false, delayMin: 0 });
+    eq(r.primary.regime, "UK"); eq(r.primary.perPassenger, 350);
+  });
+  t("denied boarding: re-routed within the window is half", function () {
+    var r = A({ event: "denied", reason: "other", rebooked: true, delayMin: 60, distanceKm: 1000 });
+    eq(r.primary.status, "half"); eq(r.primary.perPassenger, 125);
+  });
+  t("denied boarding: re-routed beyond the window is full", function () {
+    var r = A({ event: "denied", reason: "other", rebooked: true, delayMin: 200, distanceKm: 1000 });
+    eq(r.primary.status, "eligible"); eq(r.primary.perPassenger, 250);
+  });
+  t("denied boarding: volunteer gets no fixed amount", function () {
+    var r = A({ event: "denied", volunteer: true, reason: "other" });
+    eq(r.primary.status, "volunteer"); eq(r.primary.perPassenger, 0);
+  });
+
+  /* ── Canada APPR ──────────────────────────────────────── */
+
+  t("Canada delay 3 h, large carrier: C$400", function () {
+    var r = A({ from: "YYZ", to: "YVR", carrier: "other", event: "delay", delayMin: 180, reason: "technical", carrierSize: "large" });
+    eq(r.mode, "CA"); eq(r.primary.perPassenger, 400); eq(r.currency, "CAD");
+  });
+  t("Canada delay 5 h 59: C$400; 6 h: C$700; 9 h: C$1,000", function () {
+    eq(A({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 359 }).primary.perPassenger, 400);
+    eq(A({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 360 }).primary.perPassenger, 700);
+    eq(A({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 540 }).primary.perPassenger, 1000);
+  });
+  t("Canada small carrier: C$125 / C$250 / C$500", function () {
+    eq(A({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 180, carrierSize: "small" }).primary.perPassenger, 125);
+    eq(A({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 360, carrierSize: "small" }).primary.perPassenger, 250);
+    eq(A({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 540, carrierSize: "small" }).primary.perPassenger, 500);
+  });
+  t("Canada delay 2 h 59: no compensation", function () {
+    var r = A({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 179 });
+    eq(r.primary.status, "no_delay"); eq(r.primary.perPassenger, 0);
+  });
+  t("Canada weather: outside control, no fixed amount", function () {
+    var r = A({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 240, reason: "weather" });
+    eq(r.primary.status, "no_control"); eq(r.primary.perPassenger, 0);
+    ok(r.primary.notes.indexOf("ca_no_control_oblig") !== -1);
+  });
+  t("Canada cancel 14 days ahead: no compensation", function () {
+    var r = A({ from: "YYZ", to: "YVR", carrier: "other", event: "cancel", noticeDays: 14, delayMin: 0, reason: "technical" });
+    eq(r.primary.status, "no_notice");
+  });
+  t("Canada cancel, refund taken: fixed C$400 (large)", function () {
+    var r = A({ from: "YYZ", to: "YVR", carrier: "other", event: "cancel", noticeDays: 3, rebooked: false, delayMin: 0, reason: "technical" });
+    eq(r.primary.perPassenger, 400);
+    ok(r.primary.notes.indexOf("ca_refund_comp") !== -1);
+  });
+  t("Canada cancel, refund taken small carrier: C$125", function () {
+    var r = A({ from: "YYZ", to: "YVR", carrier: "other", event: "cancel", noticeDays: 3, rebooked: false, delayMin: 0, reason: "technical", carrierSize: "small" });
+    eq(r.primary.perPassenger, 125);
+  });
+  t("Canada denied boarding: C$900 / C$1,800 / C$2,400", function () {
+    eq(A({ from: "YYZ", to: "YVR", carrier: "other", event: "denied", delayMin: 120, reason: "other" }).primary.perPassenger, 900);
+    eq(A({ from: "YYZ", to: "YVR", carrier: "other", event: "denied", delayMin: 400, reason: "other" }).primary.perPassenger, 1800);
+    eq(A({ from: "YYZ", to: "YVR", carrier: "other", event: "denied", delayMin: 600, reason: "other" }).primary.perPassenger, 2400);
+  });
+  t("Canada denied boarding: safety item is not compensated", function () {
+    var r = A({ from: "YYZ", to: "YVR", carrier: "other", event: "denied", delayMin: 200, reason: "manufacturer" });
+    eq(r.primary.status, "no_control");
+    ok(r.primary.notes.indexOf("ca_safety") !== -1);
+  });
+  t("Canada denied boarding: volunteer", function () {
+    var r = A({ from: "YYZ", to: "YVR", carrier: "other", event: "denied", delayMin: 200, reason: "other", volunteer: true });
+    eq(r.primary.status, "volunteer");
+  });
+  t("Canada notes carry the 48-hour payment and 30-day reply", function () {
+    var d = A({ from: "YYZ", to: "YVR", carrier: "other", event: "denied", delayMin: 200, reason: "other" });
+    ok(d.primary.notes.indexOf("ca_denied_pay48") !== -1);
+    var c = A({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 200 });
+    ok(c.primary.notes.indexOf("ca_30days") !== -1);
+  });
+
+  /* ── US DOT ───────────────────────────────────────────── */
+
+  t("US cancel: full refund right", function () {
+    var r = C.assess(base({ from: "JFK", to: "LAX", carrier: "other", event: "cancel", reason: "weather", delayMin: 0 }));
+    eq(r.mode, "US"); eq(r.us.status, "refund"); eq(r.us.article, "14 CFR 260.6");
+  });
+  t("US domestic delay 3 h: refund right", function () {
+    var r = C.assess(base({ from: "JFK", to: "LAX", carrier: "other", delayMin: 180 }));
+    eq(r.us.status, "refund");
+  });
+  t("US domestic delay 2 h 59: no cash compensation", function () {
+    var r = C.assess(base({ from: "JFK", to: "LAX", carrier: "other", delayMin: 179 }));
+    eq(r.us.status, "no_cash");
+  });
+  t("US international delay 5 h 59: no refund right; 6 h: refund", function () {
+    eq(C.assess(base({ from: "JFK", to: "LHR", carrier: "other", delayMin: 359 })).us.status, "no_cash");
+    eq(C.assess(base({ from: "JFK", to: "LHR", carrier: "other", delayMin: 360 })).us.status, "refund");
+  });
+  t("US denied boarding: 1 h to 2 h domestic → cap US$1,075", function () {
+    var r = C.assess(base({ from: "JFK", to: "LAX", carrier: "other", event: "denied", delayMin: 90 }));
+    eq(r.us.status, "denied_cap"); eq(r.us.perPassenger, 1075);
+  });
+  t("US denied boarding: 2 h or more domestic → cap US$2,150", function () {
+    var r = C.assess(base({ from: "JFK", to: "LAX", carrier: "other", event: "denied", delayMin: 150 }));
+    eq(r.us.perPassenger, 2150);
+  });
+  t("US denied boarding: within 1 h → nothing", function () {
+    var r = C.assess(base({ from: "JFK", to: "LAX", carrier: "other", event: "denied", delayMin: 50 }));
+    eq(r.us.status, "denied_none");
+  });
+  t("US denied boarding international: 2 h to 4 h → US$1,075; 4 h+ → US$2,150", function () {
+    eq(C.assess(base({ from: "JFK", to: "LHR", carrier: "other", event: "denied", delayMin: 180 })).us.perPassenger, 1075);
+    eq(C.assess(base({ from: "JFK", to: "LHR", carrier: "other", event: "denied", delayMin: 300 })).us.perPassenger, 2150);
+  });
+  t("US denied boarding: volunteer", function () {
+    var r = C.assess(base({ from: "JFK", to: "LAX", carrier: "other", event: "denied", delayMin: 150, volunteer: true }));
+    eq(r.us.status, "volunteer");
+  });
+
+  /* ── combined routes and the headline ─────────────────── */
+
+  t("YYZ to FRA on an EU airline: EU leads, Canada is listed", function () {
+    var r = A({ from: "YYZ", to: "FRA", carrier: "eu", delayMin: 250 });
+    eq(r.mode, "EU"); eq(r.primary.perPassenger, 600);
+    eq(r.others.length, 1); eq(r.others[0].regime, "CA"); eq(r.others[0].perPassenger, 400);
+  });
+  t("YYZ to FRA on another airline: Canada leads", function () {
+    var r = A({ from: "YYZ", to: "FRA", carrier: "other", delayMin: 200 });
+    eq(r.mode, "CA"); eq(r.primary.perPassenger, 400);
+  });
+  t("LHR to JFK on a UK airline: UK leads and a US refund is noted", function () {
+    var r = A({ from: "LHR", to: "JFK", carrier: "uk", event: "cancel", noticeDays: 3, rebooked: true, earlyMin: 0, delayMin: 180, reason: "crew" });
+    eq(r.mode, "UK"); eq(r.us.status, "refund"); eq(r.primary.perPassenger, 260);
+  });
+  t("JFK to CDG on an EU airline: EU long-haul half (€300)", function () {
+    var r = A({ from: "JFK", to: "CDG", carrier: "eu", delayMin: 200 });
+    eq(r.mode, "EU"); eq(r.primary.band, "long"); eq(r.primary.perPassenger, 300);
+  });
+  t("ICN to LAX: US mode with a refund on cancel", function () {
+    var r = A({ from: "ICN", to: "LAX", carrier: "other", event: "cancel", delayMin: 0 });
+    eq(r.mode, "US"); eq(r.primary, null); eq(r.us.status, "refund");
+  });
+  t("ICN to NRT: no listed rule", function () {
+    var r = A({ from: "ICN", to: "NRT", carrier: "other", delayMin: 300 });
+    eq(r.mode, "NONE"); eq(r.primary, null); eq(r.us, null); eq(r.regimes, []);
+  });
+  t("the higher amount leads when two compensation rules cover the route", function () {
+    var r = A({ from: "LHR", to: "CDG", carrier: "eu", delayMin: 200 });
+    eq(r.regimes, ["EU", "UK"]); eq(r.primary.regime, "EU"); eq(r.primary.perPassenger, 250);
+    eq(r.others[0].regime, "UK"); eq(r.others[0].perPassenger, 220);
+  });
+
+  /* ── money ────────────────────────────────────────────── */
+
+  t("formatMoney euro", function () { eq(C.formatMoney(250, "EUR"), "€250"); });
+  t("formatMoney pounds", function () { eq(C.formatMoney(520, "GBP"), "£520"); });
+  t("formatMoney Canadian dollars with a comma", function () { eq(C.formatMoney(1000, "CAD"), "C$1,000"); });
+  t("formatMoney US dollars", function () { eq(C.formatMoney(2150, "USD"), "US$2,150"); });
+  t("formatMoney zero", function () { eq(C.formatMoney(0, "EUR"), "€0"); });
+
+  /* ── reasons ──────────────────────────────────────────── */
+
+  t("17 reasons, each with both languages, a case and a classification", function () {
+    eq(C.REASONS.length, 17);
+    C.REASONS.forEach(function (r) {
+      ok(r.id && r.en && r.ko && r.case && r.note && r.noteKo, r.id);
+      ok(r.eu === "yes" || r.eu === "no" || r.eu === "maybe", r.id);
+      ok(r.ca === "control" || r.ca === "safety" || r.ca === "outside" || r.ca === "mixed", r.id);
+    });
+  });
+  t("reason ids are unique", function () {
+    var seen = {}; C.REASONS.forEach(function (r) { ok(!seen[r.id], r.id); seen[r.id] = 1; });
+  });
+  t("technical, crew, airline strike and schedule never count in the EU", function () {
+    ["technical", "crew", "strike_airline", "schema", "none"].forEach(function (id) { eq(C.reasonById(id).eu, "no", id); });
+  });
+  t("weather, ATC strike, airport strike, bird strike and volcano can count", function () {
+    ["weather", "strike_atc", "strike_airport", "bird", "volcano", "security", "war", "manufacturer"].forEach(function (id) { eq(C.reasonById(id).eu, "yes", id); });
+  });
+  t("medical, unruly, airport and other are borderline", function () {
+    ["medical", "unruly", "airport", "other"].forEach(function (id) { eq(C.reasonById(id).eu, "maybe", id); });
+  });
+  t("an unknown reason id falls back to other", function () { eq(C.reasonById("nope").id, "other"); });
+
+  /* ── letters ──────────────────────────────────────────── */
+
+  var EU_IN = base({ flightNo: "AF1024", date: "2026-11-14", booking: "K7X2QP", name: "J. Park", payout: "IBAN DE00 0000", passengers: 2 });
+  var euR = C.assess(EU_IN);
+
+  t("EU claim letter names the rule, article, amount and deadline", function () {
+    var s = C.claimLetter(EU_IN, euR);
+    has(s, "Regulation (EC) No 261/2004");
+    has(s, "Art. 7(1)(a)");
+    has(s, "€250 per passenger for 2 passengers");
+    has(s, "€500");
+    has(s, "within 14 days");
+    has(s, "IBAN DE00 0000");
+  });
+  t("EU claim letter uses the route and flight details", function () {
+    var s = C.claimLetter(EU_IN, euR);
+    has(s, "Paris (CDG) to Lisbon (LIS)");
+    has(s, "AF1024");
+    has(s, "K7X2QP");
+    has(s, "J. Park");
+    has(s, "1,470 km".replace(",", ""));
+    has(s, "Wallentin-Hermann");
+  });
+  t("EU claim letter for extraordinary cites the burden of proof", function () {
+    var inp = base({ reason: "weather" });
+    var s = C.claimLetter(inp, C.assess(inp));
+    has(s, "extraordinary circumstances");
+    has(s, "C-549/07 Wallentin-Hermann");
+    has(s, "Article 5(3)");
+  });
+  t("EU claim letter for a short delay asks for care, not money", function () {
+    var inp = base({ delayMin: 100 });
+    var s = C.claimLetter(inp, C.assess(inp));
+    has(s, "three hours");
+    has(s, "Articles 8 and 9");
+    lacks(s, "I claim €");
+  });
+  t("EU claim letter for 14-day notice asks for the refund", function () {
+    var inp = base({ event: "cancel", noticeDays: 14 });
+    var s = C.claimLetter(inp, C.assess(inp));
+    has(s, "Article 8(1)(a)");
+    lacks(s, "I claim €");
+  });
+  t("UK claim letter cites UK261 and pounds", function () {
+    var inp = base({ from: "LHR", to: "JFK", carrier: "uk", event: "cancel", noticeDays: 3, rebooked: true, delayMin: 300, reason: "crew" });
+    var s = C.claimLetter(inp, C.assess(inp));
+    has(s, "UK261");
+    has(s, "£520");
+    has(s, "within 14 days");
+  });
+  t("Canada claim letter cites the APPR, the section and 30 days", function () {
+    var inp = base({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 400, reason: "technical" });
+    var s = C.claimLetter(inp, C.assess(inp));
+    has(s, "Air Passenger Protection Regulations");
+    has(s, "s. 19(1)");
+    has(s, "C$700 per passenger");
+    has(s, "within 30 days");
+    has(s, "Canadian Transportation Agency");
+  });
+  t("US refund letter cites 14 CFR 260.6 and the refund clock", function () {
+    var inp = base({ from: "JFK", to: "LAX", carrier: "other", event: "cancel", reason: "weather", delayMin: 0 });
+    var s = C.claimLetter(inp, C.assess(inp));
+    has(s, "14 CFR 260.6");
+    has(s, "7 business days");
+    has(s, "20 calendar days");
+  });
+  t("US denied boarding letter cites 14 CFR 250.5 and the cap", function () {
+    var inp = base({ from: "JFK", to: "LAX", carrier: "other", event: "denied", delayMin: 150 });
+    var s = C.claimLetter(inp, C.assess(inp));
+    has(s, "14 CFR 250.5");
+    has(s, "US$2,150");
+  });
+  t("no-rule letter asks under the airline's own conditions", function () {
+    var inp = base({ from: "ICN", to: "NRT", carrier: "other", delayMin: 300 });
+    var s = C.claimLetter(inp, C.assess(inp));
+    has(s, "No fixed compensation scheme applies");
+    has(s, "conditions of carriage");
+  });
+  t("EU escalation letter goes to the National Enforcement Body", function () {
+    var s = C.escalationLetter(EU_IN, euR);
+    has(s, "National Enforcement Body");
+    has(s, "France");
+    has(s, "Article 5(3)");
+    has(s, "C-139/11");
+  });
+  t("UK escalation letter names PACT and the 8-week rule", function () {
+    var inp = base({ from: "LHR", to: "JFK", carrier: "uk", delayMin: 300, reason: "crew" });
+    var s = C.escalationLetter(inp, C.assess(inp));
+    has(s, "PACT");
+    has(s, "8 weeks");
+  });
+  t("Canada escalation letter goes to the CTA", function () {
+    var inp = base({ from: "YYZ", to: "YVR", carrier: "other", delayMin: 300 });
+    var s = C.escalationLetter(inp, C.assess(inp));
+    has(s, "Canadian Transportation Agency");
+  });
+  t("US escalation letter goes to the DOT", function () {
+    var inp = base({ from: "JFK", to: "LAX", carrier: "other", event: "cancel", reason: "weather", delayMin: 0 });
+    var s = C.escalationLetter(inp, C.assess(inp));
+    has(s, "Department of Transportation");
+    has(s, "14 CFR Part 260");
+  });
+  t("letters are empty when the assessment is not ok", function () {
+    eq(C.claimLetter({ from: "", to: "" }, null), "");
+    eq(C.escalationLetter({ from: "", to: "" }, null), "");
+  });
+  t("claim letter can be called with the input alone", function () {
+    has(C.claimLetter(EU_IN), "€250");
+  });
+
+  /* ── evidence and deadlines ───────────────────────────── */
+
+  t("eight evidence items in both languages", function () {
+    eq(C.evidence("en").length, 8); eq(C.evidence("ko").length, 8);
+    ok(C.evidence("en")[0].text !== C.evidence("ko")[0].text);
+  });
+  t("four deadline rows: EU, UK, CA, US", function () {
+    eq(C.DEADLINES.length, 4);
+    eq(C.DEADLINES.map(function (d) { return d.regime; }), ["EU", "UK", "CA", "US"]);
+    C.DEADLINES.forEach(function (d) { ok(d.claim && d.reply, d.regime); });
+  });
+  t("EU deadline mentions the 2027 revision and 9 months", function () {
+    has(C.DEADLINES[0].reply, "23 Oct 2027"); has(C.DEADLINES[0].reply, "9 months");
+  });
+  t("Canada deadline gives 1 year and 30 days", function () {
+    has(C.DEADLINES[2].claim, "1 year"); has(C.DEADLINES[2].reply, "30 days");
+  });
+
+  /* ── examples ─────────────────────────────────────────── */
+
+  t("four examples in both languages", function () {
+    eq(C.examples("en").length, 4); eq(C.examples("ko").length, 4);
+    ok(C.examples("en")[0].label !== C.examples("ko")[0].label);
+  });
+  t("example 1: EU delay, €250", function () {
+    var e = C.examples("en")[0]; var r = C.assess(e.input);
+    eq(r.mode, "EU"); eq(r.primary.perPassenger, 250);
+  });
+  t("example 2: UK cancellation, £520 × 2", function () {
+    var e = C.examples("en")[1]; var r = C.assess(e.input);
+    eq(r.mode, "UK"); eq(r.primary.perPassenger, 520); eq(r.primary.total, 1040);
+  });
+  t("example 3: Canada denied boarding, C$900", function () {
+    var e = C.examples("en")[2]; var r = C.assess(e.input);
+    eq(r.mode, "CA"); eq(r.primary.perPassenger, 900);
+  });
+  t("example 4: US cancellation, refund", function () {
+    var e = C.examples("en")[3]; var r = C.assess(e.input);
+    eq(r.mode, "US"); eq(r.us.status, "refund");
+  });
+  t("every example assesses ok", function () {
+    C.examples("en").forEach(function (e) { ok(C.assess(e.input).ok, e.id); });
+  });
+
+  /* ── report ───────────────────────────────────────────── */
+
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var fail = results.length - pass;
+  var body = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + r.name.replace(/</g, "&lt;") +
+      "</td><td class='" + (r.ok ? "pass" : "fail") + "'>" + (r.ok ? "pass" : "FAIL: " + r.detail.replace(/</g, "&lt;")) + "</td>";
+    body.appendChild(tr);
+  });
+  var summary = document.querySelector("#summary");
+  summary.textContent = pass + "/" + results.length + " passed" + (fail ? " · " + fail + " failed" : "");
+  summary.className = fail ? "fail" : "pass";
+  summary.setAttribute("data-pass", String(pass));
+  summary.setAttribute("data-fail", String(fail));
+  document.title = "Gate: engine tests, " + pass + "/" + results.length;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Gate">
+  <rect width="512" height="512" rx="112" fill="#1c4e6b"/>
+  <circle cx="256" cy="256" r="150" fill="#f6f3ec"/>
+  <g stroke="#1c4e6b" stroke-width="26" stroke-linecap="round">
+    <path d="M256 256V146"/>
+    <path d="M256 256h96"/>
+  </g>
+  <circle cx="256" cy="256" r="18" fill="#1c4e6b"/>
+  <g stroke="#f6f3ec" stroke-width="18" stroke-linecap="round" opacity=".9">
+    <path d="M256 76v22"/>
+    <path d="M436 256h-22"/>
+    <path d="M256 436v-22"/>
+    <path d="M76 256h22"/>
+  </g>
+</svg>

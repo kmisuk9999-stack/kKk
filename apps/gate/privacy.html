@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy · Gate</title>
+<meta name="description" content="What Gate stores, where it stores it, and what it never does: no account, no ticket upload, no analytics, no third-party scripts." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/gate/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261219a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Gate · privacy</p>
+  <h1>Nothing leaves the tab.</h1>
+  <p class="sub">Last updated 19 December 2026 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>The flight details you type: the two airport codes, the airline type, what happened, the delay, the reason the airline gave, the number of passengers, any flight number, date, booking reference, name and payout details you add for the letter, the evidence you tick, the cases you save to the claim log, and your language choice. No ticket photo, no boarding pass, no passport, no account, no location.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In your own browser's local storage, under the key <code>gate.v1</code>, on this device. A service worker caches the page itself so it opens without a network. There is no account, no server, no database and no backup on our side.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. Nothing you type is sent anywhere, and the page has no network connection to this app's authors.</li>
+    <li>No ticket or boarding-pass reading. There is no camera, no file upload and no OCR: you type the facts yourself.</li>
+    <li>No AI model on a server. The check is a fixed rule engine (distance bands, notice windows, the case-law list of extraordinary circumstances) running in this tab.</li>
+    <li>No contact with any airline. Gate does not send the letter for you and does not read your email.</li>
+    <li>No analytics, no cookies, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>Clear any field, remove a saved case, or clear this site's data in your browser settings, and everything is gone. In private browsing the desk works for that session only.</li>
+    <li>The printed sheet is written by your own browser to your own device.</li>
+  </ul>
+
+  <h2>Outside the app</h2>
+  <p>The kit is sold on Gumroad, which handles payment and its own data under its own policy. Gate is a rule desk, not legal advice: it reads the regulation and the case law as of December 2026 and does not look at your ticket or your correspondence. The enforcement body and the courts of the country where you flew decide the final outcome.</p>
+
+  <div class="ko" lang="ko">
+    <h2>개인정보 안내 (한국어)</h2>
+    <p><b>저장하는 것</b>: 직접 입력한 항공편 정보(공항 코드 두 개, 항공사 유형, 무슨 일이었는지, 지연 시간, 항공사가 댄 이유, 탑승객 수), 편지에 넣은 편명·날짜·예약 번호·이름·지급처, 증거 체크 표시, 청구 장부에 저장한 사건, 언어 설정뿐입니다. 탑승권 사진, 여권, 계정, 위치는 받지 않습니다.</p>
+    <p><b>저장 위치</b>: 이 기기의 브라우저 로컬 저장소(<code>gate.v1</code>)에만 남습니다. 계정도, 서버도, 데이터베이스도 없습니다. 서비스 워커는 페이지 자체를 캐시해 오프라인에서도 열리게 할 뿐, 입력한 내용은 어디로도 보내지 않습니다.</p>
+    <p><b>하지 않는 것</b>: 업로드, 탑승권 읽기, 서버 AI, 항공사와의 연락, 분석 스크립트, 쿠키, 외부 글꼴, 추적 픽셀. 모두 없습니다. 판정은 거리 구간·통보 시한·특별한 사정 목록이라는 고정 규칙을 브라우저 안에서 돌린 결과입니다.</p>
+    <p><b>직접 통제</b>: 입력칸을 지우거나 저장한 사건을 삭제하거나 브라우저 사이트 데이터를 지우면 모두 사라집니다. 인쇄 시트는 브라우저가 내 기기에 파일로 씁니다.</p>
+    <p><b>앱 밖</b>: 키트 결제는 Gumroad가 처리하며 Gumroad 자체 정책을 따릅니다. Gate는 법률 자문이 아니라 2026년 12월 기준 규정과 판례를 대 보는 데스크이며, 탑승권이나 주고받은 편지는 보지 않습니다. 최종 판단은 비행한 국가의 집행기관과 법원이 합니다.</p>
+  </div>
+
+  <a class="back" href="./">← Gate</a>
+</main>
+</body>
+</html>

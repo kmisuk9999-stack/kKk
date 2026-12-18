@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Gate: what a delayed flight is worth, and the letter that asks for it</title>
+<meta name="description" content="A flight that lands three hours late is worth a fixed amount per passenger under EU261, UK261 or Canada's APPR. Gate finds the rule that covers your route, checks whether the airline's excuse counts, works out the amount from the great-circle distance, and writes the claim letter and the escalation letter. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/gate/" />
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Gate" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Gate: what a delayed flight is worth, and the letter that asks for it" />
+<meta property="og:description" content="EU261 pays €250 to €600 for a flight that lands three hours late, set by distance and not by the ticket price. Gate finds the rule, tests the airline's excuse, prices the claim and writes the letter." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/gate/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/gate/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Gate: what a delayed flight is worth" />
+<meta name="twitter:description" content="Check the rule, the distance band and the airline's excuse. Then print the claim letter. Free, no account, nothing uploaded." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/gate/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261219a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gate: what a delayed flight is worth",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/gate/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free desk", "price": "0", "priceCurrency": "USD", "description": "Rule check for EU261, UK261, Canada APPR and the US DOT refund rule, distance band and amount, reason test, claim letter, escalation letter, evidence checklist, claim log and a one-page print sheet." },
+    { "@type": "Offer", "name": "The Gate Kit", "price": "19", "priceCurrency": "USD", "description": "The 26-page playbook, twelve excuses decoded, nine letters, the four rule tables, a workbook and a spreadsheet." }
+  ],
+  "description": "Finds the flight compensation rule that covers a route, checks whether the airline's reason counts as extraordinary circumstances, works out the fixed amount from the great-circle distance, and writes the claim and escalation letters. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Gate file the claim or contact the airline for me?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Gate works out the rule and the amount and writes the letters; you send them from your own email. It has no account, no server and no connection to any airline. That is also why the airline pays you the full amount instead of a share to a claims firm." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the compensation really a fixed amount, whatever I paid for the ticket?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Under EU261 and UK261 the amount is set by the great-circle distance of the journey, not by the fare: €250 or £220 up to 1,500 km, €400 or £350 up to 3,500 km, and €600 or £520 above that. Under Canada's APPR it is set by how late you arrive. The US sets no cash compensation for delay, only the refund right for a cancelled or significantly changed flight." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Gate know the distance?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Regulation 261/2004 measures a journey by the great-circle distance between the first airport of departure and the final destination, even when the ticket has a connection. Gate computes that distance from the coordinates of 258 airports. If your airport is not listed, the band can be checked with any great-circle calculator." }
+    },
+    {
+      "@type": "Question",
+      "name": "The airline said it was a technical fault or a crew shortage. Does that count?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Under EU261 and UK261, usually no. The Court of Justice has held that a technical problem is inherent in running an airline and is not an extraordinary circumstance (C-549/07 Wallentin-Hermann), and a crew shortage is not one either. A strike by the airline's own staff is also not extraordinary (C-28/20). Weather, an air traffic control strike or a bird strike can be, but the airline must also show it took all reasonable measures." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this legal advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is a rule desk on the facts you enter: it reads the regulation and the case law as of December 2026 and does not look at your ticket, your booking or your correspondence. The enforcement body and the courts of the country where you flew decide the final outcome." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#check" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Gate">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 27V13a11 11 0 0 1 22 0v14" />
+        <path d="M9.5 27V14.5a6.5 6.5 0 0 1 13 0V27" />
+        <path d="M13.6 27v-9.5a2.4 2.4 0 0 1 4.8 0V27" />
+      </svg>
+      <span>Gate</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#1c4e6b" data-paper="#f6f3ec" data-ink-dark="#7fb6d9" data-paper-dark="#0f1519" data-alpha="0.26" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The flight delay desk · EU261 · UK261 · Canada APPR · US DOT" data-ko="항공 지연 데스크 · EU261 · UK261 · 캐나다 APPR · 미국 DOT">The flight delay desk · EU261 · UK261 · Canada APPR · US DOT</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="A delayed flight is worth €250 to €600." data-ko="지연된 항공편에는 정해진 보상이 있습니다.">A delayed flight is worth €250 to €600.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="When a flight lands three hours late, the rule sets a fixed amount per passenger, and it has nothing to do with the ticket price. Gate works out which rule covers your route, whether the airline's excuse actually counts, how much is due, and writes the letter that asks for it. Free, in this tab." data-ko="항공편이 세 시간 늦게 도착하면 규정은 탑승객 1인당 정해진 금액을 지급하라고 정합니다. 티켓 가격과는 무관합니다. Gate는 내 노선에 어느 규정이 적용되는지, 항공사가 댄 이유가 실제로 인정되는 이유인지, 얼마가 나오는지 계산하고, 청구서까지 씁니다. 이 탭 안에서 무료로.">When a flight lands three hours late, the rule sets a fixed amount per passenger, and it has nothing to do with the ticket price. Gate works out which rule covers your route, whether the airline's excuse actually counts, how much is due, and writes the letter that asks for it. Free, in this tab.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#check"><span data-en="Check my flight" data-ko="내 항공편 확인">Check my flight</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#pro" data-en="The Gate Kit, $19" data-ko="The Gate Kit, $19">The Gate Kit, $19</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no ticket upload · nothing leaves this browser." data-ko="무료 · 계정 없음 · 탑승권 업로드 없음 · 이 브라우저 밖으로 나가지 않습니다.">Free · no account · no ticket upload · nothing leaves this browser.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="hero__facts" data-sx-reveal>
+      <div>
+        <b>€250 to €600</b>
+        <span data-en="fixed compensation per passenger under EU261, set by the distance of the journey, not by the fare" data-ko="EU261이 정한 탑승객 1인당 고정보상. 티켓값이 아니라 운항 거리로 정해집니다">fixed compensation per passenger under EU261, set by the distance of the journey, not by the fare</span>
+      </div>
+      <div>
+        <b>3 h</b>
+        <span data-en="late at the final destination: the arrival delay that triggers the fixed amount (CJEU, C-402/07 Sturgeon)" data-ko="최종 목적지 도착 지연. 세 시간을 넘기면 고정보상이 발생합니다(유럽사법재판소 C-402/07 Sturgeon)">late at the final destination: the arrival delay that triggers the fixed amount (CJEU, C-402/07 Sturgeon)</span>
+      </div>
+      <div>
+        <b>2 in 3</b>
+        <span data-en="eligible passengers never claim it (Skycop estimate for 2024 and 2025: about €6.5 bn a year left with the airlines)" data-ko="보상 대상인데도 청구하지 않는 비율 (Skycop 추정: 2024년 약 65억 유로가 항공사에 남음)">eligible passengers never claim it (Skycop estimate for 2024 and 2025: about €6.5 bn a year left with the airlines)</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Gate reads a delay">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Gate reads a delay" data-ko="Gate가 지연을 읽는 법">How Gate reads a delay</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="The amount is fixed. Not the ticket price." data-ko="금액은 정해져 있습니다. 티켓값이 아닙니다.">The amount is fixed. Not the ticket price.</h3>
+                <p data-en="A flight lands 3 h 10 min late. The great-circle distance is 1,470 km, so the band is the first one and the amount is €250 per passenger for everyone on the plane, whether they paid €29 or €900. Gate does the distance and the band in one step." data-ko="비행기가 3시간 10분 늦게 도착했습니다. 대권 거리가 1,470km라서 첫 번째 구간이고, 비행기에 탄 모든 사람이 1인당 250유로입니다. 2만 9천 원짜리 표든 90만 원짜리 표든 같습니다. Gate가 거리와 구간을 한 번에 계산합니다.">A flight lands 3 h 10 min late. The great-circle distance is 1,470 km, so the band is the first one and the amount is €250 per passenger for everyone on the plane, whether they paid €29 or €900.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="A technical fault is not an excuse." data-ko="기술적 결함은 변명이 되지 않습니다.">A technical fault is not an excuse.</h3>
+                <p data-en="Airlines call it “extraordinary circumstances”. Courts said no to technical faults, crew shortages and the airline's own strike, and yes to weather, an air traffic control strike and bird strikes. Read the table before you accept the voucher." data-ko="항공사는 ‘특별한 사정’이라고 말합니다. 법원은 기술적 결함, 승무원 부족, 항공사 자체 파업은 아니라고 했고, 악천후와 관제 파업, 조류 충돌은 될 수 있다고 했습니다. 바우처를 받기 전에 표를 보세요.">Airlines call it “extraordinary circumstances”. Courts said no to technical faults, crew shortages and the airline's own strike, and yes to weather, an air traffic control strike and bird strikes.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="The letter is already written." data-ko="청구서는 이미 쓰여 있습니다.">The letter is already written.</h3>
+                <p data-en="It names the article, the distance band and the amount, and asks for payment in 14 days. If the airline refuses, the escalation letter to the enforcement body, the CAA, the CTA or the DOT is one click away." data-ko="조항과 거리 구간, 금액을 적고 14일 안에 지급하라고 요구합니다. 항공사가 거절하면 집행기관, 영국 CAA, 캐나다 CTA, 미국 DOT로 보낼 상소문이 한 번의 클릭 뒤에 있습니다.">It names the article, the distance band and the amount, and asks for payment in 14 days. If the airline refuses, the escalation letter is one click away.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="60" y="28" width="400" height="364" rx="14" fill="var(--card)" stroke="var(--rule)" />
+                <text x="88" y="66" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8" fill="var(--ink-3)">DEPARTURES · GATE B12</text>
+                <text x="88" y="102" font-family="system-ui, sans-serif" font-size="15" fill="var(--ink)">AF 1024 · Paris CDG → Lisbon LIS</text>
+                <text x="88" y="126" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4" fill="var(--accent)">ARRIVED 3 H 10 MIN LATE</text>
+                <line x1="88" y1="146" x2="432" y2="146" stroke="var(--rule)" />
+                <text x="88" y="214" font-family="Georgia, serif" font-size="66" fill="var(--ink)">€250</text>
+                <text x="256" y="214" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink-3)">per passenger</text>
+                <text x="88" y="244" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.3" fill="var(--ink-3)">1 470 KM · BAND 1 OF 3 · GREAT-CIRCLE</text>
+                <g font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1.1">
+                  <rect x="88" y="276" width="112" height="30" rx="6" fill="var(--accent)" />
+                  <text x="144" y="295" text-anchor="middle" fill="#fff">≤ 1 500 KM</text>
+                  <rect x="206" y="276" width="112" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)" />
+                  <text x="262" y="295" text-anchor="middle" fill="var(--ink-3)">1 500 to 3 500</text>
+                  <rect x="324" y="276" width="108" height="30" rx="6" fill="var(--paper-2)" stroke="var(--rule)" />
+                  <text x="378" y="295" text-anchor="middle" fill="var(--ink-3)">&gt; 3 500 KM</text>
+                </g>
+                <g>
+                  <rect x="88" y="330" width="228" height="34" rx="17" fill="var(--accent-wash)" stroke="var(--accent)" stroke-dasharray="5 4" />
+                  <text x="202" y="352" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.2" fill="var(--accent)">ART. 7(1)(a) · €250 DUE</text>
+                </g>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="70" y="28" width="380" height="364" rx="14" fill="var(--card)" stroke="var(--rule)" />
+                <text x="94" y="62" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8" fill="var(--ink-3)">WHAT THE AIRLINE SAID</text>
+                <g font-family="system-ui, sans-serif" font-size="13.5" fill="var(--ink)">
+                  <text x="94" y="96">Technical fault</text>
+                  <text x="94" y="128">Crew shortage</text>
+                  <text x="94" y="160">Airline staff strike</text>
+                  <text x="94" y="192">Weather</text>
+                  <text x="94" y="224">ATC strike</text>
+                  <text x="94" y="256">Bird strike</text>
+                </g>
+                <g font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.2">
+                  <text x="392" y="96" fill="var(--accent)">✕ NO</text>
+                  <text x="392" y="128" fill="var(--accent)">✕ NO</text>
+                  <text x="392" y="160" fill="var(--accent)">✕ NO</text>
+                  <text x="392" y="192" fill="var(--ink-3)">✓ CAN</text>
+                  <text x="392" y="224" fill="var(--ink-3)">✓ CAN</text>
+                  <text x="392" y="256" fill="var(--ink-3)">✓ CAN</text>
+                </g>
+                <g stroke="var(--rule)">
+                  <line x1="94" y1="108" x2="426" y2="108" /><line x1="94" y1="140" x2="426" y2="140" /><line x1="94" y1="172" x2="426" y2="172" /><line x1="94" y1="204" x2="426" y2="204" /><line x1="94" y1="236" x2="426" y2="236" /><line x1="94" y1="268" x2="426" y2="268" />
+                </g>
+                <rect x="94" y="296" width="332" height="58" rx="10" fill="var(--accent-wash)" stroke="var(--accent)" />
+                <text x="110" y="320" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.2" fill="var(--accent)">ART. 5(3) · BURDEN ON THE AIRLINE</text>
+                <text x="110" y="340" font-family="system-ui, sans-serif" font-size="12" fill="var(--ink-2)">Prove the cause, and that every reasonable step was taken.</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="84" y="26" width="352" height="368" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="110" y="62" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.5" fill="var(--ink-3)">SUBJECT: CLAIM UNDER REG. 261/2004</text>
+                <text x="110" y="96" font-family="system-ui, sans-serif" font-size="13" fill="var(--ink)">AF 1024 · CDG → LIS · 14 Nov 2026</text>
+                <line x1="110" y1="112" x2="410" y2="112" stroke="var(--rule)" />
+                <g font-family="system-ui, sans-serif" font-size="12.5" fill="var(--ink-2)">
+                  <text x="110" y="142">I arrived 3 h 10 min after the</text>
+                  <text x="110" y="162">scheduled arrival time.</text>
+                  <text x="110" y="196">Under Art. 7(1)(a) I claim €250</text>
+                  <text x="110" y="216">per passenger.</text>
+                  <text x="110" y="250">Please pay within 14 days.</text>
+                </g>
+                <rect x="110" y="290" width="180" height="30" rx="15" fill="var(--accent)" />
+                <text x="200" y="310" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.2" fill="#fff">CLAIM SENT · 14 DAYS</text>
+                <text x="110" y="352" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="var(--ink-3)">NO REPLY → NEB · CAA · CTA · DOT</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="check">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Put in the flight. See what it is worth." data-ko="항공편을 넣으면 얼마인지 나옵니다.">Put in the flight. See what it is worth.</h2>
+        <p data-en="Two airport codes and how late you arrived. Gate picks the rule from the route, measures the great-circle distance, reads the reason the airline gave, and prices the claim for the whole booking." data-ko="공항 코드 두 개와 몇 시간 늦었는지만 넣으세요. Gate가 노선에서 규정을 고르고, 대권 거리를 재고, 항공사가 댄 이유를 읽고, 예약 전체의 청구 금액을 계산합니다.">Two airport codes and how late you arrived. Gate picks the rule from the route, measures the great-circle distance, reads the reason the airline gave, and prices the claim.</p>
+      </div>
+
+      <div class="desk">
+        <form class="card card--pad-lg" id="form" autocomplete="off" novalidate>
+          <div class="form__head">
+            <h3 data-en="Your flight" data-ko="내 항공편">Your flight</h3>
+            <span data-en="Nothing is sent anywhere" data-ko="어디로도 전송되지 않습니다">Nothing is sent anywhere</span>
+          </div>
+          <div class="examples" id="examples">
+            <span class="examples__label" data-en="Try one" data-ko="예시 하나">Try one</span>
+          </div>
+
+          <div class="grid">
+            <label class="field">
+              <span class="field__label" data-en="From (airport code)" data-ko="출발 (공항 코드)">From (airport code)</span>
+              <input type="text" id="from" list="airports" maxlength="3" placeholder="CDG" spellcheck="false" autocapitalize="characters" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="To (airport code)" data-ko="도착 (공항 코드)">To (airport code)</span>
+              <input type="text" id="to" list="airports" maxlength="3" placeholder="LIS" spellcheck="false" autocapitalize="characters" />
+            </label>
+            <datalist id="airports"></datalist>
+            <div class="field field--wide" style="margin-top:-6px">
+              <span class="field__hint" id="routeHint"></span>
+            </div>
+
+            <label class="field">
+              <span class="field__label" data-en="Airline" data-ko="항공사">Airline</span>
+              <select id="carrier">
+                <option value="eu" data-en="EU / EEA / Swiss airline" data-ko="EU·EEA·스위스 항공사">EU / EEA / Swiss airline</option>
+                <option value="uk" data-en="UK airline" data-ko="영국 항공사">UK airline</option>
+                <option value="other" data-en="Any other airline" data-ko="그 밖의 항공사">Any other airline</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="What happened" data-ko="무슨 일이었나요">What happened</span>
+              <select id="event">
+                <option value="delay" data-en="We were delayed" data-ko="지연됐다">We were delayed</option>
+                <option value="cancel" data-en="The flight was cancelled" data-ko="결항됐다">The flight was cancelled</option>
+                <option value="denied" data-en="I was denied boarding" data-ko="탑승을 거절당했다">I was denied boarding</option>
+              </select>
+            </label>
+
+            <div class="field field--wide">
+              <span class="field__label" data-en="How late did you arrive at your final destination?" data-ko="최종 목적지에 몇 시간 늦게 도착했나요?">How late did you arrive at your final destination?</span>
+              <div class="split" style="grid-template-columns:minmax(0,.5fr) minmax(0,.5fr)">
+                <input type="number" id="delayH" min="0" max="48" inputmode="numeric" placeholder="3" aria-label="Hours late" />
+                <input type="number" id="delayM" min="0" max="59" inputmode="numeric" placeholder="10" aria-label="Minutes late" />
+              </div>
+              <span class="field__hint" data-en="The time you touched down at the final destination, not the departure gate." data-ko="출발 게이트가 아니라 최종 목적지에 도착한 시각 기준입니다.">The time you touched down at the final destination, not the departure gate.</span>
+            </div>
+
+            <label class="field condRow" id="noticeRow">
+              <span class="field__label" data-en="When were you told about the cancellation?" data-ko="결항을 언제 알았나요?">When were you told about the cancellation?</span>
+              <select id="notice">
+                <option value="3" data-en="Less than 7 days before, or at the airport" data-ko="출발 7일 이내 또는 공항에서">Less than 7 days before, or at the airport</option>
+                <option value="10" data-en="7 to 13 days before" data-ko="출발 7~13일 전">7 to 13 days before</option>
+                <option value="14" data-en="14 days or more before" data-ko="출발 14일 이상 전">14 days or more before</option>
+              </select>
+            </label>
+
+            <div class="field condRow" id="carrierSizeRow">
+              <span class="field__label" data-en="Canada only: large carrier (2 million+ passengers a year)?" data-ko="캐나다 전용: 대형 항공사였나요(연 200만 명 이상)?" style="font-weight:600">Canada only: large carrier (2 million+ passengers a year)?</span>
+              <select id="carrierSize">
+                <option value="large" data-en="Yes, large carrier" data-ko="예, 대형 항공사">Yes, large carrier</option>
+                <option value="small" data-en="No, small carrier" data-ko="아니요, 소형 항공사">No, small carrier</option>
+              </select>
+            </div>
+
+            <div class="field field--wide condRow" id="rebookedRow" style="flex-direction:column;gap:10px">
+              <label class="check"><input type="checkbox" id="rebooked" /> <span data-en="The airline put me on another flight" data-ko="항공사가 다른 항공편에 태웠다">The airline put me on another flight</span></label>
+              <label class="field" id="earlyRow" style="display:none">
+                <span class="field__label" data-en="How many minutes earlier than the original did the replacement leave? (0 if it left at the same time or later)" data-ko="대체편이 원래 편보다 몇 분 일찍 출발했나요? (같은 시각이거나 늦게 출발했으면 0)">How many minutes earlier than the original did the replacement leave?</span>
+                <input type="number" id="early" min="0" max="1440" inputmode="numeric" placeholder="0" />
+              </label>
+            </div>
+
+            <div class="field field--wide condRow" id="volunteerRow">
+              <label class="check"><input type="checkbox" id="volunteer" /> <span data-en="I volunteered to give up my seat (the airline asked for volunteers first)" data-ko="자발적으로 좌석을 양보했다(항공사가 먼저 자원자를 찾았다)">I volunteered to give up my seat</span></label>
+            </div>
+
+            <label class="field field--wide">
+              <span class="field__label" data-en="What reason did the airline give?" data-ko="항공사는 무슨 이유를 댔나요?">What reason did the airline give?</span>
+              <select id="reason"></select>
+            </label>
+
+            <label class="field">
+              <span class="field__label" data-en="Passengers" data-ko="탑승객 수">Passengers</span>
+              <input type="number" id="passengers" min="1" max="9" inputmode="numeric" value="1" />
+            </label>
+          </div>
+
+          <details class="more" style="margin-top:16px">
+            <summary style="cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink-2)" data-en="Add flight details for the letter (optional)" data-ko="편지에 넣을 항공편 정보 (선택)">Add flight details for the letter (optional)</summary>
+            <div class="grid" style="margin-top:12px">
+              <label class="field">
+                <span class="field__label" data-en="Flight number" data-ko="편명">Flight number</span>
+                <input type="text" id="flightNo" maxlength="12" placeholder="AF 1024" spellcheck="false" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Flight date" data-ko="탑승 날짜">Flight date</span>
+                <input type="date" id="flightDate" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Booking reference" data-ko="예약 번호">Booking reference</span>
+                <input type="text" id="booking" maxlength="12" placeholder="K7X2QP" spellcheck="false" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Your name (for the letter)" data-ko="이름 (편지 서명용)">Your name (for the letter)</span>
+                <input type="text" id="passengerName" maxlength="80" placeholder="-" />
+              </label>
+              <label class="field field--wide">
+                <span class="field__label" data-en="Payout details for the airline (IBAN, or 'same card as the booking')" data-ko="항공사에 알려 줄 지급처 (IBAN 또는 ‘예약한 카드로’)">Payout details for the airline (IBAN, or 'same card as the booking')</span>
+                <input type="text" id="payout" maxlength="120" placeholder="-" />
+              </label>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn btn--quiet" id="clearBtn" data-en="Clear" data-ko="지우기">Clear</button>
+            <button type="button" class="btn btn--small js-print" data-en="Print my one-page sheet" data-ko="한 장 시트 인쇄">Print my one-page sheet</button>
+          </div>
+        </form>
+
+        <aside class="card card--pad-lg verdict" id="verdict" aria-live="polite">
+          <div class="verdict__empty" data-en="Enter the route and the delay. The amount, the rule and the reason test appear here." data-ko="노선과 지연 시간을 넣으세요. 금액, 근거 규정, 이유 판정이 여기 나타납니다.">Enter the route and the delay. The amount, the rule and the reason test appear here.</div>
+        </aside>
+      </div>
+
+      <div class="careStrip" data-sx-reveal>
+        <div>
+          <b data-en="Still due, whatever the reason" data-ko="이유가 무엇이든 남는 권리">Still due, whatever the reason</b>
+          <span data-en="Meals and two calls from 2 h (short), 3 h (mid) or 4 h (long), a hotel if you are stuck overnight, and a full refund if the delay at the gate reaches 5 h. EU261 Art. 8 and 9." data-ko="단거리 2시간, 중거리 3시간, 장거리 4시간부터 식사와 통화 2회, 밤을 새우면 호텔, 출발 지연이 5시간에 이르면 전액 환불. EU261 제8~9조.">Meals and two calls from 2 h (short), 3 h (mid) or 4 h (long), a hotel if you are stuck overnight, and a full refund if the delay at the gate reaches 5 h.</span>
+        </div>
+        <div>
+          <b data-en="When the airline refuses" data-ko="항공사가 거절하면">When the airline refuses</b>
+          <span data-en="An “extraordinary circumstance” has to be proved by the airline, twice over: the cause was outside its control, and it took every reasonable measure. Ask for the evidence." data-ko="‘특별한 사정’은 항공사가 두 가지를 모두 증명해야 합니다. 통제 밖의 원인이었고, 합리적인 모든 조치를 다했다는 것. 증거를 요구하세요.">An “extraordinary circumstance” has to be proved by the airline, twice over. Ask for the evidence.</span>
+        </div>
+        <div>
+          <b data-en="The clock on the reply" data-ko="답변 시한">The clock on the reply</b>
+          <span data-en="EU: the Commission recommends 2 months (30 days for the airline from Oct 2027). UK: 8 weeks, then ADR or the CAA's PACT. Canada: 30 days. US refund: 7 business days on a card." data-ko="EU: 집행위 권고 2개월(2027년 10월부터 항공사 30일). 영국: 8주 뒤 ADR 또는 CAA PACT. 캐나다: 30일. 미국 환불: 카드 7영업일.">EU: 2 months. UK: 8 weeks, then ADR or the CAA's PACT. Canada: 30 days. US refund: 7 business days on a card.</span>
+        </div>
+      </div>
+
+      <div class="card card--pad-lg letterCard" id="letterCard">
+        <div class="letter__head">
+          <h3 data-en="The letter" data-ko="청구서">The letter</h3>
+          <div class="seg" role="group" aria-label="Letter type">
+            <button type="button" data-letter="claim" aria-pressed="true" data-en="Claim letter" data-ko="청구서">Claim letter</button>
+            <button type="button" data-letter="escalation" aria-pressed="false" data-en="Escalation letter" data-ko="상소문">Escalation letter</button>
+          </div>
+          <button type="button" class="btn btn--small" id="copyLetter" data-en="Copy" data-ko="복사">Copy</button>
+          <button type="button" class="btn btn--small js-print" data-en="Print A4 sheet" data-ko="A4 시트 인쇄">Print A4 sheet</button>
+        </div>
+        <pre class="letterPre" id="letterText"></pre>
+        <p class="field__hint" style="margin-top:10px" data-en="Written in English so it can be sent to any airline. Fill the flight details above to replace the placeholders." data-ko="어느 항공사에든 보낼 수 있게 영어로 씁니다. 위에 항공편 정보를 넣으면 자리표시자가 채워집니다.">Written in English so it can be sent to any airline. Fill the flight details above to replace the placeholders.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="excuses">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="What the airline calls “extraordinary circumstances”." data-ko="항공사가 말하는 ‘특별한 사정’.">What the airline calls “extraordinary circumstances”.</h2>
+        <p data-en="Two tests, both on the airline: the cause must be outside its control, and it must have taken all reasonable measures. Courts have said which excuses pass and which do not." data-ko="두 가지 시험을 모두 항공사가 통과해야 합니다. 원인이 통제 밖이어야 하고, 합리적인 모든 조치를 다했어야 합니다. 법원이 어떤 변명이 통과하고 어떤 것이 안 되는지 정해 두었습니다.">Two tests, both on the airline: the cause must be outside its control, and it must have taken all reasonable measures. Courts have said which excuses pass and which do not.</p>
+      </div>
+      <div class="excuseGrid" id="excuseGrid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="steps">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="From the gate to the money." data-ko="게이트에서 돈까지.">From the gate to the money.</h2>
+        <p data-en="Five steps, the evidence that decides a claim, and the clock each rule runs on." data-ko="다섯 단계, 청구를 가르는 증거, 그리고 규정마다 다른 시한.">Five steps, the evidence that decides a claim, and the clock each rule runs on.</p>
+      </div>
+      <div class="stepsGrid">
+        <div class="card card--pad-lg">
+          <ol class="stepList">
+            <li><span class="no">01</span><div><b data-en="Save the record" data-ko="기록을 모읍니다">Save the record</b><span data-en="Eight pieces of evidence. The boarding pass, the arrival time and the airline's own notice decide most claims." data-ko="증거 여덟 가지. 탑승권, 도착 시각, 항공사의 안내문 셋이 대부분의 청구를 가릅니다.">Eight pieces of evidence. The boarding pass, the arrival time and the airline's own notice decide most claims.</span></div></li>
+            <li><span class="no">02</span><div><b data-en="Send the claim letter" data-ko="청구서를 보냅니다">Send the claim letter</b><span data-en="Name the article, the band and the amount, and ask for payment in 14 days. Copy it from the desk above and keep a dated copy." data-ko="조항, 구간, 금액을 적고 14일 안에 지급하라고 요구합니다. 위 데스크에서 복사해 보내고 날짜가 남은 사본을 보관하세요.">Name the article, the band and the amount, and ask for payment in 14 days. Keep a dated copy.</span></div></li>
+            <li><span class="no">03</span><div><b data-en="Wait the reply" data-ko="답변을 기다립니다">Wait the reply</b><span data-en="EU: no statutory deadline today, and the Commission recommends 2 months. UK: 8 weeks. Canada: 30 days. US refund: 7 business days on a card." data-ko="EU: 지금은 법정 시한이 없고 집행위는 2개월을 권고합니다. 영국: 8주. 캐나다: 30일. 미국 환불: 카드 7영업일.">EU: 2 months. UK: 8 weeks. Canada: 30 days. US refund: 7 business days on a card.</span></div></li>
+            <li><span class="no">04</span><div><b data-en="Escalate if refused" data-ko="거절하면 상소합니다">Escalate if refused</b><span data-en="EU: the national enforcement body of the departure country. UK: the airline's ADR scheme or the CAA's PACT. Canada: the CTA. US: the DOT." data-ko="EU: 출발국 국가집행기관. 영국: 항공사가 가입한 ADR 또는 CAA PACT. 캐나다: CTA. 미국: DOT.">EU: the national enforcement body of the departure country. UK: ADR or PACT. Canada: the CTA. US: the DOT.</span></div></li>
+            <li><span class="no">05</span><div><b data-en="Court or chargeback" data-ko="소송 또는 카드 이의제기">Court or chargeback</b><span data-en="The enforcement body does not order the money; the court does. National limitation periods run from 1 year (Poland) to 5 (France, Spain). Card chargeback: 60 days from the statement." data-ko="집행기관은 돈을 명령하지 못하고 법원이 합니다. 국가별 소멸시효는 1년(폴란드)부터 5년(프랑스·스페인)까지. 카드 이의제기는 명세서 나온 뒤 60일.">The enforcement body does not order the money; the court does. Card chargeback: 60 days from the statement.</span></div></li>
+          </ol>
+        </div>
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="The evidence list" data-ko="증거 목록">The evidence list</h3>
+            <span class="evCount" id="evCount"></span>
+          </div>
+          <ul class="evList" id="evList"></ul>
+        </div>
+      </div>
+
+      <table class="deadlineTable" id="deadlineTable" aria-label="Claim deadlines by rule">
+        <thead><tr><th data-en="Rule" data-ko="규정">Rule</th><th data-en="How long you have to claim" data-ko="청구할 수 있는 기간">How long you have to claim</th><th data-en="How long the airline has to reply" data-ko="항공사 답변 시한">How long the airline has to reply</th></tr></thead>
+        <tbody id="deadlineBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="log">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Keep the claim in one place." data-ko="청구를 한곳에 모읍니다.">Keep the claim in one place.</h2>
+        <p data-en="Save the case from the verdict card. The status and the dates stay in this browser only; nothing is sent anywhere." data-ko="판정 카드에서 사건을 저장하세요. 상태와 날짜는 이 브라우저에만 남고 어디로도 보내지 않습니다.">Save the case from the verdict card. The status and the dates stay in this browser only.</p>
+      </div>
+      <ul class="logList" id="logList"></ul>
+      <p class="logEmpty" id="logEmpty" data-en="No saved cases yet. Run a check above and press “Save to the claim log”." data-ko="저장된 사건이 없습니다. 위에서 확인한 뒤 ‘청구 장부에 저장’을 누르세요.">No saved cases yet. Run a check above and press “Save to the claim log”.</p>
+    </div>
+  </section>
+
+  <section class="band" id="pro">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The Gate Kit." data-ko="The Gate Kit.">The Gate Kit.</h2>
+        <p data-en="The desk handles the flight in front of you. The kit is the whole drawer: every band table for the four rules, the excuse list with the cases behind it, nine ready letters and the spreadsheet that keeps the claim from being forgotten." data-ko="데스크는 눈앞의 항공편 하나를 처리합니다. 키트는 서랍 전체입니다. 네 가지 규정의 구간 표, 판례가 붙은 이유 목록, 바로 쓰는 편지 아홉 통, 청구를 잊지 않게 해 주는 스프레드시트까지.">The desk handles the flight in front of you. The kit is the whole drawer: the band tables for the four rules, the excuse list with the cases behind it, nine ready letters and the spreadsheet.</p>
+      </div>
+      <div class="kit">
+        <ul class="kit__list card card--pad-lg" style="list-style:none">
+          <li><span class="kit__no">01</span><div><b data-en="A 26-page playbook" data-ko="26쪽 플레이북">A 26-page playbook</b><span data-en="How each rule works: EU261, UK261, Canada's APPR and the US DOT refund rule; the band tables, the 14-day notice table, the re-routing windows and the limitation period of each country." data-ko="EU261, UK261, 캐나다 APPR, 미국 DOT 환불 규정이 각각 어떻게 돌아가는지, 구간 표, 14일 통보 표, 대체편 구간, 국가별 소멸시효까지.">How each rule works, EU261, UK261, APPR, the US DOT refund rule, the band tables, the 14-day notice table, the re-routing windows and the limitation periods.</span></div></li>
+          <li><span class="kit__no">02</span><div><b data-en="Seventeen excuses, decoded" data-ko="항공사 변명 17개 해설">Seventeen excuses, decoded</b><span data-en="Technical fault, crew shortage, the airline's own strike, weather, ATC strike, bird strike, medical emergency, unruly passenger, with the case that decides each." data-ko="기술적 결함, 승무원 부족, 항공사 파업, 악천후, 관제 파업, 조류 충돌, 의료 응급, 난동 승객까지, 각각을 가르는 판례와 함께.">Technical fault, crew shortage, the airline's own strike, weather, ATC strike, bird strike, medical emergency, unruly passenger, with the case that decides each.</span></div></li>
+          <li><span class="kit__no">03</span><div><b data-en="Nine ready letters" data-ko="바로 쓰는 편지 9통">Nine ready letters</b><span data-en="EU261 claim, UK261 claim, Canada APPR request, US refund request, US denied-boarding claim, EU denied-boarding claim, and three escalation letters (NEB, CAA PACT / ADR, CTA / DOT)." data-ko="EU261 청구, UK261 청구, 캐나다 APPR 요청, 미국 환불 요청, 미국 탑승 거절 청구, EU 탑승 거절 청구, 그리고 상소문 세 통(NEB, CAA PACT·ADR, CTA·DOT).">EU261 claim, UK261 claim, Canada APPR request, US refund request, US denied-boarding claim, EU denied-boarding claim, and three escalation letters.</span></div></li>
+          <li><span class="kit__no">04</span><div><b data-en="The four rule cards" data-ko="규정 카드 네 장">The four rule cards</b><span data-en="One page each: amounts, distance bands, notice windows, deadlines and the one thing most people get wrong." data-ko="한 장씩: 금액, 거리 구간, 통보 시한, 마감, 사람들이 가장 많이 틀리는 한 가지.">One page each: amounts, distance bands, notice windows, deadlines and the one thing most people get wrong.</span></div></li>
+          <li><span class="kit__no">05</span><div><b data-en="The workbook (DOCX)" data-ko="워크북(DOCX)">The workbook (DOCX)</b><span data-en="Case record, letter planner, evidence checklist, timeline and a log for several flights at once." data-ko="사건 기록, 편지 초안, 증거 체크리스트, 타임라인, 여러 항공편을 한꺼번에 적는 장부.">Case record, letter planner, evidence checklist, timeline and a log for several flights at once.</span></div></li>
+          <li><span class="kit__no">06</span><div><b data-en="The spreadsheet (XLSX)" data-ko="스프레드시트(XLSX)">The spreadsheet (XLSX)</b><span data-en="An entitlement calculator with formulas that match the free desk, a 30-row claim log, a deadline tracker and the band tables." data-ko="무료 데스크와 같은 수식의 보상 계산기, 30행 청구 장부, 마감 추적표, 구간 표.">An entitlement calculator with formulas that match the free desk, a 30-row claim log, a deadline tracker and the band tables.</span></div></li>
+        </ul>
+
+        <div class="card card--pad-lg">
+          <p class="verdict__label" data-en="One payment, no subscription" data-ko="1회 결제, 구독 아님">One payment, no subscription</p>
+          <div class="price"><b>$19</b><span data-en="on Gumroad · PDF + XLSX + DOCX" data-ko="Gumroad · PDF + XLSX + DOCX">on Gumroad · PDF + XLSX + DOCX</span></div>
+          <p style="color:var(--ink-2);font-size:14px" data-en="Claims firms take 25 to 35% of the amount. This kit is one payment and you keep the whole compensation." data-ko="보상 대행사는 금액의 25~35%를 가져갑니다. 이 키트는 1회 결제이고 보상 전액이 당신 것입니다.">Claims firms take 25 to 35% of the amount. This kit is one payment and you keep the whole compensation.</p>
+          <div class="sx-cta-row" style="margin-top:16px">
+            <a class="sx-btn sx-btn--primary" id="kitLink" href="https://kismet43.gumroad.com/l/gate-kit" target="_blank" rel="noopener"><span data-en="Get the Gate Kit, $19" data-ko="The Gate Kit 구매, $19">Get the Gate Kit, $19</span><span class="sx-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <p class="sx-micro" data-en="Instant download · 30-day refund, no questions · the free desk stays free." data-ko="즉시 다운로드 · 30일 환불, 질문 없음 · 무료 데스크는 계속 무료.">Instant download · 30-day refund, no questions · the free desk stays free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions before you claim" data-ko="청구하기 전에">Questions before you claim</h2>
+      </div>
+      <div data-sx-reveal>
+        <details open>
+          <summary data-en="Does Gate file the claim or contact the airline for me?" data-ko="항공사에 직접 청구하거나 연락해 주나요?">Does Gate file the claim or contact the airline for me?</summary>
+          <p data-en="No. Gate works out the rule and the amount and writes the letters; you send them from your own email. It has no account, no server and no connection to any airline. That is also why the airline pays you the full amount instead of a share to a claims firm." data-ko="아니요. Gate는 규정과 금액을 계산하고 편지를 써 줄 뿐이고, 보내는 것은 직접 하시면 됩니다. 계정도, 서버도, 항공사와의 연결도 없습니다. 그래서 대행사에 수수료를 떼 주지 않고 전액을 받습니다.">No. Gate works out the rule and the amount and writes the letters; you send them from your own email. It has no account, no server and no connection to any airline.</p>
+        </details>
+        <details>
+          <summary data-en="Is the compensation really a fixed amount, whatever I paid for the ticket?" data-ko="보상은 티켓값과 상관없이 정해져 있나요?">Is the compensation really a fixed amount, whatever I paid for the ticket?</summary>
+          <p data-en="Under EU261 and UK261 the amount is set by the great-circle distance of the journey, not by the fare: €250 or £220 up to 1,500 km, €400 or £350 up to 3,500 km, and €600 or £520 above that. Under Canada's APPR it is set by how late you arrive. The US sets no cash compensation for delay, only the refund right for a cancelled or significantly changed flight." data-ko="EU261과 UK261에서는 티켓값이 아니라 대권 거리로 금액이 정해집니다. 1,500km까지 250유로 또는 220파운드, 3,500km까지 400유로 또는 350파운드, 그 이상은 600유로 또는 520파운드입니다. 캐나다 APPR은 얼마나 늦게 도착했는지로 정합니다. 미국은 지연에 대한 현금 보상은 없고, 결항·중대한 변경 때 환불받을 권리만 있습니다.">Under EU261 and UK261 the amount is set by the great-circle distance of the journey, not by the fare: €250 or £220 up to 1,500 km, €400 or £350 up to 3,500 km, and €600 or £520 above that.</p>
+        </details>
+        <details>
+          <summary data-en="How does Gate know the distance?" data-ko="거리는 어떻게 아나요?">How does Gate know the distance?</summary>
+          <p data-en="Regulation 261/2004 measures a journey by the great-circle distance between the first airport of departure and the final destination, even when the ticket has a connection. Gate computes that distance from the coordinates of 258 airports. If your airport is not listed, the band can be checked with any great-circle calculator." data-ko="EU261은 환승이 있어도 첫 출발 공항과 최종 목적지 사이의 대권 거리로 운항 거리를 잽니다. Gate는 258개 공항의 좌표로 그 거리를 계산합니다. 목록에 없는 공항이면 아무 대권 거리 계산기로 구간을 확인하세요.">Regulation 261/2004 measures a journey by the great-circle distance between the first airport of departure and the final destination. Gate computes that distance from the coordinates of 258 airports.</p>
+        </details>
+        <details>
+          <summary data-en="The airline said it was a technical fault or a crew shortage. Does that count?" data-ko="항공사가 기술적 결함이나 승무원 부족이라고 했습니다. 인정되나요?">The airline said it was a technical fault or a crew shortage. Does that count?</summary>
+          <p data-en="Under EU261 and UK261, usually no. The Court of Justice has held that a technical problem is inherent in running an airline and is not an extraordinary circumstance (C-549/07 Wallentin-Hermann), and a crew shortage is not one either. A strike by the airline's own staff is also not extraordinary (C-28/20). Weather, an air traffic control strike or a bird strike can be, but the airline must also show it took all reasonable measures." data-ko="EU261과 UK261에서는 보통 아닙니다. 기술적 문제는 항공사가 원래 감당할 일이어서 특별한 사정이 아니라고 유럽사법재판소가 판단했습니다(C-549/07 Wallentin-Hermann). 승무원 부족도 마찬가지이고, 항공사 직원 파업도 특별한 사정이 아닙니다(C-28/20). 악천후, 관제 파업, 조류 충돌은 될 수 있지만 항공사가 합리적인 모든 조치를 다했다는 점도 증명해야 합니다.">Under EU261 and UK261, usually no. A technical problem is inherent in running an airline (C-549/07 Wallentin-Hermann), and a crew shortage is not extraordinary either. A strike by the airline's own staff is also not (C-28/20).</p>
+        </details>
+        <details>
+          <summary data-en="Is this legal advice?" data-ko="법률 자문인가요?">Is this legal advice?</summary>
+          <p data-en="No. It is a rule desk on the facts you enter: it reads the regulation and the case law as of December 2026 and does not look at your ticket, your booking or your correspondence. The enforcement body and the courts of the country where you flew decide the final outcome." data-ko="아니요. 입력한 사실관계에 규정을 대 보는 데스크입니다. 2026년 12월 기준 규정과 판례를 읽을 뿐이고, 탑승권·예약·주고받은 편지는 보지 않습니다. 최종 판단은 비행한 국가의 집행기관과 법원이 합니다.">No. It is a rule desk on the facts you enter: it reads the regulation and the case law as of December 2026 and does not look at your ticket, your booking or your correspondence.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="sheet" id="sheet" aria-hidden="true">
+  <h1 data-en="Gate: the claim sheet" data-ko="Gate: 청구 시트">Gate: the claim sheet</h1>
+  <p class="meta" id="sheetMeta"></p>
+  <table class="caseTable" id="sheetCase"></table>
+  <h2 data-en="The claim letter" data-ko="청구서">The claim letter</h2>
+  <div class="letter" id="sheetLetter"></div>
+  <h2 data-en="Evidence to attach" data-ko="첨부할 증거">Evidence to attach</h2>
+  <ul class="evcols" id="sheetEvidence"></ul>
+  <p class="foot" id="sheetFoot"></p>
+</section>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Gate · the flight delay desk" data-ko="Gate · 항공 지연 데스크">Gate · the flight delay desk</p>
+        <h2 class="sx-mega__head" data-en="The rule was written in 2004. The airline still hopes you never read it." data-ko="규정은 2004년에 쓰였습니다. 항공사는 당신이 읽지 않기를 바랄 뿐입니다.">The rule was written in 2004. The airline still hopes you never read it.</h2>
+        <p class="sx-mega__pitch" data-en="Gate finds the rule that covers your route, checks whether the airline's excuse counts, works out the amount from the great-circle distance, and writes the claim and escalation letters. Free, in the tab, with nothing uploaded." data-ko="Gate는 내 노선에 적용되는 규정을 찾고, 항공사의 변명이 통하는지 따지고, 대권 거리로 금액을 계산하고, 청구서와 상소문을 씁니다. 탭 안에서 무료로, 아무것도 올리지 않고.">Gate finds the rule that covers your route, checks whether the airline's excuse counts, works out the amount from the great-circle distance, and writes the claim and escalation letters.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="https://kismet43.gumroad.com/l/gate-kit" target="_blank" rel="noopener"><span data-en="Get the Gate Kit, $19" data-ko="The Gate Kit 구매, $19">Get the Gate Kit, $19</span><span class="sx-arrow" aria-hidden="true">→</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#check" data-en="Back to the desk" data-ko="데스크로 돌아가기">Back to the desk</a>
+        </div>
+        <p class="sx-micro" data-en="One payment on Gumroad · no subscription, no account · the free desk stays free." data-ko="Gumroad 1회 결제 · 구독·계정 없음 · 무료 데스크는 계속 무료.">One payment on Gumroad · no subscription, no account · the free desk stays free.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#check" data-en="Check a flight" data-ko="항공편 확인">Check a flight</a><span data-en="Rule, distance, amount" data-ko="규정, 거리, 금액">Rule, distance, amount</span></li>
+            <li><a href="#excuses" data-en="Excuse decoder" data-ko="변명 해설">Excuse decoder</a><span data-en="What counts, what does not" data-ko="인정되는 것, 안 되는 것">What counts, what does not</span></li>
+            <li><a href="#steps" data-en="Evidence and clocks" data-ko="증거와 시한">Evidence and clocks</a><span data-en="Five steps, eight documents" data-ko="다섯 단계, 여덟 가지 문서">Five steps, eight documents</span></li>
+            <li><a href="#log" data-en="Claim log" data-ko="청구 장부">Claim log</a><span data-en="One place for every claim" data-ko="모든 청구를 한곳에">One place for every claim</span></li>
+            <li><a href="#pro" data-en="The Gate Kit" data-ko="The Gate Kit">The Gate Kit</a><span data-en="26 pages · 9 letters · $19" data-ko="26쪽 · 편지 9통 · $19">26 pages · 9 letters · $19</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/notice/">Notice</a><span data-en="The last day to cancel a contract" data-ko="계약을 해지할 수 있는 마지막 날">The last day to cancel a contract</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel</a><span data-en="Lab results, kept and read properly" data-ko="검진 수치를 제대로 보관하고 읽기">Lab results, kept and read properly</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/docket/">Docket</a><span data-en="The year of work, written down" data-ko="1년의 성과를 기록으로">The year of work, written down</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Twenty-four in one page" data-ko="한 페이지에 24개">Twenty-four in one page</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/flight-delay-compensation-eu261/" id="guideLink">The flight delay guide</a><span data-en="What the airline owes, and how to ask" data-ko="항공사가 무엇을 내야 하는지, 어떻게 청구하는지">What the airline owes, and how to ask</span></li>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word" aria-hidden="true">Gate</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Gate · a tool from Halftone Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>
