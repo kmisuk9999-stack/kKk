@@ -550,7 +550,8 @@
     var band = res.band ? BAND_LABEL.en[res.band] : "";
     var st = p ? (STATUS.en[p.status] || STATUS.en.eligible) : (us ? (STATUS.en[us.status] || STATUS.en.no_cash) : STATUS.en.no_rule);
     var amt = p && p.perPassenger > 0 ? C.formatMoney(p.perPassenger, p.currency) + " × " + inp.passengers
-      : (us && us.perPassenger > 0 ? "up to " + C.formatMoney(us.perPassenger, "USD") : "-");
+      : (us && us.perPassenger > 0 ? "up to " + C.formatMoney(us.perPassenger, "USD")
+        : (us && us.status === "refund" ? "full refund of fare, taxes and fees (14 CFR 260.6)" : "-"));
     var rows = [
       ["Route", res.from.city + " (" + res.from.code + ") → " + res.to.city + " (" + res.to.code + ")"],
       ["Flight", [inp.flightNo || "-", inp.date || "-", inp.booking ? "booking " + inp.booking : ""].join(" · ")],
