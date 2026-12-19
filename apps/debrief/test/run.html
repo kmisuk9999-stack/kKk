@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Debrief: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 900px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Debrief: engine tests</h1>
+<p class="note">Rule engine on the facts typed in: causes, marks lost, recoverability priors, the four-week plan, retry dates, calendar and CSV. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.DebriefCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 160)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+  function near(a, b, eps, msg) {
+    if (Math.abs(a - b) > (eps || 0.0001)) throw new Error((msg || "near") + " expected " + b + ", got " + a);
+  }
+
+  var TODAY = "2026-12-20";
+
+  function mathsEntries() {
+    return [
+      { topic: "Algebra", marks: 6, cause: "careless" },
+      { topic: "Algebra", marks: 3, cause: "misread" },
+      { topic: "Trigonometry", marks: 4, cause: "method" },
+      { topic: "Probability", marks: 4, cause: "concept" },
+      { topic: "Graphs", marks: 4, cause: "time" },
+      { topic: "Angles", marks: 3, cause: "method" },
+      { topic: "Ratio", marks: 2, cause: "careless" },
+      { topic: "Statistics", marks: 2, cause: "misread" }
+    ];
+  }
+  function base(over) {
+    var o = {
+      lang: "en", today: TODAY, exam: "Maths mock", taken: "2026-12-18", next: "2027-01-10",
+      score: 52, total: 80, entries: mathsEntries()
+    };
+    for (var k in over) if (Object.prototype.hasOwnProperty.call(over, k)) o[k] = over[k];
+    return o;
+  }
+  function A(over) { return C.assess(base(over)); }
+
+  /* ── causes and weights ─────────────────────────────── */
+
+  t("seven causes", function () { eq(C.CAUSES.length, 7); });
+  t("cause ids in order", function () {
+    eq(C.CAUSES.map(function (c) { return c.id; }), ["careless", "misread", "method", "memory", "time", "concept", "blank"]);
+  });
+  t("every cause has both languages for every field", function () {
+    C.CAUSES.forEach(function (c) {
+      ["en", "ko"].forEach(function (l) { ok(c[l] && c[l].length > 1, c.id + " label " + l); });
+      ["look", "drill", "how", "speed", "play"].forEach(function (f) {
+        ok(c[f].en && c[f].en.length > 5, c.id + " " + f + " en");
+        ok(c[f].ko && c[f].ko.length > 3, c.id + " " + f + " ko");
+      });
+    });
+  });
+  t("weights exist and are monotonic for all causes", function () {
+    C.CAUSES.forEach(function (c) {
+      ok(c.w["7"] > 0 && c.w["7"] <= c.w["21"] && c.w["21"] <= c.w["35"] && c.w["35"] <= 1, c.id);
+    });
+  });
+  t("careless and concept start at the expected weights", function () {
+    eq(C.causeById("careless").w, { "7": 0.7, "21": 0.85, "35": 0.9 });
+    eq(C.causeById("concept").w, { "7": 0.15, "21": 0.4, "35": 0.6 });
+  });
+  t("causeById returns null for an unknown id", function () { eq(C.causeById("nope"), null); });
+  t("horizonKey boundaries", function () {
+    eq(C.horizonKey(null), "35");
+    eq(C.horizonKey(0), "7");
+    eq(C.horizonKey(7), "7");
+    eq(C.horizonKey(8), "21");
+    eq(C.horizonKey(21), "21");
+    eq(C.horizonKey(22), "35");
+  });
+  t("weightsFor returns the right column", function () {
+    eq(C.weightsFor(5).careless, 0.7);
+    eq(C.weightsFor(21).concept, 0.4);
+    eq(C.weightsFor(40).concept, 0.6);
+    eq(Object.keys(C.weightsFor(10)).length, 7);
+  });
+
+  /* ── dates ──────────────────────────────────────────── */
+
+  t("addDays one day", function () { eq(C.addDays("2026-12-20", 1), "2026-12-21"); });
+  t("addDays across the new year", function () { eq(C.addDays("2026-12-31", 1), "2027-01-01"); });
+  t("addDays into a leap day", function () {
+    eq(C.addDays("2028-02-28", 1), "2028-02-29");
+    eq(C.addDays("2028-02-28", 2), "2028-03-01");
+  });
+  t("addDays skips no day in a common year", function () { eq(C.addDays("2027-02-28", 1), "2027-03-01"); });
+  t("addDays negative", function () { eq(C.addDays("2027-01-10", -21), "2026-12-20"); });
+  t("daysBetween is signed", function () {
+    eq(C.daysBetween("2026-12-20", "2027-01-10"), 21);
+    eq(C.daysBetween("2027-01-10", "2026-12-20"), -21);
+    eq(C.daysBetween("2026-12-20", "2026-12-20"), 0);
+  });
+  t("invalid ISO dates are rejected", function () {
+    eq(C.isoToUTC("2026-02-30"), null);
+    eq(C.isoToUTC("2026-13-01"), null);
+    eq(C.isoToUTC("2026-2-3"), null);
+    eq(C.isoToUTC("not a date"), null);
+    ok(typeof C.isoToUTC("2026-12-20") === "number");
+  });
+  t("addDays and daysBetween handle invalid input", function () {
+    eq(C.addDays("bogus", 3), null);
+    eq(C.daysBetween("bogus", "2026-12-20"), null);
+  });
+  t("utf8Len counts Korean and ASCII", function () {
+    eq(C.utf8Len("abc"), 3);
+    eq(C.utf8Len("가"), 3);
+    eq(C.utf8Len("😀"), 4);
+  });
+
+  /* ── assessment: the worked paper ───────────────────── */
+
+  var M = C.assess(base({}));
+
+  t("maths paper assesses ok", function () { ok(M.ok); });
+  t("maths lost marks = 28", function () { eq(M.lost, 28); });
+  t("maths score percent = 65", function () { eq(M.scorePct, 65); });
+  t("maths keeps total and score", function () { eq(M.score, 52); eq(M.total, 80); eq(M.totalUse, 80); });
+  t("maths byCause marks sorted", function () { eq(M.byCause.map(function (c) { return c.id + ":" + c.marks; }), ["careless:8", "method:7", "misread:5", "time:4", "concept:4"]); });
+  t("maths cause shares sum to about one", function () {
+    var s = M.byCause.reduce(function (a, c) { return a + c.share; }, 0);
+    near(s, 1, 0.005);
+  });
+  t("maths biggest leak is careless with 8", function () { eq(M.topCause.id, "careless"); eq(M.topCause.marks, 8); eq(M.topCause.count, 2); });
+  t("maths topics merged and sorted", function () {
+    eq(M.byTopic.map(function (x) { return x.topic + ":" + x.marks; }),
+      ["Algebra:9", "Trigonometry:4", "Graphs:4", "Probability:4", "Angles:3", "Ratio:2", "Statistics:2"]);
+  });
+  t("maths topic topCause recorded", function () {
+    eq(M.byTopic[0].topCause, "careless");
+    eq(M.byTopic[1].topCause, "method");
+    eq(M.byTopic[2].topCause, "time");
+  });
+  t("maths topTopics has three", function () { eq(M.topTopics.length, 3); eq(M.topTopics[0].topic, "Algebra"); });
+  t("maths daysLeft 21 and horizon 21", function () { eq(M.daysLeft, 21); eq(M.planDays, 21); eq(M.horizon, "21"); });
+  t("maths recoverable = 19 at 21 days", function () { eq(M.recoverable, 19); });
+  t("maths cause recoverable values", function () {
+    var map = {}; M.byCause.forEach(function (c) { map[c.id] = c.rec; });
+    eq(map.careless, 7);       // 8 * .85 = 6.8 -> 7
+    eq(map.method, 4);         // 7 * .60 = 4.2 -> 4
+    eq(map.misread, 4.5);      // 5 * .85 = 4.25 -> 4.5
+    eq(map.time, 2);           // 4 * .50 = 2
+    eq(map.concept, 1.5);      // 4 * .40 = 1.6 -> 1.5
+  });
+  t("maths projected score 71 and 88.8%", function () {
+    eq(M.projected.score, 71);
+    eq(M.projected.pct, 88.8);
+  });
+  t("maths retries cut at the exam date", function () {
+    eq(M.retries.map(function (r) { return r.days; }), [1, 3, 7, 16]);
+    eq(M.retries[0].date, "2026-12-21");
+    eq(M.retries[1].date, "2026-12-23");
+    eq(M.retries[2].date, "2026-12-27");
+    eq(M.retries[3].date, "2027-01-05");
+  });
+  t("maths entries keep order and values", function () {
+    eq(M.entries.length, 8);
+    eq(M.entries[0], { topic: "Algebra", key: "algebra", marks: 6, cause: "careless" });
+  });
+
+  /* ── assessment: edge cases ─────────────────────────── */
+
+  t("empty input is not ok", function () { eq(C.assess({}).ok, false); });
+  t("only a score gives a percent with no entries", function () {
+    var r = A({ entries: [], score: 40, total: 50 });
+    ok(r.ok); eq(r.lost, 0); eq(r.scorePct, 80); eq(r.recoverable, 0); eq(r.byCause.length, 0); eq(r.projected.pct, 80);
+  });
+  t("entries only, no score", function () {
+    var r = A({ entries: mathsEntries(), score: "", total: "" });
+    ok(r.ok); eq(r.lost, 28); eq(r.scorePct, null); eq(r.totalUse, null); eq(r.projected, null);
+  });
+  t("implied total when total is missing", function () {
+    var r = A({ total: "" });
+    eq(r.totalUse, 80); eq(r.impliedTotal, true); eq(r.scorePct, 65); eq(r.projected.score, 71);
+  });
+  t("overBy is flagged when score and lost exceed the total", function () {
+    var r = A({ score: 60, total: 80 });
+    eq(r.overBy, 8);
+  });
+  t("valid paper has no overBy", function () { eq(M.overBy, null); });
+  t("invalid rows are ignored", function () {
+    var r = A({ entries: [
+      { topic: "Algebra", marks: 0, cause: "careless" },
+      { topic: "Algebra", marks: -3, cause: "careless" },
+      { topic: "Algebra", marks: "abc", cause: "careless" },
+      { topic: "Algebra", marks: 4, cause: "unknown" },
+      { topic: "Algebra", marks: 3, cause: "careless" }
+    ] });
+    eq(r.lost, 3); eq(r.entries.length, 1);
+  });
+  t("topics merge across case and spacing", function () {
+    var r = A({ entries: [
+      { topic: "  Algebra ", marks: 2, cause: "careless" },
+      { topic: "algebra", marks: 3, cause: "misread" },
+      { topic: "ALGEBRA", marks: 1, cause: "careless" }
+    ] });
+    eq(r.byTopic.length, 1); eq(r.byTopic[0].topic, "Algebra"); eq(r.byTopic[0].marks, 6);
+    eq(r.byTopic[0].count, 3);
+  });
+  t("blank topic gets a language fallback", function () {
+    var en = A({ entries: [{ topic: "  ", marks: 2, cause: "careless" }] });
+    var ko = A({ lang: "ko", entries: [{ topic: "", marks: 2, cause: "careless" }] });
+    eq(en.byTopic[0].topic, "Untitled topic");
+    eq(ko.byTopic[0].topic, "주제 없음");
+  });
+  t("topics are trimmed and capped at 60 characters", function () {
+    var long = "x".repeat(90);
+    var r = A({ entries: [{ topic: "   " + long + "  ", marks: 2, cause: "careless" }] });
+    eq(r.byTopic[0].topic.length, 60);
+    eq(r.entries[0].topic.length, 60);
+  });
+  t("decimal marks add and recover to a half mark", function () {
+    var r = A({ score: 10, total: 20, entries: [
+      { topic: "A", marks: 1.5, cause: "careless" },
+      { topic: "B", marks: 2.25, cause: "concept" }
+    ] });
+    eq(r.lost, 3.75);
+    // 1.5*.85 = 1.275 ; 2.25*.40 = .9 -> 2.175 -> 2
+    eq(r.recoverable, 2);
+  });
+  t("no next date: 28-day plan, 35-day weights, five retries", function () {
+    var r = A({ next: "" });
+    eq(r.daysLeft, null); eq(r.planDays, 28); eq(r.horizon, "35");
+    eq(r.retries.length, 5);
+    eq(r.retries[4].days, 35);
+    eq(r.retries[4].date, "2027-01-24");
+  });
+  t("next date in the past still gives five retries and a zero-day plan", function () {
+    var r = A({ next: "2026-12-19" });
+    eq(r.daysLeft, -1); eq(r.planDays, 0); eq(r.retries.length, 5);
+  });
+  t("next date tomorrow keeps only the day-1 retry", function () {
+    var r = A({ next: "2026-12-21" });
+    eq(r.daysLeft, 1);
+    eq(r.retries.map(function (x) { return x.days; }), [1]);
+  });
+  t("next date in 7 days keeps three retries", function () {
+    var r = A({ next: "2026-12-27" });
+    eq(r.retries.map(function (x) { return x.days; }), [1, 3, 7]);
+  });
+  t("horizon switches at 7 / 8 / 21 / 22 days", function () {
+    eq(A({ next: "2026-12-27" }).horizon, "7");   // 7
+    eq(A({ next: "2026-12-28" }).horizon, "21");  // 8
+    eq(A({ next: "2027-01-10" }).horizon, "21");  // 21
+    eq(A({ next: "2027-01-11" }).horizon, "35");  // 22
+  });
+  t("tie on marks goes to the cause that moves faster", function () {
+    var r = A({ entries: [
+      { topic: "A", marks: 3, cause: "concept" },
+      { topic: "B", marks: 3, cause: "careless" }
+    ] });
+    eq(r.topCause.id, "careless");
+  });
+  t("tie on marks and weight goes to the listed order", function () {
+    var r = A({ entries: [
+      { topic: "A", marks: 3, cause: "misread" },
+      { topic: "B", marks: 3, cause: "careless" }
+    ] });
+    eq(r.topCause.id, "careless");
+  });
+  t("score of zero is a valid score", function () {
+    var r = A({ score: 0, total: 50, entries: [] });
+    ok(r.ok); eq(r.scorePct, 0); eq(r.score, 0);
+  });
+  t("a zero total is ignored", function () { eq(A({ total: 0 }).total, null); });
+  t("exam name is trimmed, collapsed and capped", function () {
+    var r = A({ exam: "  " + "x".repeat(120) + "   y " });
+    eq(r.exam.length, 80);
+    eq(A({ exam: "  Maths   mock  " }).exam, "Maths mock");
+  });
+  t("unknown language defaults to English", function () { eq(A({ lang: "fr" }).lang, "en"); });
+  t("an invalid today falls back to the device date", function () {
+    var r = C.assess({ entries: [{ topic: "A", marks: 1, cause: "careless" }], today: "nope" });
+    ok(/^\d{4}-\d{2}-\d{2}$/.test(r.today));
+  });
+  t("recoverable never exceeds the marks lost", function () {
+    var r = A({ next: "2027-02-01", entries: [{ topic: "A", marks: 4, cause: "careless" }] });
+    ok(r.recoverable <= r.lost);
+  });
+
+  /* ── plan ───────────────────────────────────────────── */
+
+  function P(res, lang) { return C.buildPlan(res, lang || "en"); }
+
+  t("21-day plan has three blocks that cover the days", function () {
+    var p = P(M);
+    eq(p.blocks.length, 3);
+    eq(p.blocks.map(function (b) { return [b.from, b.to]; }), [[1, 7], [8, 14], [15, 21]]);
+    eq(p.note, null);
+  });
+  t("first block names the top topic and the top drill", function () {
+    var b = P(M).blocks[0];
+    eq(b.title, "Stop the biggest leak");
+    has(b.items.join(" "), "The last-line routine");
+    has(b.items.join(" "), "Algebra");
+  });
+  t("first block carries the retry days that fall inside it", function () {
+    var s = P(M).blocks[0].items.join(" ");
+    has(s, "Retry");
+    has(s, "1, 3, 7");
+    lacks(s, "16");
+  });
+  t("last block of a 21-day plan mixes topics and goes timed", function () {
+    var b = P(M).blocks[2];
+    eq(b.title, "Mixed practice under the clock");
+    has(b.items.join(" "), "Mixed set");
+    has(b.items.join(" "), "Timed section");
+    has(b.items.join(" "), "last 48 hours");
+  });
+  t("28-day plan has four blocks", function () {
+    var p = P(A({ next: "" }));
+    eq(p.blocks.length, 4);
+    eq(p.blocks.map(function (b) { return [b.from, b.to]; }), [[1, 7], [8, 14], [15, 21], [22, 28]]);
+    eq(p.blocks[3].title, "Under the clock");
+    has(p.blocks[3].items.join(" "), "Timed section");
+  });
+  t("13-day plan splits into 5 / 9 / 13", function () {
+    var p = P(C.examples("en", TODAY)[1].input && C.assess(C.examples("en", TODAY)[1].input));
+    eq(p.blocks.map(function (b) { return [b.from, b.to]; }), [[1, 5], [6, 9], [10, 13]]);
+  });
+  t("35-day plan keeps the four weekly blocks and runs to day 35", function () {
+    var p = P(C.assess(C.examples("en", TODAY)[2].input));
+    eq(p.blocks.length, 4);
+    eq(p.blocks[3].to, 35);
+  });
+  t("7-day plan has two blocks", function () {
+    var p = P(A({ next: "2026-12-27" }));
+    eq(p.blocks.length, 2);
+    eq(p.blocks.map(function (b) { return [b.from, b.to]; }), [[1, 3], [4, 7]]);
+    eq(p.blocks[1].title, "Dress rehearsal");
+    has(p.blocks[1].items.join(" "), "Timed section");
+  });
+  t("3-day plan is one final block", function () {
+    var p = P(A({ next: "2026-12-23" }));
+    eq(p.blocks.length, 1);
+    eq(p.blocks[0].title, "The final days");
+    eq(p.blocks[0].to, 3);
+  });
+  t("an exam today gets a note that the plan is for the next paper", function () {
+    var p = P(A({ next: TODAY }));
+    eq(p.blocks.length, 1);
+    has(p.note, "next paper");
+  });
+  t("Korean plan is written in Korean", function () {
+    var p = P(M, "ko");
+    eq(p.blocks[0].title, "가장 큰 새는 곳부터 막기");
+    has(p.blocks[0].items.join(" "), "마지막 줄 점검");
+    has(p.blocks[0].items.join(" "), "재시도");
+    has(p.blocks[0].items.join(" "), "점검");
+    eq(p.blocks[0].label, "1~7일차");
+  });
+  t("a score-only paper still builds a plan with fallback names", function () {
+    var p = P(A({ entries: [], score: 40, total: 50 }));
+    ok(p.blocks.length >= 3);
+    p.blocks.forEach(function (b) { ok(b.items.length > 0, b.title); });
+    has(p.blocks[0].items.join(" "), "a topic you missed");
+  });
+  t("every block item is a non-empty string and every block has a check or a final line", function () {
+    [P(M), P(M, "ko"), P(A({ next: "" })), P(A({ next: "2026-12-23" }))].forEach(function (p) {
+      p.blocks.forEach(function (b) {
+        ok(b.label.length > 0);
+        ok(b.items.length >= 3, b.title);
+        b.items.forEach(function (s) { ok(typeof s === "string" && s.length > 3, b.title); });
+      });
+    });
+  });
+  t("plan is deterministic", function () {
+    eq(JSON.stringify(P(M)), JSON.stringify(P(M)));
+  });
+
+  /* ── playbook ───────────────────────────────────────── */
+
+  t("playbook has seven rules in cause order", function () {
+    var p = C.playbook("en");
+    eq(p.length, 7);
+    eq(p.map(function (x) { return x.id; }), C.CAUSES.map(function (c) { return c.id; }));
+    has(p[0].rule, "last 5 minutes");
+  });
+  t("playbook speaks Korean", function () {
+    var p = C.playbook("ko");
+    has(p[0].rule, "마지막 5분");
+    has(p[0].name, "실수");
+  });
+
+  /* ── ics and csv ────────────────────────────────────── */
+
+  var CAL = C.ics(M, { lang: "en", now: "20261220T000000Z" });
+
+  t("ics has the calendar wrapper", function () {
+    ok(CAL.indexOf("BEGIN:VCALENDAR\r\n") === 0);
+    ok(CAL.indexOf("END:VCALENDAR\r\n") === CAL.length - "END:VCALENDAR\r\n".length);
+    has(CAL, "VERSION:2.0");
+    has(CAL, "CALSCALE:GREGORIAN");
+  });
+  t("ics has one event per retry plus the exam", function () {
+    eq((CAL.match(/BEGIN:VEVENT/g) || []).length, 5);
+    has(CAL, "DTSTART;VALUE=DATE:20261221");
+    has(CAL, "DTEND;VALUE=DATE:20261222");
+    has(CAL, "DTSTART;VALUE=DATE:20270110");
+    has(CAL, "DTEND;VALUE=DATE:20270111");
+    has(CAL, "SUMMARY:Debrief retry: 7 topics (Maths mock)");
+    has(CAL, "SUMMARY:Exam: Maths mock");
+  });
+  t("ics lines are folded to 73 bytes or fewer", function () {
+    CAL.split("\r\n").forEach(function (line) {
+      ok(C.utf8Len(line) <= 73, "line too long (" + C.utf8Len(line) + "): " + line.slice(0, 40));
+    });
+  });
+  t("ics escapes commas, semicolons and newlines", function () {
+    eq(C.icsEscape("a,b;c\nd\\e"), "a\\,b\\;c\\nd\\\\e");
+    var r = A({ exam: "Maths, Paper 1" });
+    has(C.ics(r, { lang: "en" }), "Maths\\, Paper 1");
+  });
+  t("ics without a next date has five retry events and no exam", function () {
+    var cal = C.ics(A({ next: "" }), { lang: "en" });
+    eq((cal.match(/BEGIN:VEVENT/g) || []).length, 5);
+    lacks(cal, "SUMMARY:Exam");
+  });
+  t("ics in Korean folds long Korean descriptions safely", function () {
+    var cal = C.ics(M, { lang: "ko" });
+    ok(cal.length > 300);
+    cal.split("\r\n").forEach(function (line) { ok(C.utf8Len(line) <= 73); });
+    has(cal, "Debrief 재시도");
+  });
+  t("ics has a timezone block", function () {
+    has(CAL, "BEGIN:VTIMEZONE");
+    has(CAL, "TZID:Asia/Seoul");
+    has(CAL, "END:VTIMEZONE");
+  });
+
+  var CSV = C.csv(M);
+  t("csv starts with a BOM and a header", function () {
+    ok(CSV.charCodeAt(0) === 0xFEFF);
+    ok(CSV.slice(1).indexOf("topic,marks_lost,cause,share\r\n") === 0);
+  });
+  t("csv has one row per entry with shares", function () {
+    var lines = CSV.slice(1).trim().split("\r\n");
+    eq(lines.length, 9);
+    eq(lines[1], "Algebra,6,careless,0.214");
+    eq(lines[3], "Trigonometry,4,method,0.143");
+  });
+  t("csv quotes commas and quotes in a topic", function () {
+    var r = A({ entries: [{ topic: 'Graphs, "x" and y', marks: 2, cause: "careless" }] });
+    has(C.csv(r), '"Graphs, ""x"" and y",2,careless,1');
+  });
+
+  /* ── examples ───────────────────────────────────────── */
+
+  var EX = C.examples("en", TODAY);
+  var EXK = C.examples("ko", TODAY);
+
+  t("four examples in each language", function () { eq(EX.length, 4); eq(EXK.length, 4); });
+  t("examples are translated", function () {
+    eq(EX[0].name, "Maths mock");
+    eq(EXK[0].name, "수학 모의고사");
+    eq(EX[0].input.entries[0].topic, "Algebra");
+    eq(EXK[0].input.entries[0].topic, "대수");
+  });
+  t("every example assesses ok", function () {
+    EX.forEach(function (e) { ok(C.assess(e.input).ok, e.id); });
+    EXK.forEach(function (e) { ok(C.assess(e.input).ok, e.id); });
+  });
+  t("maths example: lost 28, careless leak, recoverable 19", function () {
+    var r = C.assess(EX[0].input);
+    eq(r.lost, 28); eq(r.topCause.id, "careless"); eq(r.recoverable, 19); eq(r.daysLeft, 21);
+  });
+  t("SAT example: lost 6, 86.4%, careless leak", function () {
+    var r = C.assess(EX[1].input);
+    eq(r.lost, 6); eq(r.scorePct, 86.4); eq(r.topCause.id, "careless"); eq(r.daysLeft, 13);
+  });
+  t("med example: lost 38, concept leak 15, 35-day horizon", function () {
+    var r = C.assess(EX[2].input);
+    eq(r.lost, 38); eq(r.topCause.id, "concept"); eq(r.topCause.marks, 15); eq(r.daysLeft, 35);
+    eq(r.recoverable, 26.5);
+  });
+  t("Korean midterm example: lost 36, 64%, concept leak", function () {
+    var r = C.assess(EXK[3].input);
+    eq(r.lost, 36); eq(r.scorePct, 64); eq(r.topCause.id, "concept"); eq(r.daysLeft, 18);
+  });
+  t("examples use the supplied today", function () {
+    eq(EX[0].input.today, TODAY);
+    eq(EX[0].input.next, "2027-01-10");
+    eq(EX[0].input.taken, "2026-12-18");
+  });
+
+  /* ── report ───────────────────────────────────────────── */
+
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var fail = results.length - pass;
+  var body = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + r.name.replace(/</g, "&lt;") +
+      "</td><td class='" + (r.ok ? "pass" : "fail") + "'>" + (r.ok ? "pass" : "FAIL: " + r.detail.replace(/</g, "&lt;")) + "</td>";
+    body.appendChild(tr);
+  });
+  var summary = document.querySelector("#summary");
+  summary.textContent = pass + "/" + results.length + " passed" + (fail ? " · " + fail + " failed" : "");
+  summary.className = fail ? "fail" : "pass";
+  summary.setAttribute("data-pass", String(pass));
+  summary.setAttribute("data-fail", String(fail));
+  document.title = "Debrief: engine tests, " + pass + "/" + results.length;
+})();
+</script>
+</body>
+</html>

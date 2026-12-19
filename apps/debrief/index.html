@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Debrief: where the marks went, and how to win them back before the next exam</title>
+<meta name="description" content="A returned exam paper is a map of lost marks. Debrief sorts them by cause and topic, estimates what is recoverable before the next paper, builds the study plan for the days that remain, sets spaced retry dates and prints a one-page sheet. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/debrief/" />
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121018" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Debrief" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Debrief: where the marks went, and how to win them back" />
+<meta property="og:description" content="Tag every lost mark with a cause and a topic. See the biggest leak, what is recoverable before the next paper, the plan for the days left, and the retry dates. Free, no account, nothing uploaded." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/debrief/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/debrief/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Debrief: where the marks went" />
+<meta name="twitter:description" content="Turn a returned exam paper into a leak map, a four-week plan, retry dates and one printable sheet. Free, no account, nothing uploaded." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/debrief/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261220a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Debrief: where the marks went",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/debrief/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free desk", "price": "0", "priceCurrency": "USD", "description": "Sorts the lost marks of a returned exam paper by seven causes and by topic, estimates what is recoverable before the next paper, builds a plan for the days left, sets spaced retry dates, exports an .ics calendar and prints a one-page sheet." },
+    { "@type": "Offer", "name": "The Debrief Kit", "price": "19", "priceCurrency": "USD", "description": "The 24-page playbook, the seven causes and seven drills, the five-step debrief, recovery by time, worked papers, the parent and tutor page, a workbook and a spreadsheet." }
+  ],
+  "description": "Reads the facts of a returned exam paper: marks lost, the topic of each miss and the reason it slipped away. Tags seven error causes, ranks the topics, estimates the recoverable marks, builds a four-week plan and sets spaced retry dates. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Debrief predicting my next score?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The recoverable marks are planning priors: how fast each kind of loss usually moves when it is practised, and how many days you have before the next paper. They are a way to decide what to work on first, not a forecast of a grade. The app and the kit both say so." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I cannot tell why I lost a mark?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Start from what the mark scheme shows. A correct method with a wrong answer is usually a careless slip; a blank or an answer to the wrong question is usually a misread; a question you could not start is a concept gap. Tag it roughly, then fix the tag after a second look at the paper. A rough map beats no map." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which exams does it work for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Any written exam or practice paper marked out of marks: school exams, GCSE and A-level, IB, SAT and ACT sections, university midterms, professional and medical mock exams. Debrief never needs a grade boundary or a syllabus: it works from the marks you lost and the date of your next paper." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Debrief read my paper or connect to my school?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There is no upload, no camera, no OCR and no account. You type the rows yourself and the rule engine runs in this tab. Nothing is sent anywhere, and the page has no connection to any school, exam board or tutor." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this only for students?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Parents and tutors use the same desk with the student: one paper, ten minutes, one change written down. The kit adds a two-page note for parents and tutors with ten questions that help and the three that close a conversation down." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Debrief">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="4" width="17" height="24" rx="2.4" />
+        <path d="M10.5 11h8.5M10.5 15.5h8.5M10.5 20h5" />
+        <path d="m19.5 23.5 2.6 2.6 5.4-6.2" />
+      </svg>
+      <span>Debrief</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#5b3a8c" data-paper="#f7f4ee" data-ink-dark="#c0a3f2" data-paper-dark="#121018" data-alpha="0.27" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The exam debrief desk · any paper, any exam" data-ko="시험 디브리핑 데스크 · 어떤 시험지든">The exam debrief desk · any paper, any exam</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="Your last paper is a map to the next one." data-ko="지난 시험지는 다음 시험의 지도입니다.">Your last paper is a map to the next one.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="A returned exam gives you one score and a page of red marks. Debrief sorts the lost marks by cause and topic, shows what is still recoverable before the next paper, builds the plan for the days that remain, and sets the retry dates for the questions you missed. Free, in this tab, in about five minutes." data-ko="돌려받은 시험지는 점수 하나와 빨간 표시가 가득한 종이입니다. Debrief는 잃은 점수를 원인과 주제별로 나누고, 다음 시험 전까지 아직 건질 수 있는 점수가 얼마인지 보여 주고, 남은 날의 계획과 놓친 문제의 재시도 날짜를 정해 줍니다. 이 탭 안에서 무료로, 5분이면 됩니다.">A returned exam gives you one score and a page of red marks. Debrief sorts the lost marks by cause and topic, shows what is still recoverable before the next paper, builds the plan for the days that remain, and sets the retry dates for the questions you missed. Free, in this tab, in about five minutes.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open my paper" data-ko="내 시험지 열기">Open my paper</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#pro" data-en="The Debrief Kit, $19" data-ko="The Debrief Kit, $19">The Debrief Kit, $19</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no paper upload · nothing leaves this browser." data-ko="무료 · 계정 없음 · 시험지 업로드 없음 · 이 브라우저 밖으로 나가지 않습니다.">Free · no account · no paper upload · nothing leaves this browser.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="hero__facts" data-sx-reveal>
+      <div>
+        <b>2 of 10</b>
+        <span data-en="study techniques rated high utility: practice testing and distributed practice (Dunlosky et al., 2013)" data-ko="높은 효과로 분류된 학습법 두 가지: 연습 시험과 분산 학습 (Dunlosky 외, 2013)">study techniques rated high utility: practice testing and distributed practice (Dunlosky et al., 2013)</span>
+      </div>
+      <div>
+        <b>63% vs 20%</b>
+        <span data-en="problems solved a week later after mixed practice against blocked practice (Rohrer &amp; Taylor, 2007)" data-ko="한 주 뒤 문제 풀이 정답률: 섞어 풀기 63% 대 몰아 풀기 20% (Rohrer·Taylor, 2007)">problems solved a week later after mixed practice against blocked practice (Rohrer &amp; Taylor, 2007)</span>
+      </div>
+      <div>
+        <b>217 experiments</b>
+        <span data-en="practice testing beat rereading across 15,427 students, effect size g = 0.61 (Adesope et al., 2017)" data-ko="연습 시험이 다시 읽기를 이긴 실험 217개, 참가자 15,427명, 효과 크기 g = 0.61 (Adesope 외, 2017)">practice testing beat rereading across 15,427 students, effect size g = 0.61 (Adesope et al., 2017)</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Debrief reads a paper">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Debrief reads a paper" data-ko="Debrief가 시험지를 읽는 법">How Debrief reads a paper</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="A red mark is not one kind of mistake." data-ko="빨간 표시는 다 같은 실수가 아닙니다.">A red mark is not one kind of mistake.</h3>
+                <p data-en="Some marks leave because the method was wrong. Some leave because the last line was misread, a sign was dropped, or the clock ran out. They need different fixes. Debrief tags every missed row with one of seven causes and the topic it came from." data-ko="방법이 틀려서 나간 점수, 마지막 줄을 잘못 읽어서 나간 점수, 부호를 빼먹어서 나간 점수, 시간이 모자라서 나간 점수는 고치는 방법이 다릅니다. Debrief는 놓친 줄마다 일곱 가지 원인 중 하나와 그 문제의 주제를 붙입니다.">Some marks leave because the method was wrong. Some leave because the last line was misread, a sign was dropped, or the clock ran out. They need different fixes. Debrief tags every missed row with one of seven causes and the topic it came from.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="Fix what the paper proves is leaking." data-ko="시험지가 증명한 새는 곳부터 막습니다.">Fix what the paper proves is leaking.</h3>
+                <p data-en="The biggest cause is not always the biggest topic. Debrief weighs each lost mark by how fast its cause usually moves, estimates what is still on the table before your exam date, and builds the weeks you have left starting today." data-ko="가장 큰 원인이 가장 큰 주제와 같지는 않습니다. Debrief는 원인마다 움직이는 속도로 잃은 점수의 무게를 다르게 매기고, 시험일 전까지 아직 건질 수 있는 점수를 가늠한 뒤, 오늘부터 남은 주의 계획을 짭니다.">The biggest cause is not always the biggest topic. Debrief weighs each lost mark by how fast its cause usually moves, estimates what is still on the table before your exam date, and builds the weeks you have left starting today.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="The missed questions come back on a schedule." data-ko="놓친 문제는 정해진 날에 다시 돌아옵니다.">The missed questions come back on a schedule.</h3>
+                <p data-en="Retry dates are set at 1, 3, 7, 16 and 35 days, cut at the exam date. The one-page sheet carries the score, the leak map, the plan and the retry list, and the dates go into your calendar." data-ko="재시도 날짜는 오늘부터 1일, 3일, 7일, 16일, 35일 뒤로 잡히고 시험일에서 잘립니다. 한 장 시트에는 점수, 새는 곳 지도, 계획, 재시도 목록이 담기고, 그 날짜는 캘린더 파일로도 내려받습니다.">Retry dates are set at 1, 3, 7, 16 and 35 days, cut at the exam date. The one-page sheet carries the score, the leak map, the plan and the retry list, and the dates go into your calendar.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="60" y="26" width="400" height="368" rx="14" fill="var(--card)" stroke="var(--rule)" />
+                <text x="88" y="62" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8" fill="var(--ink-3)">MATHS MOCK · PAPER 1</text>
+                <text x="88" y="96" font-family="Georgia, serif" font-size="30" fill="var(--ink)">52 / 80</text>
+                <text x="236" y="96" font-family="system-ui, sans-serif" font-size="12.5" fill="var(--ink-3)">28 marks lost</text>
+                <line x1="88" y1="116" x2="432" y2="116" stroke="var(--rule)" />
+                <g font-family="system-ui, sans-serif" font-size="12.5" fill="var(--ink)">
+                  <text x="88" y="146">Algebra</text><text x="432" y="146" text-anchor="end" fill="var(--accent)">−6 careless</text>
+                  <text x="88" y="176">Algebra</text><text x="432" y="176" text-anchor="end" fill="var(--ink-3)">−3 misread</text>
+                  <text x="88" y="206">Trigonometry</text><text x="432" y="206" text-anchor="end" fill="var(--accent)">−4 method</text>
+                  <text x="88" y="236">Probability</text><text x="432" y="236" text-anchor="end" fill="var(--ink-3)">−4 concept</text>
+                  <text x="88" y="266">Graphs</text><text x="432" y="266" text-anchor="end" fill="var(--ink-3)">−4 time</text>
+                </g>
+                <g stroke="var(--rule)"><line x1="88" y1="156" x2="432" y2="156"/><line x1="88" y1="186" x2="432" y2="186"/><line x1="88" y1="216" x2="432" y2="216"/><line x1="88" y1="246" x2="432" y2="246"/></g>
+                <rect x="88" y="296" width="344" height="62" rx="10" fill="var(--accent-wash)" stroke="var(--accent)" />
+                <text x="104" y="322" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.2" fill="var(--accent)">SEVEN CAUSES</text>
+                <text x="104" y="342" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--ink-2)">careless · misread · method · memory · time · concept · blank</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="70" y="26" width="380" height="368" rx="14" fill="var(--card)" stroke="var(--rule)" />
+                <text x="98" y="62" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8" fill="var(--ink-3)">THE LEAK MAP · 21 DAYS LEFT</text>
+                <text x="98" y="128" font-family="Georgia, serif" font-size="62" fill="var(--ink)">+19</text>
+                <text x="256" y="128" font-family="system-ui, sans-serif" font-size="12.5" fill="var(--ink-3)">of 28 lost, still on the table</text>
+                <g font-family="system-ui, sans-serif" font-size="11.5" fill="var(--ink-2)">
+                  <text x="98" y="176">Careless slip</text>
+                  <text x="98" y="208">Wrong method</text>
+                  <text x="98" y="240">Misread</text>
+                  <text x="98" y="272">Ran out of time</text>
+                  <text x="98" y="304">Concept</text>
+                </g>
+                <g>
+                  <rect x="226" y="167" width="134" height="10" rx="5" fill="var(--paper-2)"/><rect x="226" y="167" width="104" height="10" rx="5" fill="var(--accent)"/>
+                  <rect x="226" y="199" width="134" height="10" rx="5" fill="var(--paper-2)"/><rect x="226" y="199" width="90" height="10" rx="5" fill="var(--accent)"/>
+                  <rect x="226" y="231" width="134" height="10" rx="5" fill="var(--paper-2)"/><rect x="226" y="231" width="75" height="10" rx="5" fill="var(--accent)"/>
+                  <rect x="226" y="263" width="134" height="10" rx="5" fill="var(--paper-2)"/><rect x="226" y="263" width="58" height="10" rx="5" fill="var(--accent)"/>
+                  <rect x="226" y="295" width="134" height="10" rx="5" fill="var(--paper-2)"/><rect x="226" y="295" width="44" height="10" rx="5" fill="var(--accent)"/>
+                </g>
+                <rect x="98" y="336" width="324" height="34" rx="17" fill="var(--accent)" />
+                <text x="260" y="358" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.2" fill="#fff">START WITH: THE LAST-LINE ROUTINE</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="84" y="26" width="352" height="368" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="110" y="62" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.5" fill="var(--ink-3)">RETRY SCHEDULE · CUT AT EXAM DATE</text>
+                <g font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">
+                  <rect x="110" y="94" width="56" height="64" rx="8" fill="var(--accent)"/><text x="138" y="122" fill="#fff">+1</text><text x="138" y="142" fill="#fff" font-size="8">DAY</text>
+                  <rect x="174" y="94" width="56" height="64" rx="8" fill="var(--accent-wash)" stroke="var(--accent)"/><text x="202" y="122" fill="var(--accent)">+3</text><text x="202" y="142" fill="var(--ink-3)" font-size="8">DAY</text>
+                  <rect x="238" y="94" width="56" height="64" rx="8" fill="var(--accent-wash)" stroke="var(--accent)"/><text x="266" y="122" fill="var(--accent)">+7</text><text x="266" y="142" fill="var(--ink-3)" font-size="8">DAY</text>
+                  <rect x="302" y="94" width="56" height="64" rx="8" fill="var(--accent-wash)" stroke="var(--accent)"/><text x="330" y="122" fill="var(--accent)">+16</text><text x="330" y="142" fill="var(--ink-3)" font-size="8">DAY</text>
+                  <rect x="366" y="94" width="52" height="64" rx="8" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-dasharray="4 3"/><text x="392" y="122" fill="var(--ink-3)">+35</text><text x="392" y="142" fill="var(--ink-3)" font-size="8">AFTER</text>
+                </g>
+                <line x1="110" y1="190" x2="410" y2="190" stroke="var(--rule)"/>
+                <g font-family="system-ui, sans-serif" font-size="12.5" fill="var(--ink)">
+                  <text x="110" y="222">Redo from a blank page.</text>
+                  <text x="110" y="246" fill="var(--ink-2)">No notes. No answer first.</text>
+                  <text x="110" y="270" fill="var(--ink-2)">Mark each one again, then move on.</text>
+                </g>
+                <rect x="110" y="300" width="210" height="30" rx="15" fill="var(--accent)" />
+                <text x="215" y="320" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.2" fill="#fff">ADD TO CALENDAR (.ICS)</text>
+                <text x="110" y="364" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="var(--ink-3)">ONE PAGE · SCORE · LEAK MAP · PLAN · RETRIES</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Put in the paper. See where the marks went." data-ko="시험지를 넣으면 점수가 어디로 갔는지 나옵니다.">Put in the paper. See where the marks went.</h2>
+        <p data-en="Your score, your next exam date, and the rows you lost marks on: the topic, the marks and why it slipped. Debrief finds the biggest leak, the topics worth the next week, what is recoverable, the plan and the retry dates." data-ko="점수, 다음 시험 날짜, 그리고 점수를 잃은 줄(주제, 점수, 왜 놓쳤는지)을 넣으세요. Debrief가 가장 큰 새는 곳, 다음 한 주에 할 주제, 건질 수 있는 점수, 계획, 재시도 날짜를 찾아 줍니다.">Your score, your next exam date, and the rows you lost marks on: the topic, the marks and why it slipped. Debrief finds the biggest leak, the topics worth the next week, what is recoverable, the plan and the retry dates.</p>
+      </div>
+
+      <div class="desk">
+        <form class="card card--pad-lg" id="form" autocomplete="off" novalidate>
+          <div class="form__head">
+            <h3 data-en="Your paper" data-ko="내 시험지">Your paper</h3>
+            <span data-en="Nothing is sent anywhere" data-ko="어디로도 전송되지 않습니다">Nothing is sent anywhere</span>
+          </div>
+          <div class="examples" id="examples">
+            <span class="examples__label" data-en="Try one" data-ko="예시 하나">Try one</span>
+          </div>
+
+          <div class="grid">
+            <label class="field field--wide">
+              <span class="field__label" data-en="Exam or paper" data-ko="시험·시험지 이름">Exam or paper</span>
+              <input type="text" id="exam" maxlength="80" placeholder="Maths mock, Paper 1" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Paper date (optional)" data-ko="시험 본 날 (선택)">Paper date (optional)</span>
+              <input type="date" id="taken" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Next exam date (optional)" data-ko="다음 시험 날짜 (선택)">Next exam date (optional)</span>
+              <input type="date" id="next" />
+            </label>
+            <div class="field field--wide" style="margin-top:-4px">
+              <span class="field__hint" data-en="Leave the next date empty and Debrief plans four weeks from today." data-ko="다음 시험 날짜를 비워 두면 오늘부터 4주 계획을 짭니다.">Leave the next date empty and Debrief plans four weeks from today.</span>
+            </div>
+            <label class="field">
+              <span class="field__label" data-en="Score" data-ko="받은 점수">Score</span>
+              <input type="number" id="score" min="0" step="0.5" inputmode="decimal" placeholder="52" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Out of" data-ko="만점">Out of</span>
+              <input type="number" id="total" min="0" step="0.5" inputmode="decimal" placeholder="80" />
+            </label>
+          </div>
+
+          <div class="marksHead">
+            <h4 data-en="Marks lost, row by row" data-ko="잃은 점수, 줄 단위로">Marks lost, row by row</h4>
+            <span id="rowSum"></span>
+          </div>
+          <div class="rowHead" aria-hidden="true">
+            <span data-en="Topic" data-ko="주제">Topic</span>
+            <span data-en="Marks" data-ko="점수">Marks</span>
+            <span data-en="Why it slipped" data-ko="왜 놓쳤나">Why it slipped</span>
+            <span></span>
+          </div>
+          <div class="rows" id="rows"></div>
+          <p class="rowsEmpty" id="rowsEmpty" hidden data-en="No rows yet. Add one row for each topic or question where you lost marks." data-ko="아직 줄이 없습니다. 점수를 잃은 주제나 문제마다 한 줄씩 추가하세요.">No rows yet. Add one row for each topic or question where you lost marks.</p>
+          <div class="actions" style="margin-top:12px">
+            <button type="button" class="btn btn--small" id="addRow" data-en="+ Add a row" data-ko="+ 줄 추가">+ Add a row</button>
+          </div>
+
+          <details class="more" style="margin-top:18px">
+            <summary data-en="The exam wrapper: how I prepared, what I will change (optional)" data-ko="시험 되돌아보기: 어떻게 준비했고, 무엇을 바꿀지 (선택)">The exam wrapper: how I prepared, what I will change (optional)</summary>
+            <div class="grid" style="margin-top:12px">
+              <label class="field field--wide">
+                <span class="field__label" data-en="How did you prepare for this paper?" data-ko="이 시험을 어떻게 준비했나요?">How did you prepare for this paper?</span>
+                <textarea id="prep" maxlength="400" placeholder="Reread the notes, did two past papers, no timed practice."></textarea>
+              </label>
+              <label class="field field--wide">
+                <span class="field__label" data-en="One change for the next paper" data-ko="다음 시험에서 바꿀 것 한 가지">One change for the next paper</span>
+                <textarea id="change" maxlength="400" placeholder="In the last 5 minutes, re-check the questions I was sure of."></textarea>
+              </label>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn btn--quiet" id="clearBtn" data-en="Clear" data-ko="지우기">Clear</button>
+            <button type="button" class="btn btn--small js-print" data-en="Print my one-page sheet" data-ko="한 장 시트 인쇄">Print my one-page sheet</button>
+          </div>
+        </form>
+
+        <aside class="card card--pad-lg verdict" id="verdict" aria-live="polite">
+          <div class="verdict__empty" data-en="Enter the score and the marks you lost. The leak map and the plan appear here." data-ko="점수와 잃은 점수를 넣으세요. 새는 곳 지도와 계획이 여기 나타납니다.">Enter the score and the marks you lost. The leak map and the plan appear here.</div>
+        </aside>
+      </div>
+
+      <div class="careStrip" data-sx-reveal>
+        <div>
+          <b data-en="A plan, not a promise" data-ko="계획이지 점수 예언이 아닙니다">A plan, not a promise</b>
+          <span data-en="Recoverable marks are planning priors: how fast a cause usually moves with practice, and how many days are left. They decide what to work on first, not your grade." data-ko="건질 수 있는 점수는 계획을 세우는 기준값입니다. 원인이 연습으로 움직이는 속도와 남은 날짜로 정합니다. 무엇을 먼저 할지 정하는 값이지 점수 예측이 아닙니다.">Recoverable marks are planning priors: how fast a cause usually moves with practice, and how many days are left. They decide what to work on first, not your grade.</span>
+        </div>
+        <div>
+          <b data-en="No paper upload, no AI" data-ko="시험지 업로드 없음, AI 없음">No paper upload, no AI</b>
+          <span data-en="You type the rows. Nothing reads your handwriting, your camera or your name, and no sentence you write leaves this tab." data-ko="줄은 직접 적습니다. 손글씨도, 카메라도, 이름도 읽지 않고, 적은 문장은 이 탭 밖으로 나가지 않습니다.">You type the rows. Nothing reads your handwriting, your camera or your name, and no sentence you write leaves this tab.</span>
+        </div>
+        <div>
+          <b data-en="The retry schedule is fixed" data-ko="재시도 날짜는 정해져 있습니다">The retry schedule is fixed</b>
+          <span data-en="Days 1, 3, 7, 16 and 35 from today, cut at your exam date. The dates become a calendar file and a line on the printed sheet." data-ko="오늘부터 1일, 3일, 7일, 16일, 35일 뒤이고 시험일에서 잘립니다. 날짜는 캘린더 파일과 인쇄 시트에 들어갑니다.">Days 1, 3, 7, 16 and 35 from today, cut at your exam date. The dates become a calendar file and a line on the printed sheet.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="causes">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Seven reasons marks leave. Seven different fixes." data-ko="점수가 떠나는 이유는 일곱 가지, 고치는 방법도 일곱 가지.">Seven reasons marks leave. Seven different fixes.</h2>
+        <p data-en="A red mark does not say why. These are the seven causes Debrief tags, what each one looks like on a returned paper, and the drill that moves it. The cause that leaks most on your paper is marked." data-ko="빨간 표시는 이유를 말해 주지 않습니다. Debrief가 붙이는 일곱 원인, 돌려받은 시험지에서 각각이 어떻게 보이는지, 그리고 움직이게 하는 훈련입니다. 내 시험지에서 가장 많이 새는 원인이 표시됩니다.">A red mark does not say why. These are the seven causes Debrief tags, what each one looks like on a returned paper, and the drill that moves it. The cause that leaks most on your paper is marked.</p>
+      </div>
+      <div class="excuseGrid" id="causeGrid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="plan">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The days you have left, in order." data-ko="남은 날을 순서대로.">The days you have left, in order.</h2>
+        <p data-en="Built from your biggest leak, your top topics and the date of the next paper. Change the date and the plan changes. Days 1, 3, 7, 16 and 35 come back to the missed questions." data-ko="가장 큰 새는 곳, 상위 주제, 다음 시험 날짜로 짭니다. 날짜를 바꾸면 계획도 바뀝니다. 1일, 3일, 7일, 16일, 35일 뒤에는 놓친 문제로 돌아옵니다.">Built from your biggest leak, your top topics and the date of the next paper. Change the date and the plan changes. Days 1, 3, 7, 16 and 35 come back to the missed questions.</p>
+      </div>
+      <p class="planMeta" id="planMeta"></p>
+      <div class="planGrid" id="planOut"></div>
+      <div class="retryBox" data-sx-reveal>
+        <div>
+          <div class="verdict__label" style="margin-top:0" data-en="The retry queue" data-ko="재시도 대기열">The retry queue</div>
+          <div class="retryList" id="retryOut"></div>
+        </div>
+        <div class="actions" style="margin-top:0">
+          <button type="button" class="btn btn--small" id="icsBtn" data-en="Add retries to calendar (.ics)" data-ko="캘린더에 재시도 넣기 (.ics)">Add retries to calendar (.ics)</button>
+          <button type="button" class="btn btn--small" id="csvBtn" data-en="Download rows (.csv)" data-ko="줄 내려받기 (.csv)">Download rows (.csv)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="playbook">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Exam-day playbook." data-ko="시험 당일 플레이북.">Exam-day playbook.</h2>
+        <p data-en="Seven rules for the room, one for each cause. The one that matches the biggest leak on your paper is marked." data-ko="시험장에서 쓰는 일곱 규칙, 원인마다 하나씩. 내 시험지에서 가장 큰 새는 곳에 맞는 규칙이 표시됩니다.">Seven rules for the room, one for each cause. The one that matches the biggest leak on your paper is marked.</p>
+      </div>
+      <div class="playGrid" id="playGrid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="log">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Keep the papers in one place." data-ko="시험지를 한곳에 모읍니다.">Keep the papers in one place.</h2>
+        <p data-en="Save a debrief from the verdict card. Each saved paper keeps its score, its leak and its rows in this browser only. Open one again to compare, or delete it." data-ko="판정 카드에서 디브리핑을 저장하세요. 저장한 시험지는 점수, 가장 큰 새는 곳, 줄 내용을 이 브라우저에만 보관합니다. 다시 열어 비교하거나 지울 수 있습니다.">Save a debrief from the verdict card. Each saved paper keeps its score, its leak and its rows in this browser only. Open one again to compare, or delete it.</p>
+      </div>
+      <ul class="logList" id="logList"></ul>
+      <p class="logEmpty" id="logEmpty" data-en="No saved papers yet. Fill in the desk above and press “Save to the debrief log”." data-ko="저장한 시험지가 없습니다. 위 데스크를 채우고 ‘디브리핑 장부에 저장’을 누르세요.">No saved papers yet. Fill in the desk above and press “Save to the debrief log”.</p>
+    </div>
+  </section>
+
+  <section class="band" id="pro">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The Debrief Kit." data-ko="The Debrief Kit.">The Debrief Kit.</h2>
+        <p data-en="The desk handles the paper in front of you. The kit is the whole drawer: the seven causes with their drills and the research behind them, the five-step debrief, recovery by time, worked debriefs, the parent and tutor page, the workbook and the spreadsheet." data-ko="데스크는 눈앞의 시험지 하나를 처리합니다. 키트는 서랍 전체입니다. 일곱 원인과 훈련법, 그 뒤의 연구, 다섯 단계 디브리핑, 남은 기간별 회복 구간, 풀어 본 예시, 부모·과외 선생님 쪽, 워크북과 스프레드시트까지.">The desk handles the paper in front of you. The kit is the whole drawer: the seven causes with their drills and the research behind them, the five-step debrief, recovery by time, worked debriefs, the parent and tutor page, the workbook and the spreadsheet.</p>
+      </div>
+      <div class="kit">
+        <ul class="kit__list card card--pad-lg" style="list-style:none">
+          <li><span class="kit__no">01</span><div><b data-en="A 24-page playbook" data-ko="24쪽 플레이북">A 24-page playbook</b><span data-en="The returned paper as data, the exam wrapper, the seven causes, how mark schemes award method marks, the five-step debrief, recovery by the days you have, the retry schedule and the exam-day playbook." data-ko="데이터로서의 시험지, 시험 되돌아보기, 일곱 원인, 채점 기준이 방법 점수를 주는 방식, 다섯 단계 디브리핑, 남은 날짜별 회복 구간, 재시도 일정, 시험 당일 플레이북.">The returned paper as data, the exam wrapper, the seven causes, how mark schemes award method marks, the five-step debrief, recovery by the days you have, the retry schedule and the exam-day playbook.</span></div></li>
+          <li><span class="kit__no">02</span><div><b data-en="Seven causes, seven drills" data-ko="일곱 원인, 일곱 훈련">Seven causes, seven drills</b><span data-en="What each cause looks like on the paper, the drill that moves it, how fast it moves, and the exam-day rule that stops it in the room." data-ko="각 원인이 시험지에서 어떻게 보이는지, 움직이게 하는 훈련, 움직이는 속도, 시험장에서 막는 규칙.">What each cause looks like on the paper, the drill that moves it, how fast it moves, and the exam-day rule that stops it in the room.</span></div></li>
+          <li><span class="kit__no">03</span><div><b data-en="Four worked debriefs" data-ko="풀어 본 디브리핑 네 편">Four worked debriefs</b><span data-en="A maths mock, an SAT Math section, a medical school mock and a midterm: the rows, the leak map, the recoverable figure, the plan and the retry dates, worked by hand so you can check the desk." data-ko="수학 모의고사, SAT 수학 섹션, 의대 모의고사, 중간고사: 줄, 새는 곳 지도, 건질 수 있는 점수, 계획, 재시도 날짜를 데스크와 대조할 수 있게 손으로 풀었습니다.">A maths mock, an SAT Math section, a medical school mock and a midterm: the rows, the leak map, the recoverable figure, the plan and the retry dates, worked by hand so you can check the desk.</span></div></li>
+          <li><span class="kit__no">04</span><div><b data-en="The parent and tutor page" data-ko="부모·과외 선생님 쪽">The parent and tutor page</b><span data-en="Ten questions that open a debrief, the three that close it down, and a twenty-minute session you can run at the kitchen table without turning it into a lecture." data-ko="디브리핑을 여는 질문 열 가지, 대화를 닫아 버리는 질문 세 가지, 설교가 되지 않게 식탁에서 20분 동안 진행하는 방법.">Ten questions that open a debrief, the three that close it down, and a twenty-minute session you can run at the kitchen table without turning it into a lecture.</span></div></li>
+          <li><span class="kit__no">05</span><div><b data-en="The workbook (DOCX)" data-ko="워크북(DOCX)">The workbook (DOCX)</b><span data-en="Five printable forms: the debrief sheet, the leak tally, the four-week wall planner, the retry card and the exam wrapper." data-ko="인쇄용 서식 다섯 가지: 디브리핑 시트, 새는 곳 집계표, 4주 벽면 계획표, 재시도 카드, 시험 되돌아보기.">Five printable forms: the debrief sheet, the leak tally, the four-week wall planner, the retry card and the exam wrapper.</span></div></li>
+          <li><span class="kit__no">06</span><div><b data-en="The spreadsheet (XLSX)" data-ko="스프레드시트(XLSX)">The spreadsheet (XLSX)</b><span data-en="Four sheets with formulas that match the free desk: the debrief calculator, the 40-row marks ledger with retry dates, the four-week plan and the cause reference." data-ko="무료 데스크와 같은 수식이 들어간 네 시트: 디브리핑 계산기, 재시도 날짜가 붙는 40행 점수 장부, 4주 계획, 원인 참고표.">Four sheets with formulas that match the free desk: the debrief calculator, the 40-row marks ledger with retry dates, the four-week plan and the cause reference.</span></div></li>
+        </ul>
+
+        <div class="card card--pad-lg">
+          <p class="verdict__label" style="margin-top:0" data-en="One payment, no subscription" data-ko="1회 결제, 구독 아님">One payment, no subscription</p>
+          <div class="price"><b>$19</b><span data-en="on Gumroad · PDF + XLSX + DOCX" data-ko="Gumroad · PDF + XLSX + DOCX">on Gumroad · PDF + XLSX + DOCX</span></div>
+          <p style="color:var(--ink-2);font-size:14px" data-en="One hour with a tutor costs more than this. The kit is the paper review you can repeat after every paper, and the free desk stays free." data-ko="과외 한 시간이 이 값보다 비쌉니다. 이 키트는 시험지마다 되풀이할 수 있는 시험지 리뷰이고, 무료 데스크는 계속 무료입니다.">One hour with a tutor costs more than this. The kit is the paper review you can repeat after every paper, and the free desk stays free.</p>
+          <div class="sx-cta-row" style="margin-top:16px">
+            <a class="sx-btn sx-btn--primary" id="kitLink" href="https://kismet43.gumroad.com/l/debrief-kit" target="_blank" rel="noopener"><span data-en="Get the Debrief Kit, $19" data-ko="The Debrief Kit 구매, $19">Get the Debrief Kit, $19</span><span class="sx-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="sx-micro" data-en="Instant download · 30-day refund, no questions · the free desk stays free." data-ko="즉시 다운로드 · 30일 환불, 질문 없음 · 무료 데스크는 계속 무료.">Instant download · 30-day refund, no questions · the free desk stays free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
+      </div>
+      <div data-sx-reveal>
+        <details open>
+          <summary data-en="Is Debrief predicting my next score?" data-ko="다음 점수를 예측해 주나요?">Is Debrief predicting my next score?</summary>
+          <p data-en="No. The recoverable marks are planning priors: how fast each kind of loss usually moves when it is practised, and how many days you have before the next paper. They are a way to decide what to work on first, not a forecast of a grade. The app and the kit both say so." data-ko="아니요. 건질 수 있는 점수는 계획을 세우는 기준값입니다. 원인이 연습으로 움직이는 속도와 남은 날짜로 정합니다. 무엇을 먼저 할지 정하는 값이지 점수 예측이 아닙니다. 앱과 키트 모두 그렇게 적어 두었습니다.">No. The recoverable marks are planning priors: how fast each kind of loss usually moves when it is practised, and how many days you have before the next paper. They are a way to decide what to work on first, not a forecast of a grade.</p>
+        </details>
+        <details>
+          <summary data-en="What if I cannot tell why I lost a mark?" data-ko="왜 점수를 잃었는지 모르겠으면요?">What if I cannot tell why I lost a mark?</summary>
+          <p data-en="Start from what the mark scheme shows. A correct method with a wrong answer is usually a careless slip; a blank or an answer to the wrong question is usually a misread; a question you could not start is a concept gap. Tag it roughly, then fix the tag after a second look at the paper. A rough map beats no map." data-ko="채점 기준에 보이는 것부터 출발하세요. 방법은 맞는데 답만 틀렸으면 보통 실수, 비었거나 다른 문제에 답했으면 문제 오독, 손을 못 댔으면 개념 부족입니다. 대충 붙여 두고 시험지를 다시 볼 때 고치면 됩니다. 대략적인 지도가 지도 없는 것보다 낫습니다.">Start from what the mark scheme shows. A correct method with a wrong answer is usually a careless slip; a blank or an answer to the wrong question is usually a misread; a question you could not start is a concept gap. Tag it roughly, then fix the tag after a second look at the paper.</p>
+        </details>
+        <details>
+          <summary data-en="Which exams does it work for?" data-ko="어떤 시험에 쓸 수 있나요?">Which exams does it work for?</summary>
+          <p data-en="Any written exam or practice paper marked out of marks: school exams, GCSE and A-level, IB, SAT and ACT sections, university midterms, professional and medical mock exams. Debrief never needs a grade boundary or a syllabus: it works from the marks you lost and the date of your next paper." data-ko="점수로 채점되는 모든 필기시험과 모의고사에 쓸 수 있습니다. 학교 시험, GCSE·A-level, IB, SAT·ACT 섹션, 대학 중간고사, 전문직·의대 모의고사까지. 등급 경계나 교육과정은 필요 없습니다. 잃은 점수와 다음 시험 날짜만으로 계산합니다.">Any written exam or practice paper marked out of marks: school exams, GCSE and A-level, IB, SAT and ACT sections, university midterms, professional and medical mock exams. Debrief never needs a grade boundary or a syllabus.</p>
+        </details>
+        <details>
+          <summary data-en="Does Debrief read my paper or connect to my school?" data-ko="시험지를 읽거나 학교와 연결되나요?">Does Debrief read my paper or connect to my school?</summary>
+          <p data-en="No. There is no upload, no camera, no OCR and no account. You type the rows yourself and the rule engine runs in this tab. Nothing is sent anywhere, and the page has no connection to any school, exam board or tutor." data-ko="아니요. 업로드도, 카메라도, 문자 인식도, 계정도 없습니다. 줄은 직접 적고 규칙 엔진은 이 탭 안에서 돌아갑니다. 어디로도 보내지 않으며, 학교·시험 기관·과외 선생님과 연결되지 않습니다.">No. There is no upload, no camera, no OCR and no account. You type the rows yourself and the rule engine runs in this tab. Nothing is sent anywhere, and the page has no connection to any school, exam board or tutor.</p>
+        </details>
+        <details>
+          <summary data-en="Is this only for students?" data-ko="학생만 쓰는 건가요?">Is this only for students?</summary>
+          <p data-en="Parents and tutors use the same desk with the student: one paper, ten minutes, one change written down. The kit adds a two-page note for parents and tutors with ten questions that help and the three that close a conversation down." data-ko="부모와 과외 선생님도 학생과 함께 같은 데스크를 씁니다. 시험지 하나, 10분, 바꿀 것 하나만 적으면 됩니다. 키트에는 부모와 선생님을 위한 두 쪽짜리 안내가 들어 있고, 도움이 되는 질문 열 가지와 대화를 닫아 버리는 질문 세 가지가 적혀 있습니다.">Parents and tutors use the same desk with the student: one paper, ten minutes, one change written down. The kit adds a two-page note for parents and tutors with ten questions that help and the three that close a conversation down.</p>
+        </details>
+      </div>
+      <p class="disclaimer" data-en="Debrief is a study-planning desk, not a prediction, a diagnosis or an official assessment. It reads the rows you enter, the dates you give it and seven fixed causes, and nothing else. Your school, exam board, tutor or the exam itself decides the marks." data-ko="Debrief는 학습 계획을 세우는 데스크이며 점수 예측, 진단, 공식 평가가 아닙니다. 직접 넣은 줄, 입력한 날짜, 일곱 가지 고정 원인만 읽습니다. 점수는 학교, 시험 기관, 선생님 또는 시험 자체가 정합니다.">Debrief is a study-planning desk, not a prediction, a diagnosis or an official assessment. It reads the rows you enter, the dates you give it and seven fixed causes, and nothing else.</p>
+    </div>
+  </section>
+</main>
+
+<section class="sheet" id="sheet" aria-hidden="true">
+  <h1 id="sheetTitle">Debrief: the one-page sheet</h1>
+  <p class="meta" id="sheetMeta"></p>
+  <div class="lead" id="sheetLead"></div>
+  <div class="two">
+    <div>
+      <h2 id="sheetCausesHead">Where the marks went</h2>
+      <table id="sheetCauses"></table>
+    </div>
+    <div>
+      <h2 id="sheetTopicsHead">Topics to work on</h2>
+      <table id="sheetTopics"></table>
+    </div>
+  </div>
+  <h2 id="sheetPlanHead">The plan</h2>
+  <div class="plan" id="sheetPlan"></div>
+  <h2 id="sheetRetryHead">Retry dates</h2>
+  <p class="retry" id="sheetRetry"></p>
+  <h2 id="sheetChangeHead">One change for the next paper</h2>
+  <div class="line" id="sheetChange"></div>
+  <p class="foot" id="sheetFoot"></p>
+  <p class="warn" id="sheetWarn"></p>
+</section>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Debrief · the exam debrief desk" data-ko="Debrief · 시험 디브리핑 데스크">Debrief · the exam debrief desk</p>
+        <h2 class="sx-mega__head" data-en="The score is the least useful line on a returned paper." data-ko="돌려받은 시험지에서 가장 쓸모없는 줄은 점수입니다.">The score is the least useful line on a returned paper.</h2>
+        <p class="sx-mega__pitch" data-en="Debrief tags every lost mark with a cause and a topic, estimates what is still recoverable before the next paper, builds the plan for the days that remain, and sets the retry dates for the questions you missed. Free, in the tab, with nothing uploaded." data-ko="Debrief는 잃은 점수마다 원인과 주제를 붙이고, 다음 시험 전까지 건질 수 있는 점수를 가늠하고, 남은 날의 계획과 놓친 문제의 재시도 날짜를 정합니다. 탭 안에서 무료로, 아무것도 올리지 않고.">Debrief tags every lost mark with a cause and a topic, estimates what is still recoverable before the next paper, builds the plan for the days that remain, and sets the retry dates for the questions you missed.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="https://kismet43.gumroad.com/l/debrief-kit" target="_blank" rel="noopener"><span data-en="Get the Debrief Kit, $19" data-ko="The Debrief Kit 구매, $19">Get the Debrief Kit, $19</span><span class="sx-arrow" aria-hidden="true">↗</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#desk" data-en="Back to the desk" data-ko="데스크로 돌아가기">Back to the desk</a>
+        </div>
+        <p class="sx-micro" data-en="One payment on Gumroad · no subscription, no account · the free desk stays free." data-ko="Gumroad 1회 결제 · 구독·계정 없음 · 무료 데스크는 계속 무료.">One payment on Gumroad · no subscription, no account · the free desk stays free.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Open a paper" data-ko="시험지 열기">Open a paper</a><span data-en="Score, leak map, recoverable" data-ko="점수, 새는 곳 지도, 건질 점수">Score, leak map, recoverable</span></li>
+            <li><a href="#causes" data-en="The seven causes" data-ko="일곱 원인">The seven causes</a><span data-en="What each one looks like" data-ko="각각 어떻게 보이는지">What each one looks like</span></li>
+            <li><a href="#plan" data-en="The plan and retries" data-ko="계획과 재시도">The plan and retries</a><span data-en="Days 1, 3, 7, 16, 35" data-ko="1일, 3일, 7일, 16일, 35일">Days 1, 3, 7, 16, 35</span></li>
+            <li><a href="#playbook" data-en="Exam-day playbook" data-ko="시험 당일 플레이북">Exam-day playbook</a><span data-en="Seven rules for the room" data-ko="시험장 규칙 일곱">Seven rules for the room</span></li>
+            <li><a href="#pro" data-en="The Debrief Kit" data-ko="The Debrief Kit">The Debrief Kit</a><span data-en="24 pages · 7 drills · $19" data-ko="24쪽 · 훈련 7개 · $19">24 pages · 7 drills · $19</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/docket/">Docket</a><span data-en="The year of work, written down" data-ko="1년의 성과를 기록으로">The year of work, written down</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel</a><span data-en="Lab results, kept and read properly" data-ko="검진 수치를 제대로 보관하고 읽기">Lab results, kept and read properly</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Twenty-five in one page" data-ko="한 페이지에 25개">Twenty-five in one page</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/how-to-review-an-exam-paper/" id="guideLink">How to review an exam paper</a><span data-en="The seven causes, the debrief and the plan" data-ko="일곱 원인, 디브리핑, 계획">The seven causes, the debrief and the plan</span></li>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word" aria-hidden="true">Debrief</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Debrief · a tool from Halftone Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

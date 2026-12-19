@@ -1,0 +1,16 @@
+{
+  "name": "Debrief: where the marks went",
+  "short_name": "Debrief",
+  "description": "Sorts the lost marks of a returned exam paper by cause and topic, estimates what is recoverable before the next paper, builds the plan for the days left and sets spaced retry dates.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#5b3a8c",
+  "lang": "en",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

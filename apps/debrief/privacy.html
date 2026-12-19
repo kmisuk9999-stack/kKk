@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy · Debrief</title>
+<meta name="description" content="What Debrief stores, where it stores it, and what it never does: no account, no paper upload, no analytics, no third-party scripts." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/debrief/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121018" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261220a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Debrief · privacy</p>
+  <h1>Nothing leaves the tab.</h1>
+  <p class="sub">Last updated 20 December 2026 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>The paper details you type: the exam name, the paper date and next exam date, the score and the total marks, every marks-lost row (topic, marks and cause), the two optional reflection answers, the papers you save to the debrief log, and your language choice. No exam paper, no photo, no name, no school, no account, no location.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In your own browser's local storage, under the key <code>debrief.v1</code>, on this device. A service worker caches the page itself so it opens without a network. There is no account, no server, no database and no backup on our side.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. Nothing you type is sent anywhere, and the page has no network connection to this app's authors.</li>
+    <li>No paper reading. There is no camera, no file upload and no handwriting or text recognition: you type the rows yourself.</li>
+    <li>No AI model on a server. The debrief, the plan and the retry dates come from a fixed rule engine (seven causes, recoverability priors and fixed day offsets) running in this tab.</li>
+    <li>No contact with any school, exam board, tutor or parent. Debrief does not send your sheet for you and does not read your email.</li>
+    <li>No analytics, no cookies, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>Clear any field, remove a saved paper, or clear this site's data in your browser settings, and everything is gone. In private browsing the desk works for that session only.</li>
+    <li>The printed sheet, the calendar file (.ics) and the CSV are written by your own browser to your own device.</li>
+  </ul>
+
+  <h2>Outside the app</h2>
+  <p>The kit is sold on Gumroad, which handles payment and its own data under its own policy. Debrief is a study-planning desk, not a prediction, a diagnosis or an official assessment: it reads the rows you enter, the dates you give it and seven fixed causes, and nothing else. Your school, exam board, tutor or the exam itself decides the marks.</p>
+
+  <div class="ko" lang="ko">
+    <h2>개인정보 안내 (한국어)</h2>
+    <p><b>저장하는 것</b>: 직접 입력한 시험지 정보(시험 이름, 시험 본 날과 다음 시험 날짜, 받은 점수와 만점, 잃은 점수 줄마다의 주제·점수·원인, 선택 입력인 준비 방법과 바꿀 점, 디브리핑 장부에 저장한 시험지, 언어 설정)뿐입니다. 시험지 사진, 이름, 학교, 계정, 위치는 받지 않습니다.</p>
+    <p><b>저장 위치</b>: 이 기기의 브라우저 로컬 저장소(<code>debrief.v1</code>)에만 남습니다. 계정도, 서버도, 데이터베이스도 없습니다. 서비스 워커는 페이지 자체를 캐시해 오프라인에서도 열리게 할 뿐, 입력한 내용은 어디로도 보내지 않습니다.</p>
+    <p><b>하지 않는 것</b>: 업로드, 시험지 읽기, 서버 AI, 학교·시험 기관·과외 선생님과의 연락, 분석 스크립트, 쿠키, 외부 글꼴, 추적 픽셀. 모두 없습니다. 디브리핑과 계획, 재시도 날짜는 일곱 원인, 회복 기준값, 고정 날짜 간격이라는 규칙을 브라우저 안에서 돌린 결과입니다.</p>
+    <p><b>직접 통제</b>: 입력칸을 지우거나 저장한 시험지를 삭제하거나 브라우저 사이트 데이터를 지우면 모두 사라집니다. 인쇄 시트, 캘린더 파일(.ics), CSV는 브라우저가 내 기기에 파일로 씁니다.</p>
+    <p><b>앱 밖</b>: 키트 결제는 Gumroad가 처리하며 Gumroad 자체 정책을 따릅니다. Debrief는 학습 계획을 세우는 데스크이며 점수 예측, 진단, 공식 평가가 아닙니다. 직접 넣은 줄, 입력한 날짜, 일곱 가지 고정 원인만 읽습니다. 점수는 학교, 시험 기관, 선생님 또는 시험 자체가 정합니다.</p>
+  </div>
+
+  <a class="back" href="./">← Debrief</a>
+</main>
+</body>
+</html>

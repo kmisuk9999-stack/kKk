@@ -61,6 +61,11 @@ window.STORE_CONFIG = {
       title: "The Gate Kit — what a delayed flight is worth, and the letter that asks for it",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/gate-kit"
+    },
+    p12: {
+      title: "The Debrief Kit — where the marks went, and how to win them back",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/debrief-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."

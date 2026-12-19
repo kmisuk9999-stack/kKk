@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Debrief">
+  <rect width="512" height="512" rx="112" fill="#5b3a8c"/>
+  <rect x="122" y="100" width="228" height="312" rx="28" fill="#f7f4ee"/>
+  <g stroke="#5b3a8c" stroke-width="20" stroke-linecap="round">
+    <path d="M172 176h128"/>
+    <path d="M172 232h128"/>
+    <path d="M172 288h72"/>
+  </g>
+  <g fill="none" stroke="#f7f4ee" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M296 332l34 34 76-90"/>
+  </g>
+</svg>
