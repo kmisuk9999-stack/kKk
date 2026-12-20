@@ -336,3 +336,5 @@ The short version is also in the app (`#/privacy`) and in [docs/privacy.md](docs
 
 The source is yours to run and modify. The name and logo are placeholders for the prototype —
 rename before launch. Third-party fonts are not used; only system fonts.
+
+<!-- pushmyproject-verify: psm-8034b4083c1bb1b0e6 -->
