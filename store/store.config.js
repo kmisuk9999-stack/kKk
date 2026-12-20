@@ -66,6 +66,11 @@ window.STORE_CONFIG = {
       title: "The Debrief Kit — where the marks went, and how to win them back",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/debrief-kit"
+    },
+    p13: {
+      title: "The Excess Kit — what a claim really costs, and the pack that gets it paid",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/excess-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."

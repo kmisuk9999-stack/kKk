@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Excess: is the damage worth claiming, or cheaper to pay yourself?</title>
+<meta name="description" content="After the damage, the claim costs more than the excess: the no-claims discount steps back and a loading sits on the next renewals. Excess compares paying the loss yourself with claiming over the rebuild years, sets the break-even damage size, and builds the claim pack: loss schedule, evidence list, adjuster questions, notification letter and dates. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/excess/" />
+<meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#11140c" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Excess" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Excess: the dent is £450. The claim is £1,370." />
+<meta property="og:description" content="Is the damage worth claiming, or cheaper to pay yourself? Price the rebuild, find the break-even, and build the claim pack. Free, no account, nothing uploaded." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/excess/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/excess/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Excess: is the damage worth claiming?" />
+<meta name="twitter:description" content="Price the rebuild, find the break-even damage size, and if you claim, build the letter, the evidence list and the dates. Free, no account, no upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/excess/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261221a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Excess: the claim desk",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/excess/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free desk", "price": "0", "priceCurrency": "USD", "description": "Compares paying for an insured loss yourself against claiming over the years the premium takes to rebuild. Sets the break-even damage size, builds the 5-year ladder, the loss schedule, the evidence checklist, the adjuster questions, the notification letter and the dates." },
+    { "@type": "Offer", "name": "The Excess Kit", "price": "19", "priceCurrency": "USD", "description": "The 24-page playbook, seven worked claims, eight letters, the evidence checklists, twenty adjuster questions, a workbook and a spreadsheet." }
+  ],
+  "description": "A claim decision desk on the numbers you type: excess, premium, no-claims discount, loading and the loss. Works for auto, home, renters, phone and travel policies. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Excess predicting my renewal quote?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Excess is a scenario on the figures you type. The loading and the step-back are your inputs, pre-filled from published industry ranges, and every default can be replaced with the number on your own policy schedule. Insurers price each renewal on many things and do not publish their model." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a no-claims discount step-back mean?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A no-claims discount grows with every claim-free year. After a fault claim most insurers cut it back by a set number of years, often two, so the discount you held at five years becomes the one for three years at the next renewal. The years then build again if you stay claim-free." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still have to tell my insurer if I decide to pay myself?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually yes. Most policies require prompt notice of an incident even when you do not claim, and failing to notify can breach the policy conditions. The letter in the pack covers this case and asks the insurer to confirm in writing whether the notification affects your bonus or premium." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the accident was not my fault, or I have protected no-claims?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Switch those on in the desk. A not-at-fault claim where the insurer recovers the cost usually leaves the bonus alone, though some states and insurers still add a little at renewal. Protected no-claims keeps the discount but not the price: a loading can still apply." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work outside the UK and the US?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Currency, loading, loading years, step-back and horizon are all editable. The no-claims scale is a typical UK blended table, and the loading defaults come from published UK and US ranges. In a market without a no-claims discount, untick it and the desk uses the loading alone." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Excess read my policy or contact my insurer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There is no upload, no camera, no OCR, no account and no network request. You type the figures and the rule engine runs in this tab. Nothing is sent anywhere, and the page has no connection to any insurer, broker or loss adjuster." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Excess">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 21c3.2 0 4.6-9 9.4-9 3.4 0 3.8 5 7.4 5 2.2 0 3.4-2 5.2-6" />
+        <path d="M5 26h22" />
+        <path d="M11 8.5h2.6M16 6h2.6" />
+      </svg>
+      <span>Excess</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#4c5b15" data-paper="#f6f3ea" data-ink-dark="#b9c76e" data-paper-dark="#11140c" data-alpha="0.26" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The claim desk · after the damage, before the call" data-ko="청구 데스크 · 손해가 난 뒤, 전화하기 전에">The claim desk · after the damage, before the call</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="The dent is £450. The claim is £1,370." data-ko="찌그러짐은 £450, 청구는 £1,370입니다.">The dent is £450. The claim is £1,370.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="An insurer pays the repair minus your excess, then takes much of it back in the rebuild: the no-claims discount steps down and a loading sits on the next renewals. Excess compares paying the loss yourself with claiming, over the years it takes the premium to come back, sets the break-even damage size, and if you do claim, builds the pack: loss schedule, evidence list, adjuster questions, notification letter and dates. Free, in this tab, in about two minutes." data-ko="보험사는 수리비에서 자기부담금을 뺀 금액을 지급하고, 그 상당 부분을 다음 갱신에서 되찾아 갑니다. 무사고 할인이 깎이고 몇 년 동안 할증이 붙습니다. Excess는 손해를 직접 부담하는 쪽과 청구하는 쪽의 총비용을 보험료가 돌아오는 기간까지 합쳐 비교하고, 손익분기 손해액을 알려 주며, 청구하기로 했다면 손해 내역표, 증빙 목록, 손해사정사 질문, 사고 통지서, 일정까지 한 번에 만들어 줍니다. 이 탭 안에서 무료로, 2분이면 됩니다.">An insurer pays the repair minus your excess, then takes much of it back in the rebuild: the no-claims discount steps down and a loading sits on the next renewals. Excess compares paying the loss yourself with claiming, over the years it takes the premium to come back, sets the break-even damage size, and if you do claim, builds the pack: loss schedule, evidence list, adjuster questions, notification letter and dates. Free, in this tab, in about two minutes.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Price my claim" data-ko="내 청구 계산하기">Price my claim</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#pro" data-en="The Excess Kit, $19" data-ko="The Excess Kit, $19">The Excess Kit, $19</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no policy upload · nothing leaves this browser." data-ko="무료 · 계정 없음 · 보험증권 업로드 없음 · 이 브라우저 밖으로 나가지 않습니다.">Free · no account · no policy upload · nothing leaves this browser.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="hero__facts sx-rise" style="--sx-d:5">
+        <div>
+          <b data-en="2 years" data-ko="2년">2 years</b>
+          <span data-en="no-claims discount a typical fault claim steps back (UK industry standard · Selectra 2026)" data-ko="자기 과실 청구 한 번에 깎이는 무사고 할인 연수(영국 업계 기준 · Selectra 2026)">no-claims discount a typical fault claim steps back (UK industry standard · Selectra 2026)</span>
+        </div>
+        <div>
+          <b data-en="14 to 26%" data-ko="14~26%">14 to 26%</b>
+          <span data-en="average homeowners premium rise after a first claim (Insure.com 2026)" data-ko="주택 보험 첫 청구 후 평균 보험료 상승률(Insure.com 2026)">average homeowners premium rise after a first claim (Insure.com 2026)</span>
+        </div>
+        <div>
+          <b data-en="15.9%" data-ko="15.9%">15.9%</b>
+          <span data-en="travel claims rejected in 2025 because the loss was under the excess (Total Travel Protection)" data-ko="2025년 자기부담금 이하라 거절된 여행 보험 청구 비율(Total Travel Protection)">travel claims rejected in 2025 because the loss was under the excess (Total Travel Protection)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Excess prices a claim">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Excess prices a claim" data-ko="Excess가 청구를 계산하는 법">How Excess prices a claim</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="The insurer pays the repair. You pay the rebuild." data-ko="보험사는 수리를 내고, 당신은 재건 비용을 냅니다.">The insurer pays the repair. You pay the rebuild.</h3>
+                <p data-en="The payout is the easy number: the repair minus the excess. The bill that follows is the premium path. A fault claim steps the no-claims discount down and puts a loading on the next renewals. Over five years that rebuild can cost more than the dent." data-ko="지급액은 쉬운 숫자입니다. 수리비에서 자기부담금을 뺀 값이지요. 뒤따라오는 청구서는 보험료의 경로입니다. 자기 과실 청구는 무사고 할인을 깎고 다음 갱신들에 할증을 붙입니다. 5년이면 이 재건 비용이 찌그러짐보다 커질 수 있습니다.">The payout is the easy number: the repair minus the excess. The bill that follows is the premium path. A fault claim steps the no-claims discount down and puts a loading on the next renewals. Over five years that rebuild can cost more than the dent.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="The number that decides it is the break-even." data-ko="결정하는 숫자는 손익분기입니다.">The number that decides it is the break-even.</h3>
+                <p data-en="Add what you pay now (the excess and anything not covered) to the extra premiums over the years it takes the discount to climb back. That total is the damage size at which claiming and paying yourself cost the same. Below it, pay it yourself. Above it, claim." data-ko="지금 내는 돈(자기부담금과 보상되지 않는 항목)에 할인이 돌아오는 기간 동안 더 내는 보험료를 더합니다. 그 합계가 청구와 직접 부담의 총비용이 같아지는 손해액입니다. 그 아래면 직접 부담, 그 위면 청구입니다.">Add what you pay now (the excess and anything not covered) to the extra premiums over the years it takes the discount to climb back. That total is the damage size at which claiming and paying yourself cost the same. Below it, pay it yourself. Above it, claim.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="If you claim, the pack is ready before the call." data-ko="청구하기로 했다면, 전화 전에 서류가 준비됩니다.">If you claim, the pack is ready before the call.</h3>
+                <p data-en="A notification letter with the dates, the loss schedule and a reference line. The evidence list for your policy type, ten questions for the adjuster, and the dates that matter in your calendar. Even a decision not to claim gets a short letter that asks the insurer to confirm it in writing." data-ko="날짜와 사고 경과, 손해 내역이 들어간 통지서. 보험 종류별 증빙 목록, 손해사정사에게 물을 질문 열 가지, 캘린더에 넣을 날짜까지. 청구하지 않기로 한 결정도 서면 확인을 요청하는 짧은 통지서가 됩니다.">A notification letter with the dates, the loss schedule and a reference line. The evidence list for your policy type, ten questions for the adjuster, and the dates that matter in your calendar. Even a decision not to claim gets a short letter that asks the insurer to confirm it in writing.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 360 260" width="360" height="260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="18" width="134" height="104" rx="10" stroke-width="1.2" opacity=".55" />
+                <path d="M34 74c14-22 28-22 42-8 10 10 18 12 26 12" stroke-width="1.8" />
+                <path d="M34 92h74" opacity=".4" />
+                <path d="M44 38h44M44 48h28" opacity=".45" />
+                <text x="160" y="44" font-size="11" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">REPAIR</text>
+                <text x="160" y="66" font-size="20" font-family="Georgia, serif" fill="currentColor" stroke="none">£450</text>
+                <text x="160" y="94" font-size="11" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">EXCESS</text>
+                <text x="160" y="114" font-size="16" font-family="Georgia, serif" fill="currentColor" stroke="none">£250</text>
+                <text x="160" y="142" font-size="11" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">PAYOUT</text>
+                <text x="160" y="162" font-size="16" font-family="Georgia, serif" fill="currentColor" stroke="none">£200</text>
+                <path d="M292 104v-72M286 38l6-6 6 6" opacity=".55" />
+                <rect x="14" y="176" width="332" height="28" rx="7" stroke-width="1.1" opacity=".5" />
+                <rect x="14" y="176" width="252" height="28" rx="7" fill="currentColor" opacity=".14" stroke="none" />
+                <text x="26" y="194" font-size="10.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">year 1  +£432</text>
+                <rect x="14" y="210" width="332" height="18" rx="6" stroke-width="1.1" opacity=".4" />
+                <rect x="14" y="210" width="150" height="18" rx="6" fill="currentColor" opacity=".1" stroke="none" />
+                <text x="26" y="223" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".8">year 2  +£256</text>
+                <text x="214" y="223" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".8">year 3  +£192</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 360 260" width="360" height="260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <text x="16" y="30" font-size="10.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">PAY IT YOURSELF</text>
+                <rect x="16" y="40" width="112" height="30" rx="7" fill="currentColor" opacity=".16" stroke="none" />
+                <text x="134" y="61" font-size="16" font-family="Georgia, serif" fill="currentColor" stroke="none">£450</text>
+                <text x="16" y="94" font-size="10.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">FILE THE CLAIM</text>
+                <rect x="16" y="104" width="268" height="30" rx="7" fill="currentColor" opacity=".3" stroke="none" />
+                <text x="294" y="125" font-size="16" font-family="Georgia, serif" fill="currentColor" stroke="none">£1,370</text>
+                <path d="M284 146v62M278 152l6-6 6 6" opacity=".7" />
+                <text x="16" y="166" font-size="10.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".7">BREAK-EVEN  £1,370</text>
+                <rect x="16" y="184" width="328" height="1.2" fill="currentColor" opacity=".25" stroke="none" />
+                <circle cx="284" cy="184" r="5" fill="currentColor" stroke="none" />
+                <text x="16" y="206" font-size="10.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">£0</text>
+                <text x="250" y="206" font-size="10.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">damage size</text>
+                <text x="16" y="236" font-size="11" font-family="Georgia, serif" fill="currentColor" stroke="none" opacity=".85">Below the mark: pay it yourself. Above: claim.</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 360 260" width="360" height="260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="16" y="20" width="196" height="222" rx="10" stroke-width="1.3" opacity=".7" />
+                <path d="M32 46h92M32 58h146M32 70h132" opacity=".45" />
+                <path d="M32 96h160M32 112h150M32 128h128M32 144h144M32 160h96" opacity=".35" />
+                <path d="M32 190h70" opacity=".6" />
+                <path d="M150 196l10 10 20-24" stroke-width="2" />
+                <rect x="226" y="34" width="118" height="62" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="238" y="56" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">EVIDENCE</text>
+                <path d="M238 70l4 4 8-9M238 84l4 4 8-9" stroke-width="1.4" />
+                <path d="M256 72h68M256 86h54" opacity=".4" />
+                <rect x="226" y="108" width="118" height="62" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="238" y="130" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">DATES</text>
+                <path d="M238 142h90M238 156h66" opacity=".4" />
+                <rect x="226" y="182" width="118" height="60" rx="8" fill="currentColor" opacity=".12" stroke="none" />
+                <text x="238" y="204" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".75">LETTER</text>
+                <path d="M238 216h92M238 230h60" opacity=".5" />
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Put in the damage. See what the claim really costs." data-ko="손해를 넣으면 청구의 실제 비용이 나옵니다.">Put in the damage. See what the claim really costs.</h2>
+        <p data-en="Pick the kind of policy, add the loss lines, then the excess, the premium and the no-claims years from your policy schedule. Excess sets the break-even, the verdict, the year-by-year rebuild and the claim pack." data-ko="보험 종류를 고르고 손해 항목을 넣은 뒤, 보험 증권에 있는 자기부담금·보험료·무사고 연수를 적으세요. Excess가 손익분기, 판정, 연도별 재건 표, 청구 서류를 만들어 줍니다.">Pick the kind of policy, add the loss lines, then the excess, the premium and the no-claims years from your policy schedule. Excess sets the break-even, the verdict, the year-by-year rebuild and the claim pack.</p>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="Your case" data-ko="내 사건">Your case</h3>
+            <span data-en="Nothing is sent anywhere" data-ko="어디로도 전송되지 않습니다">Nothing is sent anywhere</span>
+          </div>
+
+          <div class="examples" role="group" aria-label="Examples">
+            <span class="examples__label" data-en="Try one" data-ko="예시 하나">Try one</span>
+            <button type="button" class="chip" data-example="dent" data-en="Auto dent, UK" data-ko="자동차 찌그러짐, 영국">Auto dent, UK</button>
+            <button type="button" class="chip" data-example="bump" data-en="At-fault collision, US" data-ko="자기 과실 충돌, 미국">At-fault collision, US</button>
+            <button type="button" class="chip" data-example="leak" data-en="Home water leak, US" data-ko="주택 누수, 미국">Home water leak, US</button>
+            <button type="button" class="chip" data-example="phone" data-en="Phone screen, US" data-ko="휴대폰 화면, 미국">Phone screen, US</button>
+            <button type="button" class="chip" data-example="bag" data-en="Lost baggage, UK" data-ko="수하물 분실, 영국">Lost baggage, UK</button>
+          </div>
+
+          <div class="field field--wide" style="margin-bottom:14px">
+            <span class="field__label" data-en="Kind of policy" data-ko="보험 종류">Kind of policy</span>
+            <div class="typeChips" role="group" aria-label="Policy type">
+              <button type="button" class="chip" data-type="auto" aria-pressed="true" data-en="Auto" data-ko="자동차">Auto</button>
+              <button type="button" class="chip" data-type="home" aria-pressed="false" data-en="Home" data-ko="주택">Home</button>
+              <button type="button" class="chip" data-type="renters" aria-pressed="false" data-en="Renters" data-ko="임차인">Renters</button>
+              <button type="button" class="chip" data-type="phone" aria-pressed="false" data-en="Phone" data-ko="휴대폰">Phone</button>
+              <button type="button" class="chip" data-type="travel" aria-pressed="false" data-en="Travel" data-ko="여행">Travel</button>
+            </div>
+          </div>
+
+          <div class="grid grid--3">
+            <label class="field">
+              <span class="field__label" data-en="Currency" data-ko="통화">Currency</span>
+              <select id="currency">
+                <option value="USD">$ USD</option>
+                <option value="GBP">£ GBP</option>
+                <option value="EUR">€ EUR</option>
+                <option value="CAD">C$ CAD</option>
+                <option value="AUD">A$ AUD</option>
+                <option value="KRW">₩ KRW</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Excess (deductible)" data-ko="자기부담금">Excess (deductible)</span>
+              <input type="text" inputmode="decimal" id="excess" value="250" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Premium you pay now" data-ko="지금 내는 보험료">Premium you pay now</span>
+              <div class="split">
+                <input type="text" inputmode="decimal" id="premium" value="560" autocomplete="off" />
+                <select id="premiumPeriod" aria-label="Premium period">
+                  <option value="year" data-en="per year" data-ko="연">per year</option>
+                  <option value="month" data-en="per month" data-ko="월">per month</option>
+                </select>
+              </div>
+              <span class="field__hint" data-en="What you pay now, after any discount." data-ko="할인 후 지금 내는 금액.">What you pay now, after any discount.</span>
+            </label>
+          </div>
+
+          <div class="rowsHead">
+            <h4 data-en="The loss, line by line" data-ko="손해 내역, 줄 단위로">The loss, line by line</h4>
+            <span data-en="Cost · covered?" data-ko="금액 · 보상 여부">Cost · covered?</span>
+          </div>
+          <div class="rowHead rowHead--loss" aria-hidden="true">
+            <span data-en="What was damaged" data-ko="피해 항목">What was damaged</span>
+            <span data-en="Cost" data-ko="금액">Cost</span>
+            <span data-en="Covered" data-ko="보상">Covered</span>
+            <span></span>
+          </div>
+          <div class="rows" id="items"></div>
+          <p class="rowsEmpty" id="itemsEmpty" hidden data-en="No loss lines yet. Add one line for each repair, replacement or bill." data-ko="아직 손해 항목이 없습니다. 수리·교체·청구마다 한 줄씩 추가하세요.">No loss lines yet. Add one line for each repair, replacement or bill.</p>
+          <div class="actions" style="margin-top:10px">
+            <button type="button" class="btn btn--small" id="addItem" data-en="+ Add a loss line" data-ko="+ 손해 항목 추가">+ Add a loss line</button>
+          </div>
+
+          <details class="more" style="margin-top:18px" open>
+            <summary data-en="Policy terms: no-claims, loading, horizon" data-ko="정책 조건: 무사고 할인, 할증, 기간">Policy terms: no-claims, loading, horizon</summary>
+            <div class="grid" style="margin-top:14px">
+              <label class="field" id="ncdField">
+                <span class="field__label" data-en="Claim-free years so far" data-ko="지금까지 무사고 연수">Claim-free years so far</span>
+                <input type="text" inputmode="numeric" id="ncdYears" value="5" autocomplete="off" />
+                <span class="field__hint" id="ncdHint"></span>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Years the bonus steps back per fault claim" data-ko="과실 청구 한 번에 깎이는 연수">Years the bonus steps back per fault claim</span>
+                <input type="text" inputmode="numeric" id="ncdStepBack" value="2" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Premium rise at renewal (%)" data-ko="갱신 시 보험료 상승률(%)">Premium rise at renewal (%)</span>
+                <input type="text" inputmode="decimal" id="loadingPct" value="20" autocomplete="off" />
+                <span class="field__hint" data-en="Default is a published range. Your insurer's figure beats ours." data-ko="기본값은 공개된 범위입니다. 보험사가 알려 준 숫자가 더 정확합니다.">Default is a published range. Your insurer's figure beats ours.</span>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Years the rise lasts" data-ko="상승이 이어지는 연수">Years the rise lasts</span>
+                <input type="text" inputmode="numeric" id="loadingYears" value="3" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Years to look ahead" data-ko="내다볼 기간(년)">Years to look ahead</span>
+                <input type="text" inputmode="numeric" id="horizon" value="5" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Policy payout limit (optional)" data-ko="보험 지급 한도 (선택)">Policy payout limit (optional)</span>
+                <input type="text" inputmode="decimal" id="limit" placeholder="0" autocomplete="off" />
+              </label>
+            </div>
+            <div class="checks" style="margin-top:12px">
+              <label class="check" id="ncdToggleField"><input type="checkbox" id="ncd" checked /> <span data-en="This policy has a no-claims discount" data-ko="무사고 할인이 있는 보험">This policy has a no-claims discount</span></label>
+              <label class="check"><input type="checkbox" id="ncdProtected" /> <span data-en="The bonus is protected" data-ko="무사고 할인 보호 가입">The bonus is protected</span></label>
+              <label class="check"><input type="checkbox" id="atFault" checked /> <span data-en="The claim would be my fault" data-ko="내 과실 청구">The claim would be my fault</span></label>
+            </div>
+          </details>
+
+          <details class="more" style="margin-top:12px">
+            <summary data-en="What kind of claim: flags that change the answer" data-ko="청구 유형: 답을 바꾸는 조건">What kind of claim: flags that change the answer</summary>
+            <div class="checks" style="margin-top:12px">
+              <label class="check"><input type="checkbox" id="flagInjury" /> <span data-en="Anyone was injured" data-ko="부상자가 있음">Anyone was injured</span></label>
+              <label class="check"><input type="checkbox" id="flagThirdParty" /> <span data-en="Someone else's property was damaged" data-ko="제3자 재산 피해">Someone else's property was damaged</span></label>
+              <label class="check"><input type="checkbox" id="flagTotalLoss" /> <span data-en="Total loss or write-off" data-ko="전손·폐차">Total loss or write-off</span></label>
+              <label class="check"><input type="checkbox" id="flagComprehensive" /> <span data-en="Theft, weather, vandalism or an animal (comprehensive)" data-ko="도난·날씨·손괴·동물(종합보험)">Theft, weather, vandalism or an animal (comprehensive)</span></label>
+            </div>
+          </details>
+
+          <details class="more" style="margin-top:12px">
+            <summary data-en="The incident details (for the letter and dates)" data-ko="사고 내용(통지서와 날짜용)">The incident details (for the letter and dates)</summary>
+            <div class="grid" style="margin-top:14px">
+              <label class="field"><span class="field__label" data-en="Your name" data-ko="이름">Your name</span><input type="text" id="dName" autocomplete="off" /></label>
+              <label class="field"><span class="field__label" data-en="Insurer" data-ko="보험사">Insurer</span><input type="text" id="dInsurer" autocomplete="off" /></label>
+              <label class="field"><span class="field__label" data-en="Policy number" data-ko="증권번호">Policy number</span><input type="text" id="dPolicy" autocomplete="off" /></label>
+              <label class="field"><span class="field__label" data-en="Incident date" data-ko="사고 날짜">Incident date</span><input type="date" id="dDate" /></label>
+              <label class="field"><span class="field__label" data-en="Time (optional)" data-ko="시간 (선택)">Time (optional)</span><input type="text" id="dTime" placeholder="17:40" autocomplete="off" /></label>
+              <label class="field"><span class="field__label" data-en="Notice window in your policy (days)" data-ko="약관의 통지 기간(일)">Notice window in your policy (days)</span><input type="text" inputmode="numeric" id="dNotifyDays" value="30" autocomplete="off" /></label>
+              <label class="field field--wide"><span class="field__label" data-en="Where it happened" data-ko="장소">Where it happened</span><input type="text" id="dLocation" autocomplete="off" /></label>
+              <label class="field field--wide"><span class="field__label" data-en="What happened, in one or two sentences" data-ko="무슨 일이 있었는지 한두 문장">What happened, in one or two sentences</span><textarea id="dDescription"></textarea></label>
+              <label class="field"><span class="field__label" data-en="Other party or vehicle (optional)" data-ko="상대방·상대 차량 (선택)">Other party or vehicle (optional)</span><input type="text" id="dOther" autocomplete="off" /></label>
+              <label class="field"><span class="field__label" data-en="Police or incident reference (optional)" data-ko="경찰·신고 접수번호 (선택)">Police or incident reference (optional)</span><input type="text" id="dRef" autocomplete="off" /></label>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn btn--quiet" id="clearBtn" data-en="Clear" data-ko="지우기">Clear</button>
+            <button type="button" class="btn btn--small" id="printBtn" data-en="Print my one-page sheet" data-ko="한 장 시트 인쇄">Print my one-page sheet</button>
+          </div>
+        </div>
+
+        <div class="verdict card card--pad-lg" id="verdictCard" aria-live="polite">
+          <div class="verdict__empty" id="verdictEmpty" data-en="Enter the loss, the excess and the premium. The verdict, the break-even and the rebuild appear here." data-ko="손해, 자기부담금, 보험료를 넣으세요. 판정과 손익분기, 재건 표가 여기 나타납니다.">Enter the loss, the excess and the premium. The verdict, the break-even and the rebuild appear here.</div>
+          <div id="verdictBody" hidden>
+            <div class="verdict__top">
+              <span class="verdict__name" id="verdictName"></span>
+              <span class="tier" id="verdictTier"></span>
+            </div>
+            <div class="verdict__amount" id="verdictNumber"></div>
+            <p class="verdict__sub" id="verdictSub"></p>
+            <p class="verdict__say" id="verdictSay"></p>
+            <div class="verdict__label" data-en="The two totals" data-ko="두 가지 총비용">The two totals</div>
+            <dl class="kv" id="verdictKv"></dl>
+            <div class="verdict__label" data-en="What decides it" data-ko="판단 근거">What decides it</div>
+            <ul class="reasonList" id="reasonList"></ul>
+            <div class="actions" style="margin-top:14px">
+              <button type="button" class="btn btn--primary btn--small" id="saveBtn" data-en="Save to the claim log" data-ko="청구 장부에 저장">Save to the claim log</button>
+              <button type="button" class="btn btn--small" id="copyLetterBtn" data-en="Copy the letter" data-ko="통지서 복사">Copy the letter</button>
+              <button type="button" class="btn btn--small" id="icsBtn" data-en="Add dates (.ics)" data-ko="날짜 캘린더 등록 (.ics)">Add dates (.ics)</button>
+              <button type="button" class="btn btn--small" id="csvBtn" data-en="Loss schedule (.csv)" data-ko="손해 내역 (.csv)">Loss schedule (.csv)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="careStrip">
+        <div>
+          <b data-en="A decision aid, not a quote" data-ko="결정을 돕는 도구, 견적이 아님">A decision aid, not a quote</b>
+          <span data-en="The loading and the step-back are the figures you type. Defaults come from published ranges and are labelled as such." data-ko="할증과 할인 감소는 직접 넣은 값입니다. 기본값은 공개된 범위에서 가져온 참고값입니다.">The loading and the step-back are the figures you type. Defaults come from published ranges and are labelled as such.</span>
+        </div>
+        <div>
+          <b data-en="No policy upload, no AI" data-ko="증권 업로드 없음, AI 없음">No policy upload, no AI</b>
+          <span data-en="You type the numbers. Nothing reads your policy wording, camera or name, and no sentence you write leaves this tab." data-ko="숫자는 직접 적습니다. 약관 문구도, 카메라도, 이름도 읽지 않고 적은 문장은 이 탭 밖으로 나가지 않습니다.">You type the numbers. Nothing reads your policy wording, camera or name, and no sentence you write leaves this tab.</span>
+        </div>
+        <div>
+          <b data-en="Notify even if you do not claim" data-ko="청구하지 않아도 통지하세요">Notify even if you do not claim</b>
+          <span data-en="Most policies require prompt notice of an incident. The letter covers a notification without a claim and asks for the effect in writing." data-ko="대부분의 약관은 청구 여부와 상관없이 지체 없는 통지를 요구합니다. 통지서는 청구하지 않는 경우도 다루고, 서면 확인을 요청합니다.">Most policies require prompt notice of an incident. The letter covers a notification without a claim and asks for the effect in writing.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="rebuild">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The rebuild, year by year." data-ko="재건 표, 해마다.">The rebuild, year by year.</h2>
+        <p data-en="If you do not claim, your discount keeps climbing. If you claim, it steps back and a loading sits on top for the years you set. The difference is what the claim really costs." data-ko="청구하지 않으면 할인은 계속 올라갑니다. 청구하면 할인이 깎이고 정한 연수 동안 할증이 붙습니다. 그 차이가 청구의 실제 비용입니다.">If you do not claim, your discount keeps climbing. If you claim, it steps back and a loading sits on top for the years you set. The difference is what the claim really costs.</p>
+      </div>
+      <div class="planMeta" id="rebuildMeta"></div>
+      <div class="tableWrap">
+        <table class="rebuild" id="rebuildTable">
+          <thead>
+            <tr>
+              <th data-en="Year" data-ko="해">Year</th>
+              <th class="num" data-en="No claim: premium" data-ko="청구 안 함: 보험료">No claim: premium</th>
+              <th class="num" data-en="Claim: premium" data-ko="청구함: 보험료">Claim: premium</th>
+              <th class="num" data-en="Extra" data-ko="차이">Extra</th>
+            </tr>
+          </thead>
+          <tbody id="rebuildBody"></tbody>
+        </table>
+      </div>
+      <div class="sumRow" id="rebuildSum"></div>
+    </div>
+  </section>
+
+  <section class="band" id="types">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Five kinds of policy, five different traps." data-ko="보험 종류 다섯, 함정도 다섯.">Five kinds of policy, five different traps.</h2>
+        <p data-en="The same damage is priced differently by each policy type. These are the defaults Excess starts from and the published figures behind them." data-ko="같은 손해라도 보험 종류마다 계산이 다릅니다. Excess가 출발점으로 쓰는 기본값과 그 뒤의 공개 수치입니다.">The same damage is priced differently by each policy type. These are the defaults Excess starts from and the published figures behind them.</p>
+      </div>
+      <div class="typeGrid" id="typeGrid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="pack">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="If you claim: the pack." data-ko="청구하기로 했다면: 준비물.">If you claim: the pack.</h2>
+        <p data-en="The evidence that gets a claim paid first time, the questions that stop a thin settlement, and a letter that already holds the dates, the loss and the reference line." data-ko="한 번에 통과되는 증빙, 깎이는 정산을 막는 질문, 날짜와 손해 내역, 접수번호가 들어간 통지서입니다.">The evidence that gets a claim paid first time, the questions that stop a thin settlement, and a letter that already holds the dates, the loss and the reference line.</p>
+      </div>
+      <div class="packGrid">
+        <div class="card card--pad-lg">
+          <h3 class="packHead" data-en="Evidence checklist" data-ko="증빙 체크리스트">Evidence checklist</h3>
+          <p class="packNote" id="evidenceNote"></p>
+          <ul class="checkList" id="evidenceList"></ul>
+        </div>
+        <div class="card card--pad-lg">
+          <h3 class="packHead" data-en="Ten questions for the adjuster" data-ko="손해사정사에게 물을 질문 열 가지">Ten questions for the adjuster</h3>
+          <p class="packNote" data-en="Ask in this order and write down the name of the person who answers." data-ko="이 순서로 묻고, 답한 사람의 이름을 적어 두세요.">Ask in this order and write down the name of the person who answers.</p>
+          <ol class="qList" id="questionList"></ol>
+        </div>
+      </div>
+      <div class="card card--pad-lg" style="margin-top:16px">
+        <div class="letterHead">
+          <h3 class="packHead" style="margin:0" data-en="The notification letter" data-ko="사고 통지서">The notification letter</h3>
+          <div class="sx-cta-row">
+            <button type="button" class="btn btn--small" id="copyLetterBtn2" data-en="Copy" data-ko="복사">Copy</button>
+            <button type="button" class="btn btn--small" id="regenBtn" data-en="Rebuild from the desk" data-ko="데스크에서 다시 만들기">Rebuild from the desk</button>
+          </div>
+        </div>
+        <p class="packNote" id="letterNote"></p>
+        <p class="letterSubject" id="letterSubject"></p>
+        <textarea id="letterOut" class="letterBox" rows="18" spellcheck="false" aria-label="Notification letter"></textarea>
+        <div class="deadlineRow" id="deadlineRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="log">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Keep the decisions in one place." data-ko="결정을 한곳에 모읍니다.">Keep the decisions in one place.</h2>
+        <p data-en="Save a case from the verdict card. Each entry keeps its verdict, break-even and totals in this browser only. Open one again to compare, or delete it." data-ko="판정 카드에서 사건을 저장하세요. 저장한 항목은 판정, 손익분기, 총비용을 이 브라우저에만 보관합니다. 다시 열어 비교하거나 지울 수 있습니다.">Save a case from the verdict card. Each entry keeps its verdict, break-even and totals in this browser only. Open one again to compare, or delete it.</p>
+      </div>
+      <ul class="logList" id="logList"></ul>
+      <p class="logEmpty" id="logEmpty" data-en="No saved cases yet. Fill in the desk above and press “Save to the claim log”." data-ko="저장한 사건이 없습니다. 위 데스크를 채우고 ‘청구 장부에 저장’을 누르세요.">No saved cases yet. Fill in the desk above and press “Save to the claim log”.</p>
+    </div>
+  </section>
+
+  <section class="band" id="pro">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The Excess Kit." data-ko="The Excess Kit.">The Excess Kit.</h2>
+        <p data-en="The desk prices the damage in front of you. The kit is the whole drawer: the playbook, seven worked claims, eight ready letters, the evidence checklists by policy type, twenty adjuster questions, the workbook and the spreadsheet." data-ko="데스크는 눈앞의 손해를 계산합니다. 키트는 서랍 전체입니다. 플레이북, 풀어 본 청구 일곱, 바로 쓰는 편지 여덟 통, 보험 종류별 증빙 체크리스트, 손해사정사 질문 스무 개, 워크북과 스프레드시트까지.">The desk prices the damage in front of you. The kit is the whole drawer: the playbook, seven worked claims, eight ready letters, the evidence checklists by policy type, twenty adjuster questions, the workbook and the spreadsheet.</p>
+      </div>
+      <div class="kit">
+        <ul class="kit__list card card--pad-lg" style="list-style:none">
+          <li><span class="kit__no">01</span><div><b data-en="A 24-page playbook" data-ko="24쪽 플레이북">A 24-page playbook</b><span data-en="The excess and the rebuild, five policy types and their traps, the break-even method, the no-claims rebuild, the claim-type switches, the adjuster call, settlement and betterment, total loss, escalation, sources." data-ko="자기부담금과 재건, 다섯 보험 종류와 함정, 손익분기 방법, 무사고 할인 재건, 청구 유형별 조건, 손해사정사 통화, 정산과 베터먼트, 전손, 이의 제기, 출처.">The excess and the rebuild, five policy types and their traps, the break-even method, the no-claims rebuild, the claim-type switches, the adjuster call, settlement and betterment, total loss, escalation, sources.</span></div></li>
+          <li><span class="kit__no">02</span><div><b data-en="Seven worked claims" data-ko="풀어 본 청구 일곱">Seven worked claims</b><span data-en="A UK dent, a US at-fault collision, a home water leak, a phone screen, lost baggage, a not-at-fault mirror claim and a comprehensive hail claim, worked by hand so you can check the desk." data-ko="영국 찌그러짐, 미국 자기 과실 충돌, 주택 누수, 휴대폰 화면, 수하물 분실, 상대 과실 사이드미러, 종합보험 우박 피해를 데스크와 대조할 수 있게 손으로 풀었습니다.">A UK dent, a US at-fault collision, a home water leak, a phone screen, lost baggage, a not-at-fault mirror claim and a comprehensive hail claim, worked by hand so you can check the desk.</span></div></li>
+          <li><span class="kit__no">03</span><div><b data-en="Eight ready letters" data-ko="바로 쓰는 편지 여덟 통">Eight ready letters</b><span data-en="Claim notification for auto, home, phone and travel, a notification without a claim, a not-at-fault demand to the other insurer, an excess refund chase and a written decision request." data-ko="자동차·주택·휴대폰·여행 청구 통지, 청구하지 않을 때의 통지, 상대 보험사에 대한 과실 청구, 자기부담금 환급 요청, 결정서 요청.">Claim notification for auto, home, phone and travel, a notification without a claim, a not-at-fault demand to the other insurer, an excess refund chase and a written decision request.</span></div></li>
+          <li><span class="kit__no">04</span><div><b data-en="Evidence checklists and twenty questions" data-ko="증빙 체크리스트와 질문 스무 개">Evidence checklists and twenty questions</b><span data-en="Every item the five policy types ask for, ten questions that belong on every claims call and ten more for settlement, betterment and total loss." data-ko="다섯 보험 종류가 요구하는 모든 증빙, 모든 청구 통화에 쓸 질문 열 가지, 정산·베터먼트·전손을 위한 질문 열 가지.">Every item the five policy types ask for, ten questions that belong on every claims call and ten more for settlement, betterment and total loss.</span></div></li>
+          <li><span class="kit__no">05</span><div><b data-en="The workbook (DOCX)" data-ko="워크북(DOCX)">The workbook (DOCX)</b><span data-en="Five printable forms: the incident sheet, the loss schedule, the decision page, the adjuster call notes and the settlement comparison." data-ko="인쇄용 서식 다섯 가지: 사고 시트, 손해 내역표, 결정 페이지, 손해사정사 통화 기록, 정산 비교표.">Five printable forms: the incident sheet, the loss schedule, the decision page, the adjuster call notes and the settlement comparison.</span></div></li>
+          <li><span class="kit__no">06</span><div><b data-en="The spreadsheet (XLSX)" data-ko="스프레드시트(XLSX)">The spreadsheet (XLSX)</b><span data-en="Four sheets with formulas that match the free desk: the decision calculator, the five-year rebuild ladder, the loss schedule and the evidence and dates list." data-ko="무료 데스크와 같은 수식이 든 네 시트: 결정 계산기, 5년 재건 표, 손해 내역표, 증빙·날짜 목록.">Four sheets with formulas that match the free desk: the decision calculator, the five-year rebuild ladder, the loss schedule and the evidence and dates list.</span></div></li>
+        </ul>
+
+        <div class="card card--pad-lg">
+          <p class="verdict__label" style="margin-top:0" data-en="One payment, no subscription" data-ko="1회 결제, 구독 아님">One payment, no subscription</p>
+          <div class="price"><b>$19</b><span data-en="on Gumroad · PDF + XLSX + DOCX" data-ko="Gumroad · PDF + XLSX + DOCX">on Gumroad · PDF + XLSX + DOCX</span></div>
+          <p style="color:var(--ink-2);font-size:14px" data-en="One wrong claim costs more than this. The kit is the claim pack you can use after every bump, leak or cracked screen, and the free desk stays free." data-ko="청구 한 번을 잘못하면 이 값보다 더 잃습니다. 이 키트는 찌그러짐, 누수, 깨진 화면이 있을 때마다 되쓸 수 있는 청구 준비물이고, 무료 데스크는 계속 무료입니다.">One wrong claim costs more than this. The kit is the claim pack you can use after every bump, leak or cracked screen, and the free desk stays free.</p>
+          <div class="sx-cta-row" style="margin-top:16px">
+            <a class="sx-btn sx-btn--primary" id="kitLink" href="https://kismet43.gumroad.com/l/excess-kit" target="_blank" rel="noopener"><span data-en="Get the Excess Kit, $19" data-ko="The Excess Kit 구매, $19">Get the Excess Kit, $19</span><span class="sx-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="sx-micro" data-en="Instant download · 30-day refund, no questions · the free desk stays free." data-ko="즉시 다운로드 · 30일 환불, 질문 없음 · 무료 데스크는 계속 무료.">Instant download · 30-day refund, no questions · the free desk stays free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
+      </div>
+      <div data-sx-reveal>
+        <details open>
+          <summary data-en="Is Excess predicting my renewal quote?" data-ko="갱신 보험료를 예측해 주나요?">Is Excess predicting my renewal quote?</summary>
+          <p data-en="No. Excess is a scenario on the figures you type. The loading and the step-back are your inputs, pre-filled from published industry ranges, and every default can be replaced with the number on your own policy schedule. Insurers price each renewal on many things and do not publish their model." data-ko="아니요. Excess는 직접 넣은 숫자로 계산하는 시나리오입니다. 할증과 할인 감소는 입력값이고, 공개된 업계 범위에서 기본값을 채워 두었으며, 보험 증권에 적힌 숫자로 바꿀 수 있습니다. 보험사는 갱신마다 여러 요소를 따져 값을 매기고 계산 모델을 공개하지 않습니다.">No. Excess is a scenario on the figures you type. The loading and the step-back are your inputs, pre-filled from published industry ranges, and every default can be replaced with the number on your own policy schedule. Insurers price each renewal on many things and do not publish their model.</p>
+        </details>
+        <details>
+          <summary data-en="What does a no-claims discount step-back mean?" data-ko="무사고 할인이 깎인다는 게 무슨 뜻인가요?">What does a no-claims discount step-back mean?</summary>
+          <p data-en="A no-claims discount grows with every claim-free year. After a fault claim most insurers cut it back by a set number of years, often two, so the discount you held at five years becomes the one for three years at the next renewal. The years then build again if you stay claim-free." data-ko="무사고 할인은 사고 없이 보낸 해마다 커집니다. 자기 과실 청구가 있으면 대부분의 보험사가 정해진 연수(흔히 2년)만큼 깎아, 5년 할인이 다음 갱신 때 3년 할인이 됩니다. 이후 사고 없이 지내면 다시 쌓입니다.">A no-claims discount grows with every claim-free year. After a fault claim most insurers cut it back by a set number of years, often two, so the discount you held at five years becomes the one for three years at the next renewal. The years then build again if you stay claim-free.</p>
+        </details>
+        <details>
+          <summary data-en="Do I still have to tell my insurer if I decide to pay myself?" data-ko="직접 부담하기로 해도 보험사에 알려야 하나요?">Do I still have to tell my insurer if I decide to pay myself?</summary>
+          <p data-en="Usually yes. Most policies require prompt notice of an incident even when you do not claim, and failing to notify can breach the policy conditions. The letter in the pack covers this case and asks the insurer to confirm in writing whether the notification affects your bonus or premium." data-ko="보통 그렇습니다. 대부분의 약관은 청구하지 않더라도 사고를 지체 없이 알리도록 요구하고, 알리지 않으면 약관 위반이 될 수 있습니다. 준비물의 통지서는 이 경우를 다루며, 통지가 할인이나 보험료에 어떤 영향을 주는지 서면으로 확인해 달라고 요청합니다.">Usually yes. Most policies require prompt notice of an incident even when you do not claim, and failing to notify can breach the policy conditions.</p>
+        </details>
+        <details>
+          <summary data-en="What if the accident was not my fault, or I have protected no-claims?" data-ko="상대 과실이거나 무사고 할인 보호에 가입했으면요?">What if the accident was not my fault, or I have protected no-claims?</summary>
+          <p data-en="Switch those on in the desk. A not-at-fault claim where the insurer recovers the cost usually leaves the bonus alone, though some states and insurers still add a little at renewal. Protected no-claims keeps the discount but not the price: a loading can still apply." data-ko="데스크에서 해당 항목을 켜세요. 보험사가 비용을 회수하는 상대 과실 청구는 보통 할인을 건드리지 않지만, 일부 주와 보험사는 갱신 때 조금 올리기도 합니다. 무사고 할인 보호는 할인율을 지켜 줄 뿐 보험료를 지켜 주지는 않아 할증이 붙을 수 있습니다.">Switch those on in the desk. A not-at-fault claim where the insurer recovers the cost usually leaves the bonus alone, though some states and insurers still add a little at renewal. Protected no-claims keeps the discount but not the price: a loading can still apply.</p>
+        </details>
+        <details>
+          <summary data-en="Does it work outside the UK and the US?" data-ko="영국·미국 밖에서도 쓸 수 있나요?">Does it work outside the UK and the US?</summary>
+          <p data-en="Yes. Currency, loading, loading years, step-back and horizon are all editable. The no-claims scale is a typical UK blended table, and the loading defaults come from published UK and US ranges. In a market without a no-claims discount, untick it and the desk uses the loading alone." data-ko="네. 통화, 할증률, 할증 연수, 할인 감소 연수, 내다볼 기간을 모두 바꿀 수 있습니다. 무사고 할인 표는 영국의 일반적인 혼합 표이고, 할증 기본값은 영국·미국 공개 범위에서 가져왔습니다. 무사고 할인이 없는 시장이라면 체크를 끄고 할증만으로 계산하세요.">Yes. Currency, loading, loading years, step-back and horizon are all editable. The no-claims scale is a typical UK blended table, and the loading defaults come from published UK and US ranges. In a market without a no-claims discount, untick it and the desk uses the loading alone.</p>
+        </details>
+        <details>
+          <summary data-en="Does Excess read my policy or contact my insurer?" data-ko="약관을 읽거나 보험사에 연락하나요?">Does Excess read my policy or contact my insurer?</summary>
+          <p data-en="No. There is no upload, no camera, no OCR, no account and no network request. You type the figures and the rule engine runs in this tab. Nothing is sent anywhere, and the page has no connection to any insurer, broker or loss adjuster." data-ko="아니요. 업로드도, 카메라도, 문자 인식도, 계정도, 네트워크 요청도 없습니다. 숫자는 직접 적고 규칙 엔진은 이 탭 안에서 돌아갑니다. 어디로도 보내지 않으며, 보험사·중개사·손해사정사와 연결되지 않습니다.">No. There is no upload, no camera, no OCR, no account and no network request. You type the figures and the rule engine runs in this tab.</p>
+        </details>
+      </div>
+      <p class="disclaimer" data-en="Excess is a decision aid, not insurance, legal or financial advice. It does not read your policy wording, contact an insurer or predict a renewal quote. The figures are scenarios on the numbers you enter, and the defaults are published industry ranges, not your policy. Your policy wording, your insurer and local law decide what is paid." data-ko="Excess는 결정을 돕는 도구이며 보험·법률·재무 자문이 아닙니다. 약관 문구를 읽거나 보험사에 연락하거나 갱신 견적을 예측하지 않습니다. 숫자는 직접 입력한 값으로 만든 시나리오이고, 기본값은 업계 공개 범위이지 내 약관이 아닙니다. 지급 여부와 금액은 약관, 보험사, 현지 법이 정합니다.">Excess is a decision aid, not insurance, legal or financial advice. It does not read your policy wording, contact an insurer or predict a renewal quote. The figures are scenarios on the numbers you enter, and the defaults are published industry ranges, not your policy.</p>
+    </div>
+  </section>
+</main>
+
+<section class="sheet" id="sheet" aria-hidden="true">
+  <h1 id="sheetTitle">Excess: the claim sheet</h1>
+  <p class="meta" id="sheetMeta"></p>
+  <div class="lead" id="sheetLead"></div>
+  <div class="two">
+    <div>
+      <h2 id="sheetLossHead">Loss schedule</h2>
+      <table id="sheetLoss"></table>
+    </div>
+    <div>
+      <h2 id="sheetLadderHead">The rebuild, year by year</h2>
+      <table id="sheetLadder"></table>
+    </div>
+  </div>
+  <h2 id="sheetReasonsHead">What decides it</h2>
+  <ul class="reasons" id="sheetReasons"></ul>
+  <h2 id="sheetDatesHead">Dates</h2>
+  <p class="retry" id="sheetDates"></p>
+  <h2 id="sheetLetterHead">Letter subject</h2>
+  <p class="retry" id="sheetSubject"></p>
+  <p class="foot" id="sheetFoot"></p>
+  <p class="warn" id="sheetWarn"></p>
+</section>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Excess · the claim desk" data-ko="Excess · 청구 데스크">Excess · the claim desk</p>
+        <h2 class="sx-mega__head" data-en="The insurer pays the repair. You pay the rebuild." data-ko="보험사는 수리를 내고, 당신은 재건 비용을 냅니다.">The insurer pays the repair. You pay the rebuild.</h2>
+        <p class="sx-mega__pitch" data-en="Excess compares paying the loss yourself with claiming over the years the premium takes to rebuild, sets the break-even damage size, and if you claim, builds the pack: loss schedule, evidence list, adjuster questions, notification letter and dates. Free, in the tab, with nothing uploaded." data-ko="Excess는 손해를 직접 부담하는 쪽과 청구하는 쪽의 총비용을 보험료가 돌아오는 기간까지 합쳐 비교하고, 손익분기 손해액을 알려 주며, 청구하기로 했다면 손해 내역표, 증빙 목록, 손해사정사 질문, 사고 통지서, 일정을 만들어 줍니다. 탭 안에서 무료로, 아무것도 올리지 않고.">Excess compares paying the loss yourself with claiming over the years the premium takes to rebuild, sets the break-even damage size, and if you claim, builds the pack: loss schedule, evidence list, adjuster questions, notification letter and dates.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="https://kismet43.gumroad.com/l/excess-kit" target="_blank" rel="noopener"><span data-en="Get the Excess Kit, $19" data-ko="The Excess Kit 구매, $19">Get the Excess Kit, $19</span><span class="sx-arrow" aria-hidden="true">↗</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#desk" data-en="Back to the desk" data-ko="데스크로 돌아가기">Back to the desk</a>
+        </div>
+        <p class="sx-micro" data-en="One payment on Gumroad · no subscription, no account · the free desk stays free." data-ko="Gumroad 1회 결제 · 구독·계정 없음 · 무료 데스크는 계속 무료.">One payment on Gumroad · no subscription, no account · the free desk stays free.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Price a claim" data-ko="청구 계산">Price a claim</a><span data-en="Loss, excess, premium, bonus" data-ko="손해, 자기부담금, 보험료, 할인">Loss, excess, premium, bonus</span></li>
+            <li><a href="#rebuild" data-en="The rebuild table" data-ko="재건 표">The rebuild table</a><span data-en="Year by year, both paths" data-ko="해마다 두 경로 비교">Year by year, both paths</span></li>
+            <li><a href="#types" data-en="Five policy types" data-ko="보험 종류 다섯">Five policy types</a><span data-en="And the trap in each" data-ko="각각의 함정">And the trap in each</span></li>
+            <li><a href="#pack" data-en="The claim pack" data-ko="청구 준비물">The claim pack</a><span data-en="Evidence, questions, letter" data-ko="증빙, 질문, 통지서">Evidence, questions, letter</span></li>
+            <li><a href="#pro" data-en="The Excess Kit" data-ko="The Excess Kit">The Excess Kit</a><span data-en="24 pages · 8 letters · $19" data-ko="24쪽 · 편지 8통 · $19">24 pages · 8 letters · $19</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/mend/">Mend</a><span data-en="Repair or replace: the warranty verdict" data-ko="수리냐 교체냐: 무상수리 판정">Repair or replace: the warranty verdict</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/notice/">Notice</a><span data-en="The last day to cancel an auto-renewal" data-ko="자동갱신 해지 마감일">The last day to cancel an auto-renewal</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/gate/">Gate</a><span data-en="Flight delay: what it is worth and the letter" data-ko="항공 지연: 금액과 청구서">Flight delay: what it is worth and the letter</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Twenty-six in one page" data-ko="한 페이지에 26개">Twenty-six in one page</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/should-i-claim-or-pay-out-of-pocket/" id="guideLink">Should I claim or pay out of pocket?</a><span data-en="The break-even, the rebuild and the pack" data-ko="손익분기, 재건, 청구 준비물">The break-even, the rebuild and the pack</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/annual-auto-renewal-notice-deadline/">The auto-renewal notice deadline</a><span data-en="When the last day to cancel really is" data-ko="해지 마감일은 언제인가">When the last day to cancel really is</span></li>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word" aria-hidden="true">Excess</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Excess · a tool from Halftone Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Excess: the claim desk",
+  "short_name": "Excess",
+  "description": "Compares paying an insured loss yourself with claiming over the years the premium takes to rebuild, and builds the claim pack: loss schedule, evidence list, adjuster questions, notification letter and dates.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ea",
+  "theme_color": "#4c5b15",
+  "lang": "en",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

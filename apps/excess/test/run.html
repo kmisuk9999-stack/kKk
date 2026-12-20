@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Excess: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 900px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Excess: engine tests</h1>
+<p class="note">Rule engine on the numbers typed in: excess, premium, no-claims years, loading, the rebuild ladder, the break-even, the evidence list, the letter and the calendar file. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.ExcessCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function near(a, b, eps, msg) {
+    if (Math.abs(a - b) > (eps === undefined ? 0.01 : eps)) throw new Error((msg || "near") + " expected " + b + ", got " + a);
+  }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 200)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+
+  var TODAY = "2026-12-21";
+
+  /* ---------- reference tables ---------- */
+
+  t("five policy types, ordered", function () {
+    eq(C.TYPES.map(function (x) { return x.id; }), ["auto", "home", "renters", "phone", "travel"]);
+  });
+  t("typeById falls back to auto", function () { eq(C.typeById("nope").id, "auto"); });
+  t("six currencies", function () { eq(C.CURRENCIES.length, 6); });
+  t("currencyById falls back to USD", function () { eq(C.currencyById("XXX").code, "USD"); });
+  t("ncd scale: 0 years is 0%", function () { eq(C.ncdDiscount(0), 0); });
+  t("ncd scale: 1 year is 30%", function () { eq(C.ncdDiscount(1), 30); });
+  t("ncd scale: 5 years is 65%", function () { eq(C.ncdDiscount(5), 65); });
+  t("ncd scale: 9 years is 75%", function () { eq(C.ncdDiscount(9), 75); });
+  t("ncd scale caps at 9 years", function () { eq(C.ncdDiscount(14), 75); });
+  t("ncd scale floors at 0", function () { eq(C.ncdDiscount(-3), 0); });
+  t("ncd after one fault claim: 5 loses 2", function () { eq(C.ncdAfterClaim(5, 2), 3); });
+  t("ncd after claim floors at 0", function () { eq(C.ncdAfterClaim(1, 2), 0); });
+  t("ncd after protected claim: step 0 keeps years", function () { eq(C.ncdAfterClaim(5, 0), 5); });
+
+  /* ---------- dates ---------- */
+
+  t("isoToUTC rejects impossible dates", function () { eq(C.isoToUTC("2026-02-30"), null); });
+  t("isoToUTC accepts a real date", function () { ok(C.isoToUTC("2026-12-21") > 0); });
+  t("addDays crosses a year end", function () { eq(C.addDays("2026-12-31", 1), "2027-01-01"); });
+  t("addDays keeps month end", function () { eq(C.addDays("2026-02-28", 1), "2026-03-01"); });
+  t("addDays on bad date is null", function () { eq(C.addDays("", 3), null); });
+
+  /* ---------- money ---------- */
+
+  t("fmtMoney USD whole", function () { eq(C.fmtMoney(1370, "USD"), "$1,370"); });
+  t("fmtMoney GBP", function () { eq(C.fmtMoney(450, "GBP"), "£450"); });
+  t("fmtMoney KRW has no decimals", function () { has(C.fmtMoney(1234567, "KRW"), "1,234,567"); });
+  t("fmtMoney empty for null", function () { eq(C.fmtMoney(null, "USD"), ""); });
+
+  /* ---------- the dent example (UK auto) ---------- */
+
+  function dent() {
+    var ex = C.examples("en", TODAY).filter(function (e) { return e.id === "dent"; })[0];
+    return C.assess(ex.input);
+  }
+  t("dent: loss is 450", function () { eq(dent().loss, 450); });
+  t("dent: payout is 200 after 250 excess", function () { eq(dent().payout, 200); });
+  t("dent: base premium rebuilds from 65% discount to 1600", function () { eq(dent().basePremium, 1600); });
+  t("dent: year 1 extra is 432 (960 against 528)", function () { eq(dent().ladder[0].extra, 432); });
+  t("dent: year 2 extra is 256", function () { eq(dent().ladder[1].extra, 256); });
+  t("dent: year 3 extra is 192", function () { eq(dent().ladder[2].extra, 192); });
+  t("dent: year 4 extra is 128 (loading gone, discount still down)", function () { eq(dent().ladder[3].extra, 128); });
+  t("dent: year 5 extra is 112", function () { eq(dent().ladder[4].extra, 112); });
+  t("dent: total extra is 1120", function () { eq(dent().totalExtra, 1120); });
+  t("dent: loading part 304, ncd part 816", function () { eq([dent().totalLoading, dent().totalNcd], [304, 816]); });
+  t("dent: claim total 1370 against 450 absorb", function () { eq([dent().claimTotal, dent().absorbTotal], [1370, 450]); });
+  t("dent: diff is -920 (claiming costs 920 more)", function () { eq(dent().diff, -920); });
+  t("dent: break-even is 1370", function () { eq(dent().breakEven, 1370); });
+  t("dent: verdict absorb", function () { eq(dent().verdict, "absorb"); });
+  t("dent: margin is -204% of the loss", function () { near(dent().marginPct, -204.44, 0.05); });
+  t("dent: max loading is negative (claim already loses with no loading)", function () { ok(dent().maxLoading < 0); near(dent().maxLoading, -40.53, 0.2); });
+  t("dent: ncd after claim 3, discount 65 before", function () { eq([dent().ncdYears, dent().ncdDiscount, dent().ncdAfterClaim], [5, 65, 3]); });
+  t("dent: ladder has 5 rows with years 6..10 and 3..7", function () {
+    eq(dent().ladder.map(function (r) { return r.noClaimYears; }), [6, 7, 8, 9, 10]);
+    eq(dent().ladder.map(function (r) { return r.claimYears; }), [3, 4, 5, 6, 7]);
+  });
+  t("dent: every row is monotone (claim never cheaper per year)", function () {
+    ok(dent().ladder.every(function (r) { return r.extra >= 0; }));
+  });
+
+  /* ---------- at-fault US collision (no ncd) ---------- */
+
+  function bump() {
+    var ex = C.examples("en", TODAY).filter(function (e) { return e.id === "bump"; })[0];
+    return C.assess(ex.input);
+  }
+  t("bump: loss 3100", function () { eq(bump().loss, 3100); });
+  t("bump: payout 2600", function () { eq(bump().payout, 2600); });
+  t("bump: loading 1350 over 3 years on 1500", function () { eq(bump().totalExtra, 1350); });
+  t("bump: claim total 1850, absorb 3100", function () { eq([bump().claimTotal, bump().absorbTotal], [1850, 3100]); });
+  t("bump: diff +1250, break-even 1850", function () { eq([bump().diff, bump().breakEven], [1250, 1850]); });
+  t("bump: verdict claim", function () { eq(bump().verdict, "claim"); });
+  t("bump: max loading 57.78%", function () { near(bump().maxLoading, 57.78, 0.02); });
+  t("bump: no ncd rows stay null", function () { eq(bump().ladder[0].noClaimYears, null); });
+
+  /* ---------- home water leak ---------- */
+
+  function leak() {
+    var ex = C.examples("en", TODAY).filter(function (e) { return e.id === "leak"; })[0];
+    return C.assess(ex.input);
+  }
+  t("leak: loss 2800, payout 1800", function () { eq([leak().loss, leak().payout], [2800, 1800]); });
+  t("leak: 5 years of 20% loading is 2000", function () { eq(leak().totalExtra, 2000); });
+  t("leak: claim total 3000 vs absorb 2800", function () { eq([leak().claimTotal, leak().absorbTotal], [3000, 2800]); });
+  t("leak: diff -200, verdict absorb", function () { eq([leak().diff, leak().verdict], [-200, "absorb"]); });
+  t("leak: break-even 3000, max loading 18%", function () { eq(leak().breakEven, 3000); near(leak().maxLoading, 18, 0.01); });
+  t("leak: home loading alert is present", function () {
+    ok(leak().reasons.some(function (r) { return r.id === "home-loading"; }));
+  });
+
+  /* ---------- phone ---------- */
+
+  function phone() {
+    var ex = C.examples("en", TODAY).filter(function (e) { return e.id === "phone"; })[0];
+    return C.assess(ex.input);
+  }
+  t("phone: monthly premium becomes 120 a year", function () { eq([phone().annualPremium, phone().premiumPeriod], [120, "month"]); });
+  t("phone: payout 181 on 280 with 99 excess", function () { eq(phone().payout, 181); });
+  t("phone: no extra premium, claim total 99", function () { eq([phone().totalExtra, phone().claimTotal, phone().diff], [0, 99, 181]); });
+  t("phone: verdict claim, max loading null", function () { eq([phone().verdict, phone().maxLoading], ["claim", null]); });
+  t("phone: trap alert present", function () { ok(phone().reasons.some(function (r) { return r.id === "phone-trap"; })); });
+
+  /* ---------- travel ---------- */
+
+  function bag() {
+    var ex = C.examples("en", TODAY).filter(function (e) { return e.id === "bag"; })[0];
+    return C.assess(ex.input);
+  }
+  t("bag: loss 460, payout 385, break-even 75", function () { eq([bag().loss, bag().payout, bag().breakEven], [460, 385, 75]); });
+  t("bag: verdict claim", function () { eq(bag().verdict, "claim"); });
+
+  /* ---------- thresholds, verdicts and flags ---------- */
+
+  t("loss under excess: payout 0, verdict below-excess", function () {
+    var r = C.assess({ type: "auto", excess: 500, premium: 1200, items: [{ label: "scratch", cost: 300 }] });
+    eq([r.payout, r.verdict, r.claimTotal], [0, "below-excess", 300]);
+    ok(r.reasons.some(function (x) { return x.id === "below-excess"; }));
+  });
+  t("loss exactly at excess: payout 0", function () {
+    var r = C.assess({ type: "auto", excess: 500, premium: 1200, items: [{ label: "scratch", cost: 500 }] });
+    eq([r.payout, r.excessPaid, r.verdict], [0, 500, "below-excess"]);
+  });
+  t("uncovered item is paid either way", function () {
+    var r = C.assess({ type: "home", excess: 500, premium: 1200, loadingPct: 10, loadingYears: 3,
+      items: [{ label: "laptop", cost: 800, covered: false }, { label: "roof", cost: 3000, covered: true }] });
+    eq([r.loss, r.coveredLoss, r.uncovered, r.payout], [3800, 3000, 800, 2500]);
+  });
+  t("policy limit caps the payout", function () {
+    var r = C.assess({ type: "phone", excess: 99, premium: 10, premiumPeriod: "month", limit: 500,
+      items: [{ label: "phone", cost: 1200 }] });
+    eq([r.payout, r.excessPaid], [401, 99]);
+    ok(r.reasons.some(function (x) { return x.id === "limit"; }));
+  });
+  t("all items uncovered: verdict no-cover", function () {
+    var r = C.assess({ type: "home", excess: 500, premium: 1200, items: [{ label: "x", cost: 900, covered: false }] });
+    eq([r.verdict, r.payout, r.coveredLoss], ["no-cover", 0, 0]);
+  });
+  t("no items: loss 0 and no-cover", function () {
+    var r = C.assess({ type: "auto", items: [] });
+    eq([r.loss, r.verdict], [0, "no-cover"]);
+  });
+  t("near the break-even is on the line (within 5%)", function () {
+    var r = C.assess({ type: "auto", currency: "GBP", excess: 250, premium: 560, ncdYears: 5, ncdStepBack: 2,
+      loadingPct: 20, loadingYears: 3, horizon: 5, items: [{ label: "dent", cost: 1330 }] });
+    eq(r.breakEven, 1370);
+    eq(r.verdict, "line");
+  });
+  t("just above the break-even is claim", function () {
+    var r = C.assess({ type: "auto", currency: "GBP", excess: 250, premium: 560, ncdYears: 5, ncdStepBack: 2,
+      loadingPct: 20, loadingYears: 3, horizon: 5, items: [{ label: "dent", cost: 1450 }] });
+    eq(r.verdict, "claim");
+  });
+  t("just below the break-even is absorb", function () {
+    var r = C.assess({ type: "auto", currency: "GBP", excess: 250, premium: 560, ncdYears: 5, ncdStepBack: 2,
+      loadingPct: 20, loadingYears: 3, horizon: 5, items: [{ label: "dent", cost: 1200 }] });
+    eq(r.verdict, "absorb");
+  });
+  t("loss under twice the excess raises the two-excess alert", function () {
+    var r = C.assess({ type: "home", excess: 1000, premium: 2000, loadingPct: 5, loadingYears: 1, horizon: 1,
+      items: [{ label: "floor", cost: 1500 }] });
+    ok(r.reasons.some(function (x) { return x.id === "two-excess"; }));
+  });
+  t("injury overrides the maths to claim-anyway", function () {
+    var r = C.assess({ type: "auto", excess: 250, premium: 560, ncdYears: 5, ncdStepBack: 2, loadingPct: 20, loadingYears: 3,
+      horizon: 5, injury: true, items: [{ label: "dent", cost: 450 }] });
+    eq(r.verdict, "claim-anyway");
+    ok(r.reasons.some(function (x) { return x.id === "liability"; }));
+  });
+  t("third party overrides to claim-anyway", function () {
+    var r = C.assess({ type: "auto", excess: 500, premium: 1200, loadingPct: 30, loadingYears: 3, thirdParty: true,
+      items: [{ label: "other car", cost: 600 }] });
+    eq(r.verdict, "claim-anyway");
+  });
+  t("total loss overrides to claim-anyway", function () {
+    var r = C.assess({ type: "auto", excess: 500, premium: 1200, loadingPct: 30, loadingYears: 3, totalLoss: true,
+      items: [{ label: "car", cost: 2000 }] });
+    eq(r.verdict, "claim-anyway");
+    ok(r.reasons.some(function (x) { return x.id === "total-loss"; }));
+  });
+
+  /* ---------- switches ---------- */
+
+  t("not at fault wipes the loading and the step-back", function () {
+    var r = C.assess({ type: "auto", excess: 250, premium: 560, ncdYears: 5, ncdStepBack: 2, loadingPct: 20, loadingYears: 3,
+      horizon: 5, atFault: false, items: [{ label: "dent", cost: 450 }] });
+    eq([r.totalExtra, r.effectiveLoadingPct, r.ncdAfterClaim], [0, 0, 5]);
+    eq(r.breakEven, 250);
+    ok(r.reasons.some(function (x) { return x.id === "not-at-fault"; }));
+  });
+  t("protected bonus keeps the discount but not the loading", function () {
+    var r = C.assess({ type: "auto", excess: 250, premium: 560, ncdYears: 5, ncdStepBack: 2, ncdProtected: true,
+      loadingPct: 20, loadingYears: 3, horizon: 5, items: [{ label: "dent", cost: 450 }] });
+    eq(r.ncdAfterClaim, 5);
+    eq(r.totalNcd, 0);
+    eq(r.totalLoading, 304);
+    ok(r.reasons.some(function (x) { return x.id === "protected"; }));
+  });
+  t("comprehensive caps the loading at 10% and keeps the bonus", function () {
+    var r = C.assess({ type: "auto", excess: 500, premium: 1500, ncdYears: 5, ncdStepBack: 2, loadingPct: 30, loadingYears: 3,
+      horizon: 5, comprehensive: true, items: [{ label: "hail", cost: 3000 }] });
+    eq([r.effectiveLoadingPct, r.effectiveLoadingYears, r.ncdAfterClaim], [10, 3, 5]);
+    ok(r.reasons.some(function (x) { return x.id === "comprehensive"; }));
+  });
+  t("comprehensive with a 0% loading costs only the excess", function () {
+    var r = C.assess({ type: "auto", excess: 500, premium: 1500, ncdYears: 5, loadingPct: 0, loadingYears: 0,
+      comprehensive: true, items: [{ label: "hail", cost: 3000 }] });
+    eq([r.totalExtra, r.claimTotal, r.diff, r.verdict], [0, 500, 2500, "claim"]);
+  });
+  t("zero loading still counts the ncd loss", function () {
+    var r = C.assess({ type: "auto", excess: 250, premium: 560, ncdYears: 5, ncdStepBack: 2, loadingPct: 0, loadingYears: 0,
+      horizon: 5, items: [{ label: "dent", cost: 450 }] });
+    eq(r.totalLoading, 0);
+    eq(r.totalNcd, 720);
+    eq(r.breakEven, 970);
+    eq(r.verdict, "absorb");
+  });
+  t("horizon truncates the ladder", function () {
+    var r = C.assess({ type: "auto", excess: 250, premium: 560, ncdYears: 5, ncdStepBack: 2, loadingPct: 20, loadingYears: 3,
+      horizon: 2, items: [{ label: "dent", cost: 450 }] });
+    eq(r.ladder.length, 2);
+    eq(r.totalExtra, 688);
+    eq(r.breakEven, 938);
+  });
+  t("horizon is clamped between 1 and 10", function () {
+    eq(C.assess({ type: "auto", horizon: 0 }).horizon, 5);
+    eq(C.assess({ type: "auto", horizon: 50 }).horizon, 10);
+    eq(C.assess({ type: "auto", horizon: -4 }).horizon, 5);
+  });
+  t("missing loading falls back to the type default", function () {
+    var r = C.assess({ type: "home", excess: 1000, premium: 1800, items: [{ label: "x", cost: 4000 }] });
+    eq([r.effectiveLoadingPct, r.effectiveLoadingYears], [20, 5]);
+    var a = C.assess({ type: "auto", excess: 500, premium: 1200, items: [{ label: "x", cost: 4000 }] });
+    eq([a.effectiveLoadingPct, a.effectiveLoadingYears, a.ncdYears], [30, 3, 5]);
+  });
+  t("monthly premium period on auto converts to annual", function () {
+    var r = C.assess({ type: "auto", ncd: false, excess: 500, premium: 100, premiumPeriod: "month", loadingPct: 30, loadingYears: 3,
+      items: [{ label: "x", cost: 3000 }] });
+    eq([r.annualPremium, r.totalExtra], [1200, 1080]);
+  });
+  t("string amounts with commas are read as numbers", function () {
+    var r = C.assess({ type: "home", excess: "1,000", premium: "2000", items: [{ label: "x", cost: "3,200" }] });
+    eq([r.loss, r.excess], [3200, 1000]);
+  });
+  t("negative and empty item costs are dropped", function () {
+    var r = C.assess({ type: "auto", items: [{ label: "a", cost: -50 }, { label: "b", cost: "" }, { label: "c", cost: 100 }] });
+    eq([r.items.length, r.loss], [1, 100]);
+  });
+  t("items without a label get a placeholder", function () {
+    var r = C.assess({ type: "auto", items: [{ cost: 100 }] });
+    eq(r.items[0].label, "Item 1");
+  });
+  t("renters default type works with no ncd", function () {
+    var r = C.assess({ type: "renters", excess: 250, premium: 180, loadingPct: 10, loadingYears: 3,
+      items: [{ label: "laptop", cost: 900 }] });
+    eq([r.payout, r.totalExtra, r.breakEven, r.verdict], [650, 54, 304, "claim"]);
+  });
+  t("travel below excess gets the excess alert", function () {
+    var r = C.assess({ type: "travel", excess: 100, premium: 30, items: [{ label: "coat", cost: 80 }] });
+    eq(r.verdict, "below-excess");
+    ok(r.reasons.some(function (x) { return x.id === "travel-excess"; }));
+  });
+  t("ncd years cap at 15 and step-back at 5", function () {
+    var r = C.assess({ type: "auto", excess: 250, premium: 500, ncdYears: 99, ncdStepBack: 99, items: [{ label: "x", cost: 1000 }] });
+    eq([r.ncdYears, r.ncdStepBack, r.ncdAfterClaim], [15, 5, 10]);
+  });
+  t("excess 0: payout equals the covered loss", function () {
+    var r = C.assess({ type: "phone", excess: 0, premium: 10, premiumPeriod: "month", items: [{ label: "screen", cost: 280 }] });
+    eq([r.payout, r.excessPaid, r.claimTotal, r.verdict], [280, 0, 0, "claim"]);
+  });
+
+  /* ---------- evidence and questions ---------- */
+
+  t("evidence: auto 12, home 12, renters 10, phone 8, travel 10", function () {
+    eq([C.evidence("auto").length, C.evidence("home").length, C.evidence("renters").length,
+        C.evidence("phone").length, C.evidence("travel").length], [12, 12, 10, 8, 10]);
+  });
+  t("evidence items have both languages and numbers", function () {
+    C.evidence("auto").forEach(function (it, i) {
+      ok(it.en && it.ko && it.no === i + 1, "item " + i);
+    });
+  });
+  t("evidence unknown type falls back to auto", function () { eq(C.evidence("zzz").length, 12); });
+  t("adjuster questions: 10 in both languages", function () {
+    var q = C.adjusterQuestions();
+    eq(q.length, 10);
+    ok(q.every(function (x, i) { return x.en && x.ko && x.no === i + 1; }));
+  });
+
+  /* ---------- letter ---------- */
+
+  var DET = {
+    name: "Alex Kim", insurer: "Northwind Insurance", policyNumber: "NW-88421",
+    incidentDate: "2026-12-18", incidentTime: "17:40", incidentLocation: "Sainsbury's car park, Leeds",
+    description: "I reversed into a bollard. No other vehicle involved, no injuries.",
+    otherParty: "", policeRef: "REF-2201"
+  };
+  t("letter subject names the policy and the date", function () {
+    var s = C.letterSubject(DET, dent(), "en");
+    has(s, "policy NW-88421");
+    has(s, "2026-12-18");
+  });
+  t("absorb case writes a notification-without-claim letter", function () {
+    var L = C.letter(DET, dent(), "en");
+    has(L, "not making a claim");
+    has(L, "notifying you");
+    has(L, "NW-88421");
+    has(L, "Alex Kim");
+    has(L, "£450");
+    has(L, "£250");
+    lacks(L, "I am claiming under my policy");
+    lacks(L, "—");
+    lacks(L, "–");
+  });
+  t("claim case writes a claim letter with the payout", function () {
+    var L = C.letter(DET, bump(), "en");
+    has(L, "I am claiming under my policy");
+    has(L, "$2,600");
+    has(L, "$500");
+    has(L, "Northwind Insurance");
+  });
+  t("claims on the line and claim-anyway are written as claims", function () {
+    var onLine = C.assess({ type: "auto", currency: "GBP", excess: 250, premium: 560, ncdYears: 5, ncdStepBack: 2,
+      loadingPct: 20, loadingYears: 3, horizon: 5, items: [{ label: "dent", cost: 1330 }] });
+    has(C.letter(DET, onLine, "en"), "I am claiming under my policy");
+  });
+  t("Korean letter is Korean and has no dashes", function () {
+    var L = C.letter(DET, dent(), "ko");
+    has(L, "증권 번호 NW-88421");
+    has(L, "보험금을 청구하지 않고");
+    has(L, "Alex Kim");
+    lacks(L, "—");
+    lacks(L, "–");
+  });
+  t("letter fills placeholders when details are empty", function () {
+    var L = C.letter({}, dent(), "en");
+    has(L, "[policy number]");
+    has(L, "[Your name]");
+    has(L, "[what happened");
+  });
+  t("uncovered items are marked in the letter", function () {
+    var r = C.assess({ type: "home", excess: 500, premium: 1200, loadingPct: 10, loadingYears: 3,
+      items: [{ label: "Laptop", cost: 800, covered: false }, { label: "Roof", cost: 3000, covered: true }] });
+    has(C.letter(DET, r, "en"), "Laptop: $800 (not covered)");
+  });
+
+  /* ---------- calendar ---------- */
+
+  t("ics has three events and folds lines at 73 bytes", function () {
+    var s = C.ics(bump(), { incidentDate: "2026-12-18", notifyDays: 30, insurer: "Northwind", policyNumber: "NW-1" }, { lang: "en", now: "20261221T000000Z" });
+    has(s, "BEGIN:VCALENDAR");
+    has(s, "END:VCALENDAR");
+    eq((s.match(/BEGIN:VEVENT/g) || []).length, 3);
+    has(s, "DTSTART;VALUE=DATE:20270117");
+    has(s, "DTSTART;VALUE=DATE:20270101");
+    eq(s.endsWith("\r\n"), true);
+    s.split("\r\n").forEach(function (line) {
+      ok(C.utf8Len(line) <= 75, "line over 75 bytes: " + line);
+    });
+  });
+  t("ics escapes and folds Korean text", function () {
+    var s = C.ics(dent(), { incidentDate: "2026-12-18", notifyDays: 7, insurer: "한빛보험", policyNumber: "KR-1,2;3" }, { lang: "ko" });
+    has(s, "한빛보험");
+    has(s, "KR-1\\,2\\;3");
+    s.split("\r\n").forEach(function (line) { ok(C.utf8Len(line) <= 75, "line over 75 bytes"); });
+  });
+  t("ics uses today when no incident date is given", function () {
+    var s = C.ics(bump(), {}, { lang: "en", now: "20261221T000000Z" });
+    has(s, "BEGIN:VEVENT");
+  });
+  t("foldLine keeps short lines intact", function () { eq(C.foldLine("SUMMARY:short"), "SUMMARY:short"); });
+  t("icsEscape escapes commas and semicolons", function () { eq(C.icsEscape("a,b;c\\d"), "a\\,b\\;c\\\\d"); });
+
+  /* ---------- csv ---------- */
+
+  t("csv has BOM, header, rows and totals", function () {
+    var s = C.csv(bump(), "en");
+    eq(s.charCodeAt(0), 0xFEFF);
+    has(s, "item,covered,cost,currency");
+    has(s, "Front bumper,yes,1800,USD");
+    has(s, "total loss,,3100,USD");
+    has(s, "estimated payout,,2600,USD");
+    eq(s.split("\r\n").filter(Boolean).length, 8);
+  });
+  t("csv quotes labels with commas", function () {
+    var r = C.assess({ type: "auto", items: [{ label: "bumper, front", cost: 100 }] });
+    has(C.csv(r, "en"), '"bumper, front",yes,100');
+  });
+  t("csv Korean header", function () {
+    has(C.csv(bump(), "ko"), "항목,보상,금액,통화");
+  });
+
+  /* ---------- examples ---------- */
+
+  t("five examples in both languages", function () {
+    eq(C.examples("en", TODAY).map(function (e) { return e.id; }), ["dent", "bump", "leak", "phone", "bag"]);
+    eq(C.examples("ko", TODAY)[0].input.items[0].label, "뒤 범퍼 찌그러짐과 도장");
+    eq(C.examples("en", TODAY)[0].input.items[0].label, "Rear bumper dent and paint");
+  });
+  t("every example runs and never has NaN", function () {
+    C.examples("en", TODAY).forEach(function (ex) {
+      var r = C.assess(ex.input);
+      ["loss", "payout", "totalExtra", "claimTotal", "breakEven", "diff"].forEach(function (k) {
+        ok(isFinite(r[k]), ex.id + " " + k);
+      });
+      ok(r.verdict, ex.id + " verdict");
+    });
+  });
+  t("ko examples produce Korean reasons", function () {
+    var r = C.assess(C.examples("ko", TODAY)[0].input);
+    ok(r.reasons.length > 0);
+    ok(/[가-힣]/.test(r.reasons[0].ko));
+  });
+
+  /* ---------- summary ---------- */
+
+  var passed = results.filter(function (r) { return r.ok; }).length;
+  var failed = results.length - passed;
+  var summary = document.getElementById("summary");
+  summary.textContent = passed + " / " + results.length + " passed" + (failed ? " · " + failed + " failed" : "");
+  summary.setAttribute("data-fail", String(failed));
+  summary.className = failed ? "fail" : "pass";
+  var tbody = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + r.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</td><td class='" + (r.ok ? "pass" : "fail") + "'>" + (r.ok ? "pass" : "FAIL: " + r.detail.replace(/</g, "&lt;")) + "</td>";
+    tbody.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>
