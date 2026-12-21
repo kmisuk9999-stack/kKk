@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Owed: you worked 45 hours. The payslip paid 40.</title>
+<meta name="description" content="Owed is a pay-check desk: type the terms from your contract (regular rate, the hours after which overtime starts, the multiplier) and the hours from your weeks. It works out week by week what the terms pay, what the payslip paid and the difference, then builds the proof list, three letters, the dates and a one-page sheet. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/owed/" />
+<meta name="theme-color" content="#f4f2ea" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0c1313" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Owed" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Owed: you worked 45 hours. The payslip paid 40." />
+<meta property="og:description" content="Put in your terms and your weeks. Owed finds the unpaid overtime, the missing half premium and the gap the payslip left, then writes the letters and the dates." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/owed/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/owed/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Owed: check the hours on your payslip" />
+<meta name="twitter:description" content="Type your rate, your overtime terms and your weeks. See the gap, the proof list, the letters and the dates. Free, no account, no upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/owed/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261222a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Owed: the pay-check desk",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/owed/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free desk", "price": "0", "priceCurrency": "USD", "description": "Checks the terms from your contract against the hours on your payslip, week by week, and builds the ledger, the proof list, three letters and the dates." },
+    { "@type": "Offer", "name": "The Owed Kit", "price": "19", "priceCurrency": "USD", "description": "The 24-page playbook, eight worked cases, the ledger workbook, the spreadsheet, eight letters and the proof checklists." }
+  ],
+  "description": "A pay-check desk on the numbers you type: regular rate, overtime threshold, multiplier, hours worked and hours paid. Works in any currency. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Owed decide whether I am entitled to overtime?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Whether a role is exempt from overtime, and what your contract or local law requires, is a legal question that depends on your duties, your pay and your country. Owed does the arithmetic on the terms you type in: it shows what those terms pay, what the payslip paid, and the difference." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the regular rate calculated for a salary?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The yearly salary is divided by your contract hours across 52 weeks. $52,000 on a 40-hour week is $25 an hour. A yearly bonus or allowance that is promised in advance can be added to the rate in the field provided. Owed does not decide which payments your local law includes." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the extra hours were paid at the plain rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Put the whole amount your payslip paid at the normal rate, including the extra hours. Owed compares that with the terms and shows the missing half premium. On $20 an hour with a 1.5 times multiplier, five extra hours paid at the plain rate leave $50 owed." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the look-back window for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Employers and labour authorities usually limit how far back a claim can go. The window is yours to set: default 24 months. Weeks older than the cutoff stay in the ledger and the total, and are marked as outside the claimable window." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Owed contact my employer or read my payslip?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There is no upload, no camera, no OCR, no account and no network request. You type the numbers and the rule engine runs in this tab. Owed does not send the letters; you send them and keep the proof." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it legal advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Owed is a calculation and drafting aid on the figures you enter. Overtime rules, exemptions, deadlines and back-pay limits differ by country, state and contract. Check your contract, your payslips and the labour authority for your area before you act, and take advice for a large or disputed claim." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Owed">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="4.5" width="22" height="23" rx="3" />
+        <path d="M10 11h12M10 16h12M10 21h5" />
+        <path d="M19.5 20.5l2 2 3.4-4" />
+      </svg>
+      <span>Owed</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#0d5c57" data-paper="#f4f2ea" data-ink-dark="#6fd1c7" data-paper-dark="#0c1313" data-alpha="0.25" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The pay-check desk · hours worked, hours paid" data-ko="급여 확인 데스크 · 일한 시간, 지급된 시간">The pay-check desk · hours worked, hours paid</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="You worked 45 hours. The payslip paid 40." data-ko="45시간을 일했습니다. 급여명세서는 40시간만 지급했습니다.">You worked 45 hours. The payslip paid 40.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="Five extra hours on an $18 wage is $135 a week that the payslip left out. Put in the terms from your own contract and the hours from your own weeks: Owed works out what the terms pay, what the payslip paid and the difference, week by week, in seconds. If the gap is real, the proof list, the letters and the dates are ready to send. Free, in this tab, in about two minutes." data-ko="시급 $18에 5시간을 더 일하면 급여명세서에 빠진 돈이 일주일에 $135입니다. 내 계약의 조건과 내가 일한 주들의 시간을 넣으세요. Owed가 조건대로 지급해야 할 금액, 급여명세서가 지급한 금액, 그 차액을 주별로 몇 초 만에 계산합니다. 차액이 실제로 있다면 증빙 목록, 편지 세 통, 날짜까지 바로 보낼 수 있게 준비됩니다. 이 탭 안에서 무료로, 2분이면 됩니다.">Five extra hours on an $18 wage is $135 a week that the payslip left out. Put in the terms from your own contract and the hours from your own weeks: Owed works out what the terms pay, what the payslip paid and the difference, week by week, in seconds. If the gap is real, the proof list, the letters and the dates are ready to send. Free, in this tab, in about two minutes.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Check my payslip" data-ko="내 급여명세서 확인">Check my payslip</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#kit" data-en="The Owed Kit, $19" data-ko="The Owed Kit, $19">The Owed Kit, $19</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no payslip upload · nothing leaves this browser." data-ko="무료 · 계정 없음 · 급여명세서 업로드 없음 · 이 브라우저 밖으로 나가지 않습니다.">Free · no account · no payslip upload · nothing leaves this browser.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="hero__facts sx-rise" style="--sx-d:5">
+        <div>
+          <b data-en="£28.5 billion" data-ko="£28.5 billion">£28.5 billion</b>
+          <span data-en="of unpaid overtime in the UK in 2025 (TUC analysis, February 2026)" data-ko="2025년 영국에서 일한 무급 연장근로의 가치(TUC 분석, 2026년 2월)">of unpaid overtime in the UK in 2025 (TUC analysis, February 2026)</span>
+        </div>
+        <div>
+          <b data-en="6.8 hours" data-ko="6.8시간">6.8 hours</b>
+          <span data-en="a week for the 3.5 million UK workers who did unpaid overtime in 2025 (TUC 2026)" data-ko="2025년 무급 연장근로를 한 영국 근로자 350만 명의 주당 평균(TUC 2026)">a week for the 3.5 million UK workers who did unpaid overtime in 2025 (TUC 2026)</span>
+        </div>
+        <div>
+          <b data-en="79%" data-ko="79%">79%</b>
+          <span data-en="of US federal back wages recovered in FY2025 were overtime violations (EPI analysis of DOL data, November 2026)" data-ko="2025회계연도 미국 연방 체불임금 회수액 중 연장수당 위반 비중(EPI, 노동부 자료 분석, 2026년 11월)">of US federal back wages recovered in FY2025 were overtime violations (EPI analysis of DOL data, November 2026)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Owed checks a payslip">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Owed checks a payslip" data-ko="Owed가 급여명세서를 확인하는 법">How Owed checks a payslip</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="The gap is a number, not a feeling." data-ko="차액은 느낌이 아니라 숫자입니다.">The gap is a number, not a feeling.</h3>
+                <p data-en="Most payslips show one line of hours and one total. Your rota, your messages and your own note show another. Before any argument about rights, there is a subtraction: what the terms you agreed pay for those hours, minus what the payslip actually paid." data-ko="대부분의 급여명세서에는 근무 시간 한 줄과 총액 하나만 있습니다. 근무표, 메시지, 내가 적어 둔 메모에는 다른 시간이 있습니다. 권리를 따지기 전에 먼저 뺄셈이 있습니다. 합의한 조건이 그 시간들에 대해 지급해야 할 금액에서 급여명세서가 실제로 지급한 금액을 빼는 것입니다.">Most payslips show one line of hours and one total. Your rota, your messages and your own note show another. Before any argument about rights, there is a subtraction: what the terms you agreed pay for those hours, minus what the payslip actually paid.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="Four numbers decide it." data-ko="네 가지 숫자가 결정합니다.">Four numbers decide it.</h3>
+                <p data-en="The regular rate, which turns a salary into an hourly figure across your contract hours. The threshold, after which extra hours count as overtime. The multiplier, 1.5 in most contracts. And the two figures from the payslip: hours paid at the normal rate and hours paid at the overtime rate." data-ko="통상 시급은 연봉을 계약 근무 시간으로 나눠 시간당 금액으로 바꿉니다. 기준 시간은 이 시간을 넘는 추가 근무를 연장근로로 봅니다. 배율은 대부분의 계약에서 1.5배입니다. 마지막으로 급여명세서의 두 숫자, 통상 시급으로 지급한 시간과 연장 시급으로 지급한 시간이 있습니다.">The regular rate, which turns a salary into an hourly figure across your contract hours. The threshold, after which extra hours count as overtime. The multiplier, 1.5 in most contracts. And the two figures from the payslip: hours paid at the normal rate and hours paid at the overtime rate.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="If the gap is real, the letter is already written." data-ko="차액이 실제로 있다면 편지는 이미 써져 있습니다.">If the gap is real, the letter is already written.</h3>
+                <p data-en="A week ledger you can hand over. Twelve pieces of proof to gather before you raise it. Ten questions for payroll. Three letters: a friendly query, a formal claim and a summary for a union representative or the labour authority. And the dates that keep it moving, in your calendar." data-ko="그대로 건넬 수 있는 주별 장부. 문제를 제기하기 전에 모아 둘 증빙 열두 가지. 급여팀에 물을 질문 열 개. 편지 세 통: 정중한 확인 요청서, 정식 지급 청구서, 노조 대표나 노동기관에 보낼 요약서. 일이 멈추지 않게 하는 날짜를 캘린더에 넣습니다.">A week ledger you can hand over. Twelve pieces of proof to gather before you raise it. Ten questions for payroll. Three letters: a friendly query, a formal claim and a summary for a union representative or the labour authority. And the dates that keep it moving, in your calendar.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 360 260" width="360" height="260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="18" width="150" height="150" rx="10" stroke-width="1.2" opacity=".55" />
+                <text x="28" y="40" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">ROTA</text>
+                <text x="94" y="86" font-size="30" font-family="Georgia, serif" fill="currentColor" stroke="none">45</text>
+                <text x="28" y="122" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">WORKED</text>
+                <path d="M28 142h122" opacity=".35" />
+                <text x="28" y="160" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">5 days x 9 h</text>
+                <rect x="184" y="48" width="162" height="150" rx="10" stroke-width="1.2" opacity=".55" />
+                <text x="198" y="70" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">PAYSLIP</text>
+                <text x="264" y="116" font-size="30" font-family="Georgia, serif" fill="currentColor" stroke="none">40</text>
+                <text x="198" y="152" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">PAID</text>
+                <path d="M198 172h134" opacity=".35" />
+                <rect x="198" y="182" width="84" height="10" rx="5" fill="currentColor" opacity=".16" stroke="none" />
+                <path d="M174 118h10" stroke-width="1.8" />
+                <path d="M300 218v22M294 234l6 6 6-6" opacity=".6" />
+                <text x="14" y="242" font-size="10.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">GAP: 5 h</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 360 260" width="360" height="260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="20" width="72" height="64" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="24" y="40" font-size="9" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">RATE</text>
+                <text x="24" y="68" font-size="19" font-family="Georgia, serif" fill="currentColor" stroke="none">$18</text>
+                <rect x="96" y="20" width="72" height="64" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="106" y="40" font-size="9" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">AFTER</text>
+                <text x="106" y="68" font-size="19" font-family="Georgia, serif" fill="currentColor" stroke="none">40 h</text>
+                <rect x="178" y="20" width="72" height="64" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="188" y="40" font-size="9" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">TIMES</text>
+                <text x="188" y="68" font-size="19" font-family="Georgia, serif" fill="currentColor" stroke="none">1.5</text>
+                <rect x="260" y="20" width="86" height="64" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="270" y="40" font-size="9" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">PAID</text>
+                <text x="270" y="68" font-size="19" font-family="Georgia, serif" fill="currentColor" stroke="none">40 h</text>
+                <path d="M14 110h332" opacity=".3" />
+                <text x="14" y="142" font-size="10.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">40 x $18 + 5 x $27</text>
+                <text x="246" y="146" font-size="20" font-family="Georgia, serif" fill="currentColor" stroke="none">$855</text>
+                <text x="14" y="180" font-size="10.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">MINUS PAID</text>
+                <text x="246" y="184" font-size="20" font-family="Georgia, serif" fill="currentColor" stroke="none">$720</text>
+                <path d="M14 204h332" opacity=".3" />
+                <text x="14" y="236" font-size="12" font-family="Georgia, serif" fill="currentColor" stroke="none">Difference: $135 a week</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 360 260" width="360" height="260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="16" y="20" width="196" height="222" rx="10" stroke-width="1.3" opacity=".7" />
+                <path d="M32 46h92M32 58h146M32 70h132" opacity=".45" />
+                <path d="M32 96h160M32 112h150M32 128h128M32 144h144M32 160h96" opacity=".35" />
+                <path d="M32 190h70" opacity=".6" />
+                <path d="M150 196l10 10 20-24" stroke-width="2" />
+                <rect x="226" y="30" width="118" height="56" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="238" y="52" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">PROOF</text>
+                <path d="M238 66l4 4 8-9" stroke-width="1.4" />
+                <path d="M256 68h68M256 78h48" opacity=".4" />
+                <rect x="226" y="98" width="118" height="56" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="238" y="120" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">LETTERS</text>
+                <path d="M238 134h90M238 146h66" opacity=".4" />
+                <rect x="226" y="166" width="118" height="60" rx="8" fill="currentColor" opacity=".12" stroke="none" />
+                <text x="238" y="188" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".75">DATES</text>
+                <path d="M238 200h92M238 214h60" opacity=".5" />
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Put in your terms. See what the hours are worth." data-ko="내 조건을 넣으면 그 시간이 얼마인지 나옵니다.">Put in your terms. See what the hours are worth.</h2>
+        <p data-en="Start with the kind of pay and the rate from your contract or statement. Set the hours after which overtime starts and the multiplier. Then add each week: hours worked, and what the payslip paid at the normal and overtime rates. Owed sets the difference, the week ledger, the proof list, the letters and the dates." data-ko="계약서나 서면에 적힌 급여 형태와 시급(연봉)부터 넣으세요. 연장근로가 시작되는 시간과 배율을 정합니다. 그다음 주마다 근무 시간, 급여명세서가 통상 시급과 연장 시급으로 지급한 시간을 넣으세요. Owed가 차액, 주별 장부, 증빙 목록, 편지, 날짜를 만들어 줍니다.">Start with the kind of pay and the rate from your contract or statement. Set the hours after which overtime starts and the multiplier. Then add each week: hours worked, and what the payslip paid at the normal and overtime rates. Owed sets the difference, the week ledger, the proof list, the letters and the dates.</p>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="Your terms and your weeks" data-ko="내 조건과 내 주들">Your terms and your weeks</h3>
+            <span data-en="Nothing is sent anywhere" data-ko="어디로도 전송되지 않습니다">Nothing is sent anywhere</span>
+          </div>
+
+          <div class="examples" role="group" aria-label="Examples">
+            <span class="examples__label" data-en="Try one" data-ko="예시 하나">Try one</span>
+            <button type="button" class="chip" data-example="retail" data-en="Retail, 45 hours" data-ko="판매직, 45시간">Retail, 45 hours</button>
+            <button type="button" class="chip" data-example="salary" data-en="Salaried, 50 hours" data-ko="월급제, 50시간">Salaried, 50 hours</button>
+            <button type="button" class="chip" data-example="plain" data-en="Plain rate OT" data-ko="통상 시급만">Plain rate OT</button>
+            <button type="button" class="chip" data-example="partial" data-en="Half the OT paid" data-ko="연장 절반만">Half the OT paid</button>
+            <button type="button" class="chip" data-example="clean" data-en="A clean payslip" data-ko="맞는 명세서">A clean payslip</button>
+          </div>
+
+          <div class="grid grid--3">
+            <label class="field">
+              <span class="field__label" data-en="Currency" data-ko="통화">Currency</span>
+              <select id="currency">
+                <option value="USD">USD · $</option>
+                <option value="GBP">GBP · £</option>
+                <option value="EUR">EUR · €</option>
+                <option value="CAD">CAD · C$</option>
+                <option value="AUD">AUD · A$</option>
+                <option value="INR">INR · ₹</option>
+                <option value="KRW">KRW · ₩</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Kind of pay" data-ko="급여 형태">Kind of pay</span>
+              <select id="payType">
+                <option value="hourly" data-en="Hourly rate" data-ko="시급">Hourly rate</option>
+                <option value="salary" data-en="Salary" data-ko="연봉·월급">Salary</option>
+              </select>
+            </label>
+            <label class="field" id="rateField">
+              <span class="field__label" data-en="Hourly rate" data-ko="시급">Hourly rate</span>
+              <input type="text" inputmode="decimal" id="rate" value="18" autocomplete="off" />
+              <span class="field__hint" data-en="Before tax. From your payslip or statement." data-ko="세전. 급여명세서나 서면에 적힌 값.">Before tax. From your payslip or statement.</span>
+            </label>
+            <label class="field" id="salaryField" hidden>
+              <span class="field__label" data-en="Salary" data-ko="연봉·월급">Salary</span>
+              <div class="split">
+                <input type="text" inputmode="decimal" id="salary" value="52000" autocomplete="off" />
+                <select id="salaryPeriod" aria-label="Salary period">
+                  <option value="annual" data-en="a year" data-ko="연">a year</option>
+                  <option value="monthly" data-en="a month" data-ko="월">a month</option>
+                </select>
+              </div>
+              <span class="field__hint" data-en="Rough hours a week the salary covers: 40 or 37.5." data-ko="급여가 기준으로 하는 주간 근무 시간: 40 또는 37.5.">Rough hours a week the salary covers: 40 or 37.5.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Contract hours a week" data-ko="계약 주간 근무 시간">Contract hours a week</span>
+              <input type="text" inputmode="decimal" id="weeklyHours" value="40" autocomplete="off" />
+              <span class="field__hint" data-en="Turns a salary into an hourly rate." data-ko="연봉을 시급으로 바꿀 때 씁니다.">Turns a salary into an hourly rate.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Yearly bonus in the rate (optional)" data-ko="시급에 포함할 연간 상여 (선택)">Yearly bonus in the rate (optional)</span>
+              <input type="text" inputmode="decimal" id="bonusYear" value="0" autocomplete="off" />
+              <span class="field__hint" data-en="Only a bonus promised in advance. Leave 0 if unsure." data-ko="미리 약속된 상여만. 모르면 0으로 두세요.">Only a bonus promised in advance. Leave 0 if unsure.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Overtime starts after (hours a week)" data-ko="연장근로 기준 (주당 시간)">Overtime starts after (hours a week)</span>
+              <input type="text" inputmode="decimal" id="threshold" value="40" autocomplete="off" />
+              <span class="field__hint" data-en="From your contract. 40 in most places, 37.5 or 38 in some." data-ko="계약서에 적힌 값. 대부분 40, 어느 곳은 37.5나 38.">From your contract. 40 in most places, 37.5 or 38 in some.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Overtime multiplier" data-ko="연장근로 배율">Overtime multiplier</span>
+              <input type="text" inputmode="decimal" id="multiplier" value="1.5" autocomplete="off" />
+              <span class="field__hint" data-en="1.5 is time and a half. Use the contract figure." data-ko="1.5는 1.5배. 계약서에 적힌 값을 쓰세요.">1.5 is time and a half. Use the contract figure.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Look-back window (months)" data-ko="되돌아보는 기간 (개월)">Look-back window (months)</span>
+              <input type="text" inputmode="numeric" id="lookbackMonths" value="24" autocomplete="off" />
+              <span class="field__hint" data-en="How far back you may claim. 0 keeps every week." data-ko="청구할 수 있는 기간. 0이면 모든 주를 포함합니다.">How far back you may claim. 0 keeps every week.</span>
+            </label>
+          </div>
+
+          <div class="rowsHead">
+            <h4 data-en="Your weeks" data-ko="내 주들">Your weeks</h4>
+            <span data-en="Hours from the rota and from the payslip" data-ko="근무표와 급여명세서의 시간">Hours from the rota and from the payslip</span>
+          </div>
+          <div class="rowHead rowHead--week" aria-hidden="true">
+            <span data-en="Week beginning" data-ko="주 시작일">Week beginning</span>
+            <span data-en="Worked" data-ko="근무">Worked</span>
+            <span data-en="Paid normal" data-ko="통상 지급">Paid normal</span>
+            <span data-en="Paid OT" data-ko="연장 지급">Paid OT</span>
+            <span data-en="Note" data-ko="메모">Note</span>
+            <span></span>
+          </div>
+          <div class="rows" id="rows"></div>
+          <p class="rowsEmpty" id="rowsEmpty" hidden data-en="No weeks yet. Add one week for each payslip week you want to check." data-ko="아직 주가 없습니다. 확인할 급여 주마다 한 줄씩 추가하세요.">No weeks yet. Add one week for each payslip week you want to check.</p>
+          <div class="actions">
+            <button type="button" class="btn btn--small" id="addRow" data-en="+ Add a week" data-ko="+ 주 추가">+ Add a week</button>
+          </div>
+          <p class="helpLine" data-en="Paid normal: the hours your payslip paid at your normal rate. Paid OT: the hours it paid at the overtime rate. If extra hours were paid at the plain rate, include them in Paid normal." data-ko="통상 지급: 급여명세서가 통상 시급으로 지급한 시간. 연장 지급: 연장 시급으로 지급한 시간. 추가 근무를 통상 시급으로 지급했다면 통상 지급에 포함하세요.">Paid normal: the hours your payslip paid at your normal rate. Paid OT: the hours it paid at the overtime rate. If extra hours were paid at the plain rate, include them in Paid normal.</p>
+
+          <details class="more" style="margin-top:14px">
+            <summary data-en="Names for the letters (optional)" data-ko="편지에 넣을 이름 (선택)">Names for the letters (optional)</summary>
+            <div class="grid" style="margin-top:12px">
+              <label class="field"><span class="field__label" data-en="Your name" data-ko="이름">Your name</span><input type="text" id="dName" autocomplete="off" /></label>
+              <label class="field"><span class="field__label" data-en="Employer" data-ko="회사명">Employer</span><input type="text" id="dEmployer" autocomplete="off" /></label>
+              <label class="field"><span class="field__label" data-en="Your role" data-ko="직무">Your role</span><input type="text" id="dRole" autocomplete="off" /></label>
+              <label class="field"><span class="field__label" data-en="Payroll or manager" data-ko="급여팀 또는 관리자">Payroll or manager</span><input type="text" id="dPayroll" autocomplete="off" /></label>
+              <label class="field"><span class="field__label" data-en="Employee reference (optional)" data-ko="사번 (선택)">Employee reference (optional)</span><input type="text" id="dRef" autocomplete="off" /></label>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="btn btn--quiet" id="clearBtn" data-en="Clear" data-ko="지우기">Clear</button>
+            <button type="button" class="btn btn--small" id="printBtn" data-en="Print my one-page sheet" data-ko="한 장 시트 인쇄">Print my one-page sheet</button>
+          </div>
+        </div>
+
+        <div class="verdict card card--pad-lg" id="verdictCard" aria-live="polite">
+          <div class="verdict__empty" id="verdictEmpty" data-en="Enter your rate, your overtime terms and at least one week. The difference, the effective hourly rate and the verdict appear here." data-ko="시급, 연장근로 조건, 최소 한 주를 넣으세요. 차액, 실제 시급, 판정이 여기 나타납니다.">Enter your rate, your overtime terms and at least one week. The difference, the effective hourly rate and the verdict appear here.</div>
+          <div id="verdictBody" hidden>
+            <div class="verdict__top">
+              <span class="verdict__name" data-en="What the terms owe" data-ko="조건상 받아야 할 차액">What the terms owe</span>
+              <span class="tier" id="verdictTier"></span>
+            </div>
+            <div class="verdict__amount" id="verdictNumber"></div>
+            <p class="verdict__sub" id="verdictSub"></p>
+            <p class="verdict__say" id="verdictSay"></p>
+            <div class="kpiRow" id="kpiRow"></div>
+            <p class="verdict__label" data-en="The arithmetic" data-ko="계산">The arithmetic</p>
+            <dl class="kv" id="verdictKv"></dl>
+            <ul class="reasonList" id="reasonList"></ul>
+            <div class="actions">
+              <button type="button" class="btn btn--primary btn--small" id="copyLetterBtn" data-en="Copy the query letter" data-ko="확인 요청서 복사">Copy the query letter</button>
+              <button type="button" class="btn btn--small" id="icsBtn" data-en="Add dates (.ics)" data-ko="날짜 캘린더 등록 (.ics)">Add dates (.ics)</button>
+              <button type="button" class="btn btn--small" id="csvBtn" data-en="Week ledger (.csv)" data-ko="주별 장부 (.csv)">Week ledger (.csv)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ledger">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The week ledger." data-ko="주별 장부.">The week ledger.</h2>
+        <p data-en="Every week with what it should have paid, what the payslip paid and the difference. This is the table you paste into a message or hand to payroll, and the same rows go into the letters and the CSV." data-ko="각 주마다 조건상 지급액, 급여명세서 지급액, 차액이 나옵니다. 메시지에 붙이거나 급여팀에 건넬 표이고, 같은 줄이 편지와 CSV에도 들어갑니다.">Every week with what it should have paid, what the payslip paid and the difference. This is the table you paste into a message or hand to payroll, and the same rows go into the letters and the CSV.</p>
+      </div>
+      <div class="planMeta" id="ledgerMeta"></div>
+      <div class="tableWrap">
+        <table class="ledger rebuild" id="ledgerTable">
+          <thead>
+            <tr>
+              <th data-en="Week beginning" data-ko="주 시작일">Week beginning</th>
+              <th class="num" data-en="Worked" data-ko="근무">Worked</th>
+              <th class="num" data-en="Overtime" data-ko="연장">Overtime</th>
+              <th class="num" data-en="Terms pay" data-ko="조건상 지급">Terms pay</th>
+              <th class="num" data-en="Payslip paid" data-ko="실제 지급">Payslip paid</th>
+              <th class="num" data-en="Difference" data-ko="차액">Difference</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+      <div class="sumRow" id="ledgerSum"></div>
+      <p class="legendNote" id="ledgerNote"></p>
+    </div>
+  </section>
+
+  <section class="band" id="math">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Four numbers decide it." data-ko="네 가지 숫자가 결정합니다.">Four numbers decide it.</h2>
+        <p data-en="Owed does not guess a rule. It applies the terms you entered to the hours you entered. Change any figure and the arithmetic follows." data-ko="Owed는 규정을 추측하지 않습니다. 직접 넣은 조건을 직접 넣은 시간에 적용합니다. 숫자를 바꾸면 계산이 따라갑니다.">Owed does not guess a rule. It applies the terms you entered to the hours you entered. Change any figure and the arithmetic follows.</p>
+      </div>
+      <div class="mathGrid" data-sx-reveal>
+        <div class="mathCard">
+          <span class="n">01</span>
+          <h3 data-en="The regular rate" data-ko="통상 시급">The regular rate</h3>
+          <p data-en="An hourly rate as written. A salary is divided across your contract hours over 52 weeks, so $52,000 on 40 hours is $25 an hour. A bonus promised in advance can be spread across the same hours." data-ko="시급은 적힌 그대로입니다. 연봉은 52주 계약 근무 시간으로 나눕니다. 40시간 기준 $52,000이면 시급 $25입니다. 미리 약속된 상여는 같은 시간에 나눠 넣을 수 있습니다.">An hourly rate as written. A salary is divided across your contract hours over 52 weeks, so $52,000 on 40 hours is $25 an hour. A bonus promised in advance can be spread across the same hours.</p>
+        </div>
+        <div class="mathCard">
+          <span class="n">02</span>
+          <h3 data-en="The threshold" data-ko="기준 시간">The threshold</h3>
+          <p data-en="The hours in the week after which extra time counts as overtime. 40 in most places, 37.5 or 38 in some contracts and sectors. Your contract sets it, so the field is yours to change." data-ko="주간 근무 중 이 시간을 넘으면 연장근로가 됩니다. 대부분 40시간이고, 일부 계약과 업종은 37.5나 38시간입니다. 계약이 정하므로 입력칸을 직접 바꾸세요.">The hours in the week after which extra time counts as overtime. 40 in most places, 37.5 or 38 in some contracts and sectors. Your contract sets it, so the field is yours to change.</p>
+        </div>
+        <div class="mathCard">
+          <span class="n">03</span>
+          <h3 data-en="The multiplier" data-ko="배율">The multiplier</h3>
+          <p data-en="1.5 times the regular rate is time and a half, the common figure for overtime. Some contracts pay 1.25, 2 or a flat day rate. Use the number on your contract, not the one you have heard." data-ko="통상 시급의 1.5배가 일반적인 연장근로 배율입니다. 계약에 따라 1.25배, 2배, 또는 정액 일당일 수 있습니다. 들은 숫자가 아니라 계약서에 적힌 숫자를 쓰세요.">1.5 times the regular rate is time and a half, the common figure for overtime. Some contracts pay 1.25, 2 or a flat day rate. Use the number on your contract, not the one you have heard.</p>
+        </div>
+        <div class="mathCard">
+          <span class="n">04</span>
+          <h3 data-en="What the payslip paid" data-ko="급여명세서가 지급한 것">What the payslip paid</h3>
+          <p data-en="The hours the payslip paid at the normal rate and at the overtime rate. Those two lines show whether the gap is the whole premium or only the half. Owed subtracts one total from the other." data-ko="급여명세서가 통상 시급과 연장 시급으로 지급한 시간입니다. 이 두 줄이 차액이 할증분 전체인지 절반인지 보여 줍니다. Owed가 한 총액에서 다른 총액을 뺍니다.">The hours the payslip paid at the normal rate and at the overtime rate. Those two lines show whether the gap is the whole premium or only the half. Owed subtracts one total from the other.</p>
+        </div>
+      </div>
+
+      <div class="patternGrid" data-sx-reveal>
+        <div class="pattern">
+          <b data-en="Nothing paid for the extra hours" data-ko="추가 근무를 전혀 지급하지 않음">Nothing paid for the extra hours</b>
+          <span data-en="The payslip shows your contract hours. The extra hours are worth the full 1.5 times the rate." data-ko="급여명세서에 계약 시간만 찍혔습니다. 추가 근무는 시급의 1.5배 전액에 해당합니다.">The payslip shows your contract hours. The extra hours are worth the full 1.5 times the rate.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Paid at the plain rate" data-ko="통상 시급으로만 지급">Paid at the plain rate</b>
+          <span data-en="The payslip pays every hour at your normal rate. What is missing is the half: five hours on $20 leave $50." data-ko="모든 시간을 통상 시급으로 지급했습니다. 빠진 것은 절반입니다. 시급 $20에 5시간이면 $50입니다.">The payslip pays every hour at your normal rate. What is missing is the half: five hours on $20 leave $50.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Half the overtime paid" data-ko="연장근로 절반만 지급">Half the overtime paid</b>
+          <span data-en="Some overtime hours appear at the overtime rate and the rest do not. Put both figures in and the difference is the unpaid part." data-ko="일부 연장 시간만 연장 시급으로 찍혔습니다. 두 숫자를 넣으면 빠진 부분이 차액으로 나옵니다.">Some overtime hours appear at the overtime rate and the rest do not. Put both figures in and the difference is the unpaid part.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Paid in full" data-ko="전액 지급됨">Paid in full</b>
+          <span data-en="The payslip matches the terms for every week. The desk says so, and you have a clean ledger to keep." data-ko="모든 주가 조건과 일치합니다. 데스크가 그렇게 알려 주고, 깔끔한 장부가 남습니다.">The payslip matches the terms for every week. The desk says so, and you have a clean ledger to keep.</span>
+        </div>
+      </div>
+      <p class="disclaimer" data-en="Owed does not decide whether your role is exempt from overtime, whether a bonus counts in the regular rate or whether a time off in lieu balance can be paid out. Those depend on your contract and on the law where you work. It checks the arithmetic on the terms you type, and tells you which question to ask." data-ko="Owed는 내 직무가 연장수당 대상에서 빠지는지, 상여가 통상 시급에 들어가는지, 남은 대체휴무를 수당으로 받을 수 있는지 판단하지 않습니다. 계약과 일하는 지역의 법에 달린 문제입니다. 직접 넣은 조건으로 계산을 확인하고, 무엇을 물어볼지 알려 줍니다.">Owed does not decide whether your role is exempt from overtime, whether a bonus counts in the regular rate or whether a time off in lieu balance can be paid out. Those depend on your contract and on the law where you work. It checks the arithmetic on the terms you type, and tells you which question to ask.</p>
+    </div>
+  </section>
+
+  <section class="band" id="pack">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="If the gap is real: the pack." data-ko="차액이 실제로 있다면: 준비물.">If the gap is real: the pack.</h2>
+        <p data-en="Gather the proof before you raise the question. Then send the letter that fits the stage you are at. Tick the proof as you find it; it stays in this browser." data-ko="문제를 제기하기 전에 증빙을 모으세요. 그다음 현재 단계에 맞는 편지를 보내세요. 찾은 증빙에 체크하세요. 이 브라우저에만 남습니다.">Gather the proof before you raise the question. Then send the letter that fits the stage you are at. Tick the proof as you find it; it stays in this browser.</p>
+      </div>
+      <div class="packGrid">
+        <div class="card card--pad-lg">
+          <h3 class="packHead" data-en="What to have in front of you" data-ko="미리 준비할 증빙">What to have in front of you</h3>
+          <p class="packNote" id="evidenceNote"></p>
+          <ul class="checkList" id="evidenceList"></ul>
+        </div>
+        <div class="card card--pad-lg">
+          <h3 class="packHead" data-en="Ten questions for payroll" data-ko="급여팀에 물을 질문 열 개">Ten questions for payroll</h3>
+          <p class="packNote" data-en="Ask in writing, and ask for the answer in writing. The figures and the calculation matter more than the tone." data-ko="글로 묻고, 답도 글로 받으세요. 말투보다 숫자와 계산 과정이 중요합니다.">Ask in writing, and ask for the answer in writing. The figures and the calculation matter more than the tone.</p>
+          <ol class="qList" id="questionList"></ol>
+        </div>
+      </div>
+
+      <div class="card card--pad-lg" style="margin-top:16px">
+        <div class="letterHead">
+          <h3 class="packHead" style="margin:0" data-en="The letter" data-ko="편지">The letter</h3>
+          <div class="tabs" role="tablist" aria-label="Letter type">
+            <button type="button" class="tab" role="tab" id="tabQuery" data-letter="query" aria-selected="true" data-en="Query" data-ko="확인 요청">Query</button>
+            <button type="button" class="tab" role="tab" id="tabClaim" data-letter="claim" aria-selected="false" data-en="Formal claim" data-ko="정식 청구">Formal claim</button>
+            <button type="button" class="tab" role="tab" id="tabEsc" data-letter="escalation" aria-selected="false" data-en="Escalation summary" data-ko="신고 요약">Escalation summary</button>
+          </div>
+        </div>
+        <p class="packNote" id="letterNote"></p>
+        <p class="letterSubject" id="letterSubject"></p>
+        <textarea id="letterOut" class="letterBox" rows="18" spellcheck="false" aria-label="Letter"></textarea>
+        <div class="actions">
+          <button type="button" class="btn btn--small" id="copyLetterBtn2" data-en="Copy" data-ko="복사">Copy</button>
+          <button type="button" class="btn btn--small" id="regenBtn" data-en="Rebuild from the desk" data-ko="데스크에서 다시 만들기">Rebuild from the desk</button>
+        </div>
+        <div class="deadlineRow" id="deadlineRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="kit">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The Owed Kit." data-ko="The Owed Kit.">The Owed Kit.</h2>
+        <p data-en="The desk checks the weeks in front of you. The kit is the whole drawer: the playbook, eight worked cases, the proof checklists, eight ready letters, the workbook and the spreadsheet." data-ko="데스크는 눈앞의 주들을 확인합니다. 키트는 서랍 전체입니다. 플레이북, 풀어 본 사례 여덟, 증빙 체크리스트, 바로 쓰는 편지 여덟 통, 워크북과 스프레드시트까지.">The desk checks the weeks in front of you. The kit is the whole drawer: the playbook, eight worked cases, the proof checklists, eight ready letters, the workbook and the spreadsheet.</p>
+      </div>
+      <div class="kit">
+        <ul class="kit__list card card--pad-lg" style="list-style:none">
+          <li><span class="kit__no">01</span><div><b data-en="A 24-page playbook" data-ko="24쪽 플레이북">A 24-page playbook</b><span data-en="The regular rate, the threshold, the multiplier, the six patterns of unpaid hours, the look-back window, the proof pack, the payroll call, escalation, eight letters, ten mistakes and the sources." data-ko="통상 시급, 기준 시간, 배율, 미지급 시간의 여섯 패턴, 되돌아보는 기간, 증빙 묶음, 급여팀 통화, 다음 단계, 편지 여덟 통, 실수 열 가지, 출처.">The regular rate, the threshold, the multiplier, the six patterns of unpaid hours, the look-back window, the proof pack, the payroll call, escalation, eight letters, ten mistakes and the sources.</span></div></li>
+          <li><span class="kit__no">02</span><div><b data-en="Eight worked cases" data-ko="풀어 본 사례 여덟">Eight worked cases</b><span data-en="Retail overtime, salaried long hours, plain-rate pay, half-paid overtime, a clean payslip, a missed break, time off in lieu and a leaver's final pay, worked by hand so you can check the desk." data-ko="판매직 연장, 월급제 장시간, 통상 시급만, 절반만 지급한 연장, 맞는 명세서, 못 쉰 휴게시간, 대체휴무, 퇴사자 마지막 급여까지 데스크와 대조할 수 있게 손으로 풀었습니다.">Retail overtime, salaried long hours, plain-rate pay, half-paid overtime, a clean payslip, a missed break, time off in lieu and a leaver's final pay, worked by hand so you can check the desk.</span></div></li>
+          <li><span class="kit__no">03</span><div><b data-en="Eight ready letters" data-ko="바로 쓰는 편지 여덟 통">Eight ready letters</b><span data-en="A friendly query, a formal claim, a records request, a reply to a refusal, a grievance, a union summary, a labour authority complaint summary and a follow-up." data-ko="정중한 확인 요청, 정식 청구, 기록 요청, 거절 답장, 고충 제기, 노조 요약, 노동기관 신고 요약, 재촉 편지.">A friendly query, a formal claim, a records request, a reply to a refusal, a grievance, a union summary, a labour authority complaint summary and a follow-up.</span></div></li>
+          <li><span class="kit__no">04</span><div><b data-en="Proof checklists and twenty questions" data-ko="증빙 체크리스트와 질문 스무 개">Proof checklists and twenty questions</b><span data-en="Twelve items to gather before you raise it, ten questions for every payroll call and ten more for a refusal, a leaver or a midday break claim." data-ko="제기 전에 모을 열두 가지, 모든 급여 통화에 쓸 질문 열 개, 거절·퇴사·휴게시간 주장에 쓸 질문 열 개.">Twelve items to gather before you raise it, ten questions for every payroll call and ten more for a refusal, a leaver or a midday break claim.</span></div></li>
+          <li><span class="kit__no">05</span><div><b data-en="The workbook (DOCX)" data-ko="워크북(DOCX)">The workbook (DOCX)</b><span data-en="Printable forms: the terms sheet, the week ledger, the calculation page, the call notes and the escalation record." data-ko="인쇄용 서식: 조건 시트, 주별 장부, 계산 페이지, 통화 메모, 다음 단계 기록.">Printable forms: the terms sheet, the week ledger, the calculation page, the call notes and the escalation record.</span></div></li>
+          <li><span class="kit__no">06</span><div><b data-en="The spreadsheet (XLSX)" data-ko="스프레드시트(XLSX)">The spreadsheet (XLSX)</b><span data-en="Four sheets with formulas that match the free desk: the pay calculator, the week ledger, the proof and dates list and the reference tables." data-ko="무료 데스크와 같은 수식이 든 네 시트: 급여 계산기, 주별 장부, 증빙·날짜 목록, 참고 표.">Four sheets with formulas that match the free desk: the pay calculator, the week ledger, the proof and dates list and the reference tables.</span></div></li>
+        </ul>
+
+        <div class="card card--pad-lg">
+          <p class="verdict__label" style="margin-top:0" data-en="One payment, no subscription" data-ko="1회 결제, 구독 아님">One payment, no subscription</p>
+          <div class="price"><b>$19</b><span data-en="on Gumroad · PDF + XLSX + DOCX" data-ko="Gumroad · PDF + XLSX + DOCX">on Gumroad · PDF + XLSX + DOCX</span></div>
+          <p style="color:var(--ink-2);font-size:14px" data-en="One unpaid hour a week pays for this in a month. The kit is the pay-check drawer you can use at every new job, and the free desk stays free." data-ko="일주일에 한 시간이 미지급이면 한 달이면 이 값이 돌아옵니다. 이 키트는 새 직장마다 다시 쓰는 급여 확인 서랍이고, 무료 데스크는 계속 무료입니다.">One unpaid hour a week pays for this in a month. The kit is the pay-check drawer you can use at every new job, and the free desk stays free.</p>
+          <div class="sx-cta-row" style="margin-top:16px">
+            <a class="sx-btn sx-btn--primary" id="kitLink" href="https://kismet43.gumroad.com/l/owed-kit" target="_blank" rel="noopener"><span data-en="Get the Owed Kit, $19" data-ko="The Owed Kit 구매, $19">Get the Owed Kit, $19</span><span class="sx-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="sx-micro" data-en="Instant download · 30-day refund, no questions · the free desk stays free." data-ko="즉시 다운로드 · 30일 환불, 질문 없음 · 무료 데스크는 계속 무료.">Instant download · 30-day refund, no questions · the free desk stays free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
+      </div>
+      <div data-sx-reveal>
+        <details open>
+          <summary data-en="Does Owed decide whether I am entitled to overtime?" data-ko="연장수당을 받을 자격이 있는지도 판단해 주나요?">Does Owed decide whether I am entitled to overtime?</summary>
+          <p data-en="No. Whether a role is exempt from overtime, and what your contract or local law requires, is a legal question that depends on your duties, your pay and your country. Owed does the arithmetic on the terms you type in: what those terms pay, what the payslip paid and the difference." data-ko="아니요. 직무가 연장수당 대상에서 빠지는지, 계약이나 현지 법이 무엇을 요구하는지는 직무 내용, 급여 수준, 국가에 따라 달라지는 법적인 문제입니다. Owed는 직접 입력한 조건으로 계산만 합니다. 조건상 지급액, 급여명세서 지급액, 차액을 보여 줍니다.">No. Whether a role is exempt from overtime, and what your contract or local law requires, is a legal question that depends on your duties, your pay and your country. Owed does the arithmetic on the terms you type in: what those terms pay, what the payslip paid and the difference.</p>
+        </details>
+        <details>
+          <summary data-en="How is the regular rate calculated for a salary?" data-ko="연봉은 어떤 시급으로 바꾸나요?">How is the regular rate calculated for a salary?</summary>
+          <p data-en="The yearly salary is divided by your contract hours across 52 weeks. $52,000 on a 40-hour week is $25 an hour. A yearly bonus or allowance that is promised in advance can be added to the rate in the field provided. Owed does not decide which payments your local law includes." data-ko="연봉을 52주 계약 근무 시간으로 나눕니다. 40시간 기준 $52,000이면 시급 $25입니다. 미리 약속된 연간 상여나 수당은 해당 입력칸에서 시급에 더할 수 있습니다. 어떤 항목이 현지 법상 통상 시급에 들어가는지는 Owed가 정하지 않습니다.">The yearly salary is divided by your contract hours across 52 weeks. $52,000 on a 40-hour week is $25 an hour. A yearly bonus or allowance that is promised in advance can be added to the rate in the field provided. Owed does not decide which payments your local law includes.</p>
+        </details>
+        <details>
+          <summary data-en="What if the extra hours were paid at the plain rate?" data-ko="추가 근무를 통상 시급으로 받았다면요?">What if the extra hours were paid at the plain rate?</summary>
+          <p data-en="Put the whole amount your payslip paid at the normal rate, including the extra hours. Owed compares that with the terms and shows the missing half premium. On $20 an hour with a 1.5 times multiplier, five extra hours paid at the plain rate leave $50 owed." data-ko="추가 근무를 포함해 급여명세서가 통상 시급으로 지급한 시간 전체를 통상 지급에 넣으세요. Owed가 조건과 비교해 빠진 절반의 할증분을 보여 줍니다. 시급 $20, 배율 1.5배에서 5시간을 통상 시급으로만 받으면 $50이 남습니다.">Put the whole amount your payslip paid at the normal rate, including the extra hours. Owed compares that with the terms and shows the missing half premium. On $20 an hour with a 1.5 times multiplier, five extra hours paid at the plain rate leave $50 owed.</p>
+        </details>
+        <details>
+          <summary data-en="What is the look-back window for?" data-ko="되돌아보는 기간은 무엇인가요?">What is the look-back window for?</summary>
+          <p data-en="Employers and labour authorities usually limit how far back a claim can go. The window is yours to set: default 24 months. Weeks older than the cutoff stay in the ledger and the total, and are marked as outside the claimable window." data-ko="회사와 노동기관은 보통 청구할 수 있는 기간을 제한합니다. 기간은 직접 정하며 기본값은 24개월입니다. 기준일보다 오래된 주는 장부와 합계에는 남고, 청구 가능 기간 밖으로 표시됩니다.">Employers and labour authorities usually limit how far back a claim can go. The window is yours to set: default 24 months. Weeks older than the cutoff stay in the ledger and the total, and are marked as outside the claimable window.</p>
+        </details>
+        <details>
+          <summary data-en="Does Owed contact my employer or read my payslip?" data-ko="회사에 연락하거나 급여명세서를 읽나요?">Does Owed contact my employer or read my payslip?</summary>
+          <p data-en="No. There is no upload, no camera, no OCR, no account and no network request. You type the numbers and the rule engine runs in this tab. Owed does not send the letters; you send them and keep the proof." data-ko="아니요. 업로드도, 카메라도, 문자 인식도, 계정도, 네트워크 요청도 없습니다. 숫자를 직접 적으면 규칙 엔진이 이 탭 안에서 돌아갑니다. 편지를 보내 주지 않으니 직접 보내고 사본을 남기세요.">No. There is no upload, no camera, no OCR, no account and no network request. You type the numbers and the rule engine runs in this tab. Owed does not send the letters; you send them and keep the proof.</p>
+        </details>
+        <details>
+          <summary data-en="Is it legal advice?" data-ko="법률 자문인가요?">Is it legal advice?</summary>
+          <p data-en="No. Owed is a calculation and drafting aid on the figures you enter. Overtime rules, exemptions, deadlines and back-pay limits differ by country, state and contract. Check your contract, your payslips and the labour authority for your area before you act, and take advice for a large or disputed claim." data-ko="아니요. Owed는 입력한 숫자로 계산하고 문안을 만드는 도구입니다. 연장근로 규정, 적용 제외, 기한, 소급 청구 한도는 국가·주·계약마다 다릅니다. 행동하기 전에 계약서, 급여명세서, 관할 노동기관을 확인하고, 금액이 크거나 다툼이 있으면 전문가 상담을 받으세요.">No. Owed is a calculation and drafting aid on the figures you enter. Overtime rules, exemptions, deadlines and back-pay limits differ by country, state and contract. Check your contract, your payslips and the labour authority for your area before you act, and take advice for a large or disputed claim.</p>
+        </details>
+      </div>
+      <p class="disclaimer" data-en="Owed is a calculation and drafting aid, not legal, tax or financial advice. It does not read your contract or payslips, does not decide whether your role is entitled to overtime, and does not contact your employer. The figures are arithmetic on the numbers you enter." data-ko="Owed는 계산과 문안 작성을 돕는 도구이며 법률·세무·재무 자문이 아닙니다. 계약서나 급여명세서를 읽지 않고, 직무의 연장수당 자격을 판단하지 않으며, 회사에 연락하지 않습니다. 모든 숫자는 직접 입력한 값으로 한 계산입니다.">Owed is a calculation and drafting aid, not legal, tax or financial advice. It does not read your contract or payslips, does not decide whether your role is entitled to overtime, and does not contact your employer. The figures are arithmetic on the numbers you enter.</p>
+    </div>
+  </section>
+</main>
+
+<section class="sheet" id="sheet" aria-hidden="true">
+  <h1 id="sheetTitle">Owed: the pay-check sheet</h1>
+  <p class="meta" id="sheetMeta"></p>
+  <div class="lead" id="sheetLead"></div>
+  <h2 id="sheetTableHead">Week ledger</h2>
+  <table id="sheetTable"></table>
+  <h2 id="sheetReasonsHead">What decides it</h2>
+  <ul class="reasons" id="sheetReasons"></ul>
+  <h2 id="sheetDatesHead">Dates</h2>
+  <p class="retry" id="sheetDates"></p>
+  <h2 id="sheetLetterHead">Letter subject</h2>
+  <p class="retry" id="sheetSubject"></p>
+  <p class="foot" id="sheetFoot"></p>
+  <p class="warn" id="sheetWarn"></p>
+</section>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Owed · the pay-check desk" data-ko="Owed · 급여 확인 데스크">Owed · the pay-check desk</p>
+        <h2 class="sx-mega__head" data-en="The rota says 45. The payslip says 40." data-ko="근무표는 45시간, 급여명세서는 40시간.">The rota says 45. The payslip says 40.</h2>
+        <p class="sx-mega__pitch" data-en="Owed checks the terms from your contract against the hours on your payslip, week by week, and builds the ledger, the proof list, three letters and the dates. Free, in the tab, with nothing uploaded." data-ko="Owed는 계약의 조건과 급여명세서의 시간을 주별로 대조해 장부, 증빙 목록, 편지 세 통, 날짜를 만들어 줍니다. 탭 안에서 무료로, 아무것도 올리지 않고.">Owed checks the terms from your contract against the hours on your payslip, week by week, and builds the ledger, the proof list, three letters and the dates.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="https://kismet43.gumroad.com/l/owed-kit" target="_blank" rel="noopener"><span data-en="Get the Owed Kit, $19" data-ko="The Owed Kit 구매, $19">Get the Owed Kit, $19</span><span class="sx-arrow" aria-hidden="true">↗</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#desk" data-en="Back to the desk" data-ko="데스크로 돌아가기">Back to the desk</a>
+        </div>
+        <p class="sx-micro" data-en="One payment on Gumroad · no subscription, no account · the free desk stays free." data-ko="Gumroad 1회 결제 · 구독·계정 없음 · 무료 데스크는 계속 무료.">One payment on Gumroad · no subscription, no account · the free desk stays free.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Check a payslip" data-ko="급여명세서 확인">Check a payslip</a><span data-en="Rate, threshold, multiplier, weeks" data-ko="시급, 기준, 배율, 주들">Rate, threshold, multiplier, weeks</span></li>
+            <li><a href="#ledger" data-en="The week ledger" data-ko="주별 장부">The week ledger</a><span data-en="Terms pay against payslip paid" data-ko="조건상 지급액 대 실제 지급액">Terms pay against payslip paid</span></li>
+            <li><a href="#math" data-en="Four numbers" data-ko="네 가지 숫자">Four numbers</a><span data-en="What decides the difference" data-ko="차액을 정하는 것">What decides the difference</span></li>
+            <li><a href="#pack" data-en="The pack" data-ko="준비물">The pack</a><span data-en="Proof, questions, letters" data-ko="증빙, 질문, 편지">Proof, questions, letters</span></li>
+            <li><a href="#kit" data-en="The Owed Kit" data-ko="The Owed Kit">The Owed Kit</a><span data-en="24 pages · 8 letters · $19" data-ko="24쪽 · 편지 8통 · $19">24 pages · 8 letters · $19</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/docket/">Docket</a><span data-en="The year-end review and raise case" data-ko="연말 성과 리뷰와 인상 근거">The year-end review and raise case</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/notice/">Notice</a><span data-en="The last day to cancel an auto-renewal" data-ko="자동갱신 해지 마감일">The last day to cancel an auto-renewal</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra</a><span data-en="Change orders for fixed-price work" data-ko="고정가 작업의 변경계약">Change orders for fixed-price work</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Twenty-seven in one page" data-ko="한 페이지에 27개">Twenty-seven in one page</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/unpaid-overtime-payslip-check/" id="guideLink">Unpaid overtime: how to check your payslip</a><span data-en="The four numbers, the week ledger and the letter" data-ko="네 가지 숫자, 주별 장부, 편지">The four numbers, the week ledger and the letter</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/ask-for-a-raise-with-numbers/">Asking for a raise with numbers</a><span data-en="The four figures that do the arguing" data-ko="주장을 대신하는 네 가지 숫자">The four figures that do the arguing</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/self-review-without-evidence/">Self-review without evidence</a><span data-en="The review that survives a busy year" data-ko="바쁜 한 해를 버텨 내는 리뷰">The review that survives a busy year</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/performance-improvement-plan-response/">A performance improvement plan, answered</a><span data-en="What to ask for and what to put in writing" data-ko="무엇을 요구하고 무엇을 서면으로 남길지">What to ask for and what to put in writing</span></li>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word" aria-hidden="true">Owed</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Owed · a tool from Halftone Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

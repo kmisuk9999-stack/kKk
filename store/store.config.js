@@ -71,6 +71,11 @@ window.STORE_CONFIG = {
       title: "The Excess Kit — what a claim really costs, and the pack that gets it paid",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/excess-kit"
+    },
+    p14: {
+      title: "The Owed Kit — the rota says 45, the payslip says 40",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/owed-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."

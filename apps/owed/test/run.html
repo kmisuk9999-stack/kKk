@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Owed: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 900px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Owed: engine tests</h1>
+<p class="note">Rule engine on the numbers typed in: regular rate, the overtime threshold and multiplier, the week ledger, the difference, the proof list, the letters and the calendar file. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.OwedCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function near(a, b, eps, msg) {
+    if (Math.abs(a - b) > (eps === undefined ? 0.01 : eps)) throw new Error((msg || "near") + " expected " + b + ", got " + a);
+  }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 300)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+
+  var TODAY = "2026-12-22";
+
+  /* ---------- reference tables ---------- */
+
+  t("seven currencies", function () { eq(C.CURRENCIES.length, 7); });
+  t("currencyById falls back to USD", function () { eq(C.currencyById("XXX").code, "USD"); });
+  t("defaults: 40 h threshold, 1.5 multiplier", function () { eq([C.DEFAULTS.threshold, C.DEFAULTS.multiplier], [40, 1.5]); });
+  t("five tiers, ordered", function () { eq(C.TIERS.map(function (x) { return x.id; }), ["settled", "rounding", "small", "owed", "large"]); });
+  t("tierById falls back to settled", function () { eq(C.tierById("nope").id, "settled"); });
+
+  /* ---------- numbers ---------- */
+
+  t("num plain", function () { eq(C.num("18.5"), 18.5); });
+  t("num thousands commas", function () { eq(C.num("1,234.5"), 1234.5); });
+  t("num decimal comma", function () { eq(C.num("12,5"), 12.5); });
+  t("num blank is null", function () { eq(C.num("  "), null); });
+  t("num junk is null", function () { eq(C.num("abc"), null); });
+  t("num zero is zero not null", function () { eq(C.num("0"), 0); });
+
+  /* ---------- dates ---------- */
+
+  t("isoToUTC rejects impossible dates", function () { eq(C.isoToUTC("2026-02-30"), null); });
+  t("isoToUTC accepts a real date", function () { ok(C.isoToUTC("2026-12-22") > 0); });
+  t("isISO rejects a label", function () { eq(C.isISO("week of 9 Nov"), false); });
+  t("addDays crosses a year end", function () { eq(C.addDays("2026-12-31", 1), "2027-01-01"); });
+  t("addDays 14 from 22 Dec", function () { eq(C.addDays("2026-12-22", 14), "2027-01-05"); });
+  t("addDays on bad date is null", function () { eq(C.addDays("", 3), null); });
+  t("addMonths clamps to month end", function () { eq(C.addMonths("2026-03-31", -1), "2026-02-28"); });
+  t("addMonths leap year", function () { eq(C.addMonths("2024-03-31", -1), "2024-02-29"); });
+  t("addMonths a full year back", function () { eq(C.addMonths("2026-01-15", -12), "2025-01-15"); });
+  t("addMonths on bad date is null", function () { eq(C.addMonths("x", -2), null); });
+  t("fmtDate English", function () { eq(C.fmtDate("2026-11-09", "en"), "9 Nov 2026"); });
+  t("fmtDate Korean", function () { eq(C.fmtDate("2026-11-09", "ko"), "2026년 11월 9일"); });
+
+  /* ---------- money and hours ---------- */
+
+  t("fmtMoney USD whole", function () { eq(C.fmtMoney(810, "USD"), "$810"); });
+  t("fmtMoney USD cents when needed", function () { ok(C.fmtMoney(187.5, "USD").indexOf("187.50") !== -1); });
+  t("fmtMoney GBP", function () { eq(C.fmtMoney(200, "GBP"), "£200"); });
+  t("fmtMoney KRW has no decimals", function () { has(C.fmtMoney(1234567, "KRW"), "1,234,567"); });
+  t("fmtMoney empty for null", function () { eq(C.fmtMoney(null, "USD"), ""); });
+  t("fmtHours English", function () { eq(C.fmtHours(5, "en"), "5 h"); });
+  t("fmtHours English decimal", function () { eq(C.fmtHours(5.5, "en"), "5.5 h"); });
+  t("fmtHours Korean", function () { eq(C.fmtHours(5, "ko"), "5시간"); });
+  t("fmtPct one decimal", function () { eq(C.fmtPct(0.15789), "15.8%"); });
+  t("fmtPct drops a zero fraction", function () { eq(C.fmtPct(0.05), "5%"); });
+
+  /* ---------- the regular rate ---------- */
+
+  t("hourly rate passes through", function () { eq(C.hourlyRate({ payType: "hourly", rate: 18 }), 18); });
+  t("salary 52,000 on 40 h is 25 an hour", function () { eq(C.hourlyRate({ payType: "salary", salary: 52000, weeklyHours: 40 }), 25); });
+  t("monthly salary x12 then spread", function () { eq(C.hourlyRate({ payType: "salary", salary: 5200, salaryPeriod: "monthly", weeklyHours: 40 }), 30); });
+  t("shorter week lifts the hourly rate", function () { near(C.hourlyRate({ payType: "salary", salary: 40000, weeklyHours: 37.5 }), 20.5128, 0.001); });
+  t("a yearly bonus spreads across the same hours", function () { eq(C.hourlyRate({ payType: "hourly", rate: 20, bonusYear: 5200, weeklyHours: 40 }), 22.5); });
+  t("zero weekly hours falls back to 40", function () { eq(C.hourlyRate({ payType: "salary", salary: 52000, weeklyHours: 0 }), 25); });
+  t("negative rate floors at zero", function () { eq(C.hourlyRate({ payType: "hourly", rate: -20 }), 0); });
+
+  /* ---------- one week ---------- */
+
+  t("45 h on 40 h threshold: 5 overtime hours", function () { eq(C.rowCalc({ worked: 45, paidNormal: 40, paidOT: 0 }, { rate: 18, threshold: 40, multiplier: 1.5 }).extra, 5); });
+  t("45 h on 40 h threshold: base 40", function () { eq(C.rowCalc({ worked: 45, paidNormal: 40 }, { rate: 18, threshold: 40, multiplier: 1.5 }).base, 40); });
+  t("45 h on 40 h at $18: expected 855", function () { eq(C.rowCalc({ worked: 45, paidNormal: 40 }, { rate: 18, threshold: 40, multiplier: 1.5 }).expected, 855); });
+  t("45 h on 40 h at $18 paid 40: paid 720", function () { eq(C.rowCalc({ worked: 45, paidNormal: 40 }, { rate: 18, threshold: 40, multiplier: 1.5 }).paid, 720); });
+  t("45 h on 40 h at $18 paid 40: difference 135", function () { eq(C.rowCalc({ worked: 45, paidNormal: 40 }, { rate: 18, threshold: 40, multiplier: 1.5 }).diff, 135); });
+  t("paid for 45 at plain rate: half premium 45 is owed", function () { eq(C.rowCalc({ worked: 45, paidNormal: 45, paidOT: 0 }, { rate: 20, threshold: 40, multiplier: 1.5 }).diff, 50); });
+  t("paid for 40 and 5 overtime: difference 0", function () { eq(C.rowCalc({ worked: 45, paidNormal: 40, paidOT: 5 }, { rate: 20, threshold: 40, multiplier: 1.5 }).diff, 0); });
+  t("paid for 40 and 4 overtime: difference 30", function () { eq(C.rowCalc({ worked: 45, paidNormal: 40, paidOT: 4 }, { rate: 20, threshold: 40, multiplier: 1.5 }).diff, 30); });
+  t("paid more than the terms: over 60, shortfall 0", function () {
+    var r = C.rowCalc({ worked: 41, paidNormal: 40, paidOT: 3 }, { rate: 20, threshold: 40, multiplier: 1.5 });
+    eq([r.diff, r.shortfall, r.over], [-60, 0, 60]);
+  });
+  t("under the threshold: no overtime", function () { eq(C.rowCalc({ worked: 38, paidNormal: 38 }, { rate: 20, threshold: 40, multiplier: 1.5 }).extra, 0); });
+  t("under the threshold: expected is worked x rate", function () { eq(C.rowCalc({ worked: 38, paidNormal: 38 }, { rate: 20, threshold: 40, multiplier: 1.5 }).expected, 760); });
+  t("blank paid hours count as zero paid", function () { eq(C.rowCalc({ worked: 45 }, { rate: 18, threshold: 40, multiplier: 1.5 }).paid, 0); });
+  t("zero hours: everything zero", function () { eq(C.rowCalc({ worked: 0 }, { rate: 18, threshold: 40, multiplier: 1.5 }).diff, 0); });
+  t("blank threshold falls back to 40", function () { eq(C.rowCalc({ worked: 45 }, { rate: 18, threshold: "", multiplier: 1.5 }).extra, 5); });
+  t("multiplier below 1 falls back to 1.5", function () { eq(C.rowCalc({ worked: 45 }, { rate: 18, threshold: 40, multiplier: 0.5 }).expected, 855); });
+  t("threshold 0 makes every hour overtime", function () { eq(C.rowCalc({ worked: 10, paidNormal: 0 }, { rate: 20, threshold: 0, multiplier: 1.5 }).expected, 300); });
+  t("string inputs are read", function () { eq(C.rowCalc({ worked: "45", paidNormal: "40" }, { rate: "18", threshold: "40", multiplier: "1.5" }).diff, 135); });
+
+  /* ---------- example 1: retail ---------- */
+
+  function ex(id, lang, today) {
+    var list = C.examples(lang || "en", today || TODAY);
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  t("five worked examples", function () { eq(C.examples("en", TODAY).length, 5); });
+  t("example ids", function () { eq(C.examples("en", TODAY).map(function (e) { return e.id; }), ["retail", "salary", "plain", "partial", "clean"]); });
+  t("retail: six week rows", function () { eq(C.assess(ex("retail").input).weeks, 6); });
+  t("retail: every row is dated and inside the lookback", function () {
+    var r = C.assess(ex("retail").input);
+    ok(r.rows.every(function (x) { return C.isISO(x.week) && x.inWindow; }));
+  });
+  t("retail: rate 18", function () { eq(C.assess(ex("retail").input).rate, 18); });
+  t("retail: expected 5,130", function () { eq(C.assess(ex("retail").input).totals.expected, 5130); });
+  t("retail: paid 4,320", function () { eq(C.assess(ex("retail").input).totals.paid, 4320); });
+  t("retail: shortfall 810", function () { eq(C.assess(ex("retail").input).totals.shortfall, 810); });
+  t("retail: 30 overtime hours", function () { eq(C.assess(ex("retail").input).totals.extra, 30); });
+  t("retail: 270 hours worked", function () { eq(C.assess(ex("retail").input).totals.worked, 270); });
+  t("retail: average week 45 worked, 5 extra, 135 short", function () {
+    var r = C.assess(ex("retail").input);
+    eq([r.avgWorked, r.avgExtra, r.avgShortfall], [45, 5, 135]);
+  });
+  t("retail: annualised 7,020", function () { eq(C.assess(ex("retail").input).annualisedShortfall, 7020); });
+  t("retail: effective rate 16, expected rate 19", function () {
+    var r = C.assess(ex("retail").input);
+    eq([r.effectiveRate, r.expectedRate], [16, 19]);
+  });
+  t("retail: share 15.8% and tier large", function () {
+    var r = C.assess(ex("retail").input);
+    near(r.share, 0.15789, 0.0005);
+    eq([r.verdict, r.tier], ["owed", "large"]);
+  });
+
+  /* ---------- example 2: salary ---------- */
+
+  t("salary: 10 weeks", function () { eq(C.assess(ex("salary").input).weeks, 10); });
+  t("salary: 52,000 on 40 h is 25 an hour", function () { eq(C.assess(ex("salary").input).rate, 25); });
+  t("salary: expected 13,750, paid 10,000, shortfall 3,750", function () {
+    var r = C.assess(ex("salary").input);
+    eq([r.totals.expected, r.totals.paid, r.totals.shortfall], [13750, 10000, 3750]);
+  });
+  t("salary: annualised 19,500", function () { eq(C.assess(ex("salary").input).annualisedShortfall, 19500); });
+  t("salary: effective rate 20 against 27.50", function () {
+    var r = C.assess(ex("salary").input);
+    eq([r.effectiveRate, r.expectedRate], [20, 27.5]);
+  });
+  t("salary: tier large", function () { eq(C.assess(ex("salary").input).tier, "large"); });
+
+  /* ---------- example 3: plain rate ---------- */
+
+  t("plain: extra 5 hours on a 37.5 threshold", function () { eq(C.assess(ex("plain").input).rows[0].extra, 5); });
+  t("plain: each week 900 expected, 850 paid, 50 short", function () {
+    var r = C.assess(ex("plain").input).rows[0];
+    eq([r.expected, r.paid, r.diff], [900, 850, 50]);
+  });
+  t("plain: four weeks 200 short", function () { eq(C.assess(ex("plain").input).totals.shortfall, 200); });
+  t("plain: tier owed", function () { eq(C.assess(ex("plain").input).tier, "owed"); });
+  t("plain: annualised 2,600", function () { eq(C.assess(ex("plain").input).annualisedShortfall, 2600); });
+
+  /* ---------- example 4: partial overtime ---------- */
+
+  t("partial: extra 8 hours", function () { eq(C.assess(ex("partial").input).rows[0].extra, 8); });
+  t("partial: 1,056 expected, 946 paid, 110 short", function () {
+    var r = C.assess(ex("partial").input).rows[0];
+    eq([r.expected, r.paid, r.diff], [1056, 946, 110]);
+  });
+  t("partial: three weeks 330 short", function () { eq(C.assess(ex("partial").input).totals.shortfall, 330); });
+  t("partial: multiplier 1.25 is kept", function () { eq(C.assess(ex("partial").input).multiplier, 1.25); });
+  t("partial: annualised 5,720", function () { eq(C.assess(ex("partial").input).annualisedShortfall, 5720); });
+
+  /* ---------- example 5: clean ---------- */
+
+  t("clean: no overtime", function () { eq(C.assess(ex("clean").input).totals.extra, 0); });
+  t("clean: zero shortfall, verdict settled", function () {
+    var r = C.assess(ex("clean").input);
+    eq([r.totals.shortfall, r.verdict, r.tier], [0, "settled", "settled"]);
+  });
+
+  /* ---------- verdict edges ---------- */
+
+  t("no rows: empty verdict", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, rows: [] });
+    eq([r.verdict, r.weeks, r.totals.shortfall], ["empty", 0, 0]);
+  });
+  t("no input at all: empty, no crash", function () { eq(C.assess().verdict, "empty"); });
+  t("overpaid week: verdict over", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, rows: [{ week: "2026-12-01", worked: 41, paidNormal: 40, paidOT: 3 }] });
+    eq([r.verdict, r.totals.over, r.totals.shortfall], ["over", 60, 0]);
+  });
+  t("tiny gap under 0.5%: rounding", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, rows: [{ week: "2026-12-01", worked: 40.1, paidNormal: 40, paidOT: 0 }] });
+    eq([r.verdict, r.tier], ["owed", "rounding"]);
+  });
+  t("one extra hour at 1.5x: 3.6% gap, small leak", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, rows: [{ week: "2026-12-01", worked: 41, paidNormal: 40, paidOT: 0 }] });
+    near(r.share, 30 / 830, 0.0005);
+    eq(r.tier, "small");
+  });
+  t("three extra hours: 10.1% gap, unpaid overtime tier", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, rows: [{ week: "2026-12-01", worked: 43, paidNormal: 40, paidOT: 0 }] });
+    near(r.share, 90 / 890, 0.0005);
+    eq(r.tier, "owed");
+  });
+  t("an 80 gap on 800 is 10%: owed; 96 is 12%: large", function () {
+    var a = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, rows: [{ week: "2026-12-01", worked: 40, paidNormal: 36, paidOT: 0 }] });
+    var b = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, rows: [{ week: "2026-12-01", worked: 40, paidNormal: 35.2, paidOT: 0 }] });
+    eq([a.tier, b.tier], ["owed", "large"]);
+  });
+  t("rows are sorted by week", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5, today: TODAY,
+      rows: [{ week: "2026-12-08", worked: 44, paidNormal: 40 }, { week: "2026-11-24", worked: 44, paidNormal: 40 }] });
+    eq(r.rows.map(function (x) { return x.week; }), ["2026-11-24", "2026-12-08"]);
+    eq(r.rows.map(function (x) { return x.no; }), [1, 2]);
+  });
+
+  /* ---------- lookback ---------- */
+
+  t("cutoff 24 months back from 22 Dec 2026", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, lookbackMonths: 24, rows: [] });
+    eq(r.cutoff, "2024-12-22");
+  });
+  t("old rows stay in the total but leave the claimable window", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, lookbackMonths: 24, rows: [
+        { week: "2024-01-08", worked: 44, paidNormal: 40 },
+        { week: "2026-12-01", worked: 44, paidNormal: 40 }
+      ] });
+    eq([r.totals.shortfall, r.totals.inWindowShortfall, r.totals.excludedShortfall], [240, 120, 120]);
+    eq([r.totals.inWindowWeeks, r.weeks], [1, 2]);
+  });
+  t("lookback 0 keeps every row", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, lookbackMonths: 0, rows: [{ week: "2019-01-07", worked: 44, paidNormal: 40 }] });
+    eq([r.cutoff, r.totals.inWindowShortfall], [null, 120]);
+  });
+  t("a row with no date counts in the window", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, rows: [{ week: "", worked: 44, paidNormal: 40 }] });
+    eq([r.totals.inWindowWeeks, r.rows[0].inWindow], [1, true]);
+  });
+  t("a row dated on the cutoff day is inside", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5,
+      today: TODAY, lookbackMonths: 24, rows: [{ week: "2024-12-22", worked: 44, paidNormal: 40 }] });
+    eq(r.rows[0].inWindow, true);
+  });
+
+  /* ---------- proof list and questions ---------- */
+
+  t("twelve proof items", function () { eq(C.evidence("en").length, 12); });
+  t("proof items are numbered and bilingual", function () {
+    eq(C.evidence("en")[0].no, 1);
+    ok(C.evidence("ko")[0].text.indexOf("근로계약서") !== -1);
+  });
+  t("ten payroll questions", function () { eq(C.questions("en").length, 10); });
+  t("payroll questions are bilingual", function () {
+    has(C.questions("ko")[0].text, "연장");
+    has(C.questions("en")[4].text, "rota");
+  });
+
+  /* ---------- letters ---------- */
+
+  function retailRes() { return C.assess(ex("retail").input); }
+  function salaryRes() { return C.assess(ex("salary").input); }
+
+  t("query subject names the period", function () {
+    var s = C.letterSubject("query", {}, retailRes(), "en");
+    has(s, "Query about my pay");
+    has(s, "2026");
+  });
+  t("claim subject names the claim", function () { has(C.letterSubject("claim", {}, retailRes(), "en"), "Formal claim for unpaid overtime"); });
+  t("escalation subject names the summary", function () { has(C.letterSubject("escalation", {}, retailRes(), "ko"), "신고 요약"); });
+
+  t("query letter carries the employer, rate and totals", function () {
+    var L = C.letter("query", { name: "Alex Kim", employer: "Northside Retail", role: "Sales assistant", payroll: "Payroll team" }, retailRes(), "en");
+    has(L, "To: Payroll team, Northside Retail");
+    has(L, "$18 an hour");
+    has(L, "45 h");
+    has(L, "$5,130");
+    has(L, "$4,320");
+    has(L, "a difference of $810");
+    has(L, "Alex Kim");
+  });
+  t("query letter lists every week", function () {
+    var L = C.letter("query", {}, retailRes(), "en");
+    eq((L.match(/^- /gm) || []).length, 6);
+  });
+  t("claim letter gives a reply date and the escalation line", function () {
+    var L = C.letter("claim", { name: "Alex Kim", employer: "Northside Retail" }, retailRes(), "en");
+    has(L, "unpaid difference of $810");
+    has(L, "5 Jan 2027");
+    has(L, "labour authority");
+  });
+  t("escalation letter is a complaint summary", function () {
+    var L = C.letter("escalation", { name: "Alex Kim", employer: "Northside Retail" }, retailRes(), "en");
+    has(L, "Steps taken so far");
+    has(L, "What I am asking for");
+    has(L, "$810");
+  });
+  t("empty details fall back to placeholders", function () {
+    var L = C.letter("query", {}, retailRes(), "en");
+    has(L, "[Your name]");
+    has(L, "[Employer]");
+    has(L, "Payroll");
+  });
+  t("Korean query letter", function () {
+    var L = C.letter("query", { name: "김알렉스", employer: "노스사이드", role: "판매" }, retailRes(), "ko");
+    has(L, "수신:");
+    has(L, "차액");
+    has(L, "$810");
+    has(L, "김알렉스");
+    has(L, "급여명세서");
+  });
+  t("Korean claim letter asks for payment by a date", function () {
+    var L = C.letter("claim", { name: "김알렉스", employer: "노스사이드" }, retailRes(), "ko");
+    has(L, "지급을 요청드립니다");
+    has(L, "2027년 1월 5일");
+  });
+  t("letters use the salary rate for the salaried example", function () {
+    var L = C.letter("claim", { name: "Sam Lee", employer: "Harbor Logistics" }, salaryRes(), "en");
+    has(L, "$25 an hour");
+    has(L, "$3,750");
+    has(L, "$13,750");
+  });
+  t("a letter with no dated rows still reads", function () {
+    var r = C.assess({ currency: "USD", payType: "hourly", rate: 20, threshold: 40, multiplier: 1.5, today: TODAY,
+      rows: [{ week: "", worked: 44, paidNormal: 40 }] });
+    var L = C.letter("query", {}, r, "en");
+    has(L, "the period in the ledger");
+    has(L, "week 1");
+  });
+
+  /* ---------- calendar ---------- */
+
+  t("ics has the calendar wrapper and three events", function () {
+    var s = C.ics(retailRes(), {}, { lang: "en", now: "20261222T000000Z" });
+    has(s, "BEGIN:VCALENDAR");
+    has(s, "END:VCALENDAR");
+    eq((s.match(/BEGIN:VEVENT/g) || []).length, 3);
+  });
+  t("ics dates: send, reply, escalate", function () {
+    var s = C.ics(retailRes(), {}, { lang: "en", now: "20261222T000000Z" });
+    has(s, "DTSTART;VALUE=DATE:20261223");
+    has(s, "DTSTART;VALUE=DATE:20270105");
+    has(s, "DTSTART;VALUE=DATE:20270119");
+  });
+  t("ics uses CRLF and folds long lines", function () {
+    var s = C.ics(retailRes(), {}, { lang: "en", now: "20261222T000000Z" });
+    ok(s.indexOf("\r\n") !== -1);
+    ok(s.slice(-2) === "\r\n");
+    s.split("\r\n").forEach(function (line) {
+      if (C.utf8Len(line) > 75) throw new Error("line too long: " + C.utf8Len(line));
+    });
+  });
+  t("ics escapes commas and semicolons", function () {
+    var s = C.ics(retailRes(), { employer: "Smith, Jones; Ltd" }, { lang: "en", now: "20261222T000000Z" });
+    has(s, "Smith\\, Jones\\; Ltd");
+  });
+  t("ics Korean summaries", function () {
+    var s = C.ics(retailRes(), { employer: "노스사이드" }, { lang: "ko", now: "20261222T000000Z" });
+    has(s, "급여 확인 요청");
+    has(s, "노스사이드");
+  });
+
+  /* ---------- CSV ---------- */
+
+  t("csv starts with a BOM and a header", function () {
+    var s = C.csv(retailRes(), "en");
+    ok(s.charCodeAt(0) === 0xFEFF);
+    has(s, "week beginning");
+    has(s, "difference");
+  });
+  t("csv has a row per week plus totals", function () {
+    var s = C.csv(retailRes(), "en");
+    has(s, "total,270,,30,240,0,5130,4320,810,USD");
+    has(s, "unpaid difference");
+    has(s, "annualised at this pace");
+    has(s, ",7020,USD");
+  });
+  t("csv Korean header", function () {
+    var s = C.csv(retailRes(), "ko");
+    has(s, "주 시작일");
+    has(s, "미지급 차액");
+  });
+  t("csvCell quotes commas and doubles quotes", function () {
+    eq(C.csvCell('a,b'), '"a,b"');
+    eq(C.csvCell('say "hi"'), '"say ""hi"""');
+    eq(C.csvCell(12), "12");
+  });
+
+  /* ---------- examples stay localized ---------- */
+
+  t("Korean examples carry Korean names and notes", function () {
+    var e = ex("salary", "ko");
+    has(e.name, "월급제");
+    has(e.note, "연장수당 없음");
+  });
+  t("examples keep the currency of their country", function () {
+    eq([ex("retail").input.currency, ex("plain").input.currency, ex("partial").input.currency, ex("clean").input.currency],
+      ["USD", "GBP", "EUR", "CAD"]);
+  });
+  t("every example week stays inside the lookback for its own today", function () {
+    C.examples("en", "2026-12-22").forEach(function (e) {
+      var r = C.assess(e.input);
+      if (!r.rows.every(function (x) { return x.inWindow; })) throw new Error(e.id + " has an old row");
+    });
+  });
+
+  /* ---------- render results ---------- */
+
+  var pass = 0;
+  var tbody = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    if (r.ok) pass += 1;
+    var tr = document.createElement("tr");
+    var a = document.createElement("td"); a.textContent = String(i + 1);
+    var b = document.createElement("td"); b.textContent = r.name;
+    var c = document.createElement("td");
+    c.className = r.ok ? "pass" : "fail";
+    c.textContent = r.ok ? "ok" : ("FAIL: " + r.detail);
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c);
+    tbody.appendChild(tr);
+  });
+  var summary = document.querySelector("#summary");
+  summary.textContent = pass + "/" + results.length + " passed";
+  summary.className = pass === results.length ? "pass" : "fail";
+  window.__OWED_TEST__ = { pass: pass, total: results.length, results: results };
+})();
+</script>
+</body>
+</html>
