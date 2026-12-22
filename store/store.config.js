@@ -81,6 +81,11 @@ window.STORE_CONFIG = {
       title: "The Itemize Kit — the bill says $6,232, the EOB says $2,370 allowed",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/itemize-kit"
+    },
+    p16: {
+      title: "The Bureau Kit — paid in 2023, still open on all three reports",
+      price: 19,
+      gumroad: ""
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."
