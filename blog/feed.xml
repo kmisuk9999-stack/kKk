@@ -5,8 +5,16 @@
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
     <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send, and the money around them.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 11:12:59 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 13:05:45 +0900</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Hospital bill code errors: upcoding, unbundling and duplicate charges, the NCCI edit rules behind them, and the corrected-claim letter</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-code-errors-upcoding-unbundling-duplicate/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-code-errors-upcoding-unbundling-duplicate/</guid>
+    <pubDate>Tue, 22 Dec 2026 13:05:45 +0900</pubDate>
+    <category>Money</category>
+    <description>A hospital bill with 99285, 93000 plus 93005, 80053 plus 80048 and a duplicated X-ray carries $318 of allowed amount to dispute. How the 2023 E/M guidelines, NCCI PTP edits, modifier 25 and 59, global surgery periods and MUEs decide each line, what the UCHealth and Intermountain cases show, and the corrected-claim letter.</description>
+  </item>
   <item>
     <title>No Surprises Act balance bills: the qualifying payment amount, the notice that can waive the protection, and the 120-day patient-provider dispute</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/no-surprises-act-balance-billing-qpa/</link>

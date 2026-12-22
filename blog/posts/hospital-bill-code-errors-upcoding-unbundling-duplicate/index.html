@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital bill code errors: upcoding, unbundling and duplicate charges, the NCCI edit rules behind them, and the corrected-claim letter</title>
+<meta name="description" content="A hospital bill with 99285, 93000 plus 93005, 80053 plus 80048 and a duplicated X-ray carries $318 of allowed amount to dispute. How the 2023 E/M guidelines, NCCI PTP edits, modifier 25 and 59, global surgery periods and MUEs decide each line, what the UCHealth and Intermountain cases show, and the corrected-claim letter.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-code-errors-upcoding-unbundling-duplicate/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1119" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="Hospital bill code errors: upcoding, unbundling, duplicates and the corrected-claim letter">
+<meta property="og:description" content="The 2023 E/M rules, NCCI pairs, modifier indicators, global periods and medically unlikely edits behind a hospital bill, with six worked cases and a letter that names the code.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-code-errors-upcoding-unbundling-duplicate/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/itemize/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hospital bill code errors: upcoding, unbundling and duplicate charges">
+<meta name="twitter:description" content="NCCI edits, modifier 25 and 59, global periods and MUEs, with six worked bills and the correction letter.">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Hospital bill code errors: upcoding, unbundling and duplicate charges, the NCCI edit rules behind them, and the corrected-claim letter",
+      "description": "A hospital bill with 99285, 93000 plus 93005, 80053 plus 80048 and a duplicated X-ray carries $318 of allowed amount to dispute. How the 2023 E/M guidelines, NCCI PTP edits, modifier 25 and 59, global surgery periods and MUEs decide each line, what the UCHealth and Intermountain cases show, and the corrected-claim letter.",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "inLanguage": "en",
+      "articleSection": "Money",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-code-errors-upcoding-unbundling-duplicate/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-code-errors-upcoding-unbundling-duplicate/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Money",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hospital bill code errors",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-code-errors-upcoding-unbundling-duplicate/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is upcoding on a hospital bill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upcoding is billing a code that claims a higher level of service or severity than the record supports. In the emergency department the common shape is 99285 for a visit whose medical decision making was moderate, which would support 99284. Since 1 January 2023 the five emergency department codes, 99281 to 99285, are set by medical decision making alone: the number and complexity of problems addressed, the amount and complexity of data reviewed, and the risk of complications. Two of the three elements must meet the level claimed. The Medicare Claims Processing Manual chapter 12 section 30.6.1.11 states that the volume of documentation should not be the primary influence on the level billed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is unbundling on a medical bill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unbundling is billing two codes where the rule says one comprehensive code covers both, for example 93005 beside 93000, 80048 beside 80053, an electrocardiogram beside a cardiac stress test, or a same-day evaluation and management visit without modifier 25 on the day of a procedure. The National Correct Coding Initiative pairs the comprehensive code in Column One with the component in Column Two."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an NCCI edit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An NCCI procedure-to-procedure edit is a pair of HCPCS or CPT codes that should not be reported together for the same beneficiary on the same date of service by the same provider. The Column One code is eligible for payment and the Column Two code is denied unless a clinically appropriate NCCI PTP-associated modifier is reported. Each pair carries a modifier indicator: 0 means no modifier bypasses the edit, 1 means a modifier is allowed when the criteria are met. CMS updates the files at least quarterly; the version in effect from 1 January 2026 to 31 March 2026 is Version 32.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a hospital bill 93000 and 93005 together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not when the same entity did the tracing and the interpretation. CPT 93000 is the complete routine electrocardiogram with at least 12 leads, including tracing and interpretation and report; 93005 is the tracing only; 93010 is the interpretation and report only. A single entity that does both bills 93000 alone. When a hospital acquires the tracing and an outside physician reads it, the hospital bills 93005 and the physician bills 93010. Reporting 93000 plus 93005 or 93010 is an unbundled component."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a hospital bill CPT 80053 and 80048 on the same day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The 2026 NCCI tables pair 80053, the comprehensive metabolic panel, in Column One with 80048, the basic metabolic panel, in Column Two at modifier indicator 0, so no modifier bypasses the edit. The same is true of 80053 with 80076, the hepatic function panel, also indicator 0. The electrolyte panel 80051 and 80047 sit at indicator 1, meaning a modifier may be allowed for a genuinely distinct repeat with documentation. CPT 80053 also has a medically unlikely edit of 1 unit per patient per date of service, and the 2026 Medicare clinical laboratory fee schedule pays $10.56."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is modifier 25 and when is it valid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modifier 25 tells the payer that an evaluation and management service on the same day as a procedure was significant and separately identifiable, above and beyond the usual pre-operative and post-operative work of the procedure. Medicare's manual gives the test: a visit the same day as suturing a scalp wound can be billed in addition to the repair if a full neurological examination is done for head trauma; billing a visit is not appropriate when the physician only identified the need for sutures and confirmed allergy and immunization status. Different diagnoses are not required, but both the visit and the procedure must be documented well enough to support the claim."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a global surgery period?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Medicare assigns surgical codes a global surgery indicator: 000 for endoscopies and some minor procedures with no post-operative days; 010 for other minor procedures with a 10-day post-operative period, 11 days in total counting the surgery day; and 090 for major surgery with one pre-operative day and 90 post-operative days, 92 days in total. The global payment includes pre-operative visits after the decision to operate, the intra-operative service, complications that do not need a return to the operating room, and post-operative follow-up. A separate visit inside the window needs modifier 24 for an unrelated problem or modifier 25 on the day of the procedure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a medically unlikely edit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A medically unlikely edit, or MUE, is the maximum units of a HCPCS or CPT code that the vast majority of appropriately reported claims carry for one beneficiary, one provider and one date of service. An MUE Adjudication Indicator of 1 is a claim line edit, where lines are tested separately; an indicator of 2 or 3 is a date of service edit, where units for the code are summed across lines and splitting does not raise the limit. Indicator 3 denials can be appealed with clinical documentation. CMS publishes most MUE values and updates them quarterly; the tables effective 1 October 2026 are the 2026 fourth-quarter files and the next update takes effect 1 January 2027. A frequency or units denial often arrives as claim adjustment reason code 151."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I tell a duplicate charge from a legitimate repeat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A duplicate is a second line for a service already billed on the same claim or on another claim for the same date. A repeat is a second service that was ordered and documented, coded with modifier 76 or 77 for procedures or 91 for a laboratory test. On a bill, two lines with the same code, date and revenue code, no repeat modifier and no order look like a duplicate. The remittance codes are different too: claim adjustment reason code 18 is an exact duplicate, and code 97 says the benefit is included in the payment for a service already adjudicated."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a level 5 emergency bill always upcoding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A level 5 visit can be correct when the note documents medical decision making of high complexity in two of the three elements, for example a condition with an immediate, significant threat to life or bodily function, extensive data reviewed and high risk. What makes a level 5 bill worth testing is the gap: under the 2026 Medicare fee schedule 99285 pays $171.35 for the physician against $118.24 for 99284, 44.9% more, and the hospital facility payments are $608.43 against $426.30. Ask for the emergency department note and the coding worksheet and compare the elements the coder counted with what the note records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did the UCHealth settlement say?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On 12 November 2024 University of Colorado Health agreed to pay $23 million to resolve False Claims Act allegations about emergency department facility claims to Medicare and TRICARE. The settlement agreement describes an automatic rule that coded a claim 99285 whenever vital signs were checked more times than the hours the patient was in the emergency department, excluding visits under 60 minutes, from 1 November 2017 to 31 March 2021. The settlement includes $11.5 million in restitution, interest at 4.0% a year from 12 September 2024, and a $3,910,000 relator share. It is neither an admission of liability nor a concession that the claims were unfounded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the CPT codes for my hospital visit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask the hospital's patient financial services or medical records department for the itemized bill with CPT and HCPCS codes, modifiers, units and revenue codes, and for the emergency department note and coding summary. The HIPAA right of access at 45 CFR 164.524 covers the records, and many states have itemized bill statutes. A summary statement usually has no codes; the itemized bill does. If the hospital refuses, put the request in writing and ask for the denial in writing, then raise it with the state insurance department or the plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do I have to dispute a coding error?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The clock depends on the channel. A health plan member appeal is usually 180 days from the notice; the plan's denial letter states the deadline. External review is generally 4 months from the final internal denial. A Medicare redetermination must be filed within 120 days of the initial determination. There is no general federal deadline for asking a hospital to submit a corrected claim, but sending the letter within 30 days of the statement and asking for a response in 30 days keeps the account from moving to collections."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the allowed amount on the EOB mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The allowed amount is the maximum a plan will pay for a covered service under its contract, before the patient's cost share. The hospital's charge is its list price and is usually higher. With an in-network provider the patient owes the coinsurance or copay applied to the allowed amount, not to the charge. The EOB prints billed, allowed, plan paid and patient responsibility for each line, plus a claim adjustment reason code where a line was reduced or denied. Disputes are measured at the allowed level, because that is the money the plan and the patient actually pay."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do claim adjustment reason codes 18, 97 and 151 mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Code 18 is an exact duplicate claim or service. Code 97 says the benefit for this service is included in the payment or allowance for another service or procedure that has already been adjudicated. Code 151 says the payer deems the information submitted does not support this many or this frequency of services, which is the usual units denial. Each of the three is the remittance side of a duplicate, an unbundled component or an MUE, and each line can be checked against the itemized bill and the rules in this guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Itemize and does it send my data anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Itemize is a free browser tool for a hospital bill. You type the lines and the allowed, paid and patient-share columns from the EOB, and it flags duplicate, not received, upcoded, unbundled, non-covered, surprise, good faith estimate and math errors, totals the dispute, drafts six letters and builds a deadline calendar. It keeps the case in the browser's local storage only: no account, no upload, no network request. It is general information, not legal or medical advice. The $19 Itemize Kit adds the 24-page playbook, eight worked bills, seven letters, the workbook and the spreadsheet."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="https://kmisuk9999-stack.github.io/kKk/blog/">Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Blog</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">Hub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">Store</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Money</a></p>
+  <h1>Hospital bill code errors: upcoding, unbundling and duplicate charges, the NCCI edit rules behind them, and the corrected-claim letter</h1>
+  <p class="standfirst">An emergency visit leaves eight lines on a hospital bill: a level 5 visit code, an electrocardiogram billed twice, two metabolic panels that belong together, two identical chest X-ray lines and an IV push. The charges total $3,031 and the allowed amount totals $963. Four lines fail the rules. Moving 99285 down to 99284 takes $183 of allowed amount, and the ECG tracing, the bundled basic metabolic panel and the duplicate X-ray take $31, $18 and $86. That is $318 in dispute, one third of what the plan and the patient were asked to pay. This guide sets out the rules behind each line, the 2023 medical decision making guidelines, the NCCI edit pairs and modifier indicators, the global surgery periods and the medically unlikely edits, the federal settlements that show how the same rules are enforced, and the corrected-claim letter that gets the bill reissued.</p>
+  <div class="article-meta">
+    <span>Published 22 December 2026</span>
+    <span>38 min read</span>
+    <span>NCCI edits &middot; modifiers &middot; corrected claim</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<h2>One ER bill, four code errors, and $3,031 in charges</h2>
+
+<p class="lede">An emergency department visit leaves an eight-line hospital bill: a level 5 visit (99285), an electrocardiogram billed as a complete test and again as a tracing (93000 and 93005), a comprehensive metabolic panel with a basic metabolic panel beside it (80053 and 80048), two identical chest X-ray lines (71046 twice) and an IV push (96374). The charges add up to $3,031 and the allowed amount on the explanation of benefits adds up to $963. Four of the eight lines do not hold. Moving 99285 down to 99284 removes $183 of allowed amount; the ECG tracing line, the bundled BMP and the second chest X-ray line remove $31, $18 and $86. The dispute is $318, which is one third of what the plan and the patient were asked to pay on this bill. Of that $318, $63.60 is the patient's 20% coinsurance and $254.40 is the plan's share. This guide works through each of the three code families behind those four lines, the federal rules that decide them, the settlements that show those rules are enforced, and the corrected-claim letter that gets the bill reissued.</p>
+
+<p>Hospital bills are built from codes, and a code error is a different animal from a billing math error or a surprise balance bill. A math error is a final total that does not match the lines. A surprise bill is a charge from an out-of-network provider that the No Surprises Act bars. A code error is a line that describes a service level or a bundle the record does not support. The patient usually cannot see a code error from the summary bill. The summary shows a lump like "Emergency services" or "Laboratory." The codes live on the itemized bill, the one with the CPT codes, modifiers, units and dollar amounts on every line.</p>
+
+<h2>The four families of code error, in one table</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Error family</th><th>What it looks like on the itemized bill</th><th>The rule that decides it</th><th>What you ask for</th></tr></thead>
+<tbody>
+<tr><td><b>Upcoding</b> (level inflation)</td><td>99285 for a visit whose record supports 99284 or lower; a high-severity diagnosis related group built on one complication that the record does not support</td><td>AMA CPT E/M guidelines effective 1 January 2023 (medical decision making only); Medicare Claims Processing Manual chapter 12 section 30.6.1.11; MS-DRG coding rules</td><td>The emergency department note, the medical decision making elements the coder counted, and the coding worksheet</td></tr>
+<tr><td><b>Unbundling</b></td><td>93000 plus 93005 or 93010 on one date; 80053 plus 80048; an E/M visit on the day of a 0-day or 10-day procedure without modifier 25; a separate post-operative visit inside a global period</td><td>National Correct Coding Initiative procedure-to-procedure edits (Column One and Column Two); NCCI Policy Manual 2026 chapter 1; global surgery rules (indicators 000, 010, 090)</td><td>Removal of the Column Two line unless a modifier and documentation support it</td></tr>
+<tr><td><b>Duplicates and units</b></td><td>The same CPT code on two lines for one date with no repeat modifier; 99292 billed three times for an 80-minute critical care stay; units that do not match the code descriptor</td><td>NCCI medically unlikely edits; the unit definition inside the CPT descriptor; repeat-procedure modifiers 76, 77 and 91</td><td>The order, the time record or the repeat indication; removal of the duplicate line or extra units</td></tr>
+<tr><td><b>Site of service</b></td><td>An emergency department code billed with a non-emergency place of service or revenue center code; an ED code on an urgent care or telehealth claim</td><td>Place of service code 23 for physician claims; revenue center codes 0450 to 0459 and 0981 for hospital claims; OIG audit A-07-23-05139</td><td>Confirmation of where the care was delivered and correction of the claim</td></tr>
+</tbody>
+</table></div>
+
+<p>This guide is about the first three families. The fourth, site of service, is a close cousin: the same emergency department codes show up in federal audit data as a separate overpayment problem. All four share one trait. They are decided by documents and rules a patient can request, not by a judgment call about how sick the patient was.</p>
+
+<h2>How a hospital bill is put together</h2>
+
+<p>A hospital claim for an emergency visit is an institutional claim. It travels as an 837I electronic transaction, or on a UB-04 paper form, and each line carries a revenue code that says which department delivered the service. Emergency room revenue codes run from 0450 to 0459. A radiology line usually sits under 0320, a clinical laboratory line under 0300, an electrocardiogram under 0730, a drug and its administration under 0250 and 0260. The line also carries a HCPCS or CPT code that describes the service, a modifier that changes how the code is read, the number of units, and often several ICD-10-CM diagnosis codes that justify why the service was done. Medicare pays the facility side of a hospital outpatient visit under the Hospital Outpatient Prospective Payment System, which assigns each code to an ambulatory payment classification, or APC.</p>
+
+<p>The emergency physician bills separately. That claim is a professional claim, an 837P, or a CMS-1500 form, and it is paid under the Medicare Physician Fee Schedule. It carries the same emergency department visit code, 99281 through 99285, but the code means something different on the two claims. The facility level is supposed to reflect the hospital resources used: nursing time, monitoring, supplies, the emergency department resources wrapped around the visit. The physician level is supposed to reflect the physician's medical decision making. One visit therefore produces two codes, two allowed amounts and two chances for a coding error. A patient who receives only the hospital bill has seen half of the visit.</p>
+
+<p>Both claims end at the same place, the explanation of benefits. The EOB or the remittance advice is the 835 transaction, and it carries, for each line, the amount billed, the allowed amount, the amount the plan paid, the patient's responsibility and a claim adjustment reason code where something was reduced or denied. The three codes a patient will meet most in a coding dispute are 18 (exact duplicate claim or service), 97 (the benefit is included in the payment for another service or procedure that has already been adjudicated) and 151 (the information submitted does not support this many or this frequency of services). Those three lines on a remittance are the paper trail of a duplicate, an unbundled component and a units error.</p>
+
+<p>None of this arithmetic is on the summary bill. The itemized bill is a separate document, and asking for it is the first step in every dispute. Its legal footing is the HIPAA right of access at 45 CFR 164.524 for records, plus state itemized bill statutes and the hospital's own published policy. The <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">hospital bill audit guide</a> covers that request in full. What matters here is that every code, modifier and unit must appear on the page before any of the rules below can be applied to it.</p>
+
+<h2>The benchmark: what the five emergency department levels pay in 2026</h2>
+
+<p>The five emergency department visit codes are ranked by the complexity of the visit. Since 1 January 2023 the level is set by medical decision making alone. Time is not an element for these five codes, and the length of the history or the examination does not move the code. Under the 2026 Medicare fee schedule the gap between one level and the next is not small. The table gives the national allowed amount for the physician claim, the hospital outpatient facility payment and the two together, before geographic adjustment.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>CPT code</th><th>Level and decision making</th><th>Physician claim, 2026 national</th><th>Hospital facility, OPPS 2026 national</th><th>Combined</th></tr></thead>
+<tbody>
+<tr><td><b>99281</b></td><td>Level 1, may not require a physician or other qualified health care professional</td><td>$11.02</td><td>$86.15 (APC 5021)</td><td>$97.17</td></tr>
+<tr><td><b>99282</b></td><td>Level 2, straightforward medical decision making</td><td>$40.42</td><td>$156.87 (APC 5022)</td><td>$197.29</td></tr>
+<tr><td><b>99283</b></td><td>Level 3, low medical decision making</td><td>$69.47</td><td>$278.89 (APC 5023)</td><td>$348.36</td></tr>
+<tr><td><b>99284</b></td><td>Level 4, moderate medical decision making</td><td>$118.24</td><td>$426.30 (APC 5024)</td><td>$544.54</td></tr>
+<tr><td><b>99285</b></td><td>Level 5, high medical decision making</td><td>$171.35</td><td>$608.43 (APC 5025)</td><td>$779.78</td></tr>
+</tbody>
+</table></div>
+
+<p>Read the gaps one step at a time. Moving a visit up one level adds $29.40 to the physician claim and $70.72 to the hospital payment between levels 1 and 2, $29.05 and $122.02 between levels 2 and 3, $48.77 and $147.41 between levels 3 and 4, and $53.11 and $182.13 between levels 4 and 5. A single step from level 4 to level 5 is worth $235.24 in combined Medicare payment, and the physician share of that step is 44.9% of the level 4 rate. Across two levels the gap is larger: level 5 pays $431.42 more than level 3 in combined payment, and $779.78 is eight times what a level 1 visit pays. Those numbers are the arithmetic of why upcoding is worth pursuing at scale, and why a single recoded visit is small to one patient and large to a hospital with a hundred thousand visits a year.</p>
+
+<p>The amounts come from the CMS physician fee schedule relative value file RVU26D (October 2026 release, conversion factor $33.4009) and the October 2026 OPPS addendum B, both national and unadjusted. A commercial plan's allowed amount will be higher and follows its own contract, so use the EOB columns rather than the Medicare table to measure a specific dispute. The Medicare table matters in a different way: it sets the benchmark that auditors, coders and courts use when they ask whether one level rather than another was reasonably supported.</p>
+
+<p>Two details about the 2026 numbers are worth keeping straight. The conversion factor is $33.4009 under RVU26D, up from $32.3465 in 2025. The national facility amount for 99284 rose from $116.45 in 2025 to $118.24 in 2026, about 1.5%. The relative weights are where the level differences live: 99285 carries 5.13 total relative value units, 99284 carries 3.54, and 99283 carries 2.08. The 99285 weight is 44.9% larger than the 99284 weight, and that ratio is the entire story of an upcoding case.</p>
+
+<h2>Case A: the eight-line emergency bill</h2>
+
+<p>The bill below is the worked case that runs through this guide. The charges are what the hospital billed. The allowed amounts are what the plan's EOB printed, which is the number that actually drives what the plan and the patient pay.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Line</th><th>Code</th><th>Description</th><th>Charge</th><th>EOB allowed</th><th>Finding</th><th>Dispute (allowed)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>99285</b></td><td>Emergency department visit, level 5</td><td>$1,485.00</td><td>$612.00</td><td>Level 5 not supported by the record; level 4 allowed amount is $429.00</td><td><b>$183.00</b></td></tr>
+<tr><td>2</td><td><b>93000</b></td><td>Electrocardiogram, 12 lead, with interpretation and report</td><td>$310.00</td><td>$62.00</td><td>Complete test; correctly billed once</td><td>$0.00</td></tr>
+<tr><td>3</td><td><b>93005</b></td><td>Electrocardiogram, tracing only</td><td>$148.00</td><td>$31.00</td><td>Component already inside 93000; NCCI pair, no modifier</td><td><b>$31.00</b></td></tr>
+<tr><td>4</td><td><b>80053</b></td><td>Comprehensive metabolic panel</td><td>$176.00</td><td>$24.00</td><td>Correctly billed once</td><td>$0.00</td></tr>
+<tr><td>5</td><td><b>80048</b></td><td>Basic metabolic panel</td><td>$132.00</td><td>$18.00</td><td>Column Two of 80053, modifier indicator 0</td><td><b>$18.00</b></td></tr>
+<tr><td>6</td><td><b>71046</b></td><td>Chest X-ray, 2 views</td><td>$285.00</td><td>$86.00</td><td>Correctly billed once</td><td>$0.00</td></tr>
+<tr><td>7</td><td><b>71046</b></td><td>Chest X-ray, 2 views, second line</td><td>$285.00</td><td>$86.00</td><td>Exact duplicate line, no modifier 76 or 77 and no second order</td><td><b>$86.00</b></td></tr>
+<tr><td>8</td><td><b>96374</b></td><td>Intravenous push, single or initial substance</td><td>$210.00</td><td>$44.00</td><td>Correctly billed once</td><td>$0.00</td></tr>
+<tr><td colspan="3"><b>Total</b></td><td><b>$3,031.00</b></td><td><b>$963.00</b></td><td><b>Four of eight lines flagged</b></td><td><b>$318.00</b></td></tr>
+</tbody>
+</table></div>
+
+<p>The arithmetic after the four corrections is simple. The allowed amount drops from $963.00 to $645.00, because $612.00 becomes $429.00 on line 1 and lines 3, 5 and 7 come off the bill. The flagged amount of $318.00 is 33.0% of the allowed total. If the patient has a 20% coinsurance and the deductible is met, the patient's share falls from $192.60 to $129.00, a saving of $63.60, and the plan's share falls from $770.40 to $516.00, a saving of $254.40. The plan keeps $254.40 of the $318.00 dispute. That split matters when a patient decides how much effort a bill is worth, and it explains why a plan appeal is often the stronger route than a call to the hospital: the plan is the one with the larger financial stake in the correction.</p>
+
+<p>The rest of this guide takes each error family in turn. The <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">first guide in this series</a> covered the itemized bill request, the eight error types and the six letters. The <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/no-surprises-act-balance-billing-qpa/">second</a> covered No Surprises Act balance bills and the qualifying payment amount. This one goes down to the code level: what each code family means, which regulation or manual section decides it, how the error is measured in dollars, and what the letter should say.</p>
+
+<h2>Upcoding: the level is set by medical decision making, not by the length of the note</h2>
+
+<p>Every emergency department visit is graded on one of five codes, and the grade is supposed to follow how hard the medical decision was. Before 1 January 2023 the level depended partly on how much history and examination the physician documented. Since then, the AMA's revised evaluation and management guidelines apply across settings, and the emergency department codes were rewritten to match. The 2023 descriptors read: 99282 requires a medically appropriate history and/or examination and straightforward medical decision making; 99283, low; 99284, moderate; 99285, high. The history and the examination still have to be medically appropriate, but their extent is not an element in choosing the level. That single change removed the old route of scoring up documentation, and it is the reason an auditor looking at a 2024 or later visit reads the note for the complexity of the problem, the data and the risk, not for its length.</p>
+
+<p>Medical decision making is defined by three elements, and the level comes from two of the three that meet or exceed the level claimed. The three are the number and complexity of problems addressed, the amount and complexity of data to be reviewed and analyzed, and the risk of complications, morbidity or mortality of patient management. The ACEP summary of the 2023 guidelines lays the grid out for the five emergency codes.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>CPT code</th><th>Problems addressed</th><th>Data reviewed and analyzed</th><th>Risk of complications</th></tr></thead>
+<tbody>
+<tr><td>99281</td><td>Not applicable</td><td>Not applicable</td><td>Not applicable</td></tr>
+<tr><td>99282</td><td>Minimal</td><td>Minimal or none</td><td>Minimal</td></tr>
+<tr><td>99283</td><td>Low</td><td>Limited</td><td>Low</td></tr>
+<tr><td>99284</td><td>Moderate</td><td>Moderate</td><td>Moderate</td></tr>
+<tr><td>99285</td><td>High</td><td>Extensive</td><td>High</td></tr>
+</tbody>
+</table></div>
+
+<p>Two other rules close the older loopholes. Time is not a descriptive component of the emergency department levels. The CPT guidelines say so in terms: emergency services are provided on a variable intensity basis, often involving multiple encounters with several patients over an extended period, so the minutes spent do not pick the code. Time enters the emergency department only for critical care: 99291 for the first 30 to 74 minutes and 99292 for each additional 30 minutes. And the volume of the note carries no weight. The Medicare Claims Processing Manual, chapter 12, section 30.6.1.11 puts it this way: medical necessity is the overarching criterion for payment in addition to the individual requirements of a CPT code; it would not be medically necessary or appropriate to bill a higher level of evaluation and management service when a lower level is warranted; the volume of documentation should not be the primary influence upon which a specific level of service is billed.</p>
+
+<p>That is the standard. The distance between the standard and what some hospitals bill is the subject of federal settlements and private litigation that name the code directly.</p>
+
+<h2>UCHealth: $23 million and the "frequent monitoring of vital signs" rule</h2>
+
+<p>On 12 November 2024 the Department of Justice announced that University of Colorado Health, known as UCHealth, had agreed to pay $23 million to resolve False Claims Act allegations about emergency department bills submitted to Medicare and TRICARE. The settlement agreement describes the conduct: from 1 November 2017 through 31 March 2021, certain UCHealth hospitals automatically coded emergency department facility claims as 99285 whenever a provider checked a patient's set of vital signs more times than the number of hours the patient spent in the emergency department, excluding patients who were there less than 60 minutes. UCHealth called the rule frequent monitoring of vital signs. The United States alleged the rule did not satisfy the 99285 descriptor and did not reflect the hospital resources used, and that UCHealth knew it: coding staff complained, patients complained, and CMS repeatedly identified the hospitals as a high outlier for 99285 billing during the covered period. The settlement covers ten hospitals. It states that it is neither an admission of liability nor a concession by the United States.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>What the record shows</th></tr></thead>
+<tbody>
+<tr><td>Case</td><td><i>United States ex rel. Sanders v. University of Colorado Health</i>, No. 21-cv-1164 (D. Colo.); settlement announced 12 November 2024</td></tr>
+<tr><td>Covered period</td><td>1 November 2017 through 31 March 2021, 41 months</td></tr>
+<tr><td>Conduct alleged</td><td>Automatic 99285 coding when vital signs were checked more times than the hours in the emergency department, except visits under 60 minutes</td></tr>
+<tr><td>Programs</td><td>Medicare and TRICARE; hospital facility E/M claims</td></tr>
+<tr><td>Settlement amount</td><td>$23,000,000, of which $11,500,000 is restitution; interest at 4.0% a year from 12 September 2024</td></tr>
+<tr><td>Relator</td><td>Timothy Sanders, $3,910,000 plus a proportionate share of interest, and $99,312 for fees and expenses</td></tr>
+<tr><td>Relator share</td><td>17.0% of the settlement</td></tr>
+</tbody>
+</table></div>
+
+<p>The settlement is a worked example of how a level rule is enforced. The government did not need to show that every one of those visits was miscoded patient by patient. It pointed to an automatic rule that raised the code regardless of the medical decision, complaints from coders, and an outlier report from CMS. For a patient holding a UCHealth bill from those years, the settlement is also a specific piece of evidence: it is a court record describing why 99285 was applied to a cohort of visits. A bill with a 99285 line from one of the ten hospitals in that period is worth a request for the note and the coding worksheet.</p>
+
+<h2>Intermountain: a whistleblower complaint about 99285 across a hospital system</h2>
+
+<p>A second case, still in litigation, describes in more detail what a coding audit of emergency department levels finds when it is done well. <i>United States ex rel. Wolf v. Intermountain Healthcare</i>, No. 2:20-cv-00623 (D. Utah), is a False Claims Act suit filed in 2020; the amended complaint was filed on 10 October 2025 and runs to 65 pages. The pleading alleges that from 2015 to 2022 Intermountain billed tens of thousands of emergency department visits at the highest level, 99285, when the records did not support it, and that the physician staffing groups UEP, SWEP and RMES and the billing company R1 also benefited through their contracts. The defendants deny the claims, and the court has not ruled on them. Two things in the pleading can still be read as a template for auditors.</p>
+
+<p>The first is the audit history. The complaint says a 2014 Medicare audit of emergency department E/M services at 16 Intermountain hospitals found that 70% of the services billed as 99285 had been improperly upcoded; a May 2016 internal probe audit at the central region hospitals and McKay-Dee Hospital found an error rate of approximately 50%; and 2019 internal audits found 69% of level 5 services at McKay-Dee and 72% at Cassia Regional Hospital did not pass. In 2018, OptumCare Utah, which conducts utilization review for Medicare Advantage plans, told Intermountain and RMES that they were outliers for 99285 coding compared with national and Utah Medicaid patterns. The complaint also quotes Intermountain's own repair guidance: 99285 is proper only when there is an immediate, significant threat to life or bodily function, and billing every chest pain encounter at that level would be inappropriate unless the presentation truly posed such a threat. The second is the money. The complaint states that in 2020 Medicare paid 45% more for level 5 services than for level 4. The 2026 fee schedule reproduces the same ratio: $171.35 against $118.24, 44.9%.</p>
+
+<p>The footnote in the complaint records that the United States settled the relator's claims as to the Cassia Regional and McKay-Dee hospitals and that the relator is not pursuing claims against those two. Everything else remains an allegation. The pleading is useful to a patient not as proof about any individual bill but as a picture of what the record looks like when a hospital's level distribution is tested against its own documentation.</p>
+
+<h2>The insurer's side: UnitedHealthcare against TeamHealth</h2>
+
+<p>Upcoding does not need a federal program to create a dispute. In October 2021 UnitedHealthcare sued the physician staffing company TeamHealth in Tennessee federal court, alleging that TeamHealth deliberately upcoded emergency department claims to induce the insurer to overpay. UnitedHealthcare said its review of claims against medical records found that 62% of claims billed under the two highest-paying codes, 99285 and 99284, were not supported by the records, and that it had overpaid about $100 million on TeamHealth claims since 2016. On 11 August 2026 the two sides told the court they had reached an agreement in principle. The case was voluntarily dismissed with prejudice on 24 September 2026 and the settlement terms are confidential. Contrast the two numbers the record sets side by side: 99285 and 99284 are the two highest of five levels, and a review of those two lines found 62% unsupported, while the bottom three levels were not the subject of the finding.</p>
+
+<h2>How large the upcoding problem is in the national data</h2>
+
+<p>The federal data on inpatient DRG upcoding is older but larger, and it moves in the same direction as the emergency department cases. In February 2021 the HHS Office of Inspector General published a data brief (OEI-02-18-00380) on Medicare inpatient stays at the highest severity level from fiscal year 2014 through fiscal year 2019. The number of stays billed at the highest severity level rose almost 20% over those five years and came to nearly half of all Medicare spending on inpatient stays, while stays at every other severity level fell and the average length of stay at the highest level dropped. The brief found that nearly 2 million stays reached the highest level on the strength of a single diagnosis that counted as a major complication or comorbidity. Medicare paid hospitals $26.8 billion for those stays, about $10 billion more than it would have paid had the stays been billed without that one diagnosis. More than half of the highest-level stays had only one diagnosis that qualified them, and nearly a third lasted a particularly short time.</p>
+
+<p>Two newer pieces of work fill in the 2026 picture. A RAND report published in 2026 (RRA5012-1) analyzed California inpatient stays for commercial plans and Medicare Advantage from fiscal year 2018 to fiscal year 2023. For commercial stays, the share assigned to the highest-severity MS-DRG rose from 24.7% to 31.1%, a 6.4 point increase. RAND judged 61% of that rise was explained by changes in patient health and demographics, and up to 39% could be associated with upcoding. The payment effect was estimated at up to a 1.0% increase in MS-DRG payment weights, about $535 million in additional hospital payments in fiscal year 2023, and 95% of the potential growth concentrated in 15 high-volume base MS-DRGs, with heart failure and shock the largest. For Medicare Advantage stays, RAND found no robust evidence that upcoding drove the growth overall, though some high-volume base DRGs did show it. On the emergency side, a 2019 analysis cited in Colorado reporting found the share of emergency visits coded 99285 rose to 27% in 2017 from 17% in 2008, while the use of the three lowest levels fell.</p>
+
+<h2>What a patient can check in an emergency department note</h2>
+
+<p>A patient who receives a level 5 bill can request the emergency department note and the coding summary and test the bill against the same three elements a coder or an auditor uses. The note rarely uses the words "medical decision making." The clues sit in the problem, the data and the plan. A high-complexity problem is a condition with an immediate, significant threat to life or bodily function: a suspected heart attack, a stroke, sepsis with unstable vital signs, a severe head injury, an overdose that needs airway support. A visit for a sprain, a rash, an earache, a medication refill or a minor cut that is treated and sent home rarely rises above level 3 or 4 no matter how many vital sign sets were recorded.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>What the note shows</th><th>Problem element</th><th>Data element</th><th>Risk element</th><th>Likely level</th></tr></thead>
+<tbody>
+<tr><td>Simple complaint, one medication, no testing, stable vital signs throughout</td><td>Low or minimal</td><td>Minimal</td><td>Low or minimal</td><td>99282 or 99283</td></tr>
+<tr><td>Acute illness with systemic symptoms; basic labs and an X-ray; stable management</td><td>Moderate</td><td>Moderate</td><td>Low or moderate</td><td>99284</td></tr>
+<tr><td>Condition with an immediate, significant threat to life or bodily function; multiple diagnostics; intravenous medication; admission decision</td><td>High</td><td>Extensive or moderate</td><td>High</td><td>99285</td></tr>
+<tr><td>Note describes chest pain in a healthy adult, normal ECG, normal labs, discharged for outpatient follow-up</td><td>Moderate at most</td><td>Moderate</td><td>Moderate</td><td>99284 at most unless a real threat is documented</td></tr>
+<tr><td>Note is long but repeats the same review of systems and normal exam; no other data</td><td>Low</td><td>Minimal</td><td>Low</td><td>Length is not a criterion</td></tr>
+</tbody>
+</table></div>
+
+<p>The same logic applies outside the emergency department. Office visits are graded 99213 (low or 20 to 29 minutes), 99214 (moderate or 30 to 39 minutes) and 99215 (high or 40 to 54 minutes), with a parallel set for new patients. Inpatient observation and hospital care have their own sets (99221 to 99223, 99234 to 99236). Critical care is measured in time: 99291 covers the first 30 to 74 minutes, 99292 each additional 30 minutes, and a note that bills 99292 twice on a 70-minute encounter has billed beyond the time the record supports. The common thread is the same in every setting: the code is a claim about the complexity of the work, and the note is the evidence. When the note does not support the level, the fix is a corrected claim, not a phone argument about how sick the patient felt.</p>
+
+<p>Requesting the note is not an argument about whether the care was good. It is a request for the evidence the coder used. If the hospital's coding office can point to the two elements that reached high complexity, the level may stand. If it cannot, the line should be recoded, and for a claim already paid, the hospital should submit a corrected claim and reverse the difference. The <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">audit guide</a> covers the request letter; the template in part four of this guide is the one that names the code and the rule.</p>
+
+<h2>Unbundling: the comprehensive code already includes its parts</h2>
+
+<p>Unbundling is billing two codes where the rule says one code covers both. The tool Medicare uses to police it is the National Correct Coding Initiative, or NCCI. Its procedure-to-procedure edits, usually called PTP edits, come in pairs. Each pair has a Column One code and a Column Two code. If a provider reports both codes for the same beneficiary on the same date of service, the Column One code is eligible for payment and the Column Two code is denied unless a clinically appropriate NCCI PTP-associated modifier is reported as well. Each edit carries a modifier indicator. An indicator of 0 means no modifier can bypass the edit. An indicator of 1 means a modifier is allowed when the clinical circumstances meet the criteria. The files are updated at least quarterly. The version in effect from 1 January 2026 through 31 March 2026 is Version 32.0. Some Medicare Advantage plans, commercial insurers and workers' compensation programs also apply the NCCI edits, which is why the same pair can trigger a denial on a commercial bill.</p>
+
+<p>The NCCI Policy Manual for Medicare Services, revised 1 January 2026, sets out the principle behind the pairs. A procedure code is not to be reported with another procedure code when the services described by one are integral to the service described by the other. Providers must report the most comprehensive HCPCS or CPT code that describes the services performed, and must not unbundle the services it describes. The manual's own example is a vaginal hysterectomy with salpingo-oophorectomy: report 58262, not 58260 plus 58720. Its other examples are the ones that show up on ordinary emergency and clinic bills: the interpretation of cardiac rhythm is an integral component of the interpretation of an electrocardiogram, so a rhythm strip is not separately reportable; a cardiac stress test includes multiple electrocardiograms, so an electrocardiogram is not separately reportable with it; and many procedures require cardiopulmonary monitoring, so cardiac monitoring, pulse oximetry and ventilation management (93000 to 93010, 93040 to 93042, 94760 and 94761) are bundled into the procedure. Anesthesia carries its own list: when the same physician performs the procedure that requires the anesthesia, venipuncture (36410), intravenous infusion or injection (96360 to 96368, 96374 to 96379) and cardiac assessment (93000 to 93010, 93040 to 93042) are among the services bundled into the anesthesia service.</p>
+
+<h2>The modifiers that appear in an audit</h2>
+
+<p>An NCCI pair is not automatically a billing error. The error is a Column Two code reported without an allowed modifier, or with a modifier the record does not support. The modifier flags what makes two services distinct. The table lists the ones that matter most on hospital bills and on the letters you will write.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Modifier</th><th>What it tells the payer</th><th>When it holds up in an audit</th><th>When it is a red flag</th></tr></thead>
+<tbody>
+<tr><td><b>25</b></td><td>Significant, separately identifiable evaluation and management service by the same provider on the day of a procedure or other service</td><td>The note documents an E/M service above and beyond the usual pre- and post-operative work of the procedure, for a distinct problem; the minimum is a problem that requires its own history, examination and decision</td><td>Appended to an E/M whose only content was deciding to do the procedure, or whose record repeats the procedure note</td></tr>
+<tr><td><b>24</b></td><td>Unrelated evaluation and management service by the same physician during a post-operative period</td><td>The visit is for a condition unrelated to the surgery, and the note says so; a diagnosis that clearly indicates the unrelated reason is acceptable documentation</td><td>A post-operative visit about the surgical wound billed as 24</td></tr>
+<tr><td><b>59</b></td><td>Distinct procedural service: different session, different procedure or surgery, different site or organ system</td><td>Two procedures at different anatomic sites or separate encounters, with documentation of the site; the X-modifiers below are preferred when they fit</td><td>Used just because the two codes are different procedures; different diagnoses alone are not a criterion</td></tr>
+<tr><td><b>XE, XS, XP, XU</b></td><td>Separate encounter (XE), separate site (XS), separate practitioner (XP), unusual non-overlapping service (XU)</td><td>The record supports the more specific relationship the letter names</td><td>Used when only one relationship is documented, or on the same site in the same encounter</td></tr>
+<tr><td><b>76, 77</b></td><td>Repeat procedure by the same physician (76) or by another physician (77)</td><td>A second, medically necessary procedure on the same date, with the order or indication recorded</td><td>A second identical line with no repeat reason and no order</td></tr>
+<tr><td><b>91</b></td><td>Repeat clinical diagnostic laboratory test on the same date</td><td>A repeat test is medically necessary, for example a repeat electrolyte panel after treatment started; the note explains why the first result was not enough</td><td>Repeat testing done only to confirm an initial result, which the Medicare manual says is not reasonable and necessary</td></tr>
+<tr><td><b>26, TC</b></td><td>Professional component (26) and technical component (TC) of a diagnostic test</td><td>The physician read a test somebody else performed, or the facility performed a test somebody else read</td><td>Both the global code and a component code on the same claim</td></tr>
+<tr><td><b>50, 51, 52</b></td><td>Bilateral procedure (50), multiple procedures (51), reduced service (52)</td><td>The documentation matches the procedure count or the reduced service</td><td>51 used to explain an unbundled pair that has nothing to do with multiple procedures</td></tr>
+</tbody>
+</table></div>
+
+<p>The NCCI manual is blunt about modifier 59, calling it an important PTP-associated modifier that is often used incorrectly. Its primary purpose is to show that two or more procedures were performed at different anatomic sites or at different patient encounters. It should only be used when no other modifier describes the relationship better, and the X-modifiers (XE, XS, XP, XU) exist for exactly that reason. The manual also warns that one common misuse is to append 59 because the two codes are different procedures, when the edit exists because that pair cannot be reported together at the same site in the same encounter. And it says plainly that different diagnoses are not adequate criteria: the codes remain bundled unless the procedures were performed at different anatomic sites or in separate patient encounters.</p>
+
+<h2>Global surgery periods and the E/M on the day of a procedure</h2>
+
+<p>The second common unbundle is a visit billed inside a surgical global period. Medicare assigns most surgical codes a global surgery indicator in the physician fee schedule: 000 for endoscopies and some minor procedures, with no pre-operative period and no post-operative days; 010 for other minor procedures, with a 10-day post-operative period; and 090 for major surgery, with one pre-operative day and a 90-day post-operative period. Under the CMS Global Surgery booklet, a 010 code's global period is 11 days in total, counting the surgery day and the 10 days after it, and a 090 code's global period is 92 days, counting the day before surgery, the day of surgery and the 90 days after it. The global payment includes pre-operative visits after the decision to operate, the intra-operative service, complications that do not require a return to the operating room, and post-operative follow-up visits related to recovery. A separate E/M billed inside that window by the same provider needs modifier 24 if it is unrelated, or modifier 25 if it is the same day and significant and separately identifiable. Without one of those, the visit is part of the operation.</p>
+
+<p>The Medicare manual gives the test for modifier 25 in one example. A visit on the same day as suturing a scalp wound can be billed in addition to the repair if a full neurological examination is made for a patient with head trauma. It would not be appropriate to bill a visit if the physician only identified the need for sutures and confirmed allergy and immunization status. The same paragraph says different diagnoses are not required for the E/M on the same date; what is required is that both the medically necessary E/M and the procedure are documented well enough to support the claim. A 99284 with modifier 25 attached to a visit that ended in a simple laceration repair, where the note contains nothing more than the decision to repair, is the kind of line an auditor removes.</p>
+
+<h2>Case C: one electrocardiogram billed three ways</h2>
+
+<p>The electrocardiogram is the cleanest unbundling example on a hospital bill, because the code set splits one test into three faces. CPT 93000 is the complete routine electrocardiogram with at least 12 leads, including the tracing and the interpretation and report. CPT 93005 is the tracing only, without interpretation. CPT 93010 is the interpretation and report only. One test, one patient, one date should produce one of two patterns: 93000 alone by a single entity that did the tracing and wrote the report, or 93005 by the entity that ran the tracing plus 93010 by the physician who read it. Reporting 93000 and then 93005 or 93010 again on the same claim, or on two claims from the same entity for the same test, is the error. The NCCI pairs the global code with its components, and the component is not separately payable.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>What the bill shows</th><th>Who did what</th><th>Correct coding</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>93000 only</td><td>One entity ran the tracing and produced the report</td><td>Correct</td><td>None</td></tr>
+<tr><td>93000 plus 93005 or 93010</td><td>The same entity billed the complete test and a component of it</td><td>93000 alone; the component line is Column Two</td><td>Remove the component line and request a corrected claim</td></tr>
+<tr><td>93005 on the hospital bill and 93010 on the cardiology bill</td><td>The hospital acquired the tracing, an outside physician read it</td><td>Correct: the two providers each bill their own component</td><td>None</td></tr>
+<tr><td>93000 on the hospital bill and 93010 on the cardiology bill</td><td>The hospital billed the global code although it did not own the interpretation</td><td>The hospital's line should be 93005; the cardiologist keeps 93010</td><td>Ask which entity produced the signed interpretation</td></tr>
+</tbody>
+</table></div>
+
+<p>In Case A, line 2 is 93000 with a $310 charge and a $62 allowed amount. Line 3 is 93005 with a $148 charge and a $31 allowed amount. Because the same hospital reported both the complete test and the tracing, line 3 is the unbundled component and its $31 of allowed amount is the dispute. If the hospital had run the tracing while a cardiology group read it, the hospital's correct line would be 93005 and the cardiologist would bill 93010; in that arrangement the second code is not an error, which is why the letter should ask who produced the interpretation before it calls the line duplicate.</p>
+
+<h2>Case D: the two metabolic panels on one date</h2>
+
+<p>Laboratory panels follow the same logic in a place a patient can check without any clinical judgment. The 2026 NCCI tables pair CPT 80053, the comprehensive metabolic panel, with 80048, the basic metabolic panel, at modifier indicator 0. No modifier bypasses that pair. The same is true of 80053 paired with 80076, the hepatic function panel, also indicator 0. The electrolyte panel 80051 and the basic metabolic panel with calcium 80047 sit at indicator 1, meaning a modifier may be allowed when the service was genuinely distinct, for example a repeat after treatment. The NCCI Policy Manual chapter 10 explains why: a panel code is billed when all the tests of the panel are performed and ordered as that panel, and the program pairs each panel code in Column One with each individual test included in the panel in Column Two. The repeat-testing exception uses modifier 59 or 91, and the Medicare manual forbids repeat testing done only to confirm an initial result. CPT 80053 also has a medically unlikely edit of 1 unit per patient per date of service, so a panel line with 2 units invites the same denial. The 2026 Medicare clinical laboratory fee schedule pays $10.56 for 80053.</p>
+
+<p>In Case A, line 4 is 80053 with a $176 charge and $24 allowed, and line 5 is 80048 with a $132 charge and $18 allowed. The BMP is the Column Two code and the pair is indicator 0, so line 5 comes off entirely: $18 is the dispute. A common hospital answer is that two different doctors ordered the two panels or that the BMP was drawn at a different time. The first answer does not help if the same lab performed both on the same specimen, and the second needs a documented reason for the repeat, a comment in the record, and a modifier 91. If the hospital has that documentation, the line can stand; if it does not, the corrected claim should show the single panel.</p>
+
+<h2>Units and medically unlikely edits</h2>
+
+<p>NCCI also sets medically unlikely edits, or MUEs. An MUE is the maximum number of units of a HCPCS or CPT code that the vast majority of appropriately reported claims would carry for one beneficiary, one provider or supplier, and one date of service. Not every code has one. CMS publishes most MUE values and keeps some confidential. Each MUE carries an adjudication indicator: an MAI of 1 is a claim line edit, so each line is tested on its own and units split across lines with a modifier can be paid if the documentation supports the service; an MAI of 2 or 3 is a date of service edit, so the system adds up every unit for the code on that date and splitting lines does not raise the limit. An MAI of 2 is a policy edit and an MAI of 3 is a clinical edit that can be appealed with clinical documentation. The files are updated quarterly; the tables effective 1 October 2026 are the 2026 fourth-quarter files, and the next update takes effect 1 January 2027. A units denial usually arrives as claim adjustment reason code 151, the information submitted does not support this many or this frequency of services.</p>
+
+<p>Units are where the code descriptor itself decides the count. The CMS NCCI FAQ gives the examples: J1100, injection of dexamethasone sodium phosphate, is billed per 1 mg; J0670, mepivacaine hydrochloride, per 10 ml; J7180, factor XIII, per international unit; and 99292, critical care, each additional 30 minutes. That last one makes a useful worked case. Critical care begins with 99291 for the first 30 to 74 minutes and continues with 99292 for each additional 30 minutes. A patient who received 80 minutes of critical care is covered by 99291 plus one unit of 99292, a span that reaches 104 minutes. If the bill shows 99292 with three units, two of those units are beyond the record, and the note's time entries are the only evidence that can save them.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Case E: critical care time</th><th>Time covered</th><th>Units</th><th>Charge</th><th>Allowed, example</th><th>Dispute</th></tr></thead>
+<tbody>
+<tr><td>99291, first 30 to 74 minutes</td><td>Up to 74 minutes</td><td>1</td><td>$430.00</td><td>$310.00</td><td>$0.00</td></tr>
+<tr><td>99292, each additional 30 minutes, billed 3 units</td><td>75 to 164 minutes</td><td>3 billed, 1 supported for 80 minutes</td><td>$315.00</td><td>$255.00 for three, $85.00 each</td><td><b>$170.00</b></td></tr>
+<tr><td>Total</td><td>80 minutes</td><td>2 excess units</td><td>$745.00</td><td>$565.00 billed, $395.00 supported</td><td><b>$170.00</b></td></tr>
+</tbody>
+</table></div>
+
+<p>With a 20% coinsurance the patient's share of that $170 is $34 and the plan's share is $136. The example allowed amount of $85 per unit and the charges in the table are illustrative, because actual fee schedule amounts vary by locality and payer; the unit arithmetic is what transfers to any bill. When the record shows 80 minutes and the bill shows three additional units, the request is for the time log and a corrected line with the units the record supports.</p>
+
+<h2>Duplicates, repeats and site of service</h2>
+
+<p>A duplicate charge is a line for a service that was already billed on the same claim or on another claim for the same date. A repeat is a second service that actually happened, documented and ordered. The claim adjustment codes separate them: CARC 18 is an exact duplicate claim or service; CARC 97 says the benefit is included in the payment for another service or procedure that has already been adjudicated. On an itemized bill, the signature of a duplicate is two lines with the same code, same date and same revenue code (or two claims from the same provider), no modifier 76 or 77 and no repeat order. Case A line 7 is the plain example: two 71046 chest X-ray lines, two views each, $86 allowed each. A second chest X-ray after a procedure can be legitimate, for example a film to confirm a line position, and the record will show the order and the reason. A second line with no such note is the kind of charge to take off the bill.</p>
+
+<p>Site of service is the fourth error family. In March 2026 the HHS Office of Inspector General published audit A-07-23-05139, which reviewed Medicare claims from 2021 and 2022 in which a provider billed an emergency department code (CPT 99281 to 99285 or HCPCS G0380 to G0384) while the claim's place of service or revenue center said the care was delivered somewhere else. The audit found 121,454 claims and $15,132,429 in payments: $922,524 to physicians for 9,749 procedures, an average of $94.63 each, and $14,209,905 in potentially improper payments to hospitals for 111,705 procedures, an average of $127.21 each. Physician claims were flagged when the place of service was not 23 (emergency room) and not a telehealth code, and hospital claims when the revenue center was outside 0450 to 0459 and 0981. The OIG also noted that patients may have been charged Part B deductibles the hospitals should not have charged. For a patient, this is a narrow but checkable point: if an emergency level code appears on a claim for urgent care or a telehealth visit, the code and the place of service disagree, and the claim should be corrected.</p>
+
+<h2>Not every pair is an error</h2>
+
+<p>The rule is that a Column Two code needs either removal or a documented modifier, not that every pair on a bill is fraudulent. A bill can carry a modifier indicator 1 pair with a genuine modifier and a note that supports it. Two codes can describe genuinely separate services on the same day: two lacerations on different limbs, two specimens, a diagnostic test that led to a procedure, a repeat lab after treatment. The NCCI manual itself lists exceptions, including a diagnostic procedure that precedes a therapeutic procedure and is the basis for the decision to proceed. The audit question is always the same. Does the record show why the second code was a separate service? If it does not, the letter asks for the removal and a corrected claim; if it does, the line stays and the patient's dispute moves on to the next line. The next part of this guide turns the whole exercise into a letter and an escalation path.</p>
+
+<h2>The corrected-claim audit, in ten steps</h2>
+
+<p>A code dispute is a paper exercise. The hospital will answer in writing if the letter points at a line, names a rule and states an amount. The ten steps below take one bill from the envelope to a letter that can be sent.</p>
+
+<ol>
+<li><b>Ask for the itemized bill and the EOB.</b> The itemized bill needs the CPT or HCPCS code, any modifier, the units, the revenue code, the date of service, the description and the charge for every line. The EOB needs the allowed amount, plan paid and patient responsibility for every line. Without the codes there is nothing to audit; the <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">first guide</a> has the request letter and the legal footing at 45 CFR 164.524.</li>
+<li><b>Build one line sheet.</b> Copy every line from the itemized bill into a spreadsheet with columns for line number, date, revenue code, CPT code, modifier, units, description, charge, allowed amount, plan paid, patient responsibility and your finding. Case A in this guide is that sheet after the work.</li>
+<li><b>Match every line to the EOB.</b> A line that has no allowed amount and no plan payment should have no patient responsibility; a line that does is a flag. A patient responsibility larger than the plan's coinsurance percentage of the allowed amount is a math flag.</li>
+<li><b>Check the level codes first.</b> Identify 99281 to 99285 on both the facility and physician claims, and 99213 to 99215 or 99221 to 99223 on any other E/M claim. Request the note and the coding worksheet for the highest code. Compare the problems addressed, the data reviewed and the risk against the three-element grid from part two.</li>
+<li><b>Look for comprehensive codes paired with components.</b> 93000 with 93005 or 93010; 80053 with 80048 or 80076; a stress test with an ECG; an anesthesia procedure with monitoring or infusion codes. The question is whether one code is already inside the other.</li>
+<li><b>Check the global period.</b> If a procedure was done on the same day or earlier, ask whether the E/M line carries modifier 25 (same day) or 24 (unrelated visit during a post-operative period). Without one, a visit inside the global period is part of the procedure payment.</li>
+<li><b>Sort duplicates from repeats.</b> Two lines with the same code on one date need a documented repeat and, for Medicare, modifier 76 or 77 (procedures) or 91 (laboratory). No modifier and no order points to a duplicate.</li>
+<li><b>Check the units.</b> Compare each unit count with the code descriptor: 99292 is 30 minutes, 80053 is one panel unit, a J code is usually per milligram or per 10 ml. Time-stamped notes and the medication record are the evidence.</li>
+<li><b>Check the site of service.</b> A 99281 to 99285 line on an urgent care or telehealth claim does not match place of service 23 or the emergency revenue center range 0450 to 0459 and 0981.</li>
+<li><b>Add up the dispute at the allowed level, then split it.</b> Sum the allowed amounts of the lines that fail and the level difference on the upcoded line. Split the total by the patient's coinsurance and the plan's share, because both have to be reclaimed: the letter asks for the line to be removed from the patient's account and the plan to reprocess the claim.</li>
+</ol>
+
+<h2>The evidence packet: twelve things to gather</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>Where it comes from</th><th>What it proves</th></tr></thead>
+<tbody>
+<tr><td>1. Itemized bill with codes</td><td>Hospital patient financial services or medical records</td><td>The lines, codes, modifiers, units and charges</td></tr>
+<tr><td>2. Summary statement and account number</td><td>Hospital</td><td>The account the letter must reference</td></tr>
+<tr><td>3. Explanation of benefits</td><td>Health plan</td><td>Allowed amount, plan paid, patient responsibility and adjustment reason codes</td></tr>
+<tr><td>4. Denial or collection notice</td><td>Hospital or collection agency</td><td>Whether the account is in collections and the response deadline</td></tr>
+<tr><td>5. Insurance card and member ID</td><td>Plan</td><td>Coverage and the appeal channel</td></tr>
+<tr><td>6. Emergency department note and discharge papers</td><td>Hospital medical records</td><td>Medical decision making, time and orders</td></tr>
+<tr><td>7. Coding worksheet or coding summary</td><td>Hospital coding office</td><td>Which elements the coder counted for the level</td></tr>
+<tr><td>8. Order or indication for a repeat test</td><td>Hospital medical records</td><td>Whether a second line is a repeat or a duplicate</td></tr>
+<tr><td>9. Critical care time record</td><td>Hospital medical records</td><td>Units of 99291 and 99292 the record supports</td></tr>
+<tr><td>10. Claim number and date of the plan claim</td><td>Hospital or plan</td><td>The claim the hospital must correct</td></tr>
+<tr><td>11. Your correspondence log</td><td>Your own notes</td><td>Dates of calls, names, reference numbers and what was said</td></tr>
+<tr><td>12. Your calculation sheet</td><td>This guide's method</td><td>Line, allowed amount, rule and dispute for each item</td></tr>
+</tbody>
+</table></div>
+
+<h2>The corrected-claim letter that names the code</h2>
+
+<p>The letter below is the main one. It goes to the hospital billing department or patient financial services, with the account number in the subject line. Keep it to one page if you can, list the disputed lines in a small table, and state the rule and the amount for each. Ask for three things in writing: a corrected claim to the plan, removal of the disputed amounts from your account, and a hold on collections while the review runs. A 30-day written response date gives the office a deadline without asking for anything unreasonable.</p>
+
+<pre>To: [Hospital Billing Office or Patient Financial Services]
+Subject: Request for corrected claim and code review, account [account number], date of service [date]
+
+I am writing about my hospital bill for the visit on [date of service] at [hospital name]. The account number is [account number] and my health plan is [plan name], member ID [member ID]. I received the itemized bill dated [date] and the EOB dated [date].
+
+I have reviewed the itemized bill against the EOB and I am asking you to correct the following lines and submit a corrected claim to my plan:
+
+1. Line [n], CPT 99285, emergency department visit level 5, charge $[amount], allowed $[amount]. The record does not support a high level of medical decision making. The emergency department note documents [describe: for example, low complexity problem, limited data, no threat to life or bodily function], which supports [99283 or 99284] at most. The AMA CPT guidelines in effect since 1 January 2023 set the emergency department level by medical decision making alone (problems addressed, data reviewed, risk), and the Medicare Claims Processing Manual chapter 12 section 30.6.1.11 states that the volume of documentation should not be the primary influence on the level billed. Please recode this line to [99283 or 99284] and adjust the charge and the allowed amount. Difference in allowed amount: $[amount].
+
+2. Line [n], CPT 93005, electrocardiogram tracing only, charge $[amount], allowed $[amount]. Line [n] on the same claim is CPT 93000, the complete 12 lead electrocardiogram with interpretation and report. The tracing is a component included in the global code (NCCI Policy Manual 2026 chapter 1; CPT descriptor for 93000). Please remove this line. Difference in allowed amount: $[amount].
+
+3. Line [n], CPT 80048, basic metabolic panel, charge $[amount], allowed $[amount]. This line was billed on the same date as CPT 80053, comprehensive metabolic panel. The NCCI procedure-to-procedure edit pairs 80053 with 80048 at modifier indicator 0, and no modifier may bypass it. Please remove this line. Difference in allowed amount: $[amount].
+
+4. Line [n], CPT 71046, chest X-ray, 2 views, second line, charge $[amount], allowed $[amount]. This line duplicates line [n]. There was one chest X-ray. No modifier 76 or 77 and no second order appears on the record. Please remove this line. Difference in allowed amount: $[amount].
+
+The total difference in the allowed amount is $[total]. Of that amount, my coinsurance share is $[amount] and my plan's share is $[amount].
+
+Please (1) correct the claim and resubmit it to my plan by [date, 30 days out]; (2) remove the disputed amounts from my account and send me a revised statement; (3) place the account on hold and do not refer it to collection while this request is open; and (4) send me the emergency department note, the coding worksheet for the visit, and written confirmation of the corrections by [date, 30 days out].
+
+If you believe a line is correct, please send the documentation that supports the code, including the medical decision making elements counted for the level and the order or time record for any repeat service.
+
+Sincerely,
+[Name]   [phone]   [email]   [address]
+Enclosures: itemized bill, EOB, calculation sheet</pre>
+
+<p>A one-paragraph version works for a single clear line such as the duplicate X-ray or the bundled panel:</p>
+
+<pre>To: [Hospital Billing Office]
+Subject: Duplicate charge, account [account number], date of service [date]
+
+The itemized bill for [date] lists CPT 71046, chest X-ray 2 views, twice (lines [n] and [n+1]) at $[amount] each. Only one chest X-ray was performed. Please remove the duplicate line, send me a revised statement and submit a corrected claim to [plan]. The allowed amount on the EOB for that line is $[amount]. Please confirm in writing by [date, 30 days out] and place the account on hold until the correction is made.
+
+[Name]   [member ID]   [phone]</pre>
+
+<p>When the hospital corrects the claim, the plan has to reprocess it before the patient's share changes. A second letter to the plan makes that happen:</p>
+
+<pre>To: [Health Plan] Member Services and Claims Review
+Subject: Request to reprocess corrected claim, claim [number], date of service [date]
+
+I received the EOB dated [date] for my visit on [date] at [hospital]. I have asked the hospital to submit a corrected claim for the following lines: [CPT 99285 recoded to 99284; CPT 93005 removed; CPT 80048 removed; second CPT 71046 removed]. The corrected allowed amount should be $[amount], with my coinsurance of $[amount] under my [20]% coinsurance.
+
+Please reprocess the corrected claim when it arrives, recalculate my patient responsibility, and send me a revised EOB by [date, 30 days out]. If the plan has already paid the original claim, please recover the overpayment from the hospital and confirm in writing that my patient responsibility has been reduced. Please also place the claim on hold from collections while the correction is pending.
+
+[Name]   [member ID]   [phone]</pre>
+
+<p>On the phone, three sentences do most of the work:</p>
+
+<pre>I am calling about my account [number] for care on [date]. I am asking for a corrected claim, not a payment arrangement: line [n], code [CPT], is [describe the error], and the rule is [NCCI pair 80053 and 80048, or CPT descriptor 93000, or the 2023 E/M guideline].
+Please read me the reference number for this call, tell me the name of the person handling it, and send me the written confirmation by [date, 30 days out]. Please note on the account that the disputed amount is on hold and is not to be sent to collections.</pre>
+
+<h2>The escalation ladder and its deadlines</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Who</th><th>Window</th><th>What you send</th></tr></thead>
+<tbody>
+<tr><td>Corrected claim request</td><td>Hospital billing office</td><td>Send at once; ask for a written answer in 30 days</td><td>The corrected-claim letter, EOB, calculation sheet</td></tr>
+<tr><td>Member appeal to the plan</td><td>Health plan</td><td>Usually 180 days from the notice; the plan's denial letter states the deadline</td><td>The plan letter, EOB, hospital response or silence</td></tr>
+<tr><td>External review</td><td>Independent reviewer for the plan or state</td><td>4 months from the final internal denial notice</td><td>Final internal denial, clinical and coding evidence</td></tr>
+<tr><td>Medicare claim review</td><td>Medicare contractor</td><td>Redetermination within 120 days of the initial determination</td><td>Medicare Summary Notice and documentation</td></tr>
+<tr><td>Insurance complaint</td><td>State insurance department (fully insured plans)</td><td>Any time</td><td>EOB, letters, timeline</td></tr>
+<tr><td>Federal complaint</td><td>No Surprises Help Desk, 1-800-985-3059; for federal plans the Department of Labor at 1-866-444-3272</td><td>Any time</td><td>Claim, EOB and correspondence</td></tr>
+<tr><td>Suspected fraud hotline</td><td>HHS Office of Inspector General, 1-800-HHS-TIPS</td><td>Any time</td><td>Facts about a pattern of bills, not a billing dispute</td></tr>
+</tbody>
+</table></div>
+
+<p>Worked dates for a bill whose EOB is dated 12 December 2026 and whose statement asks for payment by 9 January 2027. The response date in the corrected-claim letter, 30 days out, is 11 January 2027. The 180-day member appeal deadline runs to 10 June 2027. A Medicare initial determination dated 12 December 2026 has a 120-day redetermination deadline of 11 April 2027. If the plan issues its final internal denial on 5 May 2027, the external review window closes on 5 September 2027. The dates are calendar days unless the notice says business days, and a missed deadline is the one mistake the hospital does not have to argue with.</p>
+
+<h2>Ten mistakes that weaken a code dispute</h2>
+
+<ol>
+<li><b>Disputing from the summary bill.</b> Without the CPT codes there is nothing to point at. Ask for the itemized bill first.</li>
+<li><b>Arguing how sick you felt.</b> The question is what the note documents about the problem, the data and the risk.</li>
+<li><b>Counting minutes.</b> Time is not an element of 99281 to 99285. Time matters for 99291 and 99292, and then only with a time record.</li>
+<li><b>Assuming the ECG split is an error before checking who read it.</b> 93005 plus 93010 from two providers can be correct; 93000 plus a component is the error.</li>
+<li><b>Calling every pair unbundled.</b> A modifier indicator 1 pair with a documented modifier can stand. The letter should name the indicator.</li>
+<li><b>Writing one long letter about the whole bill.</b> A short table with line, code, rule and amount is easier to act on and harder to ignore.</li>
+<li><b>Paying the undisputed part late.</b> Pay the lines that stand, in writing record that the rest is disputed, and keep the account from going to collection.</li>
+<li><b>Skipping the hold request.</b> Ask for it in writing, and ask the plan to hold as well.</li>
+<li><b>Missing the appeal deadline while waiting for the hospital.</b> If the 180-day plan appeal deadline comes sooner than the hospital's answer, file the appeal and add the hospital response when it arrives.</li>
+<li><b>Calling without a log.</b> Write down the date, the name, the reference number and the sentence you were told, and follow up in email the same day.</li>
+</ol>
+
+<h2>The seven-day plan</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Day</th><th>Action</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>Request the itemized bill from the hospital and download the EOB and any denial letter from the plan portal</td><td>A dated request and a folder</td></tr>
+<tr><td>Day 2</td><td>Copy every line into the line sheet; match allowed amounts and patient responsibility; mark the flags</td><td>Case sheet like Case A</td></tr>
+<tr><td>Day 3</td><td>Request the emergency note, the coding worksheet and the time log; ask the plan for the claim and adjustment codes</td><td>Records request</td></tr>
+<tr><td>Day 4</td><td>Test each flagged line against the three rules: MDM grid, NCCI pair, unit descriptor; drop the flags that do not hold</td><td>A final dispute list</td></tr>
+<tr><td>Day 5</td><td>Calculate the dispute at the allowed level and split coinsurance and plan share; write the corrected-claim letter</td><td>Letter and calculation sheet</td></tr>
+<tr><td>Day 6</td><td>Send by the hospital's preferred channel and by email or certified mail; copy the plan if the appeal window is under 60 days</td><td>Proof of sending</td></tr>
+<tr><td>Day 7</td><td>Call the billing office to confirm receipt, get a reference number, and request the collection hold on the account</td><td>Log entry and confirmation</td></tr>
+</tbody>
+</table></div>
+
+<h2>How Itemize handles these lines</h2>
+
+<p>The free <a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize</a> desk runs this audit in a browser tab. Each line takes the description, the CPT or HCPCS code, the units, the billed charge, the allowed amount, the plan payment and the patient share. The tool flags nine error types: duplicate, service not received, upcoded (with a reference amount for the level that should have been billed), unbundled, non-covered, surprise balance bill, missing good faith estimate, and a math error where the columns do not add up. It totals the dispute as the larger of the flagged amount and the gap between what the bill asks and what the EOB says the patient owes, then drafts six letters: the itemized bill request, the billing dispute, the No Surprises Act letter, the internal appeal, the external review request and the 501(r) financial assistance application. It also builds a deadline calendar that exports to .ics and a one-page printable sheet for the records folder. The case stays in the browser's local storage; there is no account, no upload and no network request. The <a href="https://kmisuk9999-stack.github.io/kKk/store/#p15">Itemize Kit</a> adds the 24-page playbook, eight worked bills, the letters, the workbook and the spreadsheet for readers who want the whole set on paper.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>What is upcoding on a hospital bill?</h3>
+<p>Upcoding is billing a code that claims a higher level of service or severity than the record supports. In the emergency department the common shape is 99285 for a visit whose medical decision making was moderate, which would support 99284. Since 1 January 2023 the five emergency department codes, 99281 to 99285, are set by medical decision making alone: the number and complexity of problems addressed, the amount and complexity of data reviewed, and the risk of complications. Two of the three elements must meet the level claimed. The Medicare Claims Processing Manual chapter 12 section 30.6.1.11 states that the volume of documentation should not be the primary influence on the level billed.</p>
+
+<h3>What is unbundling on a medical bill?</h3>
+<p>Unbundling is billing two codes where the rule says one comprehensive code covers both, for example 93005 beside 93000, 80048 beside 80053, an electrocardiogram beside a cardiac stress test, or a same-day evaluation and management visit without modifier 25 on the day of a procedure. The National Correct Coding Initiative pairs the comprehensive code in Column One with the component in Column Two.</p>
+
+<h3>What is an NCCI edit?</h3>
+<p>An NCCI procedure-to-procedure edit is a pair of HCPCS or CPT codes that should not be reported together for the same beneficiary on the same date of service by the same provider. The Column One code is eligible for payment and the Column Two code is denied unless a clinically appropriate NCCI PTP-associated modifier is reported. Each pair carries a modifier indicator: 0 means no modifier bypasses the edit, 1 means a modifier is allowed when the criteria are met. CMS updates the files at least quarterly; the version in effect from 1 January 2026 to 31 March 2026 is Version 32.0.</p>
+
+<h3>Can a hospital bill 93000 and 93005 together?</h3>
+<p>Not when the same entity did the tracing and the interpretation. CPT 93000 is the complete routine electrocardiogram with at least 12 leads, including tracing and interpretation and report; 93005 is the tracing only; 93010 is the interpretation and report only. A single entity that does both bills 93000 alone. When a hospital acquires the tracing and an outside physician reads it, the hospital bills 93005 and the physician bills 93010. Reporting 93000 plus 93005 or 93010 is an unbundled component.</p>
+
+<h3>Can a hospital bill CPT 80053 and 80048 on the same day?</h3>
+<p>No. The 2026 NCCI tables pair 80053, the comprehensive metabolic panel, in Column One with 80048, the basic metabolic panel, in Column Two at modifier indicator 0, so no modifier bypasses the edit. The same is true of 80053 with 80076, the hepatic function panel, also indicator 0. The electrolyte panel 80051 and 80047 sit at indicator 1, meaning a modifier may be allowed for a genuinely distinct repeat with documentation. CPT 80053 also has a medically unlikely edit of 1 unit per patient per date of service, and the 2026 Medicare clinical laboratory fee schedule pays $10.56.</p>
+
+<h3>What is modifier 25 and when is it valid?</h3>
+<p>Modifier 25 tells the payer that an evaluation and management service on the same day as a procedure was significant and separately identifiable, above and beyond the usual pre-operative and post-operative work of the procedure. Medicare's manual gives the test: a visit the same day as suturing a scalp wound can be billed in addition to the repair if a full neurological examination is done for head trauma; billing a visit is not appropriate when the physician only identified the need for sutures and confirmed allergy and immunization status. Different diagnoses are not required, but both the visit and the procedure must be documented well enough to support the claim.</p>
+
+<h3>What is a global surgery period?</h3>
+<p>Medicare assigns surgical codes a global surgery indicator: 000 for endoscopies and some minor procedures with no post-operative days; 010 for other minor procedures with a 10-day post-operative period, 11 days in total counting the surgery day; and 090 for major surgery with one pre-operative day and 90 post-operative days, 92 days in total. The global payment includes pre-operative visits after the decision to operate, the intra-operative service, complications that do not need a return to the operating room, and post-operative follow-up. A separate visit inside the window needs modifier 24 for an unrelated problem or modifier 25 on the day of the procedure.</p>
+
+<h3>What is a medically unlikely edit?</h3>
+<p>A medically unlikely edit, or MUE, is the maximum units of a HCPCS or CPT code that the vast majority of appropriately reported claims carry for one beneficiary, one provider and one date of service. An MUE Adjudication Indicator of 1 is a claim line edit, where lines are tested separately; an indicator of 2 or 3 is a date of service edit, where units for the code are summed across lines and splitting does not raise the limit. Indicator 3 denials can be appealed with clinical documentation. CMS publishes most MUE values and updates them quarterly; the tables effective 1 October 2026 are the 2026 fourth-quarter files and the next update takes effect 1 January 2027. A frequency or units denial often arrives as claim adjustment reason code 151.</p>
+
+<h3>How do I tell a duplicate charge from a legitimate repeat?</h3>
+<p>A duplicate is a second line for a service already billed on the same claim or on another claim for the same date. A repeat is a second service that was ordered and documented, coded with modifier 76 or 77 for procedures or 91 for a laboratory test. On a bill, two lines with the same code, date and revenue code, no repeat modifier and no order look like a duplicate. The remittance codes are different too: claim adjustment reason code 18 is an exact duplicate, and code 97 says the benefit is included in the payment for a service already adjudicated.</p>
+
+<h3>Is a level 5 emergency bill always upcoding?</h3>
+<p>No. A level 5 visit can be correct when the note documents medical decision making of high complexity in two of the three elements, for example a condition with an immediate, significant threat to life or bodily function, extensive data reviewed and high risk. What makes a level 5 bill worth testing is the gap: under the 2026 Medicare fee schedule 99285 pays $171.35 for the physician against $118.24 for 99284, 44.9% more, and the hospital facility payments are $608.43 against $426.30. Ask for the emergency department note and the coding worksheet and compare the elements the coder counted with what the note records.</p>
+
+<h3>What did the UCHealth settlement say?</h3>
+<p>On 12 November 2024 University of Colorado Health agreed to pay $23 million to resolve False Claims Act allegations about emergency department facility claims to Medicare and TRICARE. The settlement agreement describes an automatic rule that coded a claim 99285 whenever vital signs were checked more times than the hours the patient was in the emergency department, excluding visits under 60 minutes, from 1 November 2017 to 31 March 2021. The settlement includes $11.5 million in restitution, interest at 4.0% a year from 12 September 2024, and a $3,910,000 relator share. It is neither an admission of liability nor a concession that the claims were unfounded.</p>
+
+<h3>How do I get the CPT codes for my hospital visit?</h3>
+<p>Ask the hospital's patient financial services or medical records department for the itemized bill with CPT and HCPCS codes, modifiers, units and revenue codes, and for the emergency department note and coding summary. The HIPAA right of access at 45 CFR 164.524 covers the records, and many states have itemized bill statutes. A summary statement usually has no codes; the itemized bill does. If the hospital refuses, put the request in writing and ask for the denial in writing, then raise it with the state insurance department or the plan.</p>
+
+<h3>How long do I have to dispute a coding error?</h3>
+<p>The clock depends on the channel. A health plan member appeal is usually 180 days from the notice; the plan's denial letter states the deadline. External review is generally 4 months from the final internal denial. A Medicare redetermination must be filed within 120 days of the initial determination. There is no general federal deadline for asking a hospital to submit a corrected claim, but sending the letter within 30 days of the statement and asking for a response in 30 days keeps the account from moving to collections.</p>
+
+<h3>What does the allowed amount on the EOB mean?</h3>
+<p>The allowed amount is the maximum a plan will pay for a covered service under its contract, before the patient's cost share. The hospital's charge is its list price and is usually higher. With an in-network provider the patient owes the coinsurance or copay applied to the allowed amount, not to the charge. The EOB prints billed, allowed, plan paid and patient responsibility for each line, plus a claim adjustment reason code where a line was reduced or denied. Disputes are measured at the allowed level, because that is the money the plan and the patient actually pay.</p>
+
+<h3>What do claim adjustment reason codes 18, 97 and 151 mean?</h3>
+<p>Code 18 is an exact duplicate claim or service. Code 97 says the benefit for this service is included in the payment or allowance for another service or procedure that has already been adjudicated. Code 151 says the payer deems the information submitted does not support this many or this frequency of services, which is the usual units denial. Each of the three is the remittance side of a duplicate, an unbundled component or an MUE, and each line can be checked against the itemized bill and the rules in this guide.</p>
+
+<h3>What is Itemize and does it send my data anywhere?</h3>
+<p>Itemize is a free browser tool for a hospital bill. You type the lines and the allowed, paid and patient-share columns from the EOB, and it flags duplicate, not received, upcoded, unbundled, non-covered, surprise, good faith estimate and math errors, totals the dispute, drafts six letters and builds a deadline calendar. It keeps the case in the browser's local storage only: no account, no upload, no network request. It is general information, not legal or medical advice. The $19 Itemize Kit adds the 24-page playbook, eight worked bills, seven letters, the workbook and the spreadsheet.</p>
+
+
+<h2>Worked cases at a glance</h2>
+
+<p>Six cases run through the guide. Case A is the eight-line emergency bill at the facility level. Case B is the physician's half of the same visit. Case C is the electrocardiogram split, Case D the two metabolic panels, Case E the critical care units and Case F the same-day E/M with modifier 25. Each line shows how the dispute is measured at the allowed level and how it splits between the patient's coinsurance and the plan.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Case</th><th>Line and finding</th><th>Charge</th><th>Allowed</th><th>Dispute (allowed)</th><th>Patient 20%</th><th>Plan 80%</th></tr></thead>
+<tbody>
+<tr><td><b>A</b></td><td>99285 recoded to 99284; 93005, 80048 and the second 71046 removed</td><td>$3,031.00</td><td>$963.00 to $645.00</td><td><b>$318.00</b></td><td>$63.60</td><td>$254.40</td></tr>
+<tr><td><b>B</b></td><td>Physician 99285 billed where 99284 is supported, 2026 national</td><td>$890.00</td><td>$171.35 to $118.24</td><td><b>$53.11</b></td><td>$10.62</td><td>$42.49</td></tr>
+<tr><td><b>C</b></td><td>93000 plus 93005 on one claim: the component line comes off</td><td>$458.00</td><td>$93.00 to $62.00</td><td><b>$31.00</b></td><td>$6.20</td><td>$24.80</td></tr>
+<tr><td><b>D</b></td><td>80053 plus 80048 on one date, indicator 0: the BMP comes off</td><td>$308.00</td><td>$42.00 to $24.00</td><td><b>$18.00</b></td><td>$3.60</td><td>$14.40</td></tr>
+<tr><td><b>E</b></td><td>99292 three units billed for an 80-minute critical care stay; one unit supported</td><td>$745.00</td><td>$565.00 to $395.00</td><td><b>$170.00</b></td><td>$34.00</td><td>$136.00</td></tr>
+<tr><td><b>F</b></td><td>99284 with modifier 25 on the day of a 10-day procedure whose note only supports the decision to repair</td><td>$612.00</td><td>$118.24 to $0.00</td><td><b>$118.24</b></td><td>$23.65</td><td>$94.59</td></tr>
+</tbody>
+</table></div>
+
+<h2>Case B: the physician's half of the visit</h2>
+
+<p>The hospital facility claim and the physician claim carry the same five-level code set but different money. Under the 2026 Medicare fee schedule, 99285 pays $171.35 nationally and 99284 pays $118.24. The difference is $53.11, and $53.11 is 44.9% of the level 4 amount. The 2026 relative value units show where it comes from: 99285 carries 5.13 total RVUs and 99284 carries 3.54, a gap of 1.59 RVUs, multiplied by the conversion factor of $33.4009. With a 20% coinsurance the patient's share of the step is $10.62, from $34.27 down to $23.65, and the plan's share is $42.49, from $137.08 down to $94.59. The same claim dropped two levels, from 99285 to 99283, would move $101.88 of allowed amount: $171.35 against $69.47.</p>
+
+<p>The physician claim in Case B also shows why the two claims must be read together. A physician's 99285 and a facility 99285 can both be proper, or one can be wrong while the other is right, because the two codes answer different questions: the physician's level follows medical decision making, and the facility's level follows hospital resources. The 2023 guideline change set the physician level by medical decision making. On the facility side, the UCHealth settlement turned on whether the hospital's own automatic rule reflected hospital resources. When a patient disputes a level, the letter should say which claim it is about and which element is at issue.</p>
+
+<h2>Case F: modifier 25 and the same-day E/M</h2>
+
+<p>Case F is the 99284 physician line with modifier 25 on the same day as a simple wound repair, CPT 12001, a 10-day global procedure. The modifier is valid only if the E/M was significant and separately identifiable and went beyond the usual pre- and post-operative work of the repair. If the note says the patient came in for a 2 cm forearm laceration, the physician examined the wound, decided to repair it and repaired it, the visit's only content was the decision to do the procedure. Under the Medicare manual's own test, billing the E/M would not be appropriate when the physician only identified the need for sutures. The $118.24 allowed for the E/M line would come off, with $23.65 of patient coinsurance and $94.59 of plan payment. If the note instead documents a separate problem at moderate complexity, such as chest pain that needed an ECG and a troponin, the modifier can stand and the E/M is paid beside the repair.</p>
+
+<h2>One page for the folder</h2>
+
+<pre>CODE ERROR DISPUTE SHEET
+
+Account: ____________________   Date of service: ____________   Plan: ____________
+Member ID: __________________   Claim number: _______________   EOB date: ________
+
+LINE  CODE  MOD  UNITS  DESCRIPTION              CHARGE   ALLOWED  FLAG  RULE / WHY
+1     ____  ___  _____  ____________________   ______   ______   ____  __________________
+2     ____  ___  _____  ____________________   ______   ______   ____  __________________
+3     ____  ___  _____  ____________________   ______   ______   ____  __________________
+4     ____  ___  _____  ____________________   ______   ______   ____  __________________
+
+DISPUTE AT ALLOWED: $__________   PATIENT COINSURANCE SHARE: $__________   PLAN SHARE: $__________
+
+RULES CHECKED
+[ ] 2023 E/M guideline: problems, data, risk (two of three elements)
+[ ] NCCI PTP pair and modifier indicator (0 cannot be bypassed; 1 needs a modifier)
+[ ] Modifier 25 or 24 on a same-day or post-operative E/M
+[ ] Global surgery indicator 000 / 010 / 090
+[ ] Duplicate versus repeat (modifiers 76, 77, 91; order documented)
+[ ] Units against the code descriptor and the MUE
+[ ] Site of service: POS 23; revenue center 0450 to 0459 / 0981
+
+SENT
+Letter to billing: __________   Plan appeal deadline: __________
+Response due: __________   Collection hold requested: __________</pre>
+
+<h2>Terms used in this guide</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Allowed amount</td><td>The maximum a plan will pay for a covered service, plus the patient's cost share. The EOB prints it line by line. It is not the charge.</td></tr>
+<tr><td>APC</td><td>Ambulatory payment classification: the hospital outpatient payment group an OPPS code is assigned to. The five emergency department facility payments are APCs 5021 to 5025.</td></tr>
+<tr><td>CARC and RARC</td><td>Claim adjustment reason code and remittance advice remark code: the numbers on the EOB or remittance that explain a reduction or denial (18 duplicate, 97 bundled, 151 frequency or units).</td></tr>
+<tr><td>Charge</td><td>The hospital's list price for the line. Commercial and Medicare payments usually differ from it by a large factor; the charge is still the number the summary bill starts from.</td></tr>
+<tr><td>CLFS</td><td>Clinical Laboratory Fee Schedule: the Medicare fee schedule for lab tests, such as the $10.56 national rate for 80053 in 2026.</td></tr>
+<tr><td>CPT</td><td>Current Procedural Terminology: the AMA code set used for physician services and many hospital outpatient lines.</td></tr>
+<tr><td>DRG and MS-DRG</td><td>Diagnosis related group: the inpatient payment group. An MS-DRG is the Medicare severity version, where a major complication or comorbidity raises the payment.</td></tr>
+<tr><td>E/M</td><td>Evaluation and management: the visit codes, 99281 to 99285 in the emergency department, 99213 to 99215 in the office, 99221 to 99223 in the hospital.</td></tr>
+<tr><td>EOB</td><td>Explanation of benefits: the plan's line by line statement of allowed amount, plan payment, patient responsibility and adjustment codes.</td></tr>
+<tr><td>Global period</td><td>The window of included services around a procedure: 000 (no post-operative days), 010 (10 days, 11 days total) and 090 (90 days, 92 days total with the day before surgery).</td></tr>
+<tr><td>HCPCS</td><td>Healthcare Common Procedure Coding System: the code set for drugs, supplies and some services, alongside CPT.</td></tr>
+<tr><td>MAC</td><td>Medicare Administrative Contractor: the contractor that processes Part B claims for a region and applies the NCCI edits.</td></tr>
+<tr><td>MAI</td><td>MUE adjudication indicator: 1 is a claim line edit; 2 is a date-of-service policy edit; 3 is a date-of-service clinical edit that can be appealed.</td></tr>
+<tr><td>MDM</td><td>Medical decision making: the three elements (problems addressed, data reviewed, risk) that set the emergency department level since 2023.</td></tr>
+<tr><td>Modifier</td><td>A two-digit or letter suffix that changes how a code is read (25 same-day E/M, 24 unrelated post-operative E/M, 59 distinct service, 76 or 77 repeat procedure, 91 repeat lab, 26 and TC components).</td></tr>
+<tr><td>Modifier indicator</td><td>The NCCI value attached to each edit pair: 0 means no modifier bypasses the edit; 1 means an NCCI PTP-associated modifier is allowed when the criteria are met.</td></tr>
+<tr><td>MUE</td><td>Medically unlikely edit: the maximum units of a code for one beneficiary, provider and date of service. Published quarterly; some values are confidential.</td></tr>
+<tr><td>NCCI</td><td>National Correct Coding Initiative: the CMS edit program. Its PTP edits and MUEs are published quarterly; its Policy Manual is revised annually (2026 edition, revised 1 January 2026).</td></tr>
+<tr><td>OPPS</td><td>Outpatient Prospective Payment System: Medicare's payment system for hospital outpatient claims, including the facility side of an emergency visit.</td></tr>
+<tr><td>PFS</td><td>Physician Fee Schedule: Medicare's payment system for physician and practitioner claims.</td></tr>
+<tr><td>Place of service code 23</td><td>The code for an emergency room on a physician claim. ED procedure codes billed with another place of service were the subject of OIG audit A-07-23-05139.</td></tr>
+<tr><td>Revenue code</td><td>The three or four digit code on a UB-04 or 837I claim that names the hospital department (0450 to 0459 emergency, 0300 laboratory, 0320 radiology, 0730 electrocardiogram).</td></tr>
+<tr><td>RVU and conversion factor</td><td>Relative value unit and the dollar multiplier. 2026: $33.4009 under RVU26D; 99285 carries 5.13 total RVUs, 99284 carries 3.54.</td></tr>
+<tr><td>UB-04</td><td>The paper institutional claim form; its electronic version is the 837I. The itemized bill a patient requests is built from the same lines.</td></tr>
+<tr><td>Unbundling</td><td>Reporting separately a service that the rule says is included in a more comprehensive code, such as 93005 beside 93000 or 80048 beside 80053.</td></tr>
+<tr><td>Upcoding</td><td>Billing a code that claims a higher level of service or severity than the documentation supports, such as 99285 for a visit whose medical decision making was moderate.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Where to go next</h2>
+
+<p>If the bill also involves an out-of-network provider at an in-network hospital, read <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/no-surprises-act-balance-billing-qpa/">No Surprises Act balance bills</a> next: the qualifying payment amount and the notice-and-consent rules decide what the patient can be billed for the non-emergency part of the visit. The <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">hospital bill audit guide</a> has the itemized bill request, the eight error types and the six template letters. The <a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize</a> desk runs this audit line by line in the browser, totals the dispute and drafts the letters; the <a href="https://kmisuk9999-stack.github.io/kKk/store/#p15">Itemize Kit</a> ($19 once) adds the playbook, the worked bills, the workbook and the spreadsheet. Every number and date in this guide is reproduced in the calculation file that accompanies it, and the full list of sources follows.</p>
+
+<p class="note"><b>Sources (checked December 2026)</b></p><p class="note">Correct coding and edits: CMS, Medicare NCCI Procedure to Procedure (PTP) Edits (cms.gov); CMS, Medicare NCCI Medically Unlikely Edits and Medically Unlikely Edit Archive (page last modified 7 December 2026; fourth-quarter 2026 files effective 1 October 2026, next files effective 1 January 2027); CMS, Medicare NCCI FAQ Library (13 April 2026); CMS, Medicare NCCI 2026 Medicare Policy Manual, Chapter 1 (revision date 1 January 2026) and Chapter 10 (pathology and laboratory); Medicare NCCI Version 32.0, in effect 1 January 2026 to 31 March 2026. Evaluation and management: American Medical Association, 2023 CPT E/M descriptors and guidelines (effective 1 January 2023); ACEP, 2023 Emergency Department Evaluation and Management Guidelines FAQ; AAFP FPM, Coding and Documentation (15 March 2023). Surgery: CMS Medicare Learning Network, Global Surgery (MLN907166); Medicare Claims Processing Manual chapter 12, sections 30.6.1.11 (medical necessity and volume of documentation), 30.6.6 (modifier 25) and 40.1 (global surgical package, rev. 11287). Rates: CMS Physician Fee Schedule relative value file RVU26D (October 2026 release, conversion factor $33.4009; 2025 conversion factor $32.3465), CY2025 RVU25D, CMS OPPS Addendum B (October 2026) and CMS Clinical Laboratory Fee Schedule 26CLABQ4 (2026). Enforcement: United States ex rel. Sanders v. University of Colorado Health, No. 21-cv-1164 (D. Colo.), settlement agreement and U.S. Attorney's Office press release (12 November 2024), HHS OIG enforcement page (12 November 2024); United States ex rel. Wolf v. Intermountain Healthcare, No. 2:20-cv-00623 (D. Utah), amended complaint (10 October 2025); UnitedHealthcare v. TeamHealth, Tennessee federal court, filings reported by Becker's (28 September 2026). National data: HHS OIG data brief OEI-02-18-00380 (February 2021); RAND, RRA5012-1 (2026); HHS OIG audit A-07-23-05139 (March 2026); Colorado Sun (13 November 2024) and the 2019 analysis it cites. Claim adjustment reason codes and remittance advice remark codes: X12 CARC and RARC lists. All arithmetic and date examples come from work/revenue-sprint/guide71/calc.py (calc.json), which reproduces every figure in the tables. This guide is general information, not legal, medical or financial advice. Read the plan document, the denial notice and the rules for your state before you act.</p>
+</div></div>
+
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">Nothing to install</p>
+  <h2>Itemize: check a hospital bill line by line</h2>
+  <p>Type the lines from the itemized bill and the allowed, paid and patient-share columns from the EOB. Itemize flags duplicates, services not received, upcoding, unbundling, surprise balance bills and math errors, totals the dispute, and drafts six letters and a deadline calendar. No account, no upload, nothing leaves the tab. The $19 Itemize Kit adds the 24-page playbook, eight worked bills, seven letters, the workbook and the spreadsheet.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Open Itemize &rarr;</a>
+  <p><a href="https://kmisuk9999-stack.github.io/kKk/store/#p15">The Itemize Kit ($19 once)</a></p>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">Hospital bill errors: how to audit an itemized bill against your EOB, the federal clocks, and the six letters that get a correction<span>31 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/no-surprises-act-balance-billing-qpa/">No Surprises Act balance bills: the qualifying payment amount, the notice that can waive the protection, and the 120-day patient-provider dispute<span>33 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/should-i-claim-or-pay-out-of-pocket/">Should I claim or pay out of pocket? The break-even for a small insurance claim, the five-year rebuild and the letter that gets it paid<span>25 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/does-home-insurance-claim-raise-premium/">Does filing a home insurance claim raise your premium? The 2026 numbers for one claim and the break-even damage size<span>28 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/is-gap-insurance-worth-it/">Is gap insurance worth it? The 2026 total-loss math, the loan gap by model and the policy that pays<span>30 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/final-paycheck-deadlines-penalties/">Final paycheck deadlines and waiting time penalties by state: what your employer owes, how penalties accrue daily, and the demand letter template<span>38 min</span></a></li>
+  </ul>
+</nav>
+
+</article>
+</main>
+
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send and the money around them: documents, deadlines, pay, health costs and the letters that follow.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize: the hospital bill audit desk.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel: lab results, kept and read properly.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/excess/">Excess: should I claim or pay out of pocket.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">The store</a>
+    </div>
+    <p class="colophon">Written and built by hand. Static HTML and CSS: no cookies, no analytics, no third-party scripts. Not legal, medical or financial advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>
