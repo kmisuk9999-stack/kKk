@@ -76,6 +76,11 @@ window.STORE_CONFIG = {
       title: "The Owed Kit — the rota says 45, the payslip says 40",
       price: 19,
       gumroad: "https://kismet43.gumroad.com/l/owed-kit"
+    },
+    p15: {
+      title: "The Itemize Kit — the bill says $6,232, the EOB says $2,370 allowed",
+      price: 19,
+      gumroad: "https://kismet43.gumroad.com/l/itemize-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Itemize: the bill says $6,232. The EOB says $2,370 allowed.</title>
+<meta name="description" content="Itemize is a hospital bill audit desk. Put in the lines from your itemized bill and the allowed, paid and patient-share columns from your EOB. It flags duplicates, services not received, upcoding, unbundling, surprise balance bills and amounts above a good faith estimate, totals the dispute, and drafts six letters with a deadline calendar. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/" />
+<meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b1119" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Itemize" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Itemize: the bill says $6,232. The EOB says $2,370 allowed." />
+<meta property="og:description" content="Put in the bill lines and the EOB columns. Itemize flags what does not add up, totals the dispute, and drafts the letters and the deadline calendar. Nothing leaves this tab." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/itemize/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/itemize/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Itemize: audit a hospital bill line by line" />
+<meta name="twitter:description" content="Duplicate, upcoded, unbundled, surprise balance bill, above the estimate: flag the lines, see the dispute, copy the letter. Free, no account, no upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/itemize/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261222a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Itemize: the hospital bill audit desk",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/itemize/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Free desk", "price": "0", "priceCurrency": "USD", "description": "Checks each line of a hospital bill against the EOB columns, totals the dispute, builds the evidence list, six letters and the deadline calendar." },
+    { "@type": "Offer", "name": "The Itemize Kit", "price": "19", "priceCurrency": "USD", "description": "The 24-page playbook, eight worked cases, the workbook, the spreadsheet, seven letters and the deadline tables." }
+  ],
+  "description": "A hospital bill audit desk on the lines you type: charge, allowed, plan paid, patient share, and the issue you mark. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Itemize decide whether a charge is a billing error?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Itemize does the arithmetic on the lines you type and drafts the letters. Whether a charge is wrong, covered or medically necessary is confirmed by the provider's billing office and your insurer. The desk marks what does not add up and tells you what to ask." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an itemized bill, and how do I get one?",
+      "acceptedAnswer": { "@type": "Answer", "text": "An itemized bill lists every service with its date, billing code, number of units and charge, instead of one summary total. Ask the billing department for a fully itemized statement in writing. A request for the medical records behind it has a 30-day response time under 45 CFR 164.524, with one 30-day extension allowed. State rules on itemized statements vary." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read an Explanation of Benefits?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Three columns matter. Allowed is the price your plan accepted for the service. Plan paid is what the insurer sent. Patient responsibility is what the plan leaves to you, usually allowed minus plan paid. Compare the last column with what the hospital bill asks you to pay; Itemize computes the difference on each line." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the most common hospital billing errors?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The same service charged twice, a service you never received, a higher-level code than the note supports (upcoding), one procedure split into parts billed separately (unbundling), arithmetic or unit errors, charges a plan denied or does not cover, and out-of-network balance bills. Itemize gives each a flag and turns the flag into a dispute amount." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the No Surprises Act cover?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For people covered by group health plans and individual or group insurance, it bans balance billing and limits cost sharing to in-network levels for most emergency services, for out-of-network services at certain in-network facilities, and for air ambulance services. It does not cover ground ambulance, uncovered services, or an out-of-network facility for non-emergency care. Notice and consent exceptions are narrow." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is patient-provider dispute resolution?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For uninsured and self-pay patients with a good faith estimate, if the total bill from a provider or facility is at least $400 more than the estimate, you can ask HHS to send the bill to an independent reviewer. The request must be postmarked within 120 calendar days of receiving the initial bill and carries a $25 administrative fee, which is credited against what you owe if you win (45 CFR 149.620)." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is 501(r) financial assistance?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nonprofit hospitals under section 501(r) must have a written financial assistance policy and a plain-language summary. The application period runs at least 240 days from the first post-discharge billing statement, and the hospital must refrain from extraordinary collection actions for the first 120 days and give 30 days' written notice before starting them (26 CFR 1.501(r)-6). A patient who qualifies cannot be charged more than amounts generally billed (AGB)." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long do I have to appeal a denial?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For a group health plan, the internal appeal runs at least 180 days from the notice of an adverse benefit determination (29 CFR 2560.503-1(h)(3)(i)), and an external review request can be filed within 4 months of the notice (45 CFR 147.136). For Original Medicare, a redetermination is due within 120 days of the initial determination, then a reconsideration within 180 days of the redetermination notice, then 60 days to an ALJ hearing." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Itemize upload my bill or read it for me?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There is no upload, no camera, no OCR, no account and no network request. You type the numbers and the rule engine runs in this tab. Your case is saved in this browser only, and you can export or import it as a JSON file. Itemize does not send the letters." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it legal or medical advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Itemize is a calculation and drafting aid on the figures you enter. Coverage, medical necessity, deadlines and state rules differ by plan and state. Read your plan document and the denial notice before you act, and take advice for a large or disputed bill." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Itemize">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="3.5" width="22" height="25" rx="3" />
+        <path d="M10 10h12M10 15h12M10 20h6" />
+        <path d="M20.5 20.5h5M23 18v5" />
+      </svg>
+      <span>Itemize</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#1e4a8a" data-paper="#f5f3ec" data-ink-dark="#7fb2f2" data-paper-dark="#0b1119" data-alpha="0.25" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The hospital bill audit desk · lines, codes and the EOB" data-ko="병원 청구서 감사 데스크 · 줄, 코드, EOB">The hospital bill audit desk · lines, codes and the EOB</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="The bill says $6,232. The EOB says $2,370 allowed." data-ko="청구서는 $6,232. EOB의 허용액은 $2,370.">The bill says $6,232. The EOB says $2,370 allowed.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="A hospital bill is a list, and every line can be checked: a duplicate X-ray, a trauma room you never saw, a level 5 visit written up from a level 3 note. Put in the lines from your itemized bill and the allowed, paid and patient-share columns from your EOB. Itemize marks what does not add up, totals the amount in dispute, and drafts the letters and the deadline calendar. Free, in this tab, in about two minutes. Nothing is uploaded." data-ko="병원 청구서는 목록이고, 모든 줄을 확인할 수 있습니다. 두 번 청구된 엑스레이, 써 보지도 않은 외상실, 3등급 기록을 5등급으로 올린 진료 코드. 항목별 청구서의 줄과 EOB의 허용액·지급액·환자 부담 칸을 넣으세요. Itemize가 맞지 않는 부분을 표시하고, 이의 금액을 합산하고, 편지와 마감 달력을 만들어 줍니다. 이 탭 안에서 무료로, 2분이면 됩니다. 아무것도 업로드하지 않습니다.">A hospital bill is a list, and every line can be checked: a duplicate X-ray, a trauma room you never saw, a level 5 visit written up from a level 3 note. Put in the lines from your itemized bill and the allowed, paid and patient-share columns from your EOB. Itemize marks what does not add up, totals the amount in dispute, and drafts the letters and the deadline calendar. Free, in this tab, in about two minutes. Nothing is uploaded.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Audit my bill" data-ko="내 청구서 감사하기">Audit my bill</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#kit" data-en="The Itemize Kit, $19" data-ko="The Itemize Kit, $19">The Itemize Kit, $19</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no bill upload · nothing leaves this browser." data-ko="무료 · 계정 없음 · 청구서 업로드 없음 · 이 브라우저 밖으로 나가지 않습니다.">Free · no account · no bill upload · nothing leaves this browser.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="hero__facts sx-rise" style="--sx-d:5">
+        <div>
+          <b data-en="$1,300" data-ko="$1,300">$1,300</b>
+          <span data-en="average error found in hospital bills over $10,000 in an Equifax audit (ABC News 2001; cited by HuffPost 2017). Old data: treat it as a reason to look, not a rate." data-ko="$10,000을 넘는 병원 청구서에서 발견된 평균 오류액(Equifax 감사, ABC News 2001, HuffPost 2017 인용). 오래된 자료이니 비율이 아니라 확인해 볼 이유로만 보세요.">average error found in hospital bills over $10,000 in an Equifax audit (ABC News 2001; cited by HuffPost 2017). Old data: treat it as a reason to look, not a rate.</span>
+        </div>
+        <div>
+          <b data-en="6.55%" data-ko="6.55%">6.55%</b>
+          <span data-en="Medicare fee-for-service improper payment rate in fiscal 2025, $28.83 billion (CMS, January 2026). Not a rate for patient bills." data-ko="2025회계연도 메디케어 fee-for-service 부적정 지급률, 288.3억 달러(CMS, 2026년 1월). 환자 청구서 오류율이 아닙니다.">Medicare fee-for-service improper payment rate in fiscal 2025, $28.83 billion (CMS, January 2026). Not a rate for patient bills.</span>
+        </div>
+        <div>
+          <b data-en="180 days / 4 months" data-ko="180일 / 4개월">180 days / 4 months</b>
+          <span data-en="the federal floor for a group health plan's internal appeal and an external review request (29 CFR 2560.503-1(h)(3)(i); 45 CFR 147.136)" data-ko="그룹 건강보험의 내부 이의와 외부 검토 요청에 주어진 연방 최소 기한(29 CFR 2560.503-1(h)(3)(i), 45 CFR 147.136)">the federal floor for a group health plan's internal appeal and an external review request (29 CFR 2560.503-1(h)(3)(i); 45 CFR 147.136)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Itemize checks a hospital bill">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Itemize checks a bill" data-ko="Itemize가 청구서를 확인하는 법">How Itemize checks a bill</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="A bill is a list, not a verdict." data-ko="청구서는 판결이 아니라 목록입니다.">A bill is a list, not a verdict.</h3>
+                <p data-en="The summary bill hides the lines; the itemized bill shows them: codes, units and a price for each. Ask for it in writing. Itemize drafts the request, and notes the 30-day response time for the medical-record copy under 45 CFR 164.524." data-ko="요약 청구서는 줄을 감춥니다. 항목별 청구서는 코드, 수량, 항목별 가격을 보여 줍니다. 서면으로 요청하세요. Itemize가 요청서를 쓰고, 45 CFR 164.524에 따른 진료기록 사본의 30일 응답 기한도 적어 줍니다.">The summary bill hides the lines; the itemized bill shows them: codes, units and a price for each. Ask for it in writing. Itemize drafts the request, and notes the 30-day response time for the medical-record copy under 45 CFR 164.524.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="Flag each line. The arithmetic follows." data-ko="줄마다 표시하세요. 계산이 따라옵니다.">Flag each line. The arithmetic follows.</h3>
+                <p data-en="Duplicate, not received, upcoded, unbundled, denied, surprise balance bill, above the good faith estimate, arithmetic. Type what the EOB allowed, paid and left to you. Itemize marks the line, totals the dispute against the bill and shows your share of it." data-ko="중복, 받지 않음, 상향 코딩, 묶음 분리, 부인, 예상 밖 잔액 청구, 견적 초과, 계산 오류. EOB의 허용액·지급액·환자 부담을 넣으세요. Itemize가 줄에 표시하고, 청구액 대비 이의 금액과 그중 내 부담을 보여 줍니다.">Duplicate, not received, upcoded, unbundled, denied, surprise balance bill, above the good faith estimate, arithmetic. Type what the EOB allowed, paid and left to you. Itemize marks the line, totals the dispute against the bill and shows your share of it.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="The letter and the dates are already written." data-ko="편지와 날짜는 이미 써져 있습니다.">The letter and the dates are already written.</h3>
+                <p data-en="Six letters: itemized bill request, billing dispute, No Surprises Act, internal appeal, external review and the 501(r) financial assistance application. A deadline calendar built from the dates you enter: 180 days, 4 months, 120 days, 240 days." data-ko="편지 여섯 통: 항목별 청구서 요청, 청구 이의, No Surprises Act, 내부 이의, 외부 검토, 501(r) 의료비 지원 신청. 입력한 날짜로 만든 마감 달력: 180일, 4개월, 120일, 240일.">Six letters: itemized bill request, billing dispute, No Surprises Act, internal appeal, external review and the 501(r) financial assistance application. A deadline calendar built from the dates you enter: 180 days, 4 months, 120 days, 240 days.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 360 260" width="360" height="260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="16" width="210" height="228" rx="10" stroke-width="1.3" opacity=".6" />
+                <text x="28" y="40" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">ITEMIZED BILL</text>
+                <path d="M28 54h182" opacity=".4" />
+                <text x="28" y="76" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">99285  ED VISIT L5</text>
+                <text x="196" y="76" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" text-anchor="end">3,850</text>
+                <text x="28" y="98" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">71046  CHEST X-RAY</text>
+                <text x="196" y="98" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" text-anchor="end">486</text>
+                <text x="28" y="120" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">TR-1   TRAUMA ROOM</text>
+                <text x="196" y="120" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" text-anchor="end">1,140</text>
+                <text x="28" y="142" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">96374  IV PUSH</text>
+                <text x="196" y="142" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" text-anchor="end">312</text>
+                <text x="28" y="164" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">80053  METABOLIC PANEL</text>
+                <text x="196" y="164" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" text-anchor="end">248</text>
+                <text x="28" y="186" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">93010  ECG</text>
+                <text x="196" y="186" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" text-anchor="end">196</text>
+                <path d="M28 204h182" opacity=".4" />
+                <text x="28" y="228" font-size="11" font-family="Georgia, serif" fill="currentColor" stroke="none">6 lines, 6,232 billed</text>
+                <rect x="240" y="70" width="106" height="112" rx="9" stroke-width="1.2" opacity=".55" />
+                <text x="252" y="92" font-size="9" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">EOB</text>
+                <text x="252" y="116" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">ALLOWED</text>
+                <text x="252" y="134" font-size="19" font-family="Georgia, serif" fill="currentColor" stroke="none">2,370</text>
+                <path d="M252 150h80" opacity=".35" />
+                <text x="252" y="170" font-size="9.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">YOUR SHARE 474</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 360 260" width="360" height="260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="18" width="150" height="72" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="26" y="38" font-size="8.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">CHARGE</text>
+                <text x="26" y="70" font-size="22" font-family="Georgia, serif" fill="currentColor" stroke="none">6,232</text>
+                <rect x="172" y="18" width="174" height="72" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="184" y="38" font-size="8.5" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".6">DISPUTED</text>
+                <text x="184" y="70" font-size="22" font-family="Georgia, serif" fill="currentColor" stroke="none">3,576</text>
+                <path d="M14 104h332" opacity=".3" />
+                <rect x="14" y="122" width="160" height="30" rx="6" fill="currentColor" opacity=".14" stroke="none" />
+                <text x="24" y="141" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">99285  UPCODED   1,950</text>
+                <rect x="14" y="158" width="160" height="30" rx="6" stroke-width="1.1" opacity=".7" />
+                <text x="24" y="177" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">71046  DUPLICATE   486</text>
+                <rect x="14" y="194" width="160" height="30" rx="6" stroke-width="1.1" opacity=".7" />
+                <text x="24" y="213" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none">TR-1   NOT SEEN  1,140</text>
+                <text x="186" y="146" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">CORRECTED</text>
+                <text x="186" y="180" font-size="24" font-family="Georgia, serif" fill="currentColor" stroke="none">2,656</text>
+                <text x="186" y="212" font-size="10" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">YOUR SHARE 2,006</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 360 260" width="360" height="260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="16" width="214" height="228" rx="10" stroke-width="1.3" opacity=".7" />
+                <path d="M30 42h92M30 54h146M30 66h132" opacity=".45" />
+                <path d="M30 92h166M30 108h150M30 124h128M30 140h144M30 156h96" opacity=".35" />
+                <path d="M30 188h70" opacity=".6" />
+                <path d="M150 194l10 10 20-24" stroke-width="2" />
+                <rect x="242" y="26" width="104" height="54" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="254" y="46" font-size="9" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">LETTERS</text>
+                <path d="M254 60h78M254 70h54" opacity=".4" />
+                <rect x="242" y="92" width="104" height="54" rx="8" stroke-width="1.2" opacity=".55" />
+                <text x="254" y="112" font-size="9" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".65">DATES</text>
+                <text x="254" y="130" font-size="10" font-family="Georgia, serif" fill="currentColor" stroke="none">180d 4mo 240d</text>
+                <rect x="242" y="158" width="104" height="64" rx="8" fill="currentColor" opacity=".12" stroke="none" />
+                <text x="254" y="178" font-size="9" font-family="ui-monospace, monospace" fill="currentColor" stroke="none" opacity=".75">CASE FILE</text>
+                <path d="M254 192h76M254 206h50" opacity=".5" />
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Put in the lines. See what does not add up." data-ko="줄을 넣으면 맞지 않는 곳이 보입니다.">Put in the lines. See what does not add up.</h2>
+        <p data-en="Start with the currency and the kind of coverage. Add the bill date and the EOB date so the deadlines can be worked out. Then add each line from the itemized bill: description, code, units, charge, and the allowed, plan-paid and patient-share figures from the EOB. Mark the issue on the line, if there is one. Itemize sets the dispute, the corrected total, the letters and the dates." data-ko="통화와 보험 유형부터 고르세요. 마감일 계산에 쓰는 청구서 날짜와 EOB 날짜를 넣으세요. 그다음 항목별 청구서의 줄을 하나씩 추가합니다. 항목 설명, 코드, 수량, 청구액과 EOB의 허용액·보험 지급액·환자 부담을 적으세요. 문제가 있는 줄에 표시를 남기세요. Itemize가 이의 금액, 정정 후 총액, 편지, 날짜를 만들어 줍니다.">Start with the currency and the kind of coverage. Add the bill date and the EOB date so the deadlines can be worked out. Then add each line from the itemized bill: description, code, units, charge, and the allowed, plan-paid and patient-share figures from the EOB. Mark the issue on the line, if there is one. Itemize sets the dispute, the corrected total, the letters and the dates.</p>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="Your bill and your EOB" data-ko="내 청구서와 EOB">Your bill and your EOB</h3>
+            <span data-en="Nothing is sent anywhere" data-ko="어디로도 전송되지 않습니다">Nothing is sent anywhere</span>
+          </div>
+
+          <div class="examples" role="group" aria-label="Examples">
+            <span class="examples__label" data-en="Try one" data-ko="예시 하나">Try one</span>
+            <button type="button" class="chip" data-example="er" data-en="ER visit" data-ko="응급실 방문">ER visit</button>
+            <button type="button" class="chip" data-example="surgery" data-en="Outpatient surgery" data-ko="외래 수술">Outpatient surgery</button>
+            <button type="button" class="chip" data-example="surprise" data-en="Surprise ER doctors" data-ko="비네트워크 응급의">Surprise ER doctors</button>
+            <button type="button" class="chip" data-example="selfpay" data-en="Uninsured, above estimate" data-ko="무보험, 견적 초과">Uninsured, above estimate</button>
+            <button type="button" class="chip" data-example="clean" data-en="A clean bill" data-ko="맞는 청구서">A clean bill</button>
+          </div>
+
+          <div class="grid grid--3">
+            <label class="field">
+              <span class="field__label" data-en="Currency" data-ko="통화">Currency</span>
+              <select id="currency">
+                <option value="USD">USD · $</option>
+                <option value="GBP">GBP · £</option>
+                <option value="EUR">EUR · €</option>
+                <option value="CAD">CAD · C$</option>
+                <option value="AUD">AUD · A$</option>
+                <option value="INR">INR · ₹</option>
+                <option value="KRW">KRW · ₩</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Coverage" data-ko="보험 유형">Coverage</span>
+              <select id="coverage">
+                <option value="commercial" data-en="Commercial or ACA plan" data-ko="일반 건강보험(ACA·직장)">Commercial or ACA plan</option>
+                <option value="medicare" data-en="Original Medicare (A / B)" data-ko="메디케어 오리지널(A/B)">Original Medicare (A / B)</option>
+                <option value="uninsured" data-en="Uninsured or self-pay" data-ko="무보험·자비 부담">Uninsured or self-pay</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Good faith estimate (optional)" data-ko="사전 견적 (선택)">Good faith estimate (optional)</span>
+              <input type="text" inputmode="decimal" id="gfe" value="" autocomplete="off" />
+              <span class="field__hint" data-en="Uninsured or self-pay: the total on your estimate. A bill $400 or more above it opens the 120-day dispute path." data-ko="무보험·자비 부담: 견적서 총액. 견적보다 $400 이상 많으면 120일 분쟁 경로가 열립니다.">Uninsured or self-pay: the total on your estimate. A bill $400 or more above it opens the 120-day dispute path.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Provider or hospital" data-ko="병원·의료기관">Provider or hospital</span>
+              <input type="text" id="dProvider" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Account number" data-ko="계정 번호">Account number</span>
+              <input type="text" id="dAccount" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Date of service" data-ko="진료일">Date of service</span>
+              <input type="date" id="dDos" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Bill date (first statement)" data-ko="청구서 날짜 (첫 고지)">Bill date (first statement)</span>
+              <input type="date" id="dBillDate" />
+              <span class="field__hint" data-en="Starts the 120-day and 240-day 501(r) clocks." data-ko="501(r)의 120일·240일 기한이 여기서 시작합니다.">Starts the 120-day and 240-day 501(r) clocks.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="EOB or denial date" data-ko="EOB 또는 부인 통지 날짜">EOB or denial date</span>
+              <input type="date" id="dEobDate" />
+              <span class="field__hint" data-en="Starts the 180-day appeal and the 4-month external review." data-ko="180일 이의와 4개월 외부 검토 기한이 여기서 시작합니다.">Starts the 180-day appeal and the 4-month external review.</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Health plan or insurer" data-ko="보험사·플랜">Health plan or insurer</span>
+              <input type="text" id="dPlan" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Your name (optional)" data-ko="이름 (선택)">Your name (optional)</span>
+              <input type="text" id="dName" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="Member ID (optional)" data-ko="회원 번호 (선택)">Member ID (optional)</span>
+              <input type="text" id="dMember" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span class="field__label" data-en="State (optional)" data-ko="주(州) (선택)">State (optional)</span>
+              <input type="text" id="dState" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="rowsHead">
+            <h4 data-en="The bill lines" data-ko="청구서 줄">The bill lines</h4>
+            <span data-en="From the itemized bill and the EOB" data-ko="항목별 청구서와 EOB에서">From the itemized bill and the EOB</span>
+          </div>
+          <div class="rows" id="lines"></div>
+          <p class="rowsEmpty" id="linesEmpty" hidden data-en="No lines yet. Add one line for each charge on the itemized bill, or tap an example above." data-ko="아직 줄이 없습니다. 항목별 청구서의 청구마다 한 줄씩 추가하거나 위 예시를 눌러 보세요.">No lines yet. Add one line for each charge on the itemized bill, or tap an example above.</p>
+          <div class="actions">
+            <button type="button" class="btn btn--small" id="addLine" data-en="+ Add a line" data-ko="+ 줄 추가">+ Add a line</button>
+            <button type="button" class="btn btn--quiet" id="clearBtn" data-en="Clear" data-ko="지우기">Clear</button>
+            <button type="button" class="btn btn--small" id="printBtn" data-en="Print my one-page sheet" data-ko="한 장 시트 인쇄">Print my one-page sheet</button>
+          </div>
+          <div class="fileRow">
+            <button type="button" class="btn btn--small" id="exportBtn" data-en="Save case (JSON)" data-ko="사건 저장 (JSON)">Save case (JSON)</button>
+            <button type="button" class="btn btn--small" id="importBtn" data-en="Open a case" data-ko="사건 불러오기">Open a case</button>
+            <input type="file" id="importInput" accept="application/json,.json" hidden />
+            <span class="helpLine" id="importNote"></span>
+          </div>
+        </div>
+
+        <div class="verdict card card--pad-lg" id="verdictCard" aria-live="polite">
+          <div class="verdict__empty" id="verdictEmpty" data-en="Add at least one line from the bill. The dispute amount, your share, the corrected total and what decides them appear here." data-ko="청구서에서 최소 한 줄을 추가하세요. 이의 금액, 내 부담, 정정 후 총액과 그 근거가 여기 나타납니다.">Add at least one line from the bill. The dispute amount, your share, the corrected total and what decides them appear here.</div>
+          <div id="verdictBody" hidden>
+            <div class="verdict__top">
+              <span class="verdict__name" data-en="Amount in dispute" data-ko="이의 금액">Amount in dispute</span>
+              <span class="tier" id="verdictTier">Nothing flagged</span>
+            </div>
+            <div class="verdict__amount" id="verdictNumber"></div>
+            <p class="verdict__sub" id="verdictSub"></p>
+            <p class="verdict__say" id="verdictSay"></p>
+            <div class="kpiRow" id="kpiRow"></div>
+            <dl class="kv" id="verdictKv"></dl>
+            <ul class="reasonList" id="reasonList"></ul>
+            <div class="actions">
+              <button type="button" class="btn btn--primary btn--small" id="copyLetterBtn" data-en="Copy the letter" data-ko="편지 복사">Copy the letter</button>
+              <button type="button" class="btn btn--small" id="icsBtn" data-en="Add deadlines (.ics)" data-ko="마감일 캘린더 등록 (.ics)">Add deadlines (.ics)</button>
+              <button type="button" class="btn btn--small" id="csvBtn" data-en="Line table (.csv)" data-ko="줄 표 (.csv)">Line table (.csv)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ledger">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The line table." data-ko="줄 대조표.">The line table.</h2>
+        <p data-en="Every line you entered, the EOB columns you have, the issue you marked and the amount Itemize counts for it. The last column is the full flagged charge when it is higher than the dispute amount." data-ko="입력한 모든 줄, 아는 EOB 칸, 표시한 문제, Itemize가 세는 금액입니다. 마지막 열은 표시한 청구액이 이의 금액보다 클 때 그 전액입니다.">Every line you entered, the EOB columns you have, the issue you marked and the amount Itemize counts for it. The last column is the full flagged charge when it is higher than the dispute amount.</p>
+      </div>
+      <div class="planMeta" id="ledgerMeta"></div>
+      <div class="tableWrap">
+        <table class="ledger rebuild" id="ledgerTable">
+          <thead>
+            <tr>
+              <th class="num" data-en="#" data-ko="#">#</th>
+              <th data-en="Service and code" data-ko="항목·코드">Service and code</th>
+              <th class="num" data-en="Charge" data-ko="청구액">Charge</th>
+              <th class="num" data-en="Allowed" data-ko="허용액">Allowed</th>
+              <th class="num" data-en="Patient share" data-ko="환자 부담">Patient share</th>
+              <th data-en="Issue" data-ko="문제">Issue</th>
+              <th class="num" data-en="Disputed" data-ko="이의 금액">Disputed</th>
+              <th class="num" data-en="Corrected total" data-ko="정정 후 청구액">Corrected total</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+      <div class="sumRow" id="ledgerSum"></div>
+      <p class="legendNote" id="ledgerNote"></p>
+    </div>
+  </section>
+
+  <section class="band" id="math">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Four numbers decide the dispute." data-ko="네 숫자가 이의 금액을 정합니다.">Four numbers decide the dispute.</h2>
+        <p data-en="Itemize does not guess what a charge should be. It compares the line on the bill with the columns on your EOB and with the issue you mark. Change any figure and the arithmetic follows." data-ko="Itemize는 청구액이 얼마여야 하는지 추측하지 않습니다. 청구서의 줄을 EOB의 칸, 그리고 직접 표시한 문제와 비교합니다. 숫자를 바꾸면 계산이 따라갑니다.">Itemize does not guess what a charge should be. It compares the line on the bill with the columns on your EOB and with the issue you mark. Change any figure and the arithmetic follows.</p>
+      </div>
+      <div class="mathGrid" data-sx-reveal>
+        <div class="mathCard">
+          <span class="n">01</span>
+          <h3 data-en="The charge" data-ko="청구액">The charge</h3>
+          <p data-en="The amount printed for that line on the itemized bill, times the units. It is the first number you compare with everything else." data-ko="항목별 청구서에 찍힌 그 줄의 금액(수량 포함)입니다. 다른 모든 숫자와 비교하는 첫 기준입니다.">The amount printed for that line on the itemized bill, times the units. It is the first number you compare with everything else.</p>
+        </div>
+        <div class="mathCard">
+          <span class="n">02</span>
+          <h3 data-en="The allowed amount" data-ko="허용액">The allowed amount</h3>
+          <p data-en="The price your plan accepted for the service. A charge above it is the balance gap: an in-network provider generally cannot bill it to you, and an out-of-network emergency bill may fall under the No Surprises Act." data-ko="보험이 그 진료에 인정한 가격입니다. 이를 넘는 청구액이 잔액 차액입니다. 네트워크 내 병원은 보통 이 차액을 청구할 수 없고, 비네트워크 응급 청구는 No Surprises Act가 적용될 수 있습니다.">The price your plan accepted for the service. A charge above it is the balance gap: an in-network provider generally cannot bill it to you, and an out-of-network emergency bill may fall under the No Surprises Act.</p>
+        </div>
+        <div class="mathCard">
+          <span class="n">03</span>
+          <h3 data-en="The EOB share" data-ko="EOB 환자 부담">The EOB share</h3>
+          <p data-en="Allowed minus plan paid is what the EOB leaves to you. If the bill's patient-share column is higher, the gap is an EOB issue on that line even without a flag." data-ko="허용액에서 보험 지급액을 뺀 금액이 EOB가 내게 남긴 부담입니다. 청구서의 환자 부담이 더 크면 표시를 하지 않아도 그 줄은 EOB 불일치로 잡힙니다.">Allowed minus plan paid is what the EOB leaves to you. If the bill's patient-share column is higher, the gap is an EOB issue on that line even without a flag.</p>
+        </div>
+        <div class="mathCard">
+          <span class="n">04</span>
+          <h3 data-en="The flag" data-ko="문제 표시">The flag</h3>
+          <p data-en="Duplicate, not received, upcoded, unbundled, denied, surprise balance bill, above the estimate, arithmetic. The flag sets the dispute amount: the full charge, the excess over a reference, or the balance above the allowed amount." data-ko="중복, 받지 않음, 상향 코딩, 묶음 분리, 부인, 예상 밖 잔액 청구, 견적 초과, 계산 오류. 표시는 이의 금액을 정합니다. 전액, 참고 금액을 넘는 차액, 또는 허용액을 넘는 잔액입니다.">Duplicate, not received, upcoded, unbundled, denied, surprise balance bill, above the estimate, arithmetic. The flag sets the dispute amount: the full charge, the excess over a reference, or the balance above the allowed amount.</p>
+        </div>
+      </div>
+
+      <div class="patternGrid" data-sx-reveal>
+        <div class="pattern">
+          <b data-en="Duplicate" data-ko="중복 청구">Duplicate</b>
+          <span data-en="The same service billed twice, or on two dates. Enter the charge once and flag the second line: the whole charge is in dispute." data-ko="같은 진료가 두 번, 또는 다른 날짜에 청구됐습니다. 한 번만 남기고 두 번째 줄에 표시하세요. 청구액 전액이 이의 금액입니다.">The same service billed twice, or on two dates. Enter the charge once and flag the second line: the whole charge is in dispute.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Service not received" data-ko="받지 않은 진료">Service not received</b>
+          <span data-en="Cancelled, declined, never given, or another patient's item. The charge is in dispute, and the medical record is the evidence that settles it." data-ko="취소·거절했거나 받지 않았거나 다른 환자의 항목입니다. 청구액 전액이 이의 금액이고, 진료기록이 이를 가리는 증거입니다.">Cancelled, declined, never given, or another patient's item. The charge is in dispute, and the medical record is the evidence that settles it.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Upcoded" data-ko="상향 코딩">Upcoded</b>
+          <span data-en="A level 5 visit from a level 3 note, or a longer time than the record supports. Put the expected amount in Reference; the excess over it is the dispute." data-ko="3등급 기록을 5등급 진료로, 또는 기록보다 긴 시간으로 청구했습니다. 참고 금액에 기대 금액을 넣으세요. 이를 넘는 차액이 이의 금액입니다.">A level 5 visit from a level 3 note, or a longer time than the record supports. Put the expected amount in Reference; the excess over it is the dispute.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Unbundled" data-ko="묶음 분리 청구">Unbundled</b>
+          <span data-en="One procedure split into parts billed separately, like a surgical tray inside a facility fee. Put the bundled amount in Reference if you know it, or flag the full line." data-ko="한 시술을 여러 항목으로 나눠 따로 청구했습니다. 시설료에 포함된 수술 트레이처럼요. 묶음 금액을 알면 참고 금액에 넣고, 모르면 줄 전체에 표시하세요.">One procedure split into parts billed separately, like a surgical tray inside a facility fee. Put the bundled amount in Reference if you know it, or flag the full line.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Denied or not covered" data-ko="부인·비급여">Denied or not covered</b>
+          <span data-en="The plan denied it or called it not covered. If you believe it should be covered, the flag puts the charge in dispute and the appeal letter asks the plan why." data-ko="보험이 부인하거나 비급여로 처리했습니다. 보장돼야 한다고 생각하면 표시를 남기고, 이의 편지로 보험에 이유를 묻습니다.">The plan denied it or called it not covered. If you believe it should be covered, the flag puts the charge in dispute and the appeal letter asks the plan why.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Surprise balance bill" data-ko="예상 밖 잔액 청구">Surprise balance bill</b>
+          <span data-en="An out-of-network balance after emergency care, at an in-network facility or by air ambulance. The dispute is the charge above the allowed amount." data-ko="응급 진료, 네트워크 내 시설, 항공 앰뷸런스 뒤의 비네트워크 잔액입니다. 허용액을 넘는 부분이 이의 금액입니다.">An out-of-network balance after emergency care, at an in-network facility or by air ambulance. The dispute is the charge above the allowed amount.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Above the good faith estimate" data-ko="사전 견적 초과">Above the good faith estimate</b>
+          <span data-en="Uninsured or self-pay: put the estimate for the line in Reference and the total in the case field. A bill $400 or more over opens the 120-day PPDR path." data-ko="무보험·자비 부담: 줄의 견적 금액을 참고 금액에, 총액을 사건 칸에 넣으세요. $400 이상 많으면 120일 PPDR 경로가 열립니다.">Uninsured or self-pay: put the estimate for the line in Reference and the total in the case field. A bill $400 or more over opens the 120-day PPDR path.</span>
+        </div>
+        <div class="pattern">
+          <b data-en="Arithmetic or units" data-ko="계산·수량 오류">Arithmetic or units</b>
+          <span data-en="Units times rate does not match the charge, or a number is mistyped. Put the expected amount in Reference and the excess is the dispute." data-ko="수량 × 단가가 청구액과 다르거나 숫자가 잘못 적혔습니다. 기대 금액을 참고 금액에 넣으면 초과분이 이의 금액입니다.">Units times rate does not match the charge, or a number is mistyped. Put the expected amount in Reference and the excess is the dispute.</span>
+        </div>
+      </div>
+      <p class="disclaimer" data-en="Itemize does not decide whether a charge is medically necessary, whether a service is covered under your plan or what your state's billing laws add. Those depend on your plan document, your medical record and the law where you were treated. It checks the arithmetic on the lines you type and tells you which question to ask." data-ko="Itemize는 청구가 의학적으로 필요한지, 보험이 이 진료를 보장하는지, 주법이 무엇을 더하는지 판단하지 않습니다. 보험 약관, 진료기록, 치료받은 지역의 법에 달린 문제입니다. 직접 넣은 줄의 계산을 확인하고, 무엇을 물어볼지 알려 줍니다.">Itemize does not decide whether a charge is medically necessary, whether a service is covered under your plan or what your state's billing laws add. Those depend on your plan document, your medical record and the law where you were treated. It checks the arithmetic on the lines you type and tells you which question to ask.</p>
+    </div>
+  </section>
+
+  <section class="band" id="deadlines">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The clocks that matter, counted from your dates." data-ko="내 날짜에서 세는, 중요한 기한들.">The clocks that matter, counted from your dates.</h2>
+        <p data-en="Enter the bill date and the EOB date above. Itemize works out the federal deadlines that apply to the coverage you chose and adds the follow-up dates for the letter you are sending. Save them to your calendar as an .ics file." data-ko="위에 청구서 날짜와 EOB 날짜를 넣으세요. Itemize가 고른 보험 유형에 맞는 연방 기한을 계산하고, 보내는 편지의 후속 연락 날짜를 더합니다. .ics 파일로 캘린더에 저장하세요.">Enter the bill date and the EOB date above. Itemize works out the federal deadlines that apply to the coverage you chose and adds the follow-up dates for the letter you are sending. Save them to your calendar as an .ics file.</p>
+      </div>
+      <ul class="dlList" id="deadlineList"></ul>
+      <p class="legendNote" id="deadlineNote"></p>
+
+      <div class="tableWrap" style="margin-top:22px">
+        <table class="rebuild">
+          <thead>
+            <tr>
+              <th data-en="Clock" data-ko="기한">Clock</th>
+              <th data-en="Rule" data-ko="규칙">Rule</th>
+              <th data-en="Source" data-ko="출처">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-en="Group health internal appeal" data-ko="그룹 건강보험 내부 이의">Group health internal appeal</td><td data-en="At least 180 days from the notice of an adverse benefit determination. The plan must give a written decision within 60 days (one 60-day extension)." data-ko="보험 부인 통지를 받은 날부터 최소 180일. 보험은 60일 안에 서면 결정을 줘야 함(60일 연장 1회).">At least 180 days from the notice of an adverse benefit determination. The plan must give a written decision within 60 days (one 60-day extension).</td><td>29 CFR 2560.503-1(h)(3)(i), (i)(1)(i)</td></tr>
+            <tr><td data-en="External review" data-ko="외부 검토">External review</td><td data-en="Within 4 months of receipt of the adverse or final internal adverse benefit determination. If there is no matching date, the first day of the fifth month; weekends and federal holidays move to the next business day." data-ko="보험 부인 또는 최종 내부 부인 통지를 받은 날부터 4개월 안. 같은 날짜가 없으면 다섯째 달 1일까지이고, 주말·연방 공휴일이면 다음 영업일로 넘어감.">Within 4 months of receipt of the adverse or final internal adverse benefit determination. If there is no matching date, the first day of the fifth month; weekends and federal holidays move to the next business day.</td><td>45 CFR 147.136(c)(2)(vi), (d)(2)(i)</td></tr>
+            <tr><td data-en="Medicare redetermination" data-ko="메디케어 재결정">Medicare redetermination</td><td data-en="120 days from receipt of the initial determination notice (Medicare Summary Notice or remittance advice). Decision usually within 60 days." data-ko="최초 결정 통지(MSN·RA)를 받은 날부터 120일. 보통 60일 안에 결정.">120 days from receipt of the initial determination notice (Medicare Summary Notice or remittance advice). Decision usually within 60 days.</td><td>CMS MLN006562 (September 2025)</td></tr>
+            <tr><td data-en="Medicare reconsideration" data-ko="메디케어 재심사">Medicare reconsideration</td><td data-en="180 days from the redetermination notice, then 60 days from the QIC decision to an ALJ hearing and 60 days to the Appeals Council." data-ko="재결정 통지를 받은 날부터 180일, QIC 결정 뒤 ALJ 청문회까지 60일, 항소위원회까지 60일.">180 days from the redetermination notice, then 60 days from the QIC decision to an ALJ hearing and 60 days to the Appeals Council.</td><td>CMS MLN006562</td></tr>
+            <tr><td data-en="PPDR (uninsured, self-pay)" data-ko="환자-의료기관 분쟁조정(무보험·자비)">PPDR (uninsured, self-pay)</td><td data-en="120 calendar days from the initial bill, when the total from a provider or facility is at least $400 above the good faith estimate. $25 fee, credited if the reviewer rules for you." data-ko="첫 청구서를 받은 날부터 120일. 기관별 총액이 사전 견적보다 $400 이상 많을 때. 수수료 $25, 승소하면 청구액에서 차감.">120 calendar days from the initial bill, when the total from a provider or facility is at least $400 above the good faith estimate. $25 fee, credited if the reviewer rules for you.</td><td>45 CFR 149.620(b)(1)(ii), (c)(1), (g)</td></tr>
+            <tr><td data-en="501(r) collection hold" data-ko="501(r) 추심 유예">501(r) collection hold</td><td data-en="Nonprofit hospitals must refrain from extraordinary collection actions for 120 days from the first post-discharge billing statement and give 30 days' written notice before starting them." data-ko="비영리 병원은 퇴원 후 첫 청구서를 받은 날부터 120일 동안 강제 추심을 하지 않아야 하며, 시작 전 30일 전에 서면 통지를 줘야 함.">Nonprofit hospitals must refrain from extraordinary collection actions for 120 days from the first post-discharge billing statement and give 30 days' written notice before starting them.</td><td>26 CFR 1.501(r)-6(c)(3)(i), (c)(4)(i)</td></tr>
+            <tr><td data-en="501(r) financial assistance" data-ko="501(r) 의료비 지원">501(r) financial assistance</td><td data-en="The application period ends on the later of 240 days after the first post-discharge billing statement or a later deadline in the hospital's notice." data-ko="신청 기간은 퇴원 후 첫 청구서를 받은 날부터 240일과 병원 통지의 더 늦은 기한 중 늦은 날까지.">The application period ends on the later of 240 days after the first post-discharge billing statement or a later deadline in the hospital's notice.</td><td>26 CFR 1.501(r)-1 (application period); 1.501(r)-6</td></tr>
+            <tr><td data-en="Records request" data-ko="기록 요청">Records request</td><td data-en="A provider must act on a request for your medical records within 30 days; one 30-day extension is allowed with a written statement." data-ko="의료기관은 진료기록 요청에 30일 안에 응해야 하고, 서면 사유가 있으면 30일 연장 1회 가능.">A provider must act on a request for your medical records within 30 days; one 30-day extension is allowed with a written statement.</td><td>45 CFR 164.524(b)(2)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="pack">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="If the bill is wrong: the pack." data-ko="청구서가 틀렸다면: 준비물.">If the bill is wrong: the pack.</h2>
+        <p data-en="Gather the proof before you call. Then send the letter that fits the stage you are at. Tick the proof as you find it; it stays in this browser." data-ko="전화하기 전에 증빙을 모으세요. 그다음 지금 단계에 맞는 편지를 보내세요. 찾은 증빙에 체크하세요. 이 브라우저에만 남습니다.">Gather the proof before you call. Then send the letter that fits the stage you are at. Tick the proof as you find it; it stays in this browser.</p>
+      </div>
+      <div class="packGrid">
+        <div class="card card--pad-lg">
+          <h3 class="packHead" data-en="What to have in front of you" data-ko="미리 준비할 증빙">What to have in front of you</h3>
+          <p class="packNote" id="evidenceNote"></p>
+          <ul class="checkList" id="evidenceList"></ul>
+        </div>
+        <div class="card card--pad-lg">
+          <h3 class="packHead" data-en="Ten questions for the billing office" data-ko="청구 부서에 물을 질문 열 개">Ten questions for the billing office</h3>
+          <p class="packNote" data-en="Ask in writing, and ask for the answer in writing. The line numbers and the codes matter more than the tone." data-ko="글로 묻고, 답도 글로 받으세요. 말투보다 줄 번호와 코드가 중요합니다.">Ask in writing, and ask for the answer in writing. The line numbers and the codes matter more than the tone.</p>
+          <ol class="qList" id="questionList"></ol>
+        </div>
+      </div>
+
+      <div class="card card--pad-lg" style="margin-top:16px">
+        <div class="letterHead">
+          <h3 class="packHead" style="margin:0" data-en="The letter" data-ko="편지">The letter</h3>
+          <div class="tabs" role="tablist" aria-label="Letter type">
+            <button type="button" class="tab" role="tab" id="tabItemized" data-letter="itemized" aria-selected="true" data-en="Itemized request" data-ko="항목별 청구서 요청">Itemized request</button>
+            <button type="button" class="tab" role="tab" id="tabDispute" data-letter="dispute" aria-selected="false" data-en="Billing dispute" data-ko="청구 이의">Billing dispute</button>
+            <button type="button" class="tab" role="tab" id="tabSurprise" data-letter="surprise" aria-selected="false" data-en="No Surprises Act" data-ko="No Surprises Act">No Surprises Act</button>
+            <button type="button" class="tab" role="tab" id="tabAppeal" data-letter="appeal" aria-selected="false" data-en="Insurance appeal" data-ko="보험 내부 이의">Insurance appeal</button>
+            <button type="button" class="tab" role="tab" id="tabExternal" data-letter="external" aria-selected="false" data-en="External review" data-ko="외부 검토">External review</button>
+            <button type="button" class="tab" role="tab" id="tabFinancial" data-letter="financial" aria-selected="false" data-en="501(r) assistance" data-ko="501(r) 의료비 지원">501(r) assistance</button>
+          </div>
+        </div>
+        <p class="packNote" id="letterNote"></p>
+        <p class="letterSubject" id="letterSubject"></p>
+        <textarea id="letterOut" class="letterBox" rows="18" spellcheck="false" aria-label="Letter"></textarea>
+        <div class="actions">
+          <button type="button" class="btn btn--small" id="copyLetterBtn2" data-en="Copy" data-ko="복사">Copy</button>
+          <button type="button" class="btn btn--small" id="regenBtn" data-en="Rebuild from the desk" data-ko="데스크에서 다시 만들기">Rebuild from the desk</button>
+        </div>
+        <div class="deadlineRow" id="deadlineRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="kit">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The Itemize Kit." data-ko="The Itemize Kit.">The Itemize Kit.</h2>
+        <p data-en="The desk checks the bill in front of you. The kit is the whole drawer: the playbook, eight worked bills, the proof checklists, seven ready letters, the workbook and the spreadsheet." data-ko="데스크는 눈앞의 청구서를 확인합니다. 키트는 서랍 전체입니다. 플레이북, 풀어 본 청구서 여덟, 증빙 체크리스트, 바로 쓰는 편지 일곱 통, 워크북과 스프레드시트까지.">The desk checks the bill in front of you. The kit is the whole drawer: the playbook, eight worked bills, the figures for the federal clocks, the proof checklists, seven ready letters, the workbook and the spreadsheet.</p>
+      </div>
+      <div class="kit">
+        <ul class="kit__list card card--pad-lg" style="list-style:none">
+          <li><span class="kit__no">01</span><div><b data-en="A 24-page playbook" data-ko="24쪽 플레이북">A 24-page playbook</b><span data-en="How a hospital bill is built, the eight kinds of error, the EOB columns, the No Surprises Act, the 501(r) assistant, the federal clocks, the phone call, the letter sequence, ten mistakes and the sources." data-ko="병원 청구서가 만들어지는 방식, 여덟 가지 오류, EOB의 칸, No Surprises Act, 501(r) 지원, 연방 기한, 전화 통화, 편지 순서, 실수 열 가지와 출처.">How a hospital bill is built, the eight kinds of error, the EOB columns, the No Surprises Act, the 501(r) assistant, the federal clocks, the phone call, the letter sequence, ten mistakes and the sources.</span></div></li>
+          <li><span class="kit__no">02</span><div><b data-en="Eight worked bills" data-ko="풀어 본 청구서 여덟">Eight worked bills</b><span data-en="The ER bill, the outpatient surgery, the out-of-network ER group, the uninsured estimate, a denial, a duplicate lab, a 501(r) application and a clean bill, worked by hand so you can check the desk." data-ko="응급실 청구서, 외래 수술, 비네트워크 응급의료진, 무보험 견적, 보험 부인, 중복 검사, 501(r) 신청, 맞는 청구서를 데스크와 대조할 수 있게 손으로 풀었습니다.">The ER bill, the outpatient surgery, the out-of-network ER group, the uninsured estimate, a denial, a duplicate lab, a 501(r) application and a clean bill, worked by hand so you can check the desk.</span></div></li>
+          <li><span class="kit__no">03</span><div><b data-en="Seven ready letters" data-ko="바로 쓰는 편지 일곱 통">Seven ready letters</b><span data-en="Itemized bill request, billing dispute, No Surprises Act, insurance internal appeal, external review, 501(r) financial assistance and a phone-call follow-up email." data-ko="항목별 청구서 요청, 청구 이의, No Surprises Act, 보험 내부 이의, 외부 검토, 501(r) 의료비 지원, 전화 뒤 확인 메일.">Itemized bill request, billing dispute, No Surprises Act, insurance internal appeal, external review, 501(r) financial assistance and a phone-call follow-up email.</span></div></li>
+          <li><span class="kit__no">04</span><div><b data-en="Proof checklists and twenty questions" data-ko="증빙 체크리스트와 질문 스무 개">Proof checklists and twenty questions</b><span data-en="Twelve items to gather before you call, ten questions for the billing office and ten more for a denial, a surprise bill or a financial assistance application." data-ko="전화하기 전에 모을 열두 가지, 청구 부서에 물을 질문 열 개, 부인·잔액 청구·의료비 지원 신청에 쓸 질문 열 개.">Twelve items to gather before you call, ten questions for the billing office and ten more for a denial, a surprise bill or a financial assistance application.</span></div></li>
+          <li><span class="kit__no">05</span><div><b data-en="The workbook (DOCX)" data-ko="워크북(DOCX)">The workbook (DOCX)</b><span data-en="Printable forms: the bill line sheet, the dispute total page, the call notes, the letter log and the deadline sheet." data-ko="인쇄용 서식: 청구 줄 시트, 이의 합계 페이지, 통화 메모, 편지 기록, 마감 시트.">Printable forms: the bill line sheet, the dispute total page, the call notes, the letter log and the deadline sheet.</span></div></li>
+          <li><span class="kit__no">06</span><div><b data-en="The spreadsheet (XLSX)" data-ko="스프레드시트(XLSX)">The spreadsheet (XLSX)</b><span data-en="Four sheets with formulas that match the free desk: the bill audit calculator, the line ledger, the proof and dates list and the deadline reference." data-ko="무료 데스크와 같은 수식이 든 네 시트: 청구 감사 계산기, 줄 장부, 증빙·날짜 목록, 마감 참고 표.">Four sheets with formulas that match the free desk: the bill audit calculator, the line ledger, the proof and dates list and the deadline reference.</span></div></li>
+        </ul>
+
+        <div class="card card--pad-lg">
+          <p class="verdict__label" style="margin-top:0" data-en="One payment, no subscription" data-ko="1회 결제, 구독 아님">One payment, no subscription</p>
+          <div class="price"><b>$19</b><span data-en="on Gumroad · PDF + XLSX + DOCX" data-ko="Gumroad · PDF + XLSX + DOCX">on Gumroad · PDF + XLSX + DOCX</span></div>
+          <p style="color:var(--ink-2);font-size:14px" data-en="One overcharge line on a bill pays for this many times over. The kit is the bill-audit drawer you can use at every new statement, and the free desk stays free." data-ko="청구서의 잘못된 줄 하나면 이 값이 여러 번 돌아옵니다. 이 키트는 새 청구서마다 다시 쓰는 청구 감사 서랍이고, 무료 데스크는 계속 무료입니다.">One overcharge line on a bill pays for this many times over. The kit is the bill-audit drawer you can use at every new statement, and the free desk stays free.</p>
+          <div class="sx-cta-row" style="margin-top:16px">
+            <a class="sx-btn sx-btn--primary" id="kitLink" href="https://kismet43.gumroad.com/l/itemize-kit" target="_blank" rel="noopener"><span data-en="Get the Itemize Kit, $19" data-ko="The Itemize Kit 구매, $19">Get the Itemize Kit, $19</span><span class="sx-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="sx-micro" data-en="Instant download · 30-day refund, no questions · the free desk stays free." data-ko="즉시 다운로드 · 30일 환불, 질문 없음 · 무료 데스크는 계속 무료.">Instant download · 30-day refund, no questions · the free desk stays free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions, answered plainly." data-ko="질문, 솔직하게 답합니다.">Questions, answered plainly.</h2>
+      </div>
+      <details>
+        <summary data-en="Does Itemize decide whether a charge is a billing error?" data-ko="Itemize가 청구 오류인지 판단해 주나요?">Does Itemize decide whether a charge is a billing error?</summary>
+        <p data-en="No. Itemize does the arithmetic on the lines you type and drafts the letters. Whether a charge is wrong, covered or medically necessary is confirmed by the provider's billing office and your insurer. The desk marks what does not add up and tells you what to ask." data-ko="아니요. Itemize는 입력한 줄로 계산하고 편지를 씁니다. 청구가 틀렸는지, 보장되는지, 의학적으로 필요한지는 병원 청구 부서와 보험이 확인합니다. 데스크는 맞지 않는 부분을 표시하고 무엇을 물어볼지 알려 줍니다.">No. Itemize does the arithmetic on the lines you type and drafts the letters. Whether a charge is wrong, covered or medically necessary is confirmed by the provider's billing office and your insurer. The desk marks what does not add up and tells you what to ask.</p>
+      </details>
+      <details>
+        <summary data-en="What is an itemized bill, and how do I get one?" data-ko="항목별 청구서는 무엇이고 어떻게 받나요?">What is an itemized bill, and how do I get one?</summary>
+        <p data-en="An itemized bill lists every service with its date, billing code, number of units and charge, instead of one summary total. Ask the billing department for a fully itemized statement in writing. A request for the medical records behind it has a 30-day response time under 45 CFR 164.524, with one 30-day extension allowed. State rules on itemized statements vary." data-ko="항목별 청구서는 합계 하나 대신 모든 진료의 날짜, 청구 코드, 수량, 청구액을 적은 것입니다. 청구 부서에 서면으로 항목별 명세서를 요청하세요. 그 근거가 되는 진료기록 요청은 45 CFR 164.524에 따라 30일 안에 응해야 하고, 30일 연장이 한 번 가능합니다. 항목별 명세서에 관한 주법은 지역마다 다릅니다.">An itemized bill lists every service with its date, billing code, number of units and charge, instead of one summary total. Ask the billing department for a fully itemized statement in writing. A request for the medical records behind it has a 30-day response time under 45 CFR 164.524, with one 30-day extension allowed. State rules on itemized statements vary.</p>
+      </details>
+      <details>
+        <summary data-en="How do I read an Explanation of Benefits?" data-ko="EOB(보험 설명서)는 어떻게 읽나요?">How do I read an Explanation of Benefits?</summary>
+        <p data-en="Three columns matter. Allowed is the price your plan accepted for the service. Plan paid is what the insurer sent. Patient responsibility is what the plan leaves to you, usually allowed minus plan paid. Compare the last column with what the hospital bill asks you to pay; Itemize computes the difference on each line." data-ko="세 칸이 중요합니다. 허용액은 보험이 그 진료에 인정한 가격입니다. 보험 지급은 보험이 보낸 금액입니다. 환자 부담은 보험이 내게 남긴 금액이고 보통 허용액에서 지급액을 뺀 값입니다. 마지막 칸과 병원 청구서가 요구하는 금액을 비교하세요. Itemize가 줄마다 차이를 계산합니다.">Three columns matter. Allowed is the price your plan accepted for the service. Plan paid is what the insurer sent. Patient responsibility is what the plan leaves to you, usually allowed minus plan paid. Compare the last column with what the hospital bill asks you to pay; Itemize computes the difference on each line.</p>
+      </details>
+      <details>
+        <summary data-en="What are the most common hospital billing errors?" data-ko="흔한 병원 청구 오류는 무엇인가요?">What are the most common hospital billing errors?</summary>
+        <p data-en="The same service charged twice, a service you never received, a higher-level code than the note supports (upcoding), one procedure split into parts billed separately (unbundling), arithmetic or unit errors, charges a plan denied or does not cover, and out-of-network balance bills. Itemize gives each a flag and turns the flag into a dispute amount." data-ko="같은 진료가 두 번 청구되거나, 받지 않은 진료가 있거나, 기록보다 높은 등급의 코드(상향 코딩), 한 시술을 나눠 따로 청구(묶음 분리), 계산·수량 오류, 보험이 부인하거나 비급여로 처리한 항목, 비네트워크 잔액 청구가 있습니다. Itemize가 각각에 표시를 달고 이의 금액으로 바꿉니다.">The same service charged twice, a service you never received, a higher-level code than the note supports (upcoding), one procedure split into parts billed separately (unbundling), arithmetic or unit errors, charges a plan denied or does not cover, and out-of-network balance bills. Itemize gives each a flag and turns the flag into a dispute amount.</p>
+      </details>
+      <details>
+        <summary data-en="What does the No Surprises Act cover?" data-ko="No Surprises Act는 무엇을 보장하나요?">What does the No Surprises Act cover?</summary>
+        <p data-en="For people covered by group health plans and individual or group insurance, it bans balance billing and limits cost sharing to in-network levels for most emergency services, for out-of-network services at certain in-network facilities, and for air ambulance services. It does not cover ground ambulance, uncovered services, or an out-of-network facility for non-emergency care. Notice and consent exceptions are narrow." data-ko="그룹 건강보험과 개인·단체 보험이 있는 사람에게, 대부분의 응급 진료, 특정 네트워크 내 시설의 비네트워크 진료, 항공 앰뷸런스에 대해 잔액 청구를 금지하고 본인 부담을 네트워크 내 수준으로 제한합니다. 지상 앰뷸런스, 비급여 진료, 비응급 진료를 비네트워크 시설에서 받은 경우는 해당하지 않습니다. 고지·동의 예외는 좁습니다.">For people covered by group health plans and individual or group insurance, it bans balance billing and limits cost sharing to in-network levels for most emergency services, for out-of-network services at certain in-network facilities, and for air ambulance services. It does not cover ground ambulance, uncovered services, or an out-of-network facility for non-emergency care. Notice and consent exceptions are narrow.</p>
+      </details>
+      <details>
+        <summary data-en="What is patient-provider dispute resolution?" data-ko="환자-의료기관 분쟁조정(PPDR)은 무엇인가요?">What is patient-provider dispute resolution?</summary>
+        <p data-en="For uninsured and self-pay patients with a good faith estimate, if the total bill from a provider or facility is at least $400 more than the estimate, you can ask HHS to send the bill to an independent reviewer. The request must be postmarked within 120 calendar days of receiving the initial bill and carries a $25 administrative fee, which is credited against what you owe if you win (45 CFR 149.620)." data-ko="사전 견적서가 있는 무보험·자비 부담 환자는 기관별 청구 총액이 견적보다 $400 이상 많으면 HHS에 신청해 독립 검토자의 심사를 받을 수 있습니다. 첫 청구서를 받은 날부터 120일 안에 접수해야 하고 수수료는 $25이며, 승소하면 낼 금액에서 차감됩니다(45 CFR 149.620).">For uninsured and self-pay patients with a good faith estimate, if the total bill from a provider or facility is at least $400 more than the estimate, you can ask HHS to send the bill to an independent reviewer. The request must be postmarked within 120 calendar days of receiving the initial bill and carries a $25 administrative fee, which is credited against what you owe if you win (45 CFR 149.620).</p>
+      </details>
+      <details>
+        <summary data-en="What is 501(r) financial assistance?" data-ko="501(r) 의료비 지원은 무엇인가요?">What is 501(r) financial assistance?</summary>
+        <p data-en="Nonprofit hospitals under section 501(r) must have a written financial assistance policy and a plain-language summary. The application period runs at least 240 days from the first post-discharge billing statement, and the hospital must refrain from extraordinary collection actions for the first 120 days and give 30 days' written notice before starting them (26 CFR 1.501(r)-6). A patient who qualifies cannot be charged more than amounts generally billed (AGB)." data-ko="미국 내국세법 501(r)조의 비영리 병원은 서면 의료비 지원 정책과 쉬운 요약본을 갖춰야 합니다. 신청 기간은 퇴원 후 첫 청구서를 받은 날부터 최소 240일이고, 병원은 첫 120일 동안 강제 추심을 하지 않아야 하며 시작 전 30일 전에 서면으로 통지해야 합니다(26 CFR 1.501(r)-6). 자격을 얻은 환자는 일반 청구 금액(AGB)을 넘게 낼 수 없습니다.">Nonprofit hospitals under section 501(r) must have a written financial assistance policy and a plain-language summary. The application period runs at least 240 days from the first post-discharge billing statement, and the hospital must refrain from extraordinary collection actions for the first 120 days and give 30 days' written notice before starting them (26 CFR 1.501(r)-6). A patient who qualifies cannot be charged more than amounts generally billed (AGB).</p>
+      </details>
+      <details>
+        <summary data-en="How long do I have to appeal a denial?" data-ko="보험 부인에 이의를 제기할 수 있는 기간은 얼마인가요?">How long do I have to appeal a denial?</summary>
+        <p data-en="For a group health plan, the internal appeal runs at least 180 days from the notice of an adverse benefit determination (29 CFR 2560.503-1(h)(3)(i)), and an external review request can be filed within 4 months of the notice (45 CFR 147.136). For Original Medicare, a redetermination is due within 120 days of the initial determination, then a reconsideration within 180 days of the redetermination notice, then 60 days to an ALJ hearing." data-ko="그룹 건강보험은 보험 부인 통지를 받은 날부터 최소 180일 안에 내부 이의를 제기하고(29 CFR 2560.503-1(h)(3)(i)), 통지를 받은 날부터 4개월 안에 외부 검토를 요청할 수 있습니다(45 CFR 147.136). 메디케어 오리지널은 최초 결정 후 120일 안에 재결정, 재결정 통지 후 180일 안에 재심사, 그 뒤 60일 안에 ALJ 청문회를 요청합니다.">For a group health plan, the internal appeal runs at least 180 days from the notice of an adverse benefit determination (29 CFR 2560.503-1(h)(3)(i)), and an external review request can be filed within 4 months of the notice (45 CFR 147.136). For Original Medicare, a redetermination is due within 120 days of the initial determination, then a reconsideration within 180 days of the redetermination notice, then 60 days to an ALJ hearing.</p>
+      </details>
+      <details>
+        <summary data-en="Does Itemize upload my bill or read it for me?" data-ko="Itemize가 청구서를 업로드하거나 읽어 주나요?">Does Itemize upload my bill or read it for me?</summary>
+        <p data-en="No. There is no upload, no camera, no OCR, no account and no network request. You type the numbers and the rule engine runs in this tab. Your case is saved in this browser only, and you can export or import it as a JSON file. Itemize does not send the letters." data-ko="아니요. 업로드, 카메라, OCR, 계정, 네트워크 요청이 모두 없습니다. 숫자를 직접 넣으면 규칙 엔진이 이 탭 안에서 돌아갑니다. 사건은 이 브라우저에만 저장되고, JSON 파일로 내보내거나 불러올 수 있습니다. Itemize가 편지를 보내지는 않습니다.">No. There is no upload, no camera, no OCR, no account and no network request. You type the numbers and the rule engine runs in this tab. Your case is saved in this browser only, and you can export or import it as a JSON file. Itemize does not send the letters.</p>
+      </details>
+      <details>
+        <summary data-en="Is it legal or medical advice?" data-ko="법률·의료 자문인가요?">Is it legal or medical advice?</summary>
+        <p data-en="No. Itemize is a calculation and drafting aid on the figures you enter. Coverage, medical necessity, deadlines and state rules differ by plan and state. Read your plan document and the denial notice before you act, and take advice for a large or disputed bill." data-ko="아니요. Itemize는 입력한 숫자로 계산하고 초안을 쓰는 도구입니다. 보장, 의학적 필요성, 기한, 주법은 보험과 주마다 다릅니다. 행동하기 전에 보험 약관과 부인 통지를 읽고, 큰 금액이나 다툼이 있는 청구는 전문가 조언을 받으세요.">No. Itemize is a calculation and drafting aid on the figures you enter. Coverage, medical necessity, deadlines and state rules differ by plan and state. Read your plan document and the denial notice before you act, and take advice for a large or disputed bill.</p>
+      </details>
+    </div>
+  </section>
+
+<section class="sheet" id="sheet" aria-hidden="true">
+  <h1 id="sheetTitle">Itemize: the bill-audit sheet</h1>
+  <p class="meta" id="sheetMeta"></p>
+  <div class="lead" id="sheetLead"></div>
+  <h2 id="sheetTableHead">Flagged lines</h2>
+  <table id="sheetTable"></table>
+  <h2 id="sheetReasonsHead">What decides it</h2>
+  <ul class="reasons" id="sheetReasons"></ul>
+  <h2 id="sheetDatesHead">Deadlines</h2>
+  <p class="retry" id="sheetDates"></p>
+  <h2 id="sheetLetterHead">Letter subject</h2>
+  <p class="retry" id="sheetSubject"></p>
+  <p class="foot" id="sheetFoot"></p>
+  <p class="warn" id="sheetWarn"></p>
+</section>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Itemize · the hospital bill audit desk" data-ko="Itemize · 병원 청구서 감사 데스크">Itemize · the hospital bill audit desk</p>
+        <h2 class="sx-mega__head" data-en="The bill says $6,232. The EOB says $2,370 allowed." data-ko="청구서는 $6,232. EOB의 허용액은 $2,370.">The bill says $6,232. The EOB says $2,370 allowed.</h2>
+        <p class="sx-mega__pitch" data-en="Itemize checks each line of a hospital bill against the EOB columns, totals the dispute, and builds the evidence list, six letters and the deadline calendar. Free, in the tab, with nothing uploaded." data-ko="Itemize는 병원 청구서의 각 줄을 EOB 칸과 대조하고, 이의 금액을 합산하고, 증빙 목록·편지 여섯 통·마감 달력을 만들어 줍니다. 탭 안에서 무료로, 아무것도 올리지 않고.">Itemize checks each line of a hospital bill against the EOB columns, totals the dispute, and builds the evidence list, six letters and the deadline calendar.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="https://kismet43.gumroad.com/l/itemize-kit" target="_blank" rel="noopener"><span data-en="Get the Itemize Kit, $19" data-ko="The Itemize Kit 구매, $19">Get the Itemize Kit, $19</span><span class="sx-arrow" aria-hidden="true">↗</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#desk" data-en="Back to the desk" data-ko="데스크로 돌아가기">Back to the desk</a>
+        </div>
+        <p class="sx-micro" data-en="One payment on Gumroad · no subscription, no account · the free desk stays free." data-ko="Gumroad 1회 결제 · 구독·계정 없음 · 무료 데스크는 계속 무료.">One payment on Gumroad · no subscription, no account · the free desk stays free.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Audit a bill" data-ko="청구서 감사">Audit a bill</a><span data-en="Lines, EOB columns, flags" data-ko="줄, EOB 칸, 문제 표시">Lines, EOB columns, flags</span></li>
+            <li><a href="#ledger" data-en="The line table" data-ko="줄 대조표">The line table</a><span data-en="Charge, allowed, patient share, dispute" data-ko="청구, 허용, 환자 부담, 이의">Charge, allowed, patient share, dispute</span></li>
+            <li><a href="#math" data-en="Eight kinds of error" data-ko="여덟 가지 오류">Eight kinds of error</a><span data-en="Duplicate, upcoded, unbundled, surprise" data-ko="중복, 상향 코딩, 묶음 분리, 잔액 청구">Duplicate, upcoded, unbundled, surprise</span></li>
+            <li><a href="#deadlines" data-en="The deadlines" data-ko="마감일">The deadlines</a><span data-en="180 days, 4 months, 120 days, 240 days" data-ko="180일, 4개월, 120일, 240일">180 days, 4 months, 120 days, 240 days</span></li>
+            <li><a href="#pack" data-en="The pack" data-ko="준비물">The pack</a><span data-en="Proof, questions, six letters" data-ko="증빙, 질문, 편지 여섯 통">Proof, questions, six letters</span></li>
+            <li><a href="#kit" data-en="The Itemize Kit" data-ko="The Itemize Kit">The Itemize Kit</a><span data-en="24 pages · 7 letters · $19" data-ko="24쪽 · 편지 7통 · $19">24 pages · 7 letters · $19</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel</a><span data-en="Lab results, kept and read properly" data-ko="검진 수치를 정리하고 읽기">Lab results, kept and read properly</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/excess/">Excess</a><span data-en="Should I claim or pay out of pocket" data-ko="보험 청구와 직접 부담의 손익">Should I claim or pay out of pocket</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/owed/">Owed</a><span data-en="The rota says 45, the payslip says 40" data-ko="근무표는 45, 급여명세서는 40">The rota says 45, the payslip says 40</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Twenty-eight in one page" data-ko="한 페이지에 28개">Twenty-eight in one page</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/" id="guideLink">Hospital bill errors: the audit, the EOB and the letters</a><span data-en="Eight error types, the federal clocks and the letter" data-ko="여덟 가지 오류, 연방 기한, 편지">Eight error types, the federal clocks and the letter</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/actual-cash-value-vs-replacement-cost/">Actual cash value vs replacement cost</a><span data-en="What insurance pays and the holdback" data-ko="보험이 지급하는 금액과 보류금">What insurance pays and the holdback</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/what-does-renters-insurance-cover/">What does renters insurance cover?</a><span data-en="Limits, exclusions and the smallest loss worth claiming" data-ko="한도, 제외, 청구할 만한 최소 손해">Limits, exclusions and the smallest loss worth claiming</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/is-gap-insurance-worth-it/">Is gap insurance worth it?</a><span data-en="The total-loss math and the loan gap" data-ko="전손 계산과 할부금 차액">The total-loss math and the loan gap</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/unpaid-overtime-payslip-check/">Unpaid overtime: how to check your payslip</a><span data-en="The four numbers and the week ledger" data-ko="네 가지 숫자와 주별 장부">The four numbers and the week ledger</span></li>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word" aria-hidden="true">Itemize</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Itemize · a tool from Halftone Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

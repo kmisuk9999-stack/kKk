@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy · Itemize</title>
+<meta name="description" content="What Itemize stores, where it stores it, and what it never does: no account, no bill upload, no analytics, no third-party scripts." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b1119" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261222a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Itemize · privacy</p>
+  <h1>Nothing leaves the tab.</h1>
+  <p class="sub">Last updated 22 December 2026 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>The figures you type: currency, coverage type, good faith estimate, the case details used in the letters (your name, provider, account number, dates of service, bill date, EOB date, health plan, member ID, state), the bill lines (description, code, units, charge, allowed amount, plan paid, patient share, reference amount, the issue flag and a note), your evidence ticks, the letter type and any edits you make to the letter, and your language choice. No bill file, no photo, no medical record, no account, no location.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In your own browser's local storage, under the key <code>itemize.v1</code>, on this device. A service worker caches the page itself so it opens without a network. There is no account, no server, no database and no backup on our side. The case file you export as JSON is written by your browser to your own device.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. Nothing you type is sent anywhere, and the page has no network connection to this app's authors.</li>
+    <li>No bill reading. There is no camera, no file upload and no text recognition: you type the lines and the EOB figures yourself.</li>
+    <li>No AI model on a server. The line check, the dispute totals, the deadlines, the letters and the calendar file come from a fixed rule engine running in this tab.</li>
+    <li>No contact with your hospital, insurer, state agency or the No Surprises Help Desk. Itemize does not send your letter and does not read your email.</li>
+    <li>No analytics, no cookies, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>Clear any field, press Clear, or clear this site's data in your browser settings, and everything is gone. In private browsing the desk works for that session only.</li>
+    <li>The printed sheet, the calendar file (.ics), the CSV and the JSON case file are written by your own browser to your own device.</li>
+  </ul>
+
+  <h2>Outside the app</h2>
+  <p>The kit is sold on Gumroad, which handles payment and its own data under its own policy. Itemize is a calculation and drafting aid, not legal, medical or financial advice: it does not read your bill or records, does not decide whether a charge is covered or medically necessary, and does not contact your provider or insurer. Your plan document, medical record and the law where you were treated decide those questions.</p>
+
+  <div class="ko" lang="ko">
+    <h2>개인정보 안내 (한국어)</h2>
+    <p><b>저장하는 것</b>: 직접 입력한 값뿐입니다. 통화, 보험 유형, 사전 견적, 편지에 들어가는 사건 정보(이름, 병원, 계정 번호, 진료일, 청구서 날짜, EOB 날짜, 보험사, 회원 번호, 주), 청구서 줄(항목 설명, 코드, 수량, 청구액, 허용액, 보험 지급액, 환자 부담, 참고 금액, 문제 표시, 메모), 증빙 체크 표시, 편지 종류와 수정 내용, 언어 설정입니다. 청구서 파일, 사진, 진료기록, 계정, 위치는 받지 않습니다.</p>
+    <p><b>저장 위치</b>: 이 기기의 브라우저 로컬 저장소(<code>itemize.v1</code>)에만 남습니다. 계정도, 서버도, 데이터베이스도 없습니다. 서비스 워커는 페이지 자체를 캐시해 오프라인에서도 열리게 할 뿐, 입력한 내용은 어디로도 보내지 않습니다. JSON으로 내보낸 사건 파일은 브라우저가 내 기기에 씁니다.</p>
+    <p><b>하지 않는 것</b>: 업로드, 청구서 읽기, 서버 AI, 병원·보험사·주 기관·민원 창구와의 연락, 분석 스크립트, 쿠키, 외부 글꼴, 추적 픽셀. 모두 없습니다. 줄 점검, 이의 금액, 마감일, 편지, 캘린더 파일은 고정 규칙 엔진을 브라우저 안에서 돌린 결과입니다.</p>
+    <p><b>직접 통제</b>: 입력칸을 지우거나 ‘지우기’를 누르거나 브라우저 사이트 데이터를 지우면 모두 사라집니다. 인쇄 시트, 캘린더 파일(.ics), CSV, JSON 사건 파일은 브라우저가 내 기기에 파일로 씁니다.</p>
+    <p><b>앱 밖</b>: 키트 결제는 Gumroad가 처리하며 Gumroad 자체 정책을 따릅니다. Itemize는 계산과 문안 작성을 돕는 도구이며 법률·의료·재무 자문이 아닙니다. 청구서나 진료기록을 읽지 않고, 보장 여부나 의학적 필요성을 판단하지 않으며, 병원이나 보험사에 연락하지 않습니다. 그 판단은 보험 약관, 진료기록, 치료받은 지역의 법이 정합니다.</p>
+  </div>
+
+  <a class="back" href="./">Back to Itemize</a>
+</main>
+</body>
+</html>

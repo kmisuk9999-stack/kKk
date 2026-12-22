@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Itemize: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 900px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Itemize: engine tests</h1>
+<p class="note">Rule engine on the numbers typed in: the line check, the EOB comparison, the dispute totals, the deadline calendar, the letters, the calendar file and the JSON case file. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.ItemizeCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function near(a, b, eps, msg) {
+    if (Math.abs(a - b) > (eps === undefined ? 0.01 : eps)) throw new Error((msg || "near") + " expected " + b + ", got " + a);
+  }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 300)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+
+  var TODAY = "2026-12-22";
+
+  /* ---------- reference tables ---------- */
+
+  t("seven currencies", function () { eq(C.CURRENCIES.length, 7); });
+  t("currencyById falls back to USD", function () { eq(C.currencyById("XXX").code, "USD"); });
+  t("three coverage types, ordered", function () { eq(C.COVERAGES.map(function (x) { return x.id; }), ["commercial", "medicare", "uninsured"]); });
+  t("coverageById falls back to commercial", function () { eq(C.coverageById("nope").id, "commercial"); });
+  t("nine issue flags, ordered", function () { eq(C.FLAGS.map(function (x) { return x.id; }), ["none", "duplicate", "notreceived", "upcoded", "unbundled", "noncovered", "surprise", "gfe", "math"]); });
+  t("flagById falls back to none", function () { eq(C.flagById("nope").id, "none"); });
+  t("four tiers, ordered", function () { eq(C.TIERS.map(function (x) { return x.id; }), ["clean", "minor", "dispute", "major"]); });
+  t("tierById falls back to clean", function () { eq(C.tierById("nope").id, "clean"); });
+  t("defaults: USD, commercial", function () { eq([C.DEFAULTS.currency, C.DEFAULTS.coverage], ["USD", "commercial"]); });
+
+  /* ---------- numbers ---------- */
+
+  t("num plain", function () { eq(C.num("18.5"), 18.5); });
+  t("num thousands commas", function () { eq(C.num("1,234.5"), 1234.5); });
+  t("num decimal comma", function () { eq(C.num("12,5"), 12.5); });
+  t("num leading dollar sign", function () { eq(C.num("$3,850"), 3850); });
+  t("num blank is null", function () { eq(C.num("  "), null); });
+  t("num junk is null", function () { eq(C.num("abc"), null); });
+  t("num zero is zero not null", function () { eq(C.num("0"), 0); });
+  t("round2 rounds half up in cents", function () { eq(C.round2(10.005), 10.01); });
+  t("round4 keeps four places", function () { eq(C.round4(1 / 3), 0.3333); });
+  t("fmtMoney USD whole", function () { eq(C.fmtMoney(810, "USD"), "$810"); });
+  t("fmtMoney USD cents when needed", function () { ok(C.fmtMoney(187.5, "USD").indexOf("187.50") !== -1); });
+  t("fmtMoney GBP", function () { eq(C.fmtMoney(200, "GBP"), "£200"); });
+  t("fmtMoney KRW has no decimals", function () { has(C.fmtMoney(1234567, "KRW"), "1,234,567"); });
+  t("fmtMoney empty for null", function () { eq(C.fmtMoney(null, "USD"), ""); });
+  t("fmtPct one decimal", function () { eq(C.fmtPct(0.5738), "57.4%"); });
+  t("fmtPct drops a zero fraction", function () { eq(C.fmtPct(0.05), "5%"); });
+
+  /* ---------- dates ---------- */
+
+  t("isoToUTC rejects impossible dates", function () { eq(C.isoToUTC("2026-02-30"), null); });
+  t("isoToUTC accepts a real date", function () { ok(C.isoToUTC("2026-12-22") > 0); });
+  t("isISO rejects a label", function () { eq(C.isISO("November"), false); });
+  t("addDays crosses a year end", function () { eq(C.addDays("2026-12-31", 1), "2027-01-01"); });
+  t("addDays 14 from 22 Dec", function () { eq(C.addDays("2026-12-22", 14), "2027-01-05"); });
+  t("addDays 180 from 9 Dec", function () { eq(C.addDays("2026-12-09", 180), "2027-06-07"); });
+  t("addDays 120 from 9 Dec", function () { eq(C.addDays("2026-12-09", 120), "2027-04-08"); });
+  t("addDays 120 from 2 Dec", function () { eq(C.addDays("2026-12-02", 120), "2027-04-01"); });
+  t("addDays 240 from 2 Dec", function () { eq(C.addDays("2026-12-02", 240), "2027-07-30"); });
+  t("addDays on bad date is null", function () { eq(C.addDays("", 3), null); });
+  t("addMonths clamps to month end", function () { eq(C.addMonths("2026-03-31", -1), "2026-02-28"); });
+  t("addMonths leap year", function () { eq(C.addMonths("2024-03-31", -1), "2024-02-29"); });
+  t("addMonths on bad date is null", function () { eq(C.addMonths("x", -2), null); });
+  t("addFourMonths ordinary date", function () { eq(C.addFourMonths("2026-12-09"), "2027-04-09"); });
+  t("addFourMonths Oct 30 becomes Mar 1 (no Feb 30)", function () { eq(C.addFourMonths("2026-10-30"), "2027-03-01"); });
+  t("addFourMonths Dec 31 skips April 31 and the weekend", function () { eq(C.addFourMonths("2026-12-31"), "2027-05-03"); });
+  t("addFourMonths Nov 1", function () { eq(C.addFourMonths("2026-11-01"), "2027-03-01"); });
+  t("addFourMonths Nov 30", function () { eq(C.addFourMonths("2026-11-30"), "2027-03-30"); });
+  t("addFourMonths Aug 31", function () { eq(C.addFourMonths("2027-08-31"), "2027-12-31"); });
+  t("addFourMonths moves a Saturday to Monday", function () { eq(C.addFourMonths("2026-09-03"), "2027-01-04"); });
+  t("addFourMonths on bad date is null", function () { eq(C.addFourMonths("x"), null); });
+  t("daysBetween 14 days", function () { eq(C.daysBetween("2026-12-22", "2027-01-05"), 14); });
+  t("daysBetween negative when passed", function () { eq(C.daysBetween("2026-12-22", "2026-12-20"), -2); });
+  t("fmtDate English", function () { eq(C.fmtDate("2026-11-09", "en"), "9 Nov 2026"); });
+  t("fmtDate Korean", function () { eq(C.fmtDate("2026-11-09", "ko"), "2026년 11월 9일"); });
+
+  /* ---------- one line ---------- */
+
+  t("blank line is zero with one unit", function () {
+    var r = C.lineCalc({});
+    eq([r.units, r.charge, r.unitCharge, r.disputed, r.issue], [1, 0, 0, 0, "none"]);
+  });
+  t("units default to 1 when blank", function () { eq(C.lineCalc({ charge: 500, units: "" }).units, 1); });
+  t("unit charge divides the charge", function () { eq(C.lineCalc({ charge: 100, units: 4 }).unitCharge, 25); });
+  t("EOB patient share from allowed minus paid", function () { eq(C.lineCalc({ allowed: 1900, planPaid: 1520 }).eobPatient, 380); });
+  t("EOB patient share never goes below zero", function () { eq(C.lineCalc({ allowed: 250, planPaid: 300 }).eobPatient, 0); });
+  t("patient gap when billed share exceeds the EOB share", function () { eq(C.lineCalc({ allowed: 140, planPaid: 112, patientResp: 60 }).patientGap, 32); });
+  t("no patient gap when the billed share is at or under", function () { eq(C.lineCalc({ allowed: 140, planPaid: 112, patientResp: 28 }).patientGap, 0); });
+  t("balance gap is charge minus allowed", function () { eq(C.lineCalc({ charge: 3850, allowed: 1900 }).balanceGap, 1950); });
+  t("balance gap is zero without an allowed amount", function () { eq(C.lineCalc({ charge: 3850 }).balanceGap, 0); });
+  t("duplicate dispute is the full charge", function () { eq(C.lineCalc({ charge: 486, flag: "duplicate" }).disputed, 486); });
+  t("not-received dispute is the full charge", function () { eq(C.lineCalc({ charge: 1140, flag: "notreceived" }).disputed, 1140); });
+  t("non-covered dispute is the full charge", function () { eq(C.lineCalc({ charge: 700, flag: "noncovered" }).disputed, 700); });
+  t("upcoded uses the reference amount", function () { eq(C.lineCalc({ charge: 3850, allowed: 1900, ref: 1900, flag: "upcoded" }).disputed, 1950); });
+  t("upcoded without a reference uses the allowed amount", function () { eq(C.lineCalc({ charge: 1000, allowed: 600, flag: "upcoded" }).disputed, 400); });
+  t("upcoded with no reference and no allowed uses the charge", function () { eq(C.lineCalc({ charge: 1000, flag: "upcoded" }).disputed, 1000); });
+  t("unbundled uses the reference amount", function () { eq(C.lineCalc({ charge: 890, ref: 400, flag: "unbundled" }).disputed, 490); });
+  t("unbundled without a reference uses the charge", function () { eq(C.lineCalc({ charge: 890, flag: "unbundled" }).disputed, 890); });
+  t("surprise uses the allowed amount (balance bill)", function () { eq(C.lineCalc({ charge: 2400, allowed: 1200, flag: "surprise" }).disputed, 1200); });
+  t("surprise uses a reference amount when given", function () { eq(C.lineCalc({ charge: 2400, ref: 1000, flag: "surprise" }).disputed, 1400); });
+  t("surprise with neither reference nor allowed uses the charge", function () { eq(C.lineCalc({ charge: 2400, flag: "surprise" }).disputed, 2400); });
+  t("GFE flag uses the reference estimate", function () { eq(C.lineCalc({ charge: 8400, ref: 5900, flag: "gfe" }).disputed, 2500); });
+  t("GFE flag without a reference uses the charge", function () { eq(C.lineCalc({ charge: 8400, flag: "gfe" }).disputed, 8400); });
+  t("math error uses the reference amount", function () { eq(C.lineCalc({ charge: 500, ref: 300, flag: "math" }).disputed, 200); });
+  t("math flag never negative when the charge is lower", function () { eq(C.lineCalc({ charge: 200, ref: 300, flag: "math" }).disputed, 0); });
+  t("no flag but a patient gap becomes an EOB issue", function () {
+    var r = C.lineCalc({ charge: 200, allowed: 140, planPaid: 112, patientResp: 60, flag: "none" });
+    eq([r.issue, r.disputed], ["eob", 32]);
+  });
+  t("no flag and no gap is clean", function () { eq(C.lineCalc({ charge: 220, allowed: 140, planPaid: 112, patientResp: 28 }).issue, "none"); });
+  t("patient share is the billed responsibility when given", function () { eq(C.lineCalc({ charge: 486, patientResp: 486, flag: "duplicate" }).patientShare, 486); });
+  t("patient share falls back to charge minus plan paid", function () { eq(C.lineCalc({ charge: 500, allowed: 400, planPaid: 320 }).patientShare, 180); });
+  t("patient share falls back to the charge", function () { eq(C.lineCalc({ charge: 500 }).patientShare, 500); });
+  t("unknown flag becomes none", function () { eq(C.lineCalc({ charge: 500, flag: "weird" }).flag, "none"); });
+  t("flag dispute never undercuts a larger patient gap", function () {
+    var r = C.lineCalc({ charge: 100, allowed: 50, planPaid: 20, patientResp: 60, flag: "upcoded", ref: 90 });
+    eq(r.disputed, 30);
+  });
+
+  /* ---------- the five worked examples ---------- */
+
+  function ex(id) {
+    return C.examples("en", TODAY).filter(function (e) { return e.id === id; })[0].input;
+  }
+  function exRes(id) { return C.assess(ex(id)); }
+
+  t("er: charge total", function () { eq(exRes("er").totals.charge, 6232); });
+  t("er: allowed total", function () { eq(exRes("er").totals.allowed, 2370); });
+  t("er: plan paid total", function () { eq(exRes("er").totals.planPaid, 1896); });
+  t("er: patient responsibility total", function () { eq(exRes("er").totals.patientResp, 2100); });
+  t("er: EOB patient share total", function () { eq(exRes("er").totals.eobPatient, 474); });
+  t("er: disputed total", function () { eq(exRes("er").totals.disputed, 3576); });
+  t("er: flagged line count", function () { eq(exRes("er").flaggedCount, 3); });
+  t("er: corrected total", function () { eq(exRes("er").totals.correctedTotal, 2656); });
+  t("er: share of the bill", function () { near(exRes("er").share, 3576 / 6232, 0.0001); });
+  t("er: patient share at risk", function () { eq(exRes("er").totals.patientAtRisk, 2006); });
+  t("er: tier is major", function () { eq([exRes("er").tier, exRes("er").verdict], ["major", "flagged"]); });
+  t("er: balance gap total", function () { eq(exRes("er").totals.balanceGap, 3862); });
+  t("er: line 1 issue is upcoded", function () { eq(exRes("er").lines[0].issue, "upcoded"); });
+  t("er: line 2 issue is duplicate", function () { eq(exRes("er").lines[1].issue, "duplicate"); });
+  t("er: line 4 is clean", function () { eq(exRes("er").lines[3].issue, "none"); });
+  t("er: line numbering starts at 1", function () { eq(exRes("er").lines.map(function (r) { return r.no; }), [1, 2, 3, 4, 5, 6]); });
+
+  t("surgery: charge total", function () { eq(exRes("surgery").totals.charge, 12690); });
+  t("surgery: allowed total", function () { eq(exRes("surgery").totals.allowed, 7680); });
+  t("surgery: patient responsibility total", function () { eq(exRes("surgery").totals.patientResp, 2426); });
+  t("surgery: disputed total", function () { eq(exRes("surgery").totals.disputed, 890); });
+  t("surgery: corrected total", function () { eq(exRes("surgery").totals.correctedTotal, 11800); });
+  t("surgery: flagged count", function () { eq(exRes("surgery").flaggedCount, 1); });
+  t("surgery: tier is major", function () { eq(exRes("surgery").tier, "major"); });
+  t("surgery: unbundled line is line 4", function () { eq(exRes("surgery").lines[3].issue, "unbundled"); });
+
+  t("surprise: charge total", function () { eq(exRes("surprise").totals.charge, 10280); });
+  t("surprise: allowed total", function () { eq(exRes("surprise").totals.allowed, 6590); });
+  t("surprise: patient responsibility total", function () { eq(exRes("surprise").totals.patientResp, 1318); });
+  t("surprise: EOB patient share matches", function () { eq(exRes("surprise").totals.eobPatient, 1318); });
+  t("surprise: disputed total", function () { eq(exRes("surprise").totals.disputed, 2190); });
+  t("surprise: corrected total", function () { eq(exRes("surprise").totals.correctedTotal, 8090); });
+  t("surprise: three flagged lines", function () { eq(exRes("surprise").flaggedCount, 3); });
+  t("surprise: tier is major", function () { eq(exRes("surprise").tier, "major"); });
+
+  t("selfpay: charge total", function () { eq(exRes("selfpay").totals.charge, 14300); });
+  t("selfpay: disputed total", function () { eq(exRes("selfpay").totals.disputed, 4500); });
+  t("selfpay: GFE over by 4,500", function () { eq(exRes("selfpay").gfeOver, 4500); });
+  t("selfpay: PPDR eligible", function () { eq(exRes("selfpay").ppdrEligible, true); });
+  t("selfpay: corrected total equals the estimate", function () { eq(exRes("selfpay").totals.correctedTotal, 9800); });
+  t("selfpay: four flagged lines", function () { eq(exRes("selfpay").flaggedCount, 4); });
+  t("selfpay: currency totals have no allowed", function () { eq(exRes("selfpay").totals.allowed, 0); });
+
+  t("clean: charge total", function () { eq(exRes("clean").totals.charge, 315); });
+  t("clean: patient responsibility total", function () { eq(exRes("clean").totals.patientResp, 40); });
+  t("clean: disputed is zero", function () { eq(exRes("clean").totals.disputed, 0); });
+  t("clean: verdict clean, tier clean", function () { eq([exRes("clean").verdict, exRes("clean").tier], ["clean", "clean"]); });
+  t("clean: zero flagged lines", function () { eq(exRes("clean").flaggedCount, 0); });
+  t("clean: corrected equals billed", function () { eq(exRes("clean").totals.correctedTotal, 315); });
+
+  /* ---------- assessment edge cases ---------- */
+
+  t("empty input is verdict empty", function () {
+    var r = C.assess({ lines: [], today: TODAY });
+    eq([r.verdict, r.tier, r.totals.disputed], ["empty", "clean", 0]);
+  });
+  t("lines of zeros are empty", function () {
+    var r = C.assess({ lines: [{ desc: "", charge: "" }], today: TODAY });
+    eq(r.verdict, "empty");
+  });
+  t("strings with commas parse in assess", function () {
+    var r = C.assess({ today: TODAY, lines: [{ desc: "X", units: "2", charge: "1,200", flag: "duplicate" }] });
+    eq([r.totals.charge, r.totals.disputed], [1200, 1200]);
+  });
+  t("GBP currency is kept", function () { eq(C.assess({ currency: "GBP", today: TODAY, lines: [] }).currency, "GBP"); });
+  t("unknown currency falls back to USD", function () { eq(C.assess({ currency: "ZZZ", today: TODAY, lines: [] }).currency, "USD"); });
+  t("tier minor under $100", function () {
+    var r = C.assess({ today: TODAY, lines: [{ desc: "A", charge: 5000, allowed: 4950, planPaid: 4900, patientResp: 100, flag: "none" }] });
+    eq([r.totals.disputed, r.tier], [50, "minor"]);
+  });
+  t("tier dispute at $100", function () {
+    var r = C.assess({ today: TODAY, lines: [{ desc: "A", charge: 5000, allowed: 4950, planPaid: 4850, patientResp: 200, flag: "none" }] });
+    eq([r.totals.disputed, r.tier], [100, "dispute"]);
+  });
+  t("tier major at $500", function () {
+    var r = C.assess({ today: TODAY, lines: [{ desc: "A", charge: 5000, allowed: 4950, planPaid: 4450, patientResp: 1000, flag: "none" }] });
+    eq([r.totals.disputed, r.tier], [500, "major"]);
+  });
+  t("tier major when 15% of a large bill is flagged", function () {
+    var r = C.assess({ today: TODAY, lines: [{ desc: "A", charge: 1000, flag: "duplicate" }, { desc: "B", charge: 200, flag: "none" }] });
+    eq(r.share, 1000 / 1200);
+    var r2 = C.assess({ today: TODAY, lines: [{ desc: "A", charge: 200, flag: "duplicate" }, { desc: "B", charge: 2000, flag: "none" }] });
+    near(r2.share, 200 / 2200, 0.0001);
+    eq(r2.tier, "dispute");
+  });
+  t("tier dispute at 2% share", function () {
+    var r = C.assess({ today: TODAY, lines: [{ desc: "A", charge: 60, flag: "duplicate" }, { desc: "B", charge: 2940, flag: "none" }] });
+    near(r.share, 0.02, 0.0001);
+    eq(r.tier, "dispute");
+  });
+  t("GFE $100 over is not PPDR eligible", function () {
+    var r = C.assess({ coverage: "uninsured", gfe: 5000, today: TODAY, lines: [{ desc: "A", charge: 5100, flag: "gfe", ref: 5000 }] });
+    eq([r.gfeOver, r.ppdrEligible], [100, false]);
+  });
+  t("GFE $400 over is PPDR eligible", function () {
+    var r = C.assess({ coverage: "uninsured", gfe: 5000, today: TODAY, lines: [{ desc: "A", charge: 5400, flag: "gfe", ref: 5000 }] });
+    eq([r.gfeOver, r.ppdrEligible], [400, true]);
+  });
+  t("commercial coverage is never PPDR eligible", function () {
+    var r = C.assess({ coverage: "commercial", gfe: 5000, today: TODAY, lines: [{ desc: "A", charge: 5400, flag: "gfe", ref: 5000 }] });
+    eq(r.ppdrEligible, false);
+  });
+  t("no GFE leaves gfeOver null", function () { eq(C.assess({ today: TODAY, lines: [] }).gfeOver, null); });
+  t("corrected total never goes below zero", function () {
+    var r = C.assess({ today: TODAY, lines: [{ desc: "A", charge: 100, allowed: 0, flag: "duplicate" }, { desc: "B", charge: 50, allowed: 0, flag: "duplicate" }] });
+    eq(r.totals.correctedTotal, 0);
+  });
+
+  /* ---------- deadlines ---------- */
+
+  var erDl = C.deadlines(ex("er"), exRes("er"));
+  function dl(list, id) { return list.filter(function (x) { return x.id === id; })[0]; }
+
+  t("er deadlines: send is tomorrow", function () { eq(dl(erDl, "send").date, "2026-12-23"); });
+  t("er deadlines: follow up in 14 days", function () { eq(dl(erDl, "followup").date, "2027-01-05"); });
+  t("er deadlines: escalate in 30 days", function () { eq(dl(erDl, "escalate").date, "2027-01-21"); });
+  t("er deadlines: internal appeal 180 days from EOB", function () { eq(dl(erDl, "internal").date, "2027-06-07"); });
+  t("er deadlines: internal days left 167", function () { eq(dl(erDl, "internal").daysLeft, 167); });
+  t("er deadlines: external review 4 months from EOB", function () { eq(dl(erDl, "external").date, "2027-04-09"); });
+  t("er deadlines: external days left 108", function () { eq(dl(erDl, "external").daysLeft, 108); });
+  t("er deadlines: 501(r) 120-day hold", function () { eq(dl(erDl, "fap120").date, "2027-04-01"); });
+  t("er deadlines: 501(r) 240-day application period", function () { eq(dl(erDl, "fap240").date, "2027-07-30"); });
+  t("er deadlines: 501(r) 240 days left 220", function () { eq(dl(erDl, "fap240").daysLeft, 220); });
+  t("er deadlines: internal cites the regulation", function () { has(dl(erDl, "internal").cite, "29 CFR 2560.503-1(h)(3)(i)"); });
+  t("er deadlines: external cites the regulation", function () { has(dl(erDl, "external").cite, "45 CFR 147.136"); });
+  t("er deadlines: 501(r) cites the regulation", function () { has(dl(erDl, "fap240").cite, "1.501(r)"); });
+  t("er deadlines: no PPDR for a commercial plan", function () { eq(dl(erDl, "ppdr"), undefined); });
+  t("er deadlines sorted ascending by date", function () {
+    var dated = erDl.filter(function (x) { return x.date; }).map(function (x) { return x.date; });
+    var sorted = dated.slice().sort();
+    eq(dated, sorted);
+  });
+  t("er deadlines have Korean and English labels", function () { ok(dl(erDl, "internal").ko.length > 4 && dl(erDl, "internal").en.length > 4); });
+
+  t("commercial with no dates has only the follow-ups", function () {
+    var r = C.assess(ex("clean"));
+    var list = C.deadlines({ today: TODAY, coverage: "commercial", details: {}, lines: [] }, r);
+    eq(list.map(function (x) { return x.id; }).filter(function (id) { return id.indexOf("-info") === -1; }), ["send", "followup", "escalate"]);
+  });
+  t("medicare adds the 120-day redetermination", function () {
+    var inp = ex("er"); inp.coverage = "medicare";
+    var r = C.assess(inp);
+    var list = C.deadlines(inp, r);
+    eq(dl(list, "redetermination").date, "2027-04-08");
+    ok(dl(list, "reconsideration-info") && dl(list, "reconsideration-info").date === null);
+    eq(dl(list, "internal"), undefined);
+  });
+  t("uninsured with a GFE adds the 120-day PPDR", function () {
+    var inp = ex("selfpay"); var r = C.assess(inp);
+    var list = C.deadlines(inp, r);
+    eq(dl(list, "ppdr").date, "2027-03-20");
+    eq(dl(list, "ppdr").daysLeft, 88);
+  });
+  t("uninsured without a GFE has no PPDR", function () {
+    var inp = ex("selfpay"); inp.gfe = null; var r = C.assess(inp);
+    var list = C.deadlines(inp, r);
+    eq(dl(list, "ppdr"), undefined);
+  });
+  t("deadline days left can be negative", function () {
+    var list = C.deadlines({ today: "2027-07-01", coverage: "commercial", details: { eobDate: "2026-12-09", billDate: "2026-12-02" }, lines: [] }, C.assess({ lines: [], today: "2027-07-01" }));
+    ok(dl(list, "external").daysLeft < 0);
+  });
+
+  /* ---------- letters ---------- */
+
+  var erDet = ex("er").details;
+  var erRes2 = exRes("er");
+
+  t("itemized subject names the provider", function () { has(C.letterSubject("itemized", erDet, erRes2, "en"), "Saint Meridian Hospital"); });
+  t("itemized letter asks for codes", function () {
+    var s = C.letter("itemized", erDet, erRes2, "en");
+    has(s, "CPT"); has(s, "45 CFR 164.524"); has(s, "30 days"); has(s, "5 Jan 2027");
+  });
+  t("dispute letter lists every flagged line and the totals", function () {
+    var s = C.letter("dispute", erDet, erRes2, "en");
+    has(s, "99285"); has(s, "71046"); has(s, "TR-1"); has(s, "$3,576"); has(s, "$2,656"); has(s, "$6,232");
+    lacks(s, "96374");
+  });
+  t("dispute letter asks to pause collection", function () {
+    var s = C.letter("dispute", erDet, erRes2, "en");
+    has(s, "hold"); has(s, "credit reporting");
+  });
+  t("surprise letter cites the No Surprises Act", function () {
+    var s = C.letter("surprise", ex("surprise").details, exRes("surprise"), "en");
+    has(s, "No Surprises Act"); has(s, "$2,190"); has(s, "2799A-1");
+  });
+  t("surprise letter adds PPDR when self-pay with a GFE", function () {
+    var s = C.letter("surprise", ex("selfpay").details, exRes("selfpay"), "en");
+    has(s, "$9,800"); has(s, "$4,500"); has(s, "120 calendar days"); has(s, "$400");
+  });
+  t("appeal letter cites 180 days and asks for the claim file", function () {
+    var s = C.letter("appeal", erDet, erRes2, "en");
+    has(s, "29 CFR 2560.503-1(h)(3)(i)"); has(s, "180 days"); has(s, "claim file"); has(s, "external review");
+  });
+  t("external review letter cites four months", function () {
+    var s = C.letter("external", erDet, erRes2, "en");
+    has(s, "45 CFR 147.136"); has(s, "four months"); has(s, "external review");
+  });
+  t("financial assistance letter cites 501(r)", function () {
+    var s = C.letter("financial", erDet, erRes2, "en");
+    has(s, "501(r)"); has(s, "240-day"); has(s, "120 days"); has(s, "amounts generally billed"); has(s, "30 days");
+  });
+  t("letters fill in the name and account", function () {
+    var d = { name: "Dana Reed", provider: "Saint Meridian Hospital", account: "ER-20418", dos: "2026-11-18",
+      billDate: "2026-12-02", eobDate: "2026-12-09", plan: "Northlane Health PPO", memberId: "NHP-88213" };
+    var s = C.letter("dispute", d, erRes2, "en");
+    has(s, "Dana Reed"); has(s, "ER-20418"); has(s, "18 Nov 2026");
+  });
+  t("letters use the placeholder when the name is blank", function () {
+    has(C.letter("dispute", erDet, erRes2, "en"), "[Your name]");
+  });
+  t("Korean itemized letter", function () {
+    var s = C.letter("itemized", erDet, erRes2, "ko");
+    has(s, "항목별 청구서"); has(s, "45 CFR 164.524"); has(s, "2026년 11월 18일");
+  });
+  t("Korean dispute letter lists the flagged lines", function () {
+    var s = C.letter("dispute", erDet, erRes2, "ko");
+    has(s, "99285"); has(s, "$3,576"); has(s, "정정"); has(s, "보류");
+  });
+  t("Korean appeal letter", function () {
+    var s = C.letter("appeal", erDet, erRes2, "ko");
+    has(s, "내부 이의"); has(s, "180일"); has(s, "외부 검토");
+  });
+  t("Korean financial letter", function () {
+    var s = C.letter("financial", erDet, erRes2, "ko");
+    has(s, "501(r)"); has(s, "240일"); has(s, "120일");
+  });
+  t("no em dash or en dash in any letter kind", function () {
+    ["itemized", "dispute", "surprise", "appeal", "external", "financial"].forEach(function (k) {
+      ["en", "ko"].forEach(function (l) {
+        var s = C.letter(k, erDet, erRes2, l);
+        if (s.indexOf("\u2014") !== -1 || s.indexOf("\u2013") !== -1 || s.indexOf("\u2192") !== -1) throw new Error(k + " " + l);
+      });
+    });
+  });
+  t("subject changes with the kind", function () {
+    var a = C.letterSubject("itemized", erDet, erRes2, "en");
+    var b = C.letterSubject("dispute", erDet, erRes2, "en");
+    var c = C.letterSubject("financial", erDet, erRes2, "en");
+    ok(a !== b && b !== c);
+  });
+
+  /* ---------- calendar file ---------- */
+
+  t("ics wraps a calendar", function () {
+    var s = C.ics(erRes2, erDet, { lang: "en" });
+    has(s, "BEGIN:VCALENDAR"); has(s, "END:VCALENDAR");
+    has(s, "DTSTART;VALUE=DATE:20270607"); has(s, "DTSTART;VALUE=DATE:20270409");
+  });
+  t("ics has one event per dated deadline", function () {
+    var s = C.ics(erRes2, erDet, { lang: "en" });
+    var dated = erDl.filter(function (x) { return x.date; }).length;
+    eq(s.split("BEGIN:VEVENT").length - 1, dated);
+  });
+  t("ics lines are folded to 75 octets and CRLF", function () {
+    var s = C.ics(erRes2, erDet, { lang: "en" });
+    ok(s.indexOf("\r\n") !== -1);
+    s.split("\r\n").forEach(function (line) {
+      if (C.utf8Len(line) > 75) throw new Error("long line " + C.utf8Len(line));
+    });
+  });
+  t("ics in Korean carries Korean summaries", function () {
+    var s = C.ics(erRes2, erDet, { lang: "ko" });
+    has(s, "내부 이의");
+  });
+  t("ics escapes commas and semicolons", function () {
+    eq(C.icsEscape("a,b;c"), "a\\,b\\;c");
+  });
+
+  /* ---------- CSV ---------- */
+
+  t("csv has a BOM and a header row", function () {
+    var s = C.csv(erRes2, "en");
+    eq(s.charCodeAt(0), 0xFEFF);
+    has(s.split("\r\n")[0], "disputed");
+  });
+  t("csv has one row per line plus totals", function () {
+    var s = C.csv(erRes2, "en");
+    eq(s.trim().split("\r\n").length, 1 + 6 + 5);
+  });
+  t("csv total row carries the disputed amount", function () {
+    var s = C.csv(erRes2, "en");
+    has(s, "total,,,,6232"); has(s, "3576");
+  });
+  t("csv quotes a comma in a description", function () {
+    eq(C.csvCell("X-ray, two views"), "\"X-ray, two views\"");
+    eq(C.csvCell("plain"), "plain");
+  });
+  t("csv Korean header", function () { has(C.csv(erRes2, "ko"), "이의 금액"); });
+
+  /* ---------- JSON case file ---------- */
+
+  t("exportCase wraps the app and version", function () {
+    var s = C.exportCase({ lines: [], currency: "USD" });
+    var o = JSON.parse(s);
+    eq([o.app, o.version], ["itemize", "1.0.0"]);
+  });
+  t("importCase round-trips a case", function () {
+    var state = {
+      lang: "en", currency: "GBP", coverage: "medicare", gfe: "1200",
+      details: { name: "Dana", provider: "P", account: "A", dos: "2026-11-18", billDate: "2026-12-02", eobDate: "2026-12-09", plan: "Plan", memberId: "M1", state: "CA", phone: "" },
+      lines: [{ desc: "X-ray", code: "71046", units: "1", charge: "486", allowed: "0", planPaid: "0", patientResp: "486", ref: "", flag: "duplicate", note: "" }],
+      evidence: [1, 3], letterKind: "dispute", letterEdits: {}
+    };
+    var back = C.importCase(C.exportCase(state));
+    eq(back.currency, "GBP"); eq(back.coverage, "medicare"); eq(back.gfe, "1200");
+    eq(back.lines.length, 1); eq(back.lines[0].flag, "duplicate"); eq(back.details.name, "Dana");
+    eq(back.evidence, [1, 3]); eq(back.letterKind, "dispute");
+  });
+  t("importCase rejects junk", function () { eq(C.importCase("not json"), null); });
+  t("importCase rejects a missing lines array", function () { eq(C.importCase("{\"a\":1}"), null); });
+  t("importCase clamps an unknown flag to none", function () {
+    var back = C.importCase(JSON.stringify({ lines: [{ desc: "A", flag: "made-up" }] }));
+    eq(back.lines[0].flag, "none");
+  });
+  t("importCase caps the line count at 60", function () {
+    var lines = []; for (var i = 0; i < 80; i++) lines.push({ desc: "L" + i });
+    var back = C.importCase(JSON.stringify({ lines: lines }));
+    eq(back.lines.length, 60);
+  });
+  t("importCase accepts a bare state object", function () {
+    var back = C.importCase(JSON.stringify({ currency: "EUR", lines: [{ desc: "A" }] }));
+    eq(back.currency, "EUR");
+  });
+
+  /* ---------- evidence and questions ---------- */
+
+  t("twelve evidence items", function () { eq(C.evidence("en").length, 12); });
+  t("evidence in Korean", function () { has(C.evidence("ko")[0].text, "항목별 청구서"); });
+  t("ten billing questions", function () { eq(C.questions("en").length, 10); });
+  t("questions in Korean", function () { has(C.questions("ko")[0].text, "항목별 청구서"); });
+
+  /* ---------- examples ---------- */
+
+  t("five examples in order", function () {
+    eq(C.examples("en", TODAY).map(function (e) { return e.id; }), ["er", "surgery", "surprise", "selfpay", "clean"]);
+  });
+  t("example names in Korean", function () {
+    eq(C.examples("ko", TODAY)[0].name, "응급실 3시간");
+  });
+  t("examples evaluate to the documented disputed totals", function () {
+    var want = { er: 3576, surgery: 890, surprise: 2190, selfpay: 4500, clean: 0 };
+    C.examples("en", TODAY).forEach(function (e) {
+      var r = C.assess(e.input);
+      if (r.totals.disputed !== want[e.id]) throw new Error(e.id + " " + r.totals.disputed);
+    });
+  });
+  t("examples carry today", function () { eq(C.examples("en", TODAY)[0].input.today, TODAY); });
+
+  /* ---------- render results ---------- */
+
+  var pass = 0;
+  var tbody = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    if (r.ok) pass += 1;
+    var tr = document.createElement("tr");
+    var a = document.createElement("td"); a.textContent = String(i + 1);
+    var b = document.createElement("td"); b.textContent = r.name;
+    var c = document.createElement("td");
+    c.className = r.ok ? "pass" : "fail";
+    c.textContent = r.ok ? "ok" : ("FAIL: " + r.detail);
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c);
+    tbody.appendChild(tr);
+  });
+  var summary = document.querySelector("#summary");
+  summary.textContent = pass + "/" + results.length + " passed";
+  summary.className = pass === results.length ? "pass" : "fail";
+  window.__ITEMIZE_TEST__ = { pass: pass, total: results.length, results: results };
+})();
+</script>
+</body>
+</html>
