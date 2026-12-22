@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bureau: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 900px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Bureau: engine tests</h1>
+<p class="note">Rule engine on the items typed in: the reporting period, the 180-day rule, the dispute totals, the deadline calendar, the letters, the calendar file and the JSON case file. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.BureauCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function near(a, b, eps, msg) {
+    if (Math.abs(a - b) > (eps === undefined ? 0.01 : eps)) throw new Error((msg || "near") + " expected " + b + ", got " + a);
+  }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 300)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+
+  var TODAY = "2026-12-23";
+
+  function item(over) {
+    var base = { creditor: "Test Creditor", account: "1234", type: "collection", status: "collection", balance: 1000, dofd: "2020-01-15", eventDate: "", opened: "", bureaus: ["eq", "ex", "tu"], claim: "none", disputedBefore: "no", disputedDate: "", note: "" };
+    Object.keys(over || {}).forEach(function (k) { base[k] = over[k]; });
+    return base;
+  }
+  function mkItem(over) {
+    return C.itemCalc(item(over), { today: TODAY });
+  }
+
+  /* ---------- reference tables ---------- */
+
+  t("three nationwide bureaus in order", function () { eq(C.REPORTS.map(function (x) { return x.id; }), ["eq", "ex", "tu"]); });
+  t("Equifax dispute address is the published one", function () { eq(C.reportById("eq").addr[1], "P.O. Box 740256, Atlanta, GA 30374-0256"); });
+  t("Experian dispute address is the published one", function () { eq(C.reportById("ex").addr[1], "P.O. Box 4500, Allen, TX 75013"); });
+  t("TransUnion dispute address is the published one", function () { eq(C.reportById("tu").addr[1], "P.O. Box 2000, Chester, PA 19016"); });
+  t("reportById falls back to null", function () { eq(C.reportById("xx"), null); });
+  t("ten account types", function () { eq(C.TYPES.length, 10); });
+  t("typeById falls back to the first", function () { eq(C.typeById("nope").id, "credit_card"); });
+  t("twelve report statuses", function () { eq(C.STATUSES.length, 12); });
+  t("statusById falls back to current", function () { eq(C.statusById("nope").id, "current"); });
+  t("thirteen claims including none", function () { eq(C.CLAIMS.length, 13); });
+  t("claimById falls back to none", function () { eq(C.claimById("nope").id, "none"); });
+  t("five prior-dispute states", function () { eq(C.PRIOR.map(function (p) { return p.id; }), ["no", "verified", "pending", "changed", "deleted"]); });
+  t("four actions in order", function () { eq(C.ACTIONS.map(function (a) { return a.id; }), ["none", "dispute", "obsolete", "block"]); });
+  t("five tiers in order", function () { eq(C.TIERS.map(function (x) { return x.id; }), ["clean", "check", "dispute", "strong", "urgent"]); });
+  t("tierById falls back to clean", function () { eq(C.tierById("zzz").id, "clean"); });
+
+  /* ---------- numbers ---------- */
+
+  t("num parses a plain number", function () { eq(C.num("1,148"), 1148); });
+  t("num parses a dollar amount", function () { eq(C.num("$14,320.50"), 14320.5); });
+  t("num parses a European decimal comma", function () { eq(C.num("12,5"), 12.5); });
+  t("num returns null for blank", function () { eq(C.num("  "), null); });
+  t("num returns null for junk", function () { eq(C.num("abc"), null); });
+  t("fmtMoney formats a dollar amount", function () { eq(C.fmtMoney(1148, "USD"), "$1,148"); });
+  t("fmtMoney keeps cents when present", function () { eq(C.fmtMoney(1148.5, "USD"), "$1,148.50"); });
+  t("fmtMoney handles zero", function () { eq(C.fmtMoney(0, "USD"), "$0"); });
+  t("fmtPct rounds to one decimal", function () { eq(C.fmtPct(0.574), "57.4%"); });
+  t("fmtPct drops a trailing zero", function () { eq(C.fmtPct(0.15), "15%"); });
+
+  /* ---------- dates ---------- */
+
+  t("isoToUTC rejects an impossible date", function () { eq(C.isISO("2026-02-30"), false); });
+  t("isoToUTC accepts a leap day", function () { ok(C.isISO("2024-02-29")); });
+  t("addDays crosses a month end", function () { eq(C.addDays("2026-12-31", 1), "2027-01-01"); });
+  t("addDays crosses a leap day", function () { eq(C.addDays("2024-02-28", 1), "2024-02-29"); });
+  t("addDays handles a negative step", function () { eq(C.addDays("2026-01-01", -1), "2025-12-31"); });
+  t("addDays on junk returns null", function () { eq(C.addDays("not a date", 1), null); });
+  t("addYears is a plain year", function () { eq(C.addYears("2020-06-10", 7), "2027-06-10"); });
+  t("addYears clamps 29 February", function () { eq(C.addYears("2024-02-29", 1), "2025-02-28"); });
+  t("addYears keeps 29 February on a leap year", function () { eq(C.addYears("2020-02-29", 4), "2024-02-29"); });
+  t("addMonths clamps to the month end", function () { eq(C.addMonths("2026-01-31", 1), "2026-02-28"); });
+  t("addMonths crosses a year", function () { eq(C.addMonths("2026-11-15", 3), "2027-02-15"); });
+  t("daysBetween counts calendar days", function () { eq(C.daysBetween("2026-12-23", "2027-01-22"), 30); });
+  t("daysBetween is negative in the past", function () { eq(C.daysBetween("2026-12-23", "2024-12-07"), -746); });
+  t("isWeekend knows a Saturday", function () { eq(C.isWeekend("2026-12-26"), true); });
+  t("isWeekend knows a Wednesday", function () { eq(C.isWeekend("2026-12-23"), false); });
+  t("addBusinessDays skips a weekend", function () { eq(C.addBusinessDays("2026-12-23", 5), "2026-12-30"); });
+  t("addBusinessDays 4 lands on Tuesday", function () { eq(C.addBusinessDays("2026-12-23", 4), "2026-12-29"); });
+  t("addBusinessDays from a Thursday", function () { eq(C.addBusinessDays("2026-12-24", 3), "2026-12-29"); });
+  t("addBusinessDays 0 returns the same day", function () { eq(C.addBusinessDays("2026-12-23", 0), "2026-12-23"); });
+  t("addBusinessDays 1 from a Friday lands on Monday", function () { eq(C.addBusinessDays("2026-12-25", 1), "2026-12-28"); });
+  t("addBusinessDays 10 from 23 Dec", function () { eq(C.addBusinessDays("2026-12-23", 10), "2027-01-06"); });
+  t("fmtDate in English", function () { eq(C.fmtDate("2026-12-23", "en"), "23 Dec 2026"); });
+  t("fmtDate in Korean", function () { eq(C.fmtDate("2026-12-23", "ko"), "2026년 12월 23일"); });
+  t("fmtDate passes a non-ISO string through", function () { eq(C.fmtDate("soon", "en"), "soon"); });
+  t("fmtMonthYear in English", function () { eq(C.fmtMonthYear("2026-12-23", "en"), "Dec 2026"); });
+
+  /* ---------- the reporting period ---------- */
+
+  t("collection: 180 days then 7 years", function () {
+    var p = C.reportingPeriod({ status: "collection", dofd: "2017-06-10" });
+    eq([p.start, p.end, p.years], ["2017-12-07", "2024-12-07", 7]);
+  });
+  t("collection period cites 1681c(a)(4) and (c)(1)", function () {
+    var p = C.reportingPeriod({ status: "collection", dofd: "2017-06-10" });
+    has(p.cite, "1681c(a)(4)");
+    has(p.cite, "(c)(1)");
+  });
+  t("charge-off uses the same 180-day rule", function () {
+    eq(C.reportingPeriod({ status: "chargeoff", dofd: "2021-03-15" }).end, "2028-09-11");
+  });
+  t("a 30-day late uses the late date plus 7 years", function () {
+    var p = C.reportingPeriod({ status: "late30", dofd: "2024-02-14" });
+    eq([p.rule, p.start, p.end], ["late7", "2024-02-14", "2031-02-14"]);
+  });
+  t("late period cites 1681c(a)(5)", function () { has(C.reportingPeriod({ status: "late90", dofd: "2020-01-01" }).cite, "1681c(a)(5)"); });
+  t("bankruptcy is 10 years from the order date", function () {
+    var p = C.reportingPeriod({ status: "bankruptcy", eventDate: "2020-05-01" });
+    eq([p.years, p.end], [10, "2030-05-01"]);
+    has(p.cite, "1681c(a)(1)");
+  });
+  t("judgment is 7 years from entry", function () {
+    var p = C.reportingPeriod({ status: "judgment", eventDate: "2023-02-01" });
+    eq([p.years, p.end], [7, "2030-02-01"]);
+    has(p.cite, "1681c(a)(2)");
+  });
+  t("paid tax lien is 7 years from payment", function () {
+    var p = C.reportingPeriod({ status: "taxlien", eventDate: "2024-03-01" });
+    eq(p.end, "2031-03-01");
+    has(p.cite, "1681c(a)(3)");
+  });
+  t("repossession is 7 years from the event", function () {
+    var p = C.reportingPeriod({ status: "repo", eventDate: "2022-07-04" });
+    eq(p.end, "2029-07-04");
+  });
+  t("foreclosure is 7 years from the event", function () {
+    eq(C.reportingPeriod({ status: "foreclosure", eventDate: "2021-01-01" }).end, "2028-01-01");
+  });
+  t("a current account has no period", function () { eq(C.reportingPeriod({ status: "current", dofd: "2020-01-01" }), null); });
+  t("a collection without a date has no period", function () { eq(C.reportingPeriod({ status: "collection" }), null); });
+  t("a bankruptcy needs the event date, not the dofd", function () { eq(C.reportingPeriod({ status: "bankruptcy", dofd: "2020-01-01" }), null); });
+  t("the 180 days is counted on the date, not the month", function () {
+    eq(C.reportingPeriod({ status: "collection", dofd: "2024-01-01" }).end, "2031-06-29");
+  });
+
+  /* ---------- one item ---------- */
+
+  t("an item with no claim is recorded only", function () {
+    var r = mkItem({ claim: "none" });
+    eq([r.action, r.disputed, r.missing.length], ["none", 0, 0]);
+  });
+  t("a paid collection is a dispute for the full balance", function () {
+    var r = mkItem({ claim: "paid", balance: 1148, dofd: "2021-03-15" });
+    eq([r.action, r.disputed, r.endDate, r.daysToEnd], ["dispute", 1148, "2028-09-11", 628]);
+  });
+  t("an expired collection is obsolete even without a claim", function () {
+    var r = mkItem({ claim: "none", dofd: "2017-06-10", balance: 2340 });
+    eq([r.action, r.disputed, r.obsoleteNow, r.daysToEnd], ["obsolete", 2340, true, -746]);
+  });
+  t("the day before the period end is not past", function () {
+    var r = C.itemCalc(item({ claim: "none", dofd: "2017-06-10" }), { today: "2024-12-06" });
+    eq([r.action, r.obsoleteNow], ["none", false]);
+  });
+  t("the day after the period end is past", function () {
+    var r = C.itemCalc(item({ claim: "none", dofd: "2017-06-10" }), { today: "2024-12-08" });
+    eq([r.action, r.obsoleteNow], ["obsolete", true]);
+  });
+  t("identity theft is a block, even when the item is also old", function () {
+    var r = mkItem({ claim: "idtheft", dofd: "2015-01-01", balance: 14320 });
+    eq([r.action, r.disputed], ["block", 14320]);
+  });
+  t("identity theft does not need a date", function () {
+    var r = mkItem({ claim: "idtheft", dofd: "", balance: 500 });
+    eq([r.action, r.missing.length], ["block", 0]);
+  });
+  t("an obsolete claim with no date is missing a date", function () {
+    var r = mkItem({ claim: "obsolete", dofd: "" });
+    eq([r.action, r.missing], ["dispute", ["date"]]);
+  });
+  t("a re-aged claim with no date is missing a date", function () {
+    var r = mkItem({ claim: "reaged", dofd: "" });
+    eq(r.missing, ["date"]);
+  });
+  t("a wrong-date claim with no date is missing a date", function () {
+    var r = mkItem({ claim: "wrongdate", dofd: "" });
+    eq(r.missing, ["date"]);
+  });
+  t("a never-late claim does not need a date to be a dispute", function () {
+    var r = mkItem({ claim: "neverlate", dofd: "" });
+    eq([r.action, r.missing.length], ["dispute", 0]);
+  });
+  t("an item with no bureau selected is missing a bureau", function () {
+    var r = mkItem({ claim: "paid", bureaus: [] });
+    eq(r.missing, ["bureau"]);
+  });
+  t("an item with no claim and no bureau is not missing anything", function () {
+    var r = mkItem({ claim: "none", bureaus: [] });
+    eq(r.missing.length, 0);
+  });
+  t("duplicate bureau ids are collapsed", function () {
+    var r = mkItem({ claim: "paid", bureaus: ["eq", "eq", "xx", "tu"] });
+    eq(r.bureaus, ["eq", "tu"]);
+  });
+  t("a negative balance becomes zero", function () { eq(mkItem({ balance: -50 }).balance, 0); });
+  t("a text balance is parsed", function () { eq(mkItem({ balance: "$2,310" }).balance, 2310); });
+  t("an unknown claim id becomes none", function () { eq(mkItem({ claim: "made-up" }).claim, "none"); });
+  t("an unknown status id becomes current", function () { eq(mkItem({ status: "made-up" }).status, "current"); });
+  t("an unknown prior id becomes no", function () { eq(mkItem({ disputedBefore: "maybe" }).disputedBefore, "no"); });
+  t("prior dispute date is kept only when valid", function () {
+    eq([mkItem({ disputedBefore: "verified", disputedDate: "2026-10-01" }).disputedDate, mkItem({ disputedBefore: "verified", disputedDate: "nope" }).disputedDate], ["2026-10-01", null]);
+  });
+  t("nearEnd is true inside 180 days", function () {
+    var r = C.itemCalc(item({ claim: "none", status: "late30", dofd: "2020-01-15" }), { today: "2026-12-23" });
+    eq([r.daysToEnd, r.nearEnd], [23, true]);
+  });
+  t("nearEnd is false outside 180 days", function () {
+    var r = mkItem({ claim: "paid", dofd: "2021-03-15" });
+    eq(r.nearEnd, false);
+  });
+  t("item number is filled by assess, not itemCalc", function () { eq(mkItem({}).no, 0); });
+
+  /* ---------- assessment ---------- */
+
+  t("assess on no items is clean and empty", function () {
+    var r = C.assess({ today: TODAY, items: [] });
+    eq([r.itemCount, r.disputedCount, r.totals.disputed, r.tier, r.sendNow.length], [0, 0, 0, "clean", 0]);
+  });
+  t("assess numbers items in order", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid" }), item({ claim: "neverlate", status: "late30" })] });
+    eq(r.items.map(function (x) { return x.no; }), [1, 2]);
+  });
+  t("assess adds the disputed balances", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid", balance: 1148 }), item({ claim: "neverlate", balance: 2310, status: "late30", dofd: "2024-02-14" })] });
+    eq([r.totals.balance, r.totals.disputed, r.disputedCount], [3458, 3458, 2]);
+  });
+  t("a single small item is tier dispute", function () {
+    eq(C.assess({ today: TODAY, items: [item({ claim: "paid", balance: 1148 })] }).tier, "dispute");
+  });
+  t("three items are tier strong", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid", balance: 100 }), item({ claim: "neverlate", balance: 100 }), item({ claim: "wrongbalance", balance: 100 })] });
+    eq(r.tier, "strong");
+  });
+  t("one item of $2,500 or more is tier strong", function () {
+    eq(C.assess({ today: TODAY, items: [item({ claim: "paid", balance: 2500 })] }).tier, "strong");
+  });
+  t("one item of $2,499 is tier dispute", function () {
+    eq(C.assess({ today: TODAY, items: [item({ claim: "paid", balance: 2499 })] }).tier, "dispute");
+  });
+  t("an expired item makes the whole assessment urgent", function () {
+    eq(C.assess({ today: TODAY, items: [item({ claim: "paid", balance: 100 }), item({ claim: "none", balance: 2340, dofd: "2017-06-10" })] }).tier, "urgent");
+  });
+  t("an identity theft item makes the whole assessment urgent", function () {
+    eq(C.assess({ today: TODAY, items: [item({ claim: "idtheft", balance: 500 })] }).tier, "urgent");
+  });
+  t("only a missing date is tier check", function () {
+    eq(C.assess({ today: TODAY, items: [item({ claim: "obsolete", dofd: "" })] }).tier, "check");
+  });
+  t("a date missing beside a real dispute keeps the bigger tier", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid", balance: 1148 }), item({ claim: "obsolete", dofd: "" })] });
+    eq([r.tier, r.totals.missing], ["dispute", 1]);
+  });
+  t("bureau stats count items and amounts", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid", balance: 1000, bureaus: ["eq", "ex"] }), item({ claim: "neverlate", balance: 500, bureaus: ["ex", "tu"] })] });
+    eq([r.bureauStats.eq.count, r.bureauStats.eq.amount, r.bureauStats.ex.count, r.bureauStats.ex.amount, r.bureauStats.tu.count, r.totals.bureausHit], [1, 1000, 2, 1500, 1, 3]);
+  });
+  t("furnishers are unique, in order", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid", creditor: "A" }), item({ claim: "paid", creditor: "B" }), item({ claim: "paid", creditor: "A" })] });
+    eq(r.furnishers, ["A", "B"]);
+  });
+  t("a furnisher with no name is labelled by item", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid", creditor: "" })] });
+    eq(r.furnishers, ["Item 1"]);
+  });
+  t("letters to send now: one per bureau plus one per furnisher", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid", creditor: "A", bureaus: ["eq", "ex", "tu"] }), item({ claim: "paid", creditor: "B", bureaus: ["eq"] })] });
+    eq(r.sendNow.map(function (x) { return x.kind; }), ["bureau", "bureau", "bureau", "furnisher", "furnisher"]);
+  });
+  t("a block adds one block letter", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "idtheft", creditor: "A", bureaus: ["eq"] })] });
+    eq(r.sendNow.map(function (x) { return x.key; }), ["bureau:eq", "furnisher:A", "block"]);
+  });
+  t("an item on one bureau only produces one bureau letter", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid", bureaus: ["tu"] })] });
+    eq(r.sendNow.filter(function (x) { return x.kind === "bureau"; }).map(function (x) { return x.bureau; }), ["tu"]);
+  });
+  t("a verified prior dispute adds the procedure and CFPB letters", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "neverlate", disputedBefore: "verified", disputedDate: "2026-10-01" })] });
+    eq(r.escalation.filter(function (x) { return x.kind === "moved" || x.kind === "cfpb"; }).length, 2);
+  });
+  t("a pending prior dispute does not add the escalation letters", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "neverlate", disputedBefore: "pending" })] });
+    eq(r.escalation.filter(function (x) { return x.kind === "moved" || x.kind === "cfpb"; }).length, 0);
+  });
+  t("every assessment carries the follow-up letter", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "paid" })] });
+    ok(r.escalation.some(function (x) { return x.kind === "followup"; }));
+  });
+  t("free annual report flag changes the 45-day clock", function () {
+    var a = C.assess({ today: TODAY, details: { freeReport: "yes" }, items: [item({ claim: "paid" })] });
+    var b = C.assess({ today: TODAY, details: { freeReport: "no" }, items: [item({ claim: "paid" })] });
+    eq([a.freeReport, b.freeReport], [true, false]);
+  });
+  t("totals keep block, obsolete and dispute apart", function () {
+    var r = C.assess({ today: TODAY, items: [item({ claim: "idtheft", balance: 400 }), item({ claim: "none", balance: 300, dofd: "2017-06-10" }), item({ claim: "paid", balance: 200 })] });
+    eq([r.totals.block, r.totals.obsolete, r.totals.dispute, r.totals.blockAmount, r.totals.obsoleteAmount, r.totals.disputeAmount], [1, 1, 1, 400, 300, 200]);
+  });
+
+  /* ---------- deadlines ---------- */
+
+  var PAID_ITEM = item({ claim: "paid", balance: 1148, dofd: "2021-03-15", creditor: "Midland Credit Management" });
+  function dls(overDetails, items, today) {
+    var input = { today: today || TODAY, details: overDetails || {}, items: items || [PAID_ITEM] };
+    return C.deadlines(input, C.assess(input));
+  }
+  function dlById(list, id) { return list.filter(function (d) { return d.id === id; })[0]; }
+
+  t("30-day reinvestigation from the mail date", function () {
+    var d = dlById(dls({ disputeDate: "2026-12-23" }), "bureau30");
+    eq([d.date, d.daysLeft], ["2027-01-22", 30]);
+  });
+  t("free annual report gives 45 days instead of 30", function () {
+    var list = dls({ disputeDate: "2026-12-23", freeReport: "yes" });
+    eq([!!dlById(list, "bureau45free"), dlById(list, "bureau30")], [true, undefined]);
+    eq(dlById(list, "bureau45free").date, "2027-02-06");
+  });
+  t("the 15-day extension ends at mail plus 45", function () {
+    eq(dlById(dls({ disputeDate: "2026-12-23" }), "extension").date, "2027-02-06");
+  });
+  t("notice to the furnisher is 5 business days out", function () {
+    eq(dlById(dls({ disputeDate: "2026-12-23" }), "noticeFurnisher").date, "2026-12-30");
+  });
+  t("results are due 5 business days after the 30-day clock", function () {
+    eq(dlById(dls({ disputeDate: "2026-12-23" }), "results").date, "2027-01-29");
+  });
+  t("results run from the 45-day clock when the report was free", function () {
+    eq(dlById(dls({ disputeDate: "2026-12-23", freeReport: "yes" }), "results").date, "2027-02-12");
+  });
+  t("a direct dispute to the furnisher is 30 days", function () {
+    eq(dlById(dls({ disputeDate: "2026-12-23" }), "direct").date, "2027-01-22");
+  });
+  t("an unnamed creditor becomes Item 1 and still gets a direct-dispute deadline", function () {
+    var list = dls({ disputeDate: "2026-12-23" }, [item({ claim: "paid", creditor: "" })]);
+    eq(dlById(list, "direct").date, "2027-01-22");
+  });
+  t("identity theft block is 4 business days out", function () {
+    var list = dls({ disputeDate: "2026-12-23" }, [item({ claim: "idtheft", creditor: "A" })]);
+    eq(dlById(list, "block").date, "2026-12-29");
+  });
+  t("no block deadline without an identity theft item", function () {
+    ok(!dlById(dls({ disputeDate: "2026-12-23" }), "block"));
+  });
+  t("a verified result adds the procedure request and CFPB dates", function () {
+    var list = dls({ disputeDate: "2026-12-23" }, [item({ claim: "neverlate", disputedBefore: "verified", disputedDate: "2026-10-01" })]);
+    eq([dlById(list, "moved").date, dlById(list, "cfpb").date], ["2027-01-07", "2027-01-07"]);
+  });
+  t("follow-up is 14 days after the mail date", function () {
+    eq(dlById(dls({ disputeDate: "2026-12-23" }), "followup").date, "2027-01-06");
+  });
+  t("send date is the mail date", function () { eq(dlById(dls({ disputeDate: "2027-01-04" }), "send").date, "2027-01-04"); });
+  t("a blank mail date counts from today", function () {
+    eq(dlById(dls({ disputeDate: "" }), "bureau30").date, "2027-01-22");
+  });
+  t("information-only rules carry no date and sort last", function () {
+    var list = dls({ disputeDate: "2026-12-23" });
+    eq([list[list.length - 1].date, list[list.length - 1].info], [null, true]);
+  });
+  t("dated deadlines are sorted ascending", function () {
+    var list = dls({ disputeDate: "2026-12-23" }).filter(function (d) { return d.date; });
+    for (var i = 1; i < list.length; i++) ok(list[i - 1].date <= list[i].date, "order");
+  });
+  t("the deadline list carries the statutory citation for the 30-day clock", function () {
+    has(dlById(dls({}), "bureau30").cite, "1681i(a)(1)(A)");
+  });
+  t("the 45-day free-report rule cites 1681j(a)(3)", function () {
+    has(dlById(dls({ freeReport: "yes" }), "bureau45free").cite, "1681j(a)(3)");
+  });
+  t("the block deadline cites 1681c-2", function () {
+    has(dlById(dls({ disputeDate: "2026-12-23" }, [item({ claim: "idtheft" })]), "block").cite, "1681c-2");
+  });
+  t("the direct-dispute rule cites 12 CFR 1022.43", function () { has(dlById(dls({}), "direct").cite, "1022.43(e)(3)"); });
+  t("the claim rule cites 1681p", function () { has(dlById(dls({}), "claim").cite, "1681p"); });
+
+  /* ---------- evidence and questions ---------- */
+
+  t("twelve evidence items", function () { eq(C.evidence("en").length, 12); });
+  t("evidence in Korean", function () { has(C.evidence("ko")[0].text, "신용보고서"); });
+  t("ten questions", function () { eq(C.questions("en").length, 10); });
+  t("questions in Korean", function () { has(C.questions("ko")[0].text, "신용국"); });
+  t("question one mentions certified mail", function () { has(C.questions("en")[0].text.toLowerCase(), "certified mail"); });
+
+  /* ---------- letters ---------- */
+
+  var exPaid = C.examples("en", TODAY)[0].input;
+  var resPaid = C.assess(exPaid);
+  var exTheft = C.examples("en", TODAY)[2].input;
+  var resTheft = C.assess(exTheft);
+  var exMixed = C.examples("en", TODAY)[3].input;
+  var resMixed = C.assess(exMixed);
+  var exVer = C.examples("en", TODAY)[4].input;
+  var resVer = C.assess(exVer);
+
+  t("bureau letter goes to Equifax when asked", function () {
+    var s = C.letter("bureau", exPaid.details, resPaid, "en", { bureau: "eq" });
+    has(s, "Equifax Information Services LLC");
+    has(s, "P.O. Box 740256");
+  });
+  t("bureau letter follows the bureau selector", function () {
+    var s = C.letter("bureau", exPaid.details, resPaid, "en", { bureau: "tu" });
+    has(s, "TransUnion Consumer Solutions");
+    lacks(s, "Equifax Information Services");
+  });
+  t("bureau letter lists the paid collection and the reason", function () {
+    var s = C.letter("bureau", exPaid.details, resPaid, "en", { bureau: "eq" });
+    has(s, "Midland Credit Management (account ending 4417)");
+    has(s, "paid or settled");
+    has(s, "Total amount in dispute on this report: $1,148.");
+  });
+  t("bureau letter cites 1681i(a)(1)(A), (a)(6)(A), (a)(5)(A) and (a)(7)", function () {
+    var s = C.letter("bureau", exPaid.details, resPaid, "en", { bureau: "eq" });
+    ["1681i(a)(1)(A)", "1681i(a)(6)(A)", "1681i(a)(5)(A)", "1681i(a)(7)"].forEach(function (x) { has(s, x); });
+    has(s, "1681j(a)(3)");
+  });
+  t("bureau letter names only the items on that bureau", function () {
+    var ex = C.examples("en", TODAY)[4].input; // verified: ex + tu
+    var r = C.assess(ex);
+    var sEx = C.letter("bureau", ex.details, r, "en", { bureau: "ex" });
+    var sEq = C.letter("bureau", ex.details, r, "en", { bureau: "eq" });
+    has(sEx, "Chase (account ending 2009)");
+    lacks(sEq, "Chase (account ending 2009)");
+  });
+  t("bureau letter carries the user name and address when given", function () {
+    var d = Object.assign({}, exPaid.details, { name: "Dana Wells", address: "12 Main St", city: "Austin", state: "TX", zip: "78701" });
+    var s = C.letter("bureau", d, resPaid, "en", { bureau: "eq" });
+    has(s, "I am Dana Wells, of 12 Main St, Austin TX 78701.");
+  });
+  t("bureau letter leaves the SSN as a placeholder, never a number", function () {
+    var s = C.letter("bureau", exPaid.details, resPaid, "en", { bureau: "eq" });
+    has(s, "Social Security number: [last four or full]");
+  });
+  t("furnisher direct dispute cites 1681s-2(a)(8) and 1022.43", function () {
+    var s = C.letter("furnisher", exPaid.details, resPaid, "en", {});
+    has(s, "1681s-2(a)(8)");
+    has(s, "12 CFR 1022.43");
+    has(s, "30 days");
+  });
+  t("furnisher letter lists all disputed items", function () {
+    var s = C.letter("furnisher", exMixed.details, resMixed, "en", {});
+    has(s, "Chase (account ending 2009)");
+    has(s, "Portfolio Recovery Associates (account ending 5510)");
+    has(s, "Capital One (account ending 3306)");
+  });
+  t("identity theft block letter cites 1681c-2(a) and 4 business days", function () {
+    var s = C.letter("block", exTheft.details, resTheft, "en", { bureau: "tu" });
+    has(s, "1681c-2(a)");
+    has(s, "4 business days");
+    has(s, "1681c-1(b)");
+    has(s, "TransUnion Consumer Solutions");
+  });
+  t("identity theft block letter lists both accounts", function () {
+    var s = C.letter("block", exTheft.details, resTheft, "en", { bureau: "eq" });
+    has(s, "Porchlight Auto Finance (account ending 7731)");
+    has(s, "Crestline Recovery Group (account ending 1194)");
+  });
+  t("block letter states the information is not a transaction by the consumer", function () {
+    var s = C.letter("block", exTheft.details, resTheft, "en", { bureau: "eq" });
+    has(s, "not information relating to any transaction by me");
+  });
+  t("procedure request letter cites 1681i(a)(7) and 15 days", function () {
+    var s = C.letter("moved", exVer.details, resVer, "en", { bureau: "ex" });
+    has(s, "1681i(a)(7)");
+    has(s, "within 15 days");
+    has(s, "1 Oct 2026");
+    has(s, "1681i(b)");
+  });
+  t("CFPB complaint letter names the bureau and asks for the description", function () {
+    var s = C.letter("cfpb", exVer.details, resVer, "en", { bureau: "tu" });
+    has(s, "TransUnion");
+    has(s, "consumerfinance.gov/complaint");
+    has(s, "1681i(a)(6)(B)(iii)");
+  });
+  t("follow-up letter cites 1681n and 1681o remedies", function () {
+    var s = C.letter("followup", exPaid.details, resPaid, "en", { bureau: "eq" });
+    has(s, "1681n");
+    has(s, "1681o");
+    has(s, "1681i(a)(5)(A)");
+  });
+  t("follow-up says the CFPB complaint is next", function () {
+    has(C.letter("followup", exPaid.details, resPaid, "en", { bureau: "eq" }), "Consumer Financial Protection Bureau");
+  });
+  t("Korean bureau letter is Korean and cites the statute", function () {
+    var s = C.letter("bureau", exPaid.details, resPaid, "ko", { bureau: "eq" });
+    has(s, "안녕하세요");
+    has(s, "에퀴팩스");
+    has(s, "15 U.S.C. 1681i");
+    has(s, "영업일 5일");
+  });
+  t("Korean block letter says 4 business days in Korean", function () {
+    var s = C.letter("block", exTheft.details, resTheft, "ko", { bureau: "eq" });
+    has(s, "영업일 4일");
+    has(s, "1681c-2(a)");
+  });
+  t("Korean letters exist for all six kinds", function () {
+    ["bureau", "furnisher", "block", "moved", "cfpb", "followup"].forEach(function (k) {
+      var s = C.letter(k, exVer.details, resVer, "ko", { bureau: "ex" });
+      ok(s.length > 200, k + " too short: " + s.length);
+    });
+  });
+  t("English letters exist for all six kinds", function () {
+    ["bureau", "furnisher", "block", "moved", "cfpb", "followup"].forEach(function (k) {
+      var s = C.letter(k, exVer.details, resVer, "en", { bureau: "ex" });
+      ok(s.length > 200, k + " too short: " + s.length);
+    });
+  });
+  t("letter subjects vary by kind", function () {
+    var subs = ["bureau", "furnisher", "block", "moved", "cfpb", "followup"].map(function (k) {
+      return C.letterSubject(k, exPaid.details, resPaid, "en", { bureau: "eq" });
+    });
+    eq(new Set(subs).size, 6);
+  });
+  t("the bureau subject names the selected bureau", function () {
+    has(C.letterSubject("bureau", exPaid.details, resPaid, "en", { bureau: "ex" }), "Experian");
+  });
+  t("no letter contains an em dash, en dash or prose arrow", function () {
+    ["bureau", "furnisher", "block", "moved", "cfpb", "followup"].forEach(function (k) {
+      ["en", "ko"].forEach(function (lang) {
+        var s = C.letter(k, exPaid.details, resPaid, lang, { bureau: "eq" });
+        ["\u2014", "\u2013", "\u2192", "->"].forEach(function (ch) { lacks(s, ch, k + "/" + lang); });
+      });
+    });
+  });
+  t("a no-claim item is not listed in any letter", function () {
+    var ex = C.examples("en", TODAY)[5].input;
+    var r = C.assess(ex);
+    lacks(C.letter("followup", ex.details, r, "en", { bureau: "eq" }), "Discover");
+  });
+  t("an expired item says the period ended in the letter", function () {
+    var ex = C.examples("en", TODAY)[1].input;
+    var r = C.assess(ex);
+    var s = C.letter("bureau", ex.details, r, "en", { bureau: "eq" });
+    has(s, "7 Dec 2024");
+    has(s, "1681c");
+    has(s, "re-aged");
+  });
+
+  /* ---------- calendar ---------- */
+
+  t("ics has the calendar wrapper and CRLF line endings", function () {
+    var s = C.ics(resPaid, exPaid.details, { lang: "en" });
+    ok(s.indexOf("BEGIN:VCALENDAR\r\n") === 0);
+    ok(s.slice(-2) === "\r\n");
+  });
+  t("ics events equal the dated deadlines", function () {
+    var s = C.ics(resPaid, exPaid.details, { lang: "en" });
+    var dated = C.deadlines(exPaid, resPaid).filter(function (d) { return d.date && !d.info; }).length;
+    eq(s.split("BEGIN:VEVENT").length - 1, dated);
+  });
+  t("ics uses all-day dates", function () { has(C.ics(resPaid, exPaid.details, {}), "DTSTART;VALUE=DATE:20261223"); });
+  t("ics carries the time zone block", function () { has(C.ics(resPaid, exPaid.details, {}), "BEGIN:VTIMEZONE"); });
+  t("ics includes the block event only with an identity theft item", function () {
+    has(C.ics(resTheft, exTheft.details, {}), "UID:bureau-block-");
+    lacks(C.ics(resPaid, exPaid.details, {}), "UID:bureau-block-");
+  });
+  t("ics lines fold at 73 bytes or fewer", function () {
+    var s = C.ics(resPaid, exPaid.details, { lang: "ko" });
+    s.split("\r\n").forEach(function (line) { ok(C.utf8Len(line) <= 73, "line " + C.utf8Len(line) + ": " + line.slice(0, 60)); });
+  });
+  t("ics escapes commas and semicolons", function () {
+    eq(C.icsEscape("a, b; c"), "a\\, b\\; c");
+  });
+  t("ics escapes newlines", function () { eq(C.icsEscape("a\nb"), "a\\nb"); });
+  t("foldLine splits a long ASCII line", function () {
+    var out = C.foldLine(new Array(120).join("x"));
+    ok(out.indexOf("\r\n ") !== -1);
+  });
+  t("utf8Len counts a Korean syllable as three bytes", function () { eq(C.utf8Len("가"), 3); });
+  t("the calendar name is localized", function () {
+    has(C.ics(resPaid, exPaid.details, { lang: "ko" }), "Bureau 이의 마감일");
+  });
+
+  /* ---------- CSV ---------- */
+
+  var csvPaid = C.csv(resPaid, "en");
+  t("csv starts with a UTF-8 BOM", function () { eq(csvPaid.charCodeAt(0), 0xFEFF); });
+  t("csv header names the columns", function () {
+    var head = csvPaid.slice(1).split("\r\n")[0];
+    ["no", "creditor", "account", "type", "status", "bureaus", "balance", "first delinquency", "period ends", "days left", "claim", "action", "disputed", "note"].forEach(function (h) { has(head, h); });
+  });
+  t("csv quotes a field with a comma", function () {
+    has(csvPaid, '"Paid or settled, still showing a balance"');
+  });
+  t("csv quotes doubled quotes", function () { eq(C.csvCell('a "b"'), '"a ""b"""'); });
+  t("csv has a total row", function () { ok(csvPaid.split("\r\n").some(function (l) { return l.indexOf("total,") === 0; })); });
+  t("csv lists three bureaus joined by plus", function () { has(csvPaid, "Equifax + Experian + TransUnion"); });
+  t("Korean csv header is Korean", function () { has(C.csv(resPaid, "ko"), "번호,채권자"); });
+
+  /* ---------- JSON export / import ---------- */
+
+  t("exportCase wraps the app and version", function () {
+    var o = JSON.parse(C.exportCase({ items: [] }));
+    eq([o.app, o.version], ["bureau", "1.0.0"]);
+  });
+  t("importCase round-trips a case", function () {
+    var state = {
+      lang: "ko", details: { name: "Dana", address: "1 Road", city: "Austin", state: "TX", zip: "78701", reportDate: "2026-12-10", disputeDate: "2026-12-23", freeReport: "yes" },
+      items: [{ creditor: "A", account: "1234", type: "collection", status: "collection", balance: "1148", dofd: "2021-03-15", eventDate: "", opened: "", bureaus: ["eq", "ex"], claim: "paid", disputedBefore: "no", disputedDate: "", note: "x" }],
+      evidence: [1, 4], letterKind: "furnisher", letterBureau: "tu"
+    };
+    var back = C.importCase(C.exportCase(state));
+    eq([back.lang, back.details.name, back.details.freeReport, back.details.reportDate], ["ko", "Dana", "yes", "2026-12-10"]);
+    eq([back.items.length, back.items[0].claim, back.items[0].balance, back.items[0].bureaus], [1, "paid", "1148", ["eq", "ex"]]);
+    eq([back.evidence, back.letterKind, back.letterBureau], [[1, 4], "furnisher", "tu"]);
+  });
+  t("importCase rejects junk", function () { eq(C.importCase("not json"), null); });
+  t("importCase rejects a missing items array", function () { eq(C.importCase("{\"a\":1}"), null); });
+  t("importCase clamps an unknown claim to none", function () {
+    var back = C.importCase(JSON.stringify({ items: [{ creditor: "A", claim: "made-up" }] }));
+    eq(back.items[0].claim, "none");
+  });
+  t("importCase clamps an unknown status to collection", function () {
+    var back = C.importCase(JSON.stringify({ items: [{ creditor: "A", status: "made-up" }] }));
+    eq(back.items[0].status, "collection");
+  });
+  t("importCase drops unknown bureau ids", function () {
+    var back = C.importCase(JSON.stringify({ items: [{ creditor: "A", bureaus: ["eq", "zz"] }] }));
+    eq(back.items[0].bureaus, ["eq"]);
+  });
+  t("importCase caps the item count at 40", function () {
+    var items = []; for (var i = 0; i < 60; i++) items.push({ creditor: "C" + i });
+    var back = C.importCase(JSON.stringify({ items: items }));
+    eq(back.items.length, 40);
+  });
+  t("importCase resets a bad freeReport flag to no", function () {
+    var back = C.importCase(JSON.stringify({ details: { freeReport: "maybe" }, items: [] }));
+    eq(back.details.freeReport, "no");
+  });
+  t("importCase accepts a bare state object", function () {
+    var back = C.importCase(JSON.stringify({ details: { name: "A" }, items: [{ creditor: "B" }] }));
+    eq(back.details.name, "A");
+  });
+  t("importCase keeps only whole-number evidence ids 1 to 12", function () {
+    var back = C.importCase(JSON.stringify({ items: [], evidence: [0, 1, 13, 12, "x"] }));
+    eq(back.evidence, [1, 12]);
+  });
+
+  /* ---------- worked examples ---------- */
+
+  t("six examples in order", function () {
+    eq(C.examples("en", TODAY).map(function (e) { return e.id; }), ["paid", "reaged", "theft", "mixed", "verified", "clean"]);
+  });
+  t("example names in Korean", function () { eq(C.examples("ko", TODAY)[1].name, "연체일 재설정 추심"); });
+  t("examples evaluate to the documented disputed totals", function () {
+    var want = { paid: 1148, reaged: 2340, theft: 16220, mixed: 4550, verified: 2310, clean: 0 };
+    C.examples("en", TODAY).forEach(function (e) {
+      var r = C.assess(e.input);
+      if (r.totals.disputed !== want[e.id]) throw new Error(e.id + " " + r.totals.disputed);
+    });
+  });
+  t("examples produce the documented tiers", function () {
+    var want = { paid: "dispute", reaged: "urgent", theft: "urgent", mixed: "strong", verified: "dispute", clean: "clean" };
+    C.examples("en", TODAY).forEach(function (e) {
+      var r = C.assess(e.input);
+      if (r.tier !== want[e.id]) throw new Error(e.id + " " + r.tier);
+    });
+  });
+  t("examples produce the documented letter counts", function () {
+    var want = { paid: 4, reaged: 4, theft: 6, mixed: 6, verified: 3, clean: 0 };
+    C.examples("en", TODAY).forEach(function (e) {
+      var r = C.assess(e.input);
+      if (r.sendNow.length !== want[e.id]) throw new Error(e.id + " " + r.sendNow.length);
+    });
+  });
+  t("reaged example ends its period on 7 December 2024", function () {
+    eq(C.assess(C.examples("en", TODAY)[1].input).items[0].endDate, "2024-12-07");
+  });
+  t("theft example has two blocks", function () {
+    var r = C.assess(C.examples("en", TODAY)[2].input);
+    eq([r.totals.block, r.totals.blockAmount], [2, 16220]);
+  });
+  t("mixed example uses the 45-day clock", function () {
+    var ex = C.examples("en", TODAY)[3].input;
+    var list = C.deadlines(ex, C.assess(ex));
+    ok(dlById(list, "bureau45free"));
+  });
+  t("verified example adds two escalation letters", function () {
+    var r = C.assess(C.examples("en", TODAY)[4].input);
+    eq(r.escalation.filter(function (x) { return x.kind === "moved" || x.kind === "cfpb"; }).length, 2);
+  });
+  t("examples carry today", function () { eq(C.examples("en", TODAY)[0].input.today, TODAY); });
+  t("example Korean keeps the input shape", function () {
+    var e = C.examples("ko", TODAY)[0];
+    eq([e.input.lang, e.input.items.length], ["ko", 1]);
+  });
+
+  /* ---------- render results ---------- */
+
+  var pass = 0;
+  var tbody = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    if (r.ok) pass += 1;
+    var tr = document.createElement("tr");
+    var a = document.createElement("td"); a.textContent = String(i + 1);
+    var b = document.createElement("td"); b.textContent = r.name;
+    var c = document.createElement("td");
+    c.className = r.ok ? "pass" : "fail";
+    c.textContent = r.ok ? "ok" : ("FAIL: " + r.detail);
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c);
+    tbody.appendChild(tr);
+  });
+  var summary = document.querySelector("#summary");
+  summary.textContent = pass + "/" + results.length + " passed";
+  summary.className = pass === results.length ? "pass" : "fail";
+  window.__BUREAU_TEST__ = { pass: pass, total: results.length, results: results };
+})();
+</script>
+</body>
+</html>

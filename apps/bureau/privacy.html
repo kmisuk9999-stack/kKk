@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy · Bureau</title>
+<meta name="description" content="What Bureau stores, where it stores it, and what it never does: no account, no credit report upload, no Social Security number, no analytics, no third-party scripts." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/bureau/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#130f0f" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261223a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Bureau · privacy</p>
+  <h1>Nothing leaves the tab.</h1>
+  <p class="sub">Last updated 23 December 2026 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>The figures you type: your name and mailing address for the letters, the report date, the date you will mail the dispute, whether the dispute follows your free annual report, the items from your credit report (creditor, last four digits of the account, type, status, balance, the dates the item carries, which bureaus show it, the claim you mark, any earlier dispute and its date, and a note), your evidence ticks, the letter type, the bureau selected for the letter, any edits you make to the letter, and your language choice. No credit report file, no photo, no credit score, no Social Security number, no date of birth, no account and no location.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In your own browser's local storage, under the key <code>bureau.v1</code>, on this device. A service worker caches the page itself so it opens without a network. There is no account, no server, no database and no backup on our side. The case file you export as JSON is written by your browser to your own device.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. Nothing you type is sent anywhere, and the page has no network connection to this app's authors.</li>
+    <li>No report pull. Bureau does not connect to Equifax, Experian, TransUnion, AnnualCreditReport.com or any bank; you type the items yourself from a report you obtained.</li>
+    <li>No AI model on a server. The period arithmetic, the dispute totals, the deadlines, the letters and the calendar file come from a fixed rule engine running in this tab.</li>
+    <li>No contact with any credit bureau, furnisher, the CFPB or a court. Bureau does not send your letter and does not read your email.</li>
+    <li>No analytics, no cookies, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+    <li>No credit repair service. Bureau is a self-help document tool. It does not charge for a deletion, does not promise a result, and does not ask you to dispute information you believe is accurate.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>The Clear button empties the desk and removes the saved draft from this browser.</li>
+    <li>Save case (JSON) and Open a case move a case between devices by a file you keep.</li>
+    <li>Clearing this site's data in your browser deletes the draft; nothing is kept anywhere else.</li>
+  </ul>
+
+  <h2>Letters and dates</h2>
+  <p>The letters are templates filled with the figures and dates you enter. They are general information, not legal advice, and Bureau is not a law firm. The deadlines are counted from the mailing date you enter and from federal rules checked in December 2026 (15 U.S.C. 1681 to 1681x). A state may add its own rule, and delivery adds days in practice. Confirm what applies to you before you rely on a date.</p>
+
+  <p><a class="back" href="./">Back to Bureau</a></p>
+
+  <div class="ko" lang="ko">
+    <h2>개인정보 안내 (한국어)</h2>
+    <p>Bureau는 적은 내용을 이 브라우저의 로컬 저장소(<code>bureau.v1</code>)에만 저장합니다. 이름·주소(편지용), 보고서 날짜, 발송일, 무료 연례 보고서 여부, 직접 입력한 항목(채권자, 계좌 끝 네 자리, 유형, 상태, 잔액, 항목이 가진 날짜, 해당 신용국, 표시한 문제, 이전 이의 여부와 날짜, 메모), 증빙 체크, 편지 종류와 수정 내용, 언어 설정이 저장됩니다.</p>
+    <p>신용보고서 파일, 사진, 신용점수, 사회보장번호, 생년월일, 계정, 위치는 저장하거나 요구하지 않습니다. 보고서 조회, 신용국·정보 제공자·CFPB 연락, 분석 도구·쿠키·외부 스크립트, 서버 전송은 모두 없습니다.</p>
+    <p>Bureau는 무료 자가 작성 도구이며 신용복구 업체가 아닙니다. 삭제를 대가로 돈을 받지 않고, 결과를 약속하지 않으며, 정확하다고 믿는 정보를 다투라고 권하지 않습니다. 편지와 날짜는 2026년 12월에 확인한 연방 규정(15 U.S.C. 1681 이하)을 바탕으로 한 일반 정보이고 법률 자문이 아닙니다. 주법이 별도 규정을 더할 수 있으므로 적용 전에 확인하세요.</p>
+    <p>지우기 버튼은 데스크와 이 브라우저의 저장 내용을 비웁니다. 사건 저장(JSON)으로 파일에 내보내 다른 기기에서 열 수 있습니다.</p>
+  </div>
+</main>
+</body>
+</html>
