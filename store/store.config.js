@@ -80,7 +80,7 @@ window.STORE_CONFIG = {
     p15: {
       title: "The Itemize Kit — the bill says $6,232, the EOB says $2,370 allowed",
       price: 19,
-      gumroad: ""
+      gumroad: "https://kismet43.gumroad.com/l/itemize-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."
