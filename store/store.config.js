@@ -85,7 +85,7 @@ window.STORE_CONFIG = {
     p16: {
       title: "The Bureau Kit — paid in 2023, still open on all three reports",
       price: 19,
-      gumroad: ""
+      gumroad: "https://kismet43.gumroad.com/l/bureau-kit"
     }
   },
   launchNote: "Checkout opens on Gumroad when the listing goes live. The previews on this page are unedited pages from the finished file."
