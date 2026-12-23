@@ -118,7 +118,7 @@ a:hover { color: var(--accent); }
 .hero .sx-shader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .9; }
 .hero__inner {
   position: relative; z-index: 1;
-  padding: 68px 0 46px;
+  padding-top: 68px; padding-bottom: 46px;
   max-width: 900px;
 }
 .kicker {
