@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Care: at 2 a.m. they will ask you everything.</title>
+<meta name="description" content="Care is a family care brief. Put in one person's allergies, conditions, medicines and times, refill dates, appointments, the questions for the next visit, who does which job, where the papers are and what it has cost. It scores how complete the brief is, flags what is missing, prints a one-page emergency sheet, and exports a calendar and CSV. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/care/" />
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#141013" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Care" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Care: at 2 a.m. they will ask you everything." />
+<meta property="og:description" content="Allergies, medicines, refills, visits, questions, people and papers on one page you can print for the ER. Free, in the browser, nothing uploaded." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/care/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/care/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Care: the family care desk" />
+<meta name="twitter:description" content="One printed page answers the ER. Medicine times, refills, visits and questions stay straight in between. Free, no account, no upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/care/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261224a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Care: the family care desk",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/care/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Care desk", "price": "0", "priceCurrency": "USD", "description": "Keeps one person's allergies, conditions, medicines, refill dates, visits, questions, people, documents and costs in one place, prints an emergency sheet and exports a calendar and CSV." }
+  ],
+  "description": "A family care brief on the facts you type: checklist readiness, refill countdowns, today's medicine times, visit questions, role coverage, a one-page emergency sheet, .ics and CSV. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Care medical advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Care is a record and checklist desk on the facts you type. It does not diagnose, does not read medical records, does not check medicine interactions or doses and does not choose treatment. In an emergency, call your local emergency number." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the information stored?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only in this browser, in local storage under care.v1. There is no account, no upload, no analytics and no third-party script. Clearing the browser data removes it, so export the JSON backup if you want to keep it." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the readiness score mean?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is the sum of ten checklist weights: allergy record, a first person to call, insurance plan and member ID, ongoing conditions, a dose and time for every active medicine, pharmacy with a phone number, main clinician, a second person with a role, insurance card and photo ID located, and a next appointment on the calendar. It measures how complete the brief is, not how healthy anyone is." }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is it for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Anyone who looks after a parent, partner, child or friend: adult children, spouses, and people caring from another city. One brief describes one person. The whole page can be set to English or Korean." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it replace the hospital portal or the pharmacy app?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Care does not connect to any portal, pharmacy or insurer. It gathers what you already know into one page, keeps the dates in your own calendar and writes down the questions for the next visit." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I print it for the emergency room?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The emergency sheet is laid out for one A4 page: name, allergies, conditions, the first person to call, insurance, every active medicine with its dose and times, the care team, where the papers are, upcoming visits and open questions. Print it or save it as a PDF from the browser." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Care">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 27S5 20.4 5 12.6C5 8.8 7.9 6 11.4 6c1.8 0 3.5.8 4.6 2.2C17.1 6.8 18.8 6 20.6 6 24.1 6 27 8.8 27 12.6 27 20.4 16 27 16 27Z" />
+        <path d="M10.5 14.5h3l1.4-3 2.2 6 1.5-3h2.9" />
+      </svg>
+      <span>Care</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#a3465a" data-paper="#f7f4ee" data-ink-dark="#e9a3b3" data-paper-dark="#141013" data-alpha="0.24" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The family care desk · one printed page for the ER" data-ko="가족 돌봄 데스크 · 응급실에 들고 갈 한 장">The family care desk · one printed page for the ER</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="At 2 a.m. they will ask you everything." data-ko="새벽 2시, 응급실에서 전부 물어봅니다.">At 2 a.m. they will ask you everything.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="The allergies. The blood thinner. The insurance card. The daughter who lives ten minutes away. It is spread across a phone note, a fridge magnet and three people's heads. Care puts one person's medicines, refills, visits, questions and people in one place, shows what is still missing, and prints the page you can hand over." data-ko="알레르기, 혈전약, 보험증, 10분 거리에 사는 딸. 그 답이 휴대폰 메모, 냉장고 자석, 세 사람의 기억에 흩어져 있습니다. Care는 한 사람의 약과 처방일, 예약, 질문, 사람들을 한곳에 모으고, 아직 비어 있는 것을 보여 주며, 응급실에 건넬 한 장을 인쇄해 줍니다.">The allergies. The blood thinner. The insurance card. The daughter who lives ten minutes away. It is spread across a phone note, a fridge magnet and three people's heads. Care puts one person's medicines, refills, visits, questions and people in one place, shows what is still missing, and prints the page you can hand over.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Build the care brief" data-ko="돌봄 브리프 만들기">Build the care brief</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#sheet" data-en="See the one-page sheet" data-ko="한 장 시트 보기">See the one-page sheet</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no upload · nothing leaves this browser." data-ko="무료 · 계정 없음 · 업로드 없음 · 이 브라우저 밖으로 나가지 않습니다.">Free · no account · no upload · nothing leaves this browser.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="hero__facts" data-sx-reveal>
+      <div>
+        <b>63 million</b>
+        <span data-en="US adults look after a family member, and nearly half report a financial hit from it (AARP &amp; NAC, Caregiving in the US 2025)" data-ko="가족을 돌보는 미국 성인 6,300만 명, 절반 가까이가 재정적 타격을 겪음 (AARP·NAC, 2025)">US adults look after a family member, and nearly half report a financial hit from it (AARP &amp; NAC, Caregiving in the US 2025)</span>
+      </div>
+      <div>
+        <b>$7,242 a year</b>
+        <span data-en="average out-of-pocket cost carried by a family caregiver (AARP, 2021 survey)" data-ko="가족 돌봄자가 1년에 직접 부담하는 평균 비용 (AARP, 2021)">average out-of-pocket cost carried by a family caregiver (AARP, 2021 survey)</span>
+      </div>
+      <div>
+        <b>1 in 4</b>
+        <span data-en="US adults is now caring for an adult or a child with a health need (National Alliance for Caregiving)" data-ko="미국 성인 4명 중 1명이 건강 문제가 있는 성인이나 아이를 돌봄 (National Alliance for Caregiving)">US adults is now caring for an adult or a child with a health need (National Alliance for Caregiving)</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Care works">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Care works" data-ko="Care가 하는 일">How Care works</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="The answers live in five places." data-ko="답은 다섯 곳에 흩어져 있습니다.">The answers live in five places.</h3>
+                <p data-en="A phone note, the fridge, the pharmacy label, the insurance card in a drawer, and the one relative who remembers. Care gathers them into one brief: allergies, conditions, medicines with dose and time, refill dates, appointments, the questions for the next visit, who does which job, where the papers are, and what it has cost." data-ko="휴대폰 메모, 냉장고, 약봉투, 서랍 속 보험증, 그리고 기억하는 단 한 명의 가족. Care는 이 답을 한 브리프로 모읍니다. 알레르기, 지병, 용량과 시간이 적힌 약, 처방일, 예약, 다음 진료 때 물어볼 질문, 역할 분담, 서류 위치, 지금까지 든 비용까지.">A phone note, the fridge, the pharmacy label, the insurance card in a drawer, and the one relative who remembers. Care gathers them into one brief: allergies, conditions, medicines with dose and time, refill dates, appointments, the questions for the next visit, who does which job, where the papers are, and what it has cost.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="One page answers the ER." data-ko="응급실의 질문은 한 장으로 답합니다.">One page answers the ER.</h3>
+                <p data-en="The first line is the allergy. Then the conditions, the first person to call, insurance, every active medicine with its dose and times, who else can be reached, and where the card and the directive are kept. Care prints it on one A4 sheet for the fridge, the wallet or the hospital desk." data-ko="첫 줄은 알레르기입니다. 그다음에 지병, 가장 먼저 전화할 사람, 보험, 복용 중인 모든 약의 용량과 시간, 그 밖에 연락할 사람, 보험증과 사전연명의료의향서를 둔 곳이 이어집니다. Care는 A4 한 장으로 인쇄해 냉장고, 지갑, 응급실 접수대에 바로 쓸 수 있게 합니다.">The first line is the allergy. Then the conditions, the first person to call, insurance, every active medicine with its dose and times, who else can be reached, and where the card and the directive are kept. Care prints it on one A4 sheet for the fridge, the wallet or the hospital desk.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="The refill and the visit come back as dates." data-ko="처방일과 진료는 날짜가 되어 돌아옵니다.">The refill and the visit come back as dates.</h3>
+                <p data-en="Today's doses are lined up by the clock. Refills count down from the day the supply runs out. The next visit pulls the open questions with it, and the whole calendar goes into your phone as an .ics file with reminders. The costs add up by category and show what has not been claimed back." data-ko="오늘 복용할 약은 시각 순으로 놓입니다. 처방일은 약이 떨어지는 날부터 거꾸로 세어지고, 다음 진료에는 아직 묻지 못한 질문이 따라붙습니다. 일정 전체는 알림이 붙은 .ics 파일로 휴대폰 캘린더에 들어갑니다. 비용은 항목별로 합산되고, 아직 돌려받지 못한 금액이 따로 보입니다.">Today's doses are lined up by the clock. Refills count down from the day the supply runs out. The next visit pulls the open questions with it, and the whole calendar goes into your phone as an .ics file with reminders. The costs add up by category and show what has not been claimed back.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="52" y="30" width="190" height="250" rx="20" fill="var(--card)" stroke="var(--rule)" />
+                <rect x="76" y="62" width="142" height="12" rx="6" fill="var(--paper-2)" />
+                <rect x="76" y="90" width="104" height="12" rx="6" fill="var(--paper-2)" />
+                <rect x="76" y="126" width="142" height="46" rx="8" fill="var(--accent-wash)" stroke="var(--accent)" />
+                <text x="88" y="154" font-family="ui-monospace, monospace" font-size="10" fill="var(--accent)">8:00 · 20:00</text>
+                <rect x="76" y="190" width="120" height="12" rx="6" fill="var(--paper-2)" />
+                <rect x="76" y="216" width="142" height="12" rx="6" fill="var(--paper-2)" />
+                <rect x="300" y="58" width="170" height="230" rx="8" fill="var(--card)" stroke="var(--rule)" />
+                <rect x="318" y="80" width="134" height="10" rx="5" fill="var(--paper-2)" />
+                <rect x="318" y="104" width="104" height="10" rx="5" fill="var(--paper-2)" />
+                <rect x="318" y="140" width="134" height="34" rx="6" fill="var(--accent)" />
+                <text x="330" y="162" font-family="ui-monospace, monospace" font-size="9" fill="#fff">PENICILLIN</text>
+                <rect x="318" y="190" width="134" height="10" rx="5" fill="var(--paper-2)" />
+                <rect x="318" y="214" width="90" height="10" rx="5" fill="var(--paper-2)" />
+                <rect x="318" y="238" width="120" height="10" rx="5" fill="var(--paper-2)" />
+                <g stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4" fill="none">
+                  <path d="M244 152 C 270 152, 274 152, 300 152" />
+                  <path d="M224 260 C 270 286, 292 286, 318 250" />
+                </g>
+                <circle cx="52" cy="330" r="5" fill="var(--accent)" /><text x="66" y="334" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--ink-3)">fridge magnet</text>
+                <circle cx="190" cy="356" r="5" fill="var(--accent)" /><text x="204" y="360" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--ink-3)">pharmacy label</text>
+                <circle cx="330" cy="356" r="5" fill="var(--accent)" /><text x="344" y="360" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--ink-3)">the one daughter</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="84" y="22" width="352" height="376" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="110" y="56" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.4" fill="var(--ink-3)">EMERGENCY CARE SHEET · A4</text>
+                <text x="110" y="88" font-family="Georgia, serif" font-size="23" fill="var(--ink)">Margaret Ellis</text>
+                <line x1="110" y1="102" x2="410" y2="102" stroke="var(--ink)" stroke-width="1.4" />
+                <rect x="110" y="114" width="300" height="40" rx="6" fill="var(--accent-wash)" stroke="var(--accent)" />
+                <text x="122" y="131" font-family="ui-monospace, monospace" font-size="8" letter-spacing="1" fill="var(--accent)">ALLERGIES</text>
+                <text x="122" y="146" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Penicillin (rash)</text>
+                <g font-family="system-ui, sans-serif" font-size="10.5" fill="var(--ink-2)">
+                  <text x="110" y="180">First call</text><text x="410" y="180" text-anchor="end" fill="var(--ink)">Daniel · (555) 010-4471</text>
+                  <text x="110" y="202">Insurance</text><text x="410" y="202" text-anchor="end" fill="var(--ink)">Aetna · H123456789</text>
+                  <text x="110" y="224">Pharmacy</text><text x="410" y="224" text-anchor="end" fill="var(--ink)">Corner Pharmacy</text>
+                </g>
+                <g stroke="var(--rule)"><line x1="110" y1="190" x2="410" y2="190"/><line x1="110" y1="212" x2="410" y2="212"/><line x1="110" y1="234" x2="410" y2="234"/></g>
+                <text x="110" y="262" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1.2" fill="var(--ink-3)">MEDICINES · DOSE · TIMES</text>
+                <g font-family="system-ui, sans-serif" font-size="10.5" fill="var(--ink)">
+                  <text x="110" y="282">Apixaban</text><text x="260" y="282">5 mg</text><text x="410" y="282" text-anchor="end" fill="var(--accent)">8:00 · 20:00</text>
+                  <text x="110" y="302">Metoprolol</text><text x="260" y="302">25 mg</text><text x="410" y="302" text-anchor="end">8:00</text>
+                  <text x="110" y="322">Atorvastatin</text><text x="260" y="322">20 mg</text><text x="410" y="322" text-anchor="end">20:00</text>
+                </g>
+                <rect x="110" y="344" width="300" height="30" rx="15" fill="var(--accent)" />
+                <text x="260" y="363" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.1" fill="#fff">PRINT · FOLD · FRIDGE</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="64" y="30" width="392" height="150" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="88" y="60" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.4" fill="var(--ink-3)">TODAY · THREE TIMES</text>
+                <g font-family="system-ui, sans-serif" font-size="12" fill="var(--ink)">
+                  <rect x="88" y="76" width="72" height="34" rx="8" fill="var(--accent)" /><text x="124" y="98" text-anchor="middle" fill="#fff" font-family="ui-monospace, monospace" font-size="10">8:00</text>
+                  <text x="174" y="91">Apixaban 5 mg</text><text x="174" y="105" fill="var(--ink-3)" font-size="10">Metoprolol 25 mg</text>
+                  <rect x="88" y="122" width="72" height="34" rx="8" fill="var(--accent-wash)" stroke="var(--accent)" /><text x="124" y="144" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="10">9:00</text>
+                  <text x="174" y="143">Vitamin D 1000 IU</text>
+                </g>
+                <rect x="64" y="204" width="186" height="182" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="86" y="232" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="var(--ink-3)">REFILL COUNTDOWN</text>
+                <text x="86" y="284" font-family="Georgia, serif" font-size="42" fill="var(--accent)">5</text>
+                <text x="118" y="284" font-family="system-ui, sans-serif" font-size="11" fill="var(--ink-2)">days</text>
+                <text x="86" y="312" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--ink)">Apixaban 5 mg</text>
+                <rect x="86" y="328" width="140" height="8" rx="4" fill="var(--paper-2)" /><rect x="86" y="328" width="50" height="8" rx="4" fill="var(--accent)" />
+                <text x="86" y="360" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--ink-3)">ATOVASTATIN · 2 DAYS OVERDUE</text>
+                <rect x="270" y="204" width="186" height="182" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="292" y="232" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="var(--ink-3)">NEXT VISIT</text>
+                <text x="292" y="262" font-family="Georgia, serif" font-size="30" fill="var(--ink)">in 4 days</text>
+                <text x="292" y="288" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--ink-2)">Dr. Priya Nair · 10:30</text>
+                <g font-family="system-ui, sans-serif" font-size="10.5" fill="var(--ink)">
+                  <circle cx="298" cy="316" r="4" fill="var(--accent)" /><text x="310" y="320">4 questions written</text>
+                  <circle cx="298" cy="338" r="4" fill="var(--accent)" /><text x="310" y="342">Daniel going with her</text>
+                  <circle cx="298" cy="360" r="4" fill="var(--accent)" /><text x="310" y="364">.ics with a 1-day alarm</text>
+                </g>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Put in what you know. See what is missing." data-ko="아는 것을 넣으면 빈 곳이 보입니다.">Put in what you know. See what is missing.</h2>
+        <p data-en="Five short tabs: the person, the medicines, the visits and questions, the people and papers, the costs. Every field is optional. The panel on the right keeps score of how complete the brief is and names the next thing to fix." data-ko="탭은 다섯 개입니다. 사람, 약, 진료와 질문, 사람과 서류, 비용. 모든 칸은 비워 둬도 됩니다. 오른쪽 패널은 브리프가 얼마나 갖춰졌는지 점수를 매기고, 다음에 채워야 할 것을 알려 줍니다.">Five short tabs: the person, the medicines, the visits and questions, the people and papers, the costs. Every field is optional. The panel on the right keeps score of how complete the brief is and names the next thing to fix.</p>
+      </div>
+
+      <div class="examples" id="examples">
+        <span class="examples__label" data-en="Try one" data-ko="예시 하나">Try one</span>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="The care brief" data-ko="돌봄 브리프">The care brief</h3>
+            <span data-en="Nothing is sent anywhere" data-ko="어디로도 전송되지 않습니다">Nothing is sent anywhere</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Care brief sections">
+            <button type="button" class="tab" role="tab" id="tab-person" aria-controls="pane-person" aria-selected="true" data-tab="person"><span data-en="Person" data-ko="사람">Person</span></button>
+            <button type="button" class="tab" role="tab" id="tab-meds" aria-controls="pane-meds" aria-selected="false" data-tab="meds" tabindex="-1"><span data-en="Medicines" data-ko="약">Medicines</span> <i id="tabN-meds">0</i></button>
+            <button type="button" class="tab" role="tab" id="tab-visits" aria-controls="pane-visits" aria-selected="false" data-tab="visits" tabindex="-1"><span data-en="Visits" data-ko="진료">Visits</span> <i id="tabN-visits">0</i></button>
+            <button type="button" class="tab" role="tab" id="tab-team" aria-controls="pane-team" aria-selected="false" data-tab="team" tabindex="-1"><span data-en="People &amp; papers" data-ko="사람·서류">People &amp; papers</span> <i id="tabN-team">0</i></button>
+            <button type="button" class="tab" role="tab" id="tab-costs" aria-controls="pane-costs" aria-selected="false" data-tab="costs" tabindex="-1"><span data-en="Costs" data-ko="비용">Costs</span> <i id="tabN-costs">0</i></button>
+          </div>
+
+          <!-- PERSON -->
+          <div class="tabpane" id="pane-person" role="tabpanel" aria-labelledby="tab-person">
+            <div class="grid">
+              <label class="field">
+                <span class="field__label" data-en="Their name" data-ko="돌봄 대상 이름">Their name</span>
+                <input type="text" data-bind="person.name" maxlength="80" placeholder="Margaret Ellis" data-ph-en="Margaret Ellis" data-ph-ko="마가렛 엘리스" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Who they are to you" data-ko="나와의 관계">Who they are to you</span>
+                <input type="text" data-bind="person.relation" maxlength="40" placeholder="Mom" data-ph-en="Mom" data-ph-ko="어머니" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Date of birth" data-ko="생년월일">Date of birth</span>
+                <input type="date" data-bind="person.dob" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Blood type (if known)" data-ko="혈액형 (아는 경우)">Blood type (if known)</span>
+                <input type="text" data-bind="person.blood" maxlength="12" placeholder="O+" />
+              </label>
+              <label class="field field--wide">
+                <span class="field__label" data-en="Allergies" data-ko="알레르기">Allergies</span>
+                <input type="text" data-bind="person.allergies" maxlength="160" placeholder="Penicillin (rash)" data-ph-en="Penicillin (rash)" data-ph-ko="페니실린(발진)" />
+              </label>
+              <label class="check field--wide">
+                <input type="checkbox" data-bind="person.noAllergies" />
+                <span data-en="No known allergies" data-ko="알레르기 없음">No known allergies</span>
+              </label>
+              <label class="field field--wide">
+                <span class="field__label" data-en="Ongoing conditions" data-ko="지병">Ongoing conditions</span>
+                <input type="text" data-bind="person.conditions" maxlength="220" placeholder="Atrial fibrillation, high blood pressure" data-ph-en="Atrial fibrillation, high blood pressure" data-ph-ko="심방세동, 고혈압" />
+              </label>
+              <label class="check field--wide">
+                <input type="checkbox" data-bind="person.noConditions" />
+                <span data-en="No ongoing conditions" data-ko="지병 없음">No ongoing conditions</span>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Main doctor or clinic" data-ko="주치의·진료소">Main doctor or clinic</span>
+                <input type="text" data-bind="person.doctor" maxlength="80" placeholder="Dr. Priya Nair" data-ph-en="Dr. Priya Nair" data-ph-ko="프리야 나이어" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Clinic phone" data-ko="진료소 전화">Clinic phone</span>
+                <input type="tel" data-bind="person.doctorPhone" maxlength="30" placeholder="(555) 010-3300" />
+              </label>
+              <label class="field field--wide">
+                <span class="field__label" data-en="What a stranger should know" data-ko="낯선 사람이 꼭 알아야 할 점">What a stranger should know</span>
+                <textarea data-bind="person.notes" maxlength="500" placeholder="Hard of hearing on the right. Walks with a frame. Gets headaches in the late afternoon." data-ph-en="Hard of hearing on the right. Walks with a frame. Gets headaches in the late afternoon." data-ph-ko="오른쪽 귀가 잘 안 들림. 보행기 사용. 늦은 오후에 두통을 가끔 호소함."></textarea>
+              </label>
+              <label class="check field--wide">
+                <input type="checkbox" data-bind="person.noMeds" />
+                <span data-en="No regular medicines" data-ko="정기 복용 약 없음">No regular medicines</span>
+              </label>
+            </div>
+
+            <div class="subHead" style="margin-top:22px">
+              <h4 data-en="Insurance and pharmacy" data-ko="보험과 약국">Insurance and pharmacy</h4>
+              <span data-en="shown on the sheet" data-ko="시트에 표시됨">shown on the sheet</span>
+            </div>
+            <div class="grid">
+              <label class="field">
+                <span class="field__label" data-en="Insurance plan" data-ko="보험 이름">Insurance plan</span>
+                <input type="text" data-bind="insurance.plan" maxlength="80" placeholder="Medicare Advantage (Aetna)" data-ph-en="Medicare Advantage (Aetna)" data-ph-ko="국민건강보험" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Member or policy ID" data-ko="회원·정책 번호">Member or policy ID</span>
+                <input type="text" data-bind="insurance.memberId" maxlength="40" placeholder="H123456789" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Insurer phone" data-ko="보험사 전화">Insurer phone</span>
+                <input type="tel" data-bind="insurance.phone" maxlength="30" placeholder="1-800-555-0142" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Pharmacy" data-ko="약국">Pharmacy</span>
+                <input type="text" data-bind="insurance.pharmacy" maxlength="80" placeholder="Corner Pharmacy" data-ph-en="Corner Pharmacy" data-ph-ko="코너 약국" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Pharmacy phone" data-ko="약국 전화">Pharmacy phone</span>
+                <input type="tel" data-bind="insurance.pharmacyPhone" maxlength="30" placeholder="(555) 010-2233" />
+              </label>
+            </div>
+          </div>
+
+          <!-- MEDICINES -->
+          <div class="tabpane" id="pane-meds" role="tabpanel" aria-labelledby="tab-meds" hidden>
+            <div class="subHead">
+              <h4 data-en="Medicines" data-ko="약">Medicines</h4>
+              <span id="medCount"></span>
+            </div>
+            <p class="lead" data-en="One row per medicine. Times can be written as 8:00, 20:00 or 8am, 8pm. The refill date is the day the last supply runs out; Care counts back from it." data-ko="약마다 한 줄. 시간은 8:00, 20:00 또는 오전 8시처럼 적습니다. 처방일은 가지고 있는 약이 떨어지는 날이고, Care는 그날부터 거꾸로 셉니다.">One row per medicine. Times can be written as 8:00, 20:00 or 8am, 8pm. The refill date is the day the last supply runs out; Care counts back from it.</p>
+            <div class="rows" id="medRows"></div>
+            <p class="rowsEmpty" id="medEmpty" data-en="No medicines yet. Add one row per medicine, or tick “No regular medicines” under Person." data-ko="아직 약이 없습니다. 약마다 한 줄을 추가하거나, Person에서 ‘정기 복용 약 없음’에 체크하세요.">No medicines yet. Add one row per medicine, or tick “No regular medicines” under Person.</p>
+            <div class="actions">
+              <button type="button" class="btn btn--small" id="addMed" data-en="+ Add medicine" data-ko="+ 약 추가">+ Add medicine</button>
+            </div>
+          </div>
+
+          <!-- VISITS -->
+          <div class="tabpane" id="pane-visits" role="tabpanel" aria-labelledby="tab-visits" hidden>
+            <div class="subHead">
+              <h4 data-en="Appointments" data-ko="예약">Appointments</h4>
+              <span id="visitCount"></span>
+            </div>
+            <p class="lead" data-en="The next visit keeps a countdown. Whoever goes with them gets a name on the sheet, and the calendar file carries the open questions." data-ko="다음 진료는 남은 날짜를 세어 줍니다. 함께 갈 사람은 시트에 이름이 오르고, 캘린더 파일에는 아직 묻지 못한 질문이 함께 들어갑니다.">The next visit keeps a countdown. Whoever goes with them gets a name on the sheet, and the calendar file carries the open questions.</p>
+            <div class="rows" id="visitRows"></div>
+            <p class="rowsEmpty" id="visitEmpty" data-en="No appointments yet." data-ko="아직 예약이 없습니다.">No appointments yet.</p>
+            <div class="actions">
+              <button type="button" class="btn btn--small" id="addVisit" data-en="+ Add appointment" data-ko="+ 예약 추가">+ Add appointment</button>
+            </div>
+
+            <div class="subHead" style="margin-top:26px">
+              <h4 data-en="Questions for the next visit" data-ko="다음 진료 때 물어볼 질문">Questions for the next visit</h4>
+              <span id="qCount"></span>
+            </div>
+            <p class="lead" data-en="Write the question while you are thinking about it. Tick it off once it has been answered, so the same one is not asked twice." data-ko="생각날 때 질문을 적어 두세요. 답을 들은 질문은 체크해서, 같은 것을 두 번 묻지 않게 합니다.">Write the question while you are thinking about it. Tick it off once it has been answered, so the same one is not asked twice.</p>
+            <div class="rows" id="qRows"></div>
+            <p class="rowsEmpty" id="qEmpty" data-en="No questions yet. An appointment inside seven days wants at least three." data-ko="아직 질문이 없습니다. 일주일 안에 진료가 있으면 세 개는 적어 두는 게 좋습니다.">No questions yet. An appointment inside seven days wants at least three.</p>
+            <div class="actions">
+              <button type="button" class="btn btn--small" id="addQ" data-en="+ Add question" data-ko="+ 질문 추가">+ Add question</button>
+            </div>
+          </div>
+
+          <!-- PEOPLE & PAPERS -->
+          <div class="tabpane" id="pane-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+            <div class="subHead">
+              <h4 data-en="People who help" data-ko="도와주는 사람들">People who help</h4>
+              <span id="teamCount"></span>
+            </div>
+            <p class="lead" data-en="Give every person a job. The first call is the one the hospital rings first; the rest cover medicines, transport, bills, errands and a backup." data-ko="모든 사람에게 역할을 하나씩 맡기세요. 첫 연락은 병원이 가장 먼저 전화할 사람이고, 나머지는 복약·이동·비용·심부름·예비를 맡습니다.">Give every person a job. The first call is the one the hospital rings first; the rest cover medicines, transport, bills, errands and a backup.</p>
+            <div class="rows" id="teamRows"></div>
+            <p class="rowsEmpty" id="teamEmpty" data-en="No one added yet. Start with the first person to call." data-ko="아직 아무도 없습니다. 가장 먼저 전화할 사람부터 넣으세요.">No one added yet. Start with the first person to call.</p>
+            <div class="actions">
+              <button type="button" class="btn btn--small" id="addTeam" data-en="+ Add person" data-ko="+ 사람 추가">+ Add person</button>
+            </div>
+
+            <div class="subHead" style="margin-top:26px">
+              <h4 data-en="Where the papers are" data-ko="서류가 있는 곳">Where the papers are</h4>
+              <span id="docCount"></span>
+            </div>
+            <p class="lead" data-en="Write where each paper lives and who holds it. Never write a password or a PIN here." data-ko="서류마다 어디에 두었고 누가 가지고 있는지만 적으세요. 비밀번호나 PIN은 절대 적지 마세요.">Write where each paper lives and who holds it. Never write a password or a PIN here.</p>
+            <div class="rows" id="docRows"></div>
+            <p class="rowsEmpty" id="docEmpty" data-en="No documents yet. The insurance card and the photo ID are the two the checklist looks for." data-ko="아직 서류가 없습니다. 체크리스트는 보험증과 신분증 두 가지를 확인합니다.">No documents yet. The insurance card and the photo ID are the two the checklist looks for.</p>
+            <div class="actions">
+              <button type="button" class="btn btn--small" id="addDoc" data-en="+ Add document" data-ko="+ 서류 추가">+ Add document</button>
+            </div>
+          </div>
+
+          <!-- COSTS -->
+          <div class="tabpane" id="pane-costs" role="tabpanel" aria-labelledby="tab-costs" hidden>
+            <div class="grid" style="margin-bottom:14px">
+              <label class="field">
+                <span class="field__label" data-en="Currency" data-ko="통화">Currency</span>
+                <select data-bind="currency" id="currencySel">
+                  <option value="USD">USD · $</option>
+                  <option value="GBP">GBP · £</option>
+                  <option value="EUR">EUR · €</option>
+                  <option value="CAD">CAD · C$</option>
+                  <option value="AUD">AUD · A$</option>
+                  <option value="KRW">KRW · ₩</option>
+                </select>
+              </label>
+            </div>
+            <div class="subHead">
+              <h4 data-en="What it has cost" data-ko="지금까지 든 비용">What it has cost</h4>
+              <span id="costCount"></span>
+            </div>
+            <p class="lead" data-en="Every receipt and copay, so the month's total and what has not been claimed back are in plain sight." data-ko="영수증과 본인부담금을 빠짐없이 적으면 이번 달 합계와 아직 돌려받지 못한 금액이 한눈에 보입니다.">Every receipt and copay, so the month's total and what has not been claimed back are in plain sight.</p>
+            <div class="rows" id="costRows"></div>
+            <p class="rowsEmpty" id="costEmpty" data-en="No costs yet." data-ko="아직 비용이 없습니다.">No costs yet.</p>
+            <div class="actions">
+              <button type="button" class="btn btn--small" id="addCost" data-en="+ Add cost" data-ko="+ 비용 추가">+ Add cost</button>
+            </div>
+          </div>
+
+          <div class="actions" style="border-top:1px solid var(--rule); padding-top:16px; margin-top:22px">
+            <button type="button" class="btn btn--accent" id="printBtn" data-en="Print the emergency sheet" data-ko="응급 시트 인쇄">Print the emergency sheet</button>
+            <button type="button" class="btn btn--small" id="icsBtn" data-en="Calendar (.ics)" data-ko="캘린더 (.ics)">Calendar (.ics)</button>
+            <button type="button" class="btn btn--small" id="medsCsvBtn" data-en="Medicines (.csv)" data-ko="약 (.csv)">Medicines (.csv)</button>
+            <button type="button" class="btn btn--small" id="visitsCsvBtn" data-en="Visits (.csv)" data-ko="진료 (.csv)">Visits (.csv)</button>
+            <button type="button" class="btn btn--small" id="costsCsvBtn" data-en="Costs (.csv)" data-ko="비용 (.csv)">Costs (.csv)</button>
+            <button type="button" class="btn btn--small" id="jsonBtn" data-en="Back up (.json)" data-ko="백업 (.json)">Back up (.json)</button>
+            <label class="btn btn--small fileBtn"><span data-en="Restore backup" data-ko="백업 불러오기">Restore backup</span><input type="file" id="importFile" accept="application/json,.json" /></label>
+            <button type="button" class="btn btn--small btn--quiet" id="clearBtn" data-en="Clear everything" data-ko="모두 지우기">Clear everything</button>
+          </div>
+        </div>
+
+        <aside class="card card--pad-lg verdict" id="verdict" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="week">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Today, the next visit, and who does what." data-ko="오늘, 다음 진료, 그리고 누가 무엇을 맡는지.">Today, the next visit, and who does what.</h2>
+        <p data-en="The brief is alive: change a refill date or tick off a question and the panels below move with it." data-ko="브리프는 살아 있습니다. 처방일을 고치거나 질문에 체크하면 아래 패널이 함께 움직입니다.">The brief is alive: change a refill date or tick off a question and the panels below move with it.</p>
+      </div>
+      <div class="weekGrid">
+        <div class="card weekCard">
+          <h3 data-en="Today's medicine" data-ko="오늘의 약">Today's medicine</h3>
+          <p class="sub" id="schedSub"></p>
+          <ul class="sched" id="schedOut"></ul>
+        </div>
+        <div class="card weekCard">
+          <h3 data-en="Next visits" data-ko="다음 진료">Next visits</h3>
+          <p class="sub" id="visitSub"></p>
+          <ul class="itemList" id="visitOut"></ul>
+        </div>
+        <div class="card weekCard">
+          <h3 data-en="Refills" data-ko="처방 재발급">Refills</h3>
+          <p class="sub" id="refillSub"></p>
+          <ul class="itemList" id="refillOut"></ul>
+        </div>
+        <div class="card weekCard">
+          <h3 data-en="Who does what" data-ko="역할 분담">Who does what</h3>
+          <p class="sub" id="rolesSub"></p>
+          <div class="roleGrid" id="rolesOut"></div>
+        </div>
+        <div class="card weekCard span2">
+          <h3 data-en="What it has cost" data-ko="지금까지 든 비용">What it has cost</h3>
+          <p class="sub" id="costSub"></p>
+          <div class="two" style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px">
+            <dl class="kv" id="costKv" style="margin-top:0"></dl>
+            <div class="costBars" id="costOut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sheet">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The one page that goes on the fridge." data-ko="냉장고에 붙이는 한 장.">The one page that goes on the fridge.</h2>
+        <p data-en="This is the emergency sheet, built from the brief above. Print it, or choose “Save as PDF” in the print dialog. The page is laid out for one A4 sheet." data-ko="위 브리프로 만든 응급 시트입니다. 인쇄하거나 인쇄 창에서 ‘PDF로 저장’을 고르세요. A4 한 장에 맞춰져 있습니다.">This is the emergency sheet, built from the brief above. Print it, or choose “Save as PDF” in the print dialog. The page is laid out for one A4 sheet.</p>
+      </div>
+      <div class="sheetWrap" data-sx-reveal>
+        <div class="sheetPaper">
+          <div class="sheet" id="sheetPreview"></div>
+        </div>
+        <div class="actions" style="justify-content:center">
+          <button type="button" class="btn btn--accent" id="printBtn2" data-en="Print this page" data-ko="이 페이지 인쇄">Print this page</button>
+          <a class="btn" href="#desk" data-en="Back to the desk" data-ko="데스크로 돌아가기">Back to the desk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
+      </div>
+      <div data-sx-reveal>
+        <details open>
+          <summary data-en="Is Care medical advice?" data-ko="Care는 의학적 조언인가요?">Is Care medical advice?</summary>
+          <p data-en="No. Care is a record and checklist desk on the facts you type. It does not diagnose, does not read medical records, does not check medicine interactions or doses and does not choose treatment. In an emergency, call your local emergency number." data-ko="아니요. Care는 직접 적은 사실을 정리하는 기록·체크리스트 데스크입니다. 진단하지 않고, 의무기록을 읽지 않으며, 약 상호작용이나 용량을 검토하거나 치료를 고르지 않습니다. 응급 상황이면 지역 응급 번호로 전화하세요.">No. Care is a record and checklist desk on the facts you type. It does not diagnose, does not read medical records, does not check medicine interactions or doses and does not choose treatment. In an emergency, call your local emergency number.</p>
+        </details>
+        <details>
+          <summary data-en="Where is the information stored?" data-ko="정보는 어디에 저장되나요?">Where is the information stored?</summary>
+          <p data-en="Only in this browser, in local storage under care.v1. There is no account, no upload, no analytics and no third-party script. Clearing the browser data removes it, so export the JSON backup if you want to keep it or move it to another device." data-ko="이 브라우저의 로컬 저장소(care.v1)에만 저장됩니다. 계정, 업로드, 분석 도구, 외부 스크립트가 없습니다. 브라우저 데이터를 지우면 함께 사라지므로, 보관하거나 다른 기기로 옮기려면 JSON 백업을 내려받으세요.">Only in this browser, in local storage under care.v1. There is no account, no upload, no analytics and no third-party script. Clearing the browser data removes it, so export the JSON backup if you want to keep it or move it to another device.</p>
+        </details>
+        <details>
+          <summary data-en="What does the readiness score mean?" data-ko="준비도 점수는 무엇을 뜻하나요?">What does the readiness score mean?</summary>
+          <p data-en="It is the sum of ten checklist weights: allergy record, a first person to call, insurance plan and member ID, ongoing conditions, a dose and time for every active medicine, pharmacy with a phone number, main clinician, a second person with a role, insurance card and photo ID located, and a next appointment on the calendar. It measures how complete the brief is, not how healthy anyone is." data-ko="체크리스트 열 가지의 가중치 합입니다. 알레르기 기록, 첫 번째 연락처, 보험과 회원 번호, 지병, 복용 중인 모든 약의 용량과 시간, 전화번호가 있는 약국, 주치의, 두 번째 역할 담당자, 보험증과 신분증 위치, 다음 예약 날짜. 브리프가 얼마나 갖춰졌는지를 재는 점수이지, 건강 상태를 재는 점수가 아닙니다.">It is the sum of ten checklist weights: allergy record, a first person to call, insurance plan and member ID, ongoing conditions, a dose and time for every active medicine, pharmacy with a phone number, main clinician, a second person with a role, insurance card and photo ID located, and a next appointment on the calendar. It measures how complete the brief is, not how healthy anyone is.</p>
+        </details>
+        <details>
+          <summary data-en="Who is it for?" data-ko="누가 쓰나요?">Who is it for?</summary>
+          <p data-en="Anyone who looks after a parent, partner, child or friend: adult children, spouses and people caring from another city. One brief describes one person. The whole page can be set to English or Korean, and the sheet prints in the language you chose." data-ko="부모, 배우자, 아이, 친구를 돌보는 사람 누구나 씁니다. 성인 자녀, 배우자, 멀리 사는 돌봄자 모두 해당됩니다. 브리프 하나에 한 사람을 적고, 화면과 인쇄 시트는 고른 언어로 나옵니다.">Anyone who looks after a parent, partner, child or friend: adult children, spouses and people caring from another city. One brief describes one person. The whole page can be set to English or Korean, and the sheet prints in the language you chose.</p>
+        </details>
+        <details>
+          <summary data-en="Does it replace the hospital portal or the pharmacy app?" data-ko="병원 포털이나 약국 앱을 대신하나요?">Does it replace the hospital portal or the pharmacy app?</summary>
+          <p data-en="No. Care does not connect to any portal, pharmacy or insurer. It gathers what you already know into one page, keeps the dates in your own calendar and writes down the questions for the next visit." data-ko="아니요. Care는 어떤 병원 포털, 약국, 보험사와도 연결되지 않습니다. 이미 알고 있는 것을 한 장에 모으고, 날짜를 내 캘린더에 넣으며, 다음 진료의 질문을 적어 둘 뿐입니다.">No. Care does not connect to any portal, pharmacy or insurer. It gathers what you already know into one page, keeps the dates in your own calendar and writes down the questions for the next visit.</p>
+        </details>
+        <details>
+          <summary data-en="Can I print it for the emergency room?" data-ko="응급실에 들고 갈 수 있게 인쇄되나요?">Can I print it for the emergency room?</summary>
+          <p data-en="Yes. The emergency sheet is laid out for one A4 page: name, allergies, conditions, the first person to call, insurance, every active medicine with its dose and times, the care team, where the papers are, upcoming visits and open questions. Print it or save it as a PDF from the browser." data-ko="네. 응급 시트는 A4 한 장에 맞춰져 있습니다. 이름, 알레르기, 지병, 첫 번째 연락처, 보험, 복용 중인 모든 약의 용량과 시간, 돌봄 팀, 서류 위치, 다음 진료, 아직 묻지 못한 질문이 들어갑니다. 인쇄하거나 브라우저에서 PDF로 저장하세요.">Yes. The emergency sheet is laid out for one A4 page: name, allergies, conditions, the first person to call, insurance, every active medicine with its dose and times, the care team, where the papers are, upcoming visits and open questions. Print it or save it as a PDF from the browser.</p>
+        </details>
+      </div>
+      <p class="disclaimer" data-en="Care is a record and checklist desk, not medical, legal or financial advice. It does not diagnose, does not check medicine interactions or doses and does not contact any clinician, pharmacy or insurer. In an emergency, call your local emergency number. Everything is calculated from the facts you type and stays in this browser." data-ko="Care는 기록·체크리스트 데스크이며 의학적·법적·재무적 조언이 아닙니다. 진단하지 않고, 약 상호작용이나 용량을 검토하지 않으며, 의료진·약국·보험사에 연락하지 않습니다. 응급 상황이면 지역 응급 번호로 전화하세요. 모든 계산은 직접 적은 사실을 바탕으로 하며 이 브라우저 안에만 남습니다.">Care is a record and checklist desk, not medical, legal or financial advice.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Care · the family care desk" data-ko="Care · 가족 돌봄 데스크">Care · the family care desk</p>
+        <h2 class="sx-mega__head" data-en="The answers are already in your head. Put them where the hospital can read them." data-ko="답은 이미 당신 머릿속에 있습니다. 병원이 읽을 수 있는 곳에 두세요.">The answers are already in your head. Put them where the hospital can read them.</h2>
+        <p class="sx-mega__pitch" data-en="Care keeps one person's allergies, conditions, medicines, refill dates, visits, questions, people and papers on one page you can print. Free, in the tab, with nothing uploaded." data-ko="Care는 한 사람의 알레르기, 지병, 약, 처방일, 진료, 질문, 사람, 서류를 인쇄할 수 있는 한 장에 모읍니다. 탭 안에서 무료로, 업로드 없이 씁니다.">Care keeps one person's allergies, conditions, medicines, refill dates, visits, questions, people and papers on one page you can print. Free, in the tab, with nothing uploaded.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Build the care brief" data-ko="돌봄 브리프 만들기">Build the care brief</span></a>
+          <a class="sx-btn sx-btn--ghost" href="#sheet" data-en="Print the emergency sheet" data-ko="응급 시트 인쇄">Print the emergency sheet</a>
+        </div>
+        <p class="sx-micro" data-en="No account · no upload · works with the network off · A4 sheet, .ics and CSV." data-ko="계정 없음 · 업로드 없음 · 네트워크 없이도 동작 · A4 시트, .ics, CSV.">No account · no upload · works with the network off · A4 sheet, .ics and CSV.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Open the brief" data-ko="브리프 열기">Open the brief</a><span data-en="Person, medicines, visits, people, costs" data-ko="사람, 약, 진료, 사람들, 비용">Person, medicines, visits, people, costs</span></li>
+            <li><a href="#week" data-en="Today and this week" data-ko="오늘과 이번 주">Today and this week</a><span data-en="Doses, refills, visits, roles, costs" data-ko="복약, 처방일, 진료, 역할, 비용">Doses, refills, visits, roles, costs</span></li>
+            <li><a href="#sheet" data-en="The one-page sheet" data-ko="한 장 시트">The one-page sheet</a><span data-en="A4 for the fridge or the ER" data-ko="냉장고와 응급실용 A4">A4 for the fridge or the ER</span></li>
+            <li><a href="#faq" data-en="Questions" data-ko="자주 묻는 질문">Questions</a><span data-en="What Care is and is not" data-ko="Care가 하는 일과 하지 않는 일">What Care is and is not</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/panel/">Panel</a><span data-en="Blood test numbers, kept and read" data-ko="검사 수치를 보관하고 읽기">Blood test numbers, kept and read</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize</a><span data-en="Check a hospital bill line by line" data-ko="병원 청구서를 항목별로 대조">Check a hospital bill line by line</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Thirty small browser tools" data-ko="작은 브라우저 도구 30개">Thirty small browser tools</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/preparing-questions-for-a-doctor-visit/">Questions for a doctor visit</a><span data-en="What to ask, and in what order" data-ko="무엇을 어떤 순서로 묻는지">What to ask, and in what order</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/explanation-of-benefits-codes/">How to read an EOB</a><span data-en="The columns and the codes" data-ko="칸과 코드 읽기">The columns and the codes</span></li>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word" aria-hidden="true">Care</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Care · a tool from Offprint Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<section class="sheet printSheet" id="printSheet" aria-hidden="true"></section>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

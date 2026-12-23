@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Care: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 980px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Care: engine tests</h1>
+<p class="note">Rule engine on the facts typed in: dates, medicine times, refill windows, the ten checklist weights, flags, cost totals, the calendar file and the CSV exports. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.CareCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 200)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+  function near(a, b, eps, msg) {
+    if (Math.abs(a - b) > (eps || 0.0001)) throw new Error((msg || "near") + " expected " + b + ", got " + a);
+  }
+
+  var TODAY = "2026-12-24";
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function exById(id, lang) {
+    return C.examples(lang || "en", TODAY).filter(function (e) { return e.id === id; })[0];
+  }
+  function A(id, over) {
+    var e = exById(id);
+    var inp = clone(e.input);
+    if (over) for (var k in over) inp[k] = over[k];
+    return C.assess(inp);
+  }
+
+  /* ── tables ─────────────────────────────────────────── */
+
+  t("seven roles, eight cost categories, eight document types", function () {
+    eq(C.ROLES.length, 7); eq(C.CATEGORIES.length, 8); eq(C.DOC_TYPES.length, 8);
+  });
+  t("role ids in order", function () {
+    eq(C.ROLES.map(function (r) { return r.id; }), ["emergency", "meds", "visits", "transport", "bills", "errands", "backup"]);
+  });
+  t("every role has both languages", function () {
+    C.ROLES.forEach(function (r) { ok(r.en && r.en.length > 1, r.id); ok(r.ko && r.ko.length > 1, r.id); });
+  });
+  t("every category has both languages", function () {
+    C.CATEGORIES.forEach(function (r) { ok(r.en && r.ko, r.id); });
+  });
+  t("every document type has both languages", function () {
+    C.DOC_TYPES.forEach(function (r) { ok(r.en && r.ko, r.id); });
+  });
+  t("four grades with bilingual labels and lines", function () {
+    eq(C.GRADES.length, 4);
+    C.GRADES.forEach(function (g) { ok(g.en && g.ko && g.line.en && g.line.ko, g.id); });
+  });
+  t("lookups by id and unknown ids", function () {
+    eq(C.roleById("meds").en, "Medications");
+    eq(C.roleById("nope"), null);
+    eq(C.categoryById("clinic").ko, "병원·진료");
+    eq(C.docTypeById("poa").en, "Power of attorney");
+    eq(C.categoryById("x"), null);
+    eq(C.docTypeById("x"), null);
+  });
+
+  /* ── dates ──────────────────────────────────────────── */
+
+  t("isoToUTC accepts a real date and rejects a fake one", function () {
+    ok(C.isoToUTC("2026-12-24") !== null);
+    eq(C.isoToUTC("2026-02-29"), null);
+    eq(C.isoToUTC("2024-02-29") !== null, true);
+    eq(C.isoToUTC(""), null);
+    eq(C.isoToUTC("24-12-2026"), null);
+    eq(C.isoToUTC("2026-13-01"), null);
+  });
+  t("validDate", function () {
+    eq(C.validDate("2026-12-24"), true);
+    eq(C.validDate("nope"), false);
+    eq(C.validDate(null), false);
+  });
+  t("addDays across the new year and back", function () {
+    eq(C.addDays("2026-12-31", 1), "2027-01-01");
+    eq(C.addDays("2026-01-01", -1), "2025-12-31");
+    eq(C.addDays("2024-02-28", 1), "2024-02-29");
+    eq(C.addDays("2026-02-28", 1), "2026-03-01");
+    eq(C.addDays("2026-12-24", 0), "2026-12-24");
+    eq(C.addDays("bad", 1), null);
+  });
+  t("daysBetween", function () {
+    eq(C.daysBetween("2026-12-24", "2026-12-28"), 4);
+    eq(C.daysBetween("2026-12-24", "2026-12-22"), -2);
+    eq(C.daysBetween("2026-12-24", "2026-12-24"), 0);
+    eq(C.daysBetween("2026-12-24", "nope"), null);
+  });
+
+  /* ── numbers, money, times ──────────────────────────── */
+
+  t("num strips symbols and refuses negatives", function () {
+    eq(C.num("1,234.50"), 1234.5);
+    eq(C.num("$40"), 40);
+    eq(C.num(""), 0);
+    eq(C.num("-12"), 0);
+    eq(C.num("abc"), 0);
+    eq(C.num(7.5), 7.5);
+  });
+  t("money formats by currency", function () {
+    eq(C.money(1234.5, "USD"), "$1,234.50");
+    eq(C.money(40, "GBP"), "£40.00");
+    eq(C.money(12000, "KRW"), "₩12,000");
+    eq(C.money(0, "EUR"), "€0.00");
+  });
+  t("parseTimes sorts 24-hour strings", function () {
+    eq(C.parseTimes("20:00, 8:00"), ["08:00", "20:00"]);
+    eq(C.parseTimes("8:00, 20:00"), ["08:00", "20:00"]);
+  });
+  t("parseTimes accepts am/pm and noon and midnight", function () {
+    eq(C.parseTimes("8am, 8pm"), ["08:00", "20:00"]);
+    eq(C.parseTimes("12am, 12pm"), ["00:00", "12:00"]);
+    eq(C.parseTimes("7:30 a, 9:15p"), ["07:30", "21:15"]);
+  });
+  t("parseTimes splits on spaces, slashes and dots", function () {
+    eq(C.parseTimes("8 14 22"), ["08:00", "14:00", "22:00"]);
+    eq(C.parseTimes("8.30/21.00"), ["08:30", "21:00"]);
+    eq(C.parseTimes("8:30; 21:00"), ["08:30", "21:00"]);
+  });
+  t("parseTimes drops junk and duplicates", function () {
+    eq(C.parseTimes("25:00, 13pm, noon, 8:00, 08:00, 9:99"), ["08:00"]);
+    eq(C.parseTimes(""), []);
+    eq(C.parseTimes(null), []);
+  });
+  t("timeLabel in both languages", function () {
+    eq(C.timeLabel("08:00", "en"), "8:00 AM");
+    eq(C.timeLabel("20:15", "en"), "8:15 PM");
+    eq(C.timeLabel("00:05", "en"), "12:05 AM");
+    eq(C.timeLabel("12:00", "en"), "12:00 PM");
+    eq(C.timeLabel("08:00", "ko"), "08:00");
+  });
+
+  /* ── grades ─────────────────────────────────────────── */
+
+  t("grade boundaries", function () {
+    eq(C.gradeFor(100).id, "er");
+    eq(C.gradeFor(90).id, "er");
+    eq(C.gradeFor(89).id, "almost");
+    eq(C.gradeFor(65).id, "almost");
+    eq(C.gradeFor(64).id, "thin");
+    eq(C.gradeFor(35).id, "thin");
+    eq(C.gradeFor(34).id, "start");
+    eq(C.gradeFor(0).id, "start");
+  });
+
+  /* ── medicine rows ──────────────────────────────────── */
+
+  t("medInfo complete with refill window and times", function () {
+    var m = C.medInfo({ name: "Apixaban", dose: "5 mg", times: "8:00, 20:00", refillDate: "2026-12-29" }, TODAY);
+    eq(m.times, ["08:00", "20:00"]); eq(m.days, 5); eq(m.status, "soon"); eq(m.complete, true);
+  });
+  t("medInfo flags missing dose and missing time", function () {
+    eq(C.medInfo({ name: "X", dose: "", times: "8:00" }, TODAY).doseOk, false);
+    eq(C.medInfo({ name: "X", dose: "5 mg", times: "" }, TODAY).timeOk, false);
+    eq(C.medInfo({ name: "X", dose: "5 mg", times: "" }, TODAY).complete, false);
+  });
+  t("medInfo refill status boundaries", function () {
+    eq(C.medInfo({ name: "A", dose: "1", times: "8:00", refillDate: "2026-12-23" }, TODAY).status, "overdue");
+    eq(C.medInfo({ name: "A", dose: "1", times: "8:00", refillDate: "2026-12-24" }, TODAY).status, "soon");
+    eq(C.medInfo({ name: "A", dose: "1", times: "8:00", refillDate: "2027-01-07" }, TODAY).status, "soon");
+    eq(C.medInfo({ name: "A", dose: "1", times: "8:00", refillDate: "2027-01-08" }, TODAY).status, "ok");
+    eq(C.medInfo({ name: "A", dose: "1", times: "8:00", refillDate: "" }, TODAY).status, "none");
+  });
+  t("medInfo ignores an invalid refill date", function () {
+    var m = C.medInfo({ name: "A", dose: "1", times: "8:00", refillDate: "2026-02-30" }, TODAY);
+    eq(m.refillDate, ""); eq(m.days, null); eq(m.status, "none");
+  });
+
+  /* ── examples ───────────────────────────────────────── */
+
+  var EX = C.examples("en", TODAY);
+  var EXK = C.examples("ko", TODAY);
+
+  t("three examples in each language", function () { eq(EX.length, 3); eq(EXK.length, 3); });
+  t("example names and contents are translated", function () {
+    eq(EX[0].name.indexOf("Margaret"), 0);
+    eq(EXK[0].name.indexOf("마가렛"), 0);
+    eq(EX[0].input.person.allergies, "Penicillin (rash)");
+    eq(EXK[0].input.person.allergies, "페니실린(발진)");
+  });
+  t("every example assesses ok in both languages", function () {
+    EX.forEach(function (e) { ok(C.assess(e.input).ok, e.id); });
+    EXK.forEach(function (e) { ok(C.assess(e.input).ok, e.id); });
+  });
+  t("fall example: 100, ER ready, no gaps", function () {
+    var r = A("fall");
+    eq(r.score, 100); eq(r.grade.id, "er"); eq(r.gaps.length, 0);
+  });
+  t("fall example: schedule, refills, visits, team, docs", function () {
+    var r = A("fall");
+    eq(r.activeMeds.length, 4); eq(r.dosesToday, 5);
+    eq(r.schedule[0].time, "08:00"); eq(r.schedule[0].med, "Apixaban");
+    eq(r.schedule[r.schedule.length - 1].time, "20:00");
+    eq(r.refillOverdue.length, 1); eq(r.refillOverdue[0].name, "Atorvastatin"); eq(r.refillOverdue[0].days, -2);
+    eq(r.refillSoon.length, 1); eq(r.refillSoon[0].name, "Apixaban"); eq(r.refillSoon[0].days, 5);
+    eq(r.upcoming.length, 2); eq(r.nextVisit.days, 4); eq(r.nextVisit.soon, true);
+    eq(r.firstCall.name, "Daniel Ellis");
+    eq(r.rolesCovered.length, 7); eq(r.uncovered.length, 0);
+    eq(r.hasInsuranceDoc, true); eq(r.hasIdDoc, true);
+  });
+  t("fall example: three flags, the overdue refill first", function () {
+    var r = A("fall");
+    eq(r.flags.length, 3);
+    eq(r.flags[0].sev, "high"); has(r.flags[0].en, "Atorvastatin ran out 2 days ago");
+    eq(r.flags[1].sev, "med"); has(r.flags[1].en, "Apixaban runs out in 5 days");
+    eq(r.flags[2].sev, "low"); has(r.flags[2].en, "$210.70");
+  });
+  t("fall example: costs total, month, unreimbursed and categories", function () {
+    var r = A("fall");
+    eq(r.costs.total, 275.7); eq(r.costs.month, 275.7); eq(r.costs.unreimbursed, 210.7); eq(r.costs.unreimbursedCount, 4);
+    eq(r.costs.byCategory.map(function (c) { return c.id; }), ["homecare", "equipment", "clinic", "medication", "transport"]);
+    eq(r.costs.byCategory[0].amount, 120);
+  });
+  t("chemo example: 85, almost there, team and papers gaps", function () {
+    var r = A("chemo");
+    eq(r.score, 85); eq(r.grade.id, "almost");
+    eq(r.gaps.map(function (g) { return g.id; }), ["team", "docs"]);
+    eq(r.gaps[0].weight, 10); eq(r.gaps[1].weight, 5);
+  });
+  t("chemo example: counts and costs", function () {
+    var r = A("chemo");
+    eq(r.dosesToday, 5); eq(r.refillSoon.length, 2); eq(r.upcoming.length, 2); eq(r.nextVisit.days, 2);
+    eq(r.openQuestions.length, 5); eq(r.costs.total, 333.8); eq(r.costs.unreimbursed, 333.8);
+    eq(r.rolesCovered.length, 1); eq(r.uncovered.length, 6);
+  });
+  t("chemo example flags: two refills soon and one cost note", function () {
+    var r = A("chemo");
+    eq(r.flags.length, 3);
+    eq(r.flags.map(function (f) { return f.sev; }), ["med", "med", "low"]);
+    has(r.flags[0].en, "Ondansetron runs out in 8 days");
+    has(r.flags[1].en, "Dexamethasone runs out in 8 days");
+  });
+  t("dad example: 40, a thin file, six gaps", function () {
+    var r = A("dad");
+    eq(r.score, 40); eq(r.grade.id, "thin");
+    eq(r.gaps.map(function (g) { return g.id; }), ["allergies", "meds", "insurance", "team", "pharmacy", "docs"]);
+  });
+  t("dad example: incomplete medicine and four flags", function () {
+    var r = A("dad");
+    eq(r.medsIncomplete.length, 1); eq(r.medsIncomplete[0].name, "Insulin glargine");
+    eq(r.flags.length, 4);
+    eq(r.flags[0].sev, "high"); has(r.flags[0].en, "No allergy record");
+    has(r.flags[1].en, "Metformin runs out in 3 days");
+    has(r.flags[2].en, "Insulin glargine has no dose and no time");
+    eq(r.flags[3].sev, "low");
+  });
+  t("Korean assessment gives Korean flags and gap fixes", function () {
+    var e = exById("dad", "ko");
+    var r = C.assess(e.input);
+    eq(r.lang, "ko"); eq(r.score, 40);
+    has(r.flags[0].ko, "알레르기 기록이 없습니다");
+    has(r.gaps[0].fix.ko, "알레르기");
+    eq(r.grade.ko, "빈약한 파일");
+  });
+  t("examples follow the supplied today", function () {
+    eq(EX[0].input.today, TODAY);
+    eq(EX[0].input.visits[0].date, "2026-12-28");
+    eq(EX[0].input.meds[2].refillDate, "2026-12-22");
+  });
+
+  /* ── assessment edge cases ──────────────────────────── */
+
+  t("empty brief scores 0 and names ten gaps", function () {
+    var r = C.assess(C.emptyInput(TODAY));
+    eq(r.score, 0); eq(r.grade.id, "start"); eq(r.gaps.length, 10);
+    eq(r.dosesToday, 0); eq(r.upcoming.length, 0); eq(r.flags.length, 2);
+    var fl = r.flags.map(function (f) { return f.en; }).join("|");
+    has(fl, "No allergy record"); has(fl, "No first call");
+  });
+  t("no regular medicines ticks the medicine check", function () {
+    var inp = C.emptyInput(TODAY); inp.person.noMeds = true;
+    var r = C.assess(inp);
+    eq(r.score, 15);
+    eq(r.gaps.map(function (g) { return g.id; }).indexOf("meds"), -1);
+  });
+  t("no known allergies and no conditions tick both checks", function () {
+    var inp = C.emptyInput(TODAY); inp.person.noAllergies = true; inp.person.noConditions = true;
+    var r = C.assess(inp);
+    eq(r.score, 25);
+    eq(r.flags.length, 1); has(r.flags[0].en, "No first call");
+  });
+  t("an incomplete medicine fails the medicine check even with others complete", function () {
+    var inp = clone(exById("fall").input);
+    inp.meds.push({ id: "mx", name: "New pill", dose: "", times: "", active: true });
+    var r = C.assess(inp);
+    eq(r.score, 85); eq(r.medsIncomplete.length, 1);
+    has(r.flags.map(function (f) { return f.en; }).join("|"), "New pill has no dose and no time");
+  });
+  t("a stopped medicine is ignored by the schedule and the check", function () {
+    var inp = clone(exById("fall").input);
+    inp.meds.push({ id: "mx", name: "Old pill", dose: "", times: "", active: false });
+    var r = C.assess(inp);
+    eq(r.score, 100); eq(r.activeMeds.length, 4); eq(r.schedule.length, 5);
+  });
+  t("visit inside seven days with fewer than three questions raises a flag", function () {
+    var inp = clone(exById("fall").input);
+    inp.questions = [{ id: "q1", text: "One question?", asked: false }, { id: "q2", text: "Already asked", asked: true }];
+    var r = C.assess(inp);
+    has(r.flags.map(function (f) { return f.en; }).join("|"), "Visit in 4 days with 1 question written.");
+    inp.questions.push({ id: "q3", text: "Two", asked: false }, { id: "q4", text: "Three", asked: false });
+    var r2 = C.assess(inp);
+    lacks(r2.flags.map(function (f) { return f.en; }).join("|"), "question written");
+  });
+  t("visit inside seven days with no companion raises a low flag", function () {
+    var inp = clone(exById("fall").input);
+    inp.visits[0].companion = "";
+    var r = C.assess(inp);
+    has(r.flags.map(function (f) { return f.en; }).join("|"), "no one named to go with them");
+  });
+  t("visit today and tomorrow wording", function () {
+    var inp = clone(exById("fall").input);
+    inp.visits = [{ id: "v1", date: TODAY, time: "09:00", provider: "Dr. A", reason: "Check", companion: "Sam" }];
+    inp.questions = [];
+    var r = C.assess(inp);
+    has(r.flags.map(function (f) { return f.en; }).join("|"), "Visit today with 0 questions written.");
+    inp.visits[0].date = C.addDays(TODAY, 1);
+    var r2 = C.assess(inp);
+    has(r2.flags.map(function (f) { return f.en; }).join("|"), "Visit tomorrow with 0 questions written.");
+  });
+  t("no first call raises a high flag and fails the check", function () {
+    var inp = clone(exById("fall").input);
+    inp.team = inp.team.filter(function (t) { return t.role !== "emergency"; });
+    var r = C.assess(inp);
+    eq(r.firstCall, null); eq(r.score, 85);
+    eq(r.flags[0].sev, "high"); has(r.flags[0].en, "No first call");
+  });
+  t("a first call without a phone number does not count", function () {
+    var inp = clone(exById("fall").input);
+    inp.team[0].phone = "";
+    var r = C.assess(inp);
+    eq(r.firstCall, null);
+  });
+  t("second role ignores the first call and accepts anyone else", function () {
+    var inp = clone(exById("fall").input);
+    inp.team = [inp.team[0]];
+    var r = C.assess(inp);
+    eq(r.secondRole, false);
+  });
+  t("past visits are not upcoming but stay in the list", function () {
+    var inp = clone(exById("fall").input);
+    inp.visits.push({ id: "vp", date: "2026-12-01", time: "09:00", provider: "Dr. Old", reason: "Earlier", companion: "" });
+    var r = C.assess(inp);
+    eq(r.visits.length, 3); eq(r.upcoming.length, 2); eq(r.pastVisits, 1);
+  });
+  t("upcoming visits sort by date then time", function () {
+    var inp = clone(exById("fall").input);
+    inp.visits.push({ id: "vs", date: "2026-12-28", time: "08:00", provider: "Early", reason: "Blood test", companion: "" });
+    var r = C.assess(inp);
+    eq(r.upcoming[0].provider, "Early"); eq(r.nextVisit.days, 4);
+  });
+  t("expenses: month filter, rounding and claimed items", function () {
+    var inp = C.emptyInput(TODAY);
+    inp.expenses = [
+      { date: "2026-11-30", category: "clinic", amount: "19.99", reimbursed: false },
+      { date: "2026-12-01", category: "clinic", amount: "0.1", reimbursed: true },
+      { date: "2026-12-02", category: "medication", amount: "0.2", reimbursed: false }
+    ];
+    var r = C.assess(inp);
+    eq(r.costs.total, 20.29); eq(r.costs.month, 0.3); eq(r.costs.unreimbursed, 20.19); eq(r.expenses.length, 3);
+    eq(r.costs.byCategory[0].id, "clinic"); eq(r.costs.byCategory[0].amount, 20.09);
+  });
+  t("unknown role, category and document type fall back safely", function () {
+    var inp = C.emptyInput(TODAY);
+    inp.team = [{ name: "A", phone: "1", role: "boss" }];
+    inp.docs = [{ type: "secret", name: "X", where: "Y" }];
+    inp.expenses = [{ date: TODAY, category: "spaceship", amount: 5 }];
+    var r = C.assess(inp);
+    eq(r.team[0].role, "backup"); eq(r.docs[0].type, "other"); eq(r.expenses[0].category, "other");
+  });
+  t("assess tolerates missing sections", function () {
+    var r = C.assess({ today: TODAY });
+    eq(r.score, 0); eq(r.ok, true); eq(r.currency, "USD");
+  });
+  t("capArray caps long lists", function () {
+    var arr = []; for (var i = 0; i < 100; i++) arr.push(i);
+    eq(C.capArray(arr).length, 80); eq(C.capArray("x").length, 0);
+  });
+
+  /* ── sheet data ─────────────────────────────────────── */
+
+  t("sheetData fills the first call and the allergy line", function () {
+    var r = A("fall");
+    var s = C.sheetData(r);
+    eq(s.title, "Emergency care sheet");
+    eq(s.allergies, "Penicillin (rash)");
+    has(s.firstCall, "Daniel Ellis"); has(s.firstCall, "(555) 010-4471");
+  });
+  t("sheetData states no known allergies explicitly", function () {
+    var inp = C.emptyInput(TODAY); inp.person.noAllergies = true;
+    var s = C.sheetData(C.assess(inp));
+    eq(s.allergies, "No known allergies");
+    eq(s.title, "Emergency care sheet");
+  });
+
+  /* ── calendar ───────────────────────────────────────── */
+
+  t("icsEscape escapes commas, semicolons, backslashes and newlines", function () {
+    eq(C.icsEscape("a,b;c\\d\ne"), "a\\,b\\;c\\\\d\\ne");
+  });
+  t("utf8Len counts Korean at three bytes", function () {
+    eq(C.utf8Len("abc"), 3);
+    eq(C.utf8Len("약"), 3);
+  });
+  t("foldLine keeps every line within 75 bytes and folds with a space", function () {
+    var s = "SUMMARY:" + new Array(101).join("x");
+    var folded = C.foldLine(s);
+    var parts = folded.split("\r\n");
+    ok(parts.length > 1);
+    parts.forEach(function (p) { ok(C.utf8Len(p) <= 75, "line over 75: " + C.utf8Len(p)); });
+    ok(parts[1].charAt(0) === " ", "continuation starts with a space");
+  });
+  t("fall ics has two visits and four refills", function () {
+    var out = C.ics(exById("fall").input);
+    eq(out.events, 6);
+    var count = out.text.split("BEGIN:VEVENT").length - 1;
+    eq(count, 6);
+    has(out.text, "BEGIN:VCALENDAR"); has(out.text, "END:VCALENDAR");
+    ok(out.text.slice(-2) === "\r\n");
+  });
+  t("fall ics carries the visit time, the place and the alarms", function () {
+    var out = C.ics(exById("fall").input).text;
+    has(out, "DTSTART:20261228T103000");
+    has(out, "DTEND:20261228T111500");
+    has(out, "SUMMARY:Visit: Dr. Priya Nair\\, Post-fall review and blood thinner");
+    has(out, "Riverbend Heart Clinic");
+    has(out, "TRIGGER:-P1D");
+    has(out, "TRIGGER:-P3D");
+    has(out, "Going with them: Daniel");
+    has(out, "Did the fall mean changing her blood pressure medicine");
+  });
+  t("fall ics has the overdue refill as an all-day event", function () {
+    var out = C.ics(exById("fall").input).text;
+    has(out, "DTSTART;VALUE=DATE:20261222");
+    has(out, "DTEND;VALUE=DATE:20261223");
+    has(out, "SUMMARY:Refill: Atorvastatin 20 mg");
+  });
+  t("ics Korean calendar uses Korean titles", function () {
+    var out = C.ics(exById("fall", "ko").input);
+    eq(out.events, 6);
+    has(out.text, "진료: 프리야 나이어");
+    has(out.text, "처방 재발급: Apixaban 5 mg");
+  });
+  t("every ics line fits 75 bytes, including Korean", function () {
+    var out = C.ics(exById("fall", "ko").input).text;
+    out.split("\r\n").forEach(function (line) { ok(C.utf8Len(line) <= 75, "line over 75 bytes: " + C.utf8Len(line)); });
+  });
+  t("ics with nothing entered is still a valid empty calendar", function () {
+    var out = C.ics(C.emptyInput(TODAY));
+    eq(out.events, 0);
+    has(out.text, "BEGIN:VCALENDAR"); has(out.text, "END:VCALENDAR");
+  });
+
+  /* ── CSV ────────────────────────────────────────────── */
+
+  t("csvCell quotes commas, quotes and newlines", function () {
+    eq(C.csvCell("a,b"), "\"a,b\"");
+    eq(C.csvCell("say \"hi\""), "\"say \"\"hi\"\"\"");
+    eq(C.csvCell("plain"), "plain");
+  });
+  t("medicines csv has a BOM, a header and one row per medicine", function () {
+    var out = C.csvMeds(exById("fall").input);
+    ok(out.indexOf("\uFEFF") === 0);
+    var lines = out.split("\r\n");
+    eq(lines.length, 6);
+    has(lines[0], "Medicine,Dose,Times,Purpose,Prescriber,Refill date,Status,Active");
+    has(lines[1], "Apixaban,5 mg,8:00 AM / 8:00 PM,Blood thinner,Dr. Nair,2026-12-29,soon,yes");
+  });
+  t("costs csv lists every expense with the yes/no flag", function () {
+    var out = C.csvCosts(exById("fall").input);
+    var lines = out.split("\r\n");
+    eq(lines.length, 7);
+    has(lines[0], "Date,Category,Amount,Paid by,Reimbursed,Note");
+    has(lines[1], "2026-12-15,Clinic & hospital,40,Me,no,ER copay");
+    has(lines[3], ",65,Hannah,yes,Walking frame");
+  });
+  t("visits csv sorts by date and time", function () {
+    var out = C.csvVisits(exById("fall").input);
+    var lines = out.split("\r\n");
+    eq(lines.length, 4);
+    has(lines[0], "Date,Time,Provider,Place,Reason,Going with them");
+    has(lines[1], "2026-12-28,10:30,Dr. Priya Nair");
+    has(lines[2], "2027-01-17,14:00");
+  });
+  t("Korean csv headers are Korean", function () {
+    var out = C.csvMeds(exById("fall", "ko").input);
+    has(out.split("\r\n")[0], "약 이름,용량,시간");
+    var out2 = C.csvCosts(exById("fall", "ko").input);
+    has(out2.split("\r\n")[0], "날짜,항목,금액");
+  });
+  t("csv from an empty brief still has a header", function () {
+    var out = C.csvCosts(C.emptyInput(TODAY));
+    eq(out.split("\r\n").length, 2);
+  });
+
+  /* ── report ───────────────────────────────────────────── */
+
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var fail = results.length - pass;
+  var body = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + r.name.replace(/</g, "&lt;") +
+      "</td><td class='" + (r.ok ? "pass" : "fail") + "'>" + (r.ok ? "pass" : "FAIL: " + r.detail.replace(/</g, "&lt;")) + "</td>";
+    body.appendChild(tr);
+  });
+  var summary = document.querySelector("#summary");
+  summary.textContent = pass + "/" + results.length + " passed" + (fail ? " · " + fail + " failed" : "");
+  summary.className = fail ? "fail" : "pass";
+  summary.setAttribute("data-pass", String(pass));
+  summary.setAttribute("data-fail", String(fail));
+  document.title = "Care: engine tests, " + pass + "/" + results.length;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy · Care</title>
+<meta name="description" content="What Care stores, where it stores it, and what it never does: no account, no upload, no analytics, no third-party scripts." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/care/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#141013" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261224a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Care · privacy</p>
+  <h1>Nothing leaves the tab.</h1>
+  <p class="sub">Last updated 24 December 2026 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>The care brief you type: the person's name, relationship, date of birth, blood type, allergies, conditions, notes and doctor; the insurance plan, member ID, phone numbers, pharmacy and pharmacy name; every medicine row (name, dose, times, purpose, prescriber, refill date, active); appointments (date, time, provider, place, reason, companion); questions for the next visit and whether they were asked; the people who help (name, relationship, phone, role, days); where documents are kept and who holds them; the cost rows (date, category, amount, who paid, note, whether it was claimed back); and your language and currency choice. There is no account, no photo and no medical record upload.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In your own browser's local storage, under the key <code>care.v1</code>, on this device only. A service worker caches the page itself so it opens without a network. There is no server, no database, no cloud backup and no copy on our side. If you install Care from Google Play, it opens this same page as a Trusted Web Activity; the wrapper adds no collection of its own.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. Nothing you type is sent anywhere. The page makes no network requests after it loads.</li>
+    <li>No reading of records or bills. There is no camera, no file scanning and no text recognition of medical documents: you type the rows yourself.</li>
+    <li>No AI model on a server. The checklist score, the refill countdown, the flags and the sheet come from a fixed rule engine running in this tab.</li>
+    <li>No contact with any doctor, clinic, pharmacy, insurer or family member. Care does not send the sheet for you and does not read your email or messages.</li>
+    <li>No analytics, no cookies, no advertising, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+    <li>No sale or sharing of data. We cannot sell what we never receive.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>Clear any field, remove any row, press “Clear everything”, or clear this site's data in your browser settings, and it is gone. In private browsing the desk works for that session only.</li>
+    <li>The printed sheet, the calendar file (.ics), the CSV files and the JSON backup are written by your own browser to your own device. Keep the JSON backup somewhere safe if you want it to survive a cleared browser.</li>
+    <li>Never write a password, PIN or account login in the notes or document fields. Care does not ask for them.</li>
+  </ul>
+
+  <h2>Outside the app</h2>
+  <p>Care is a record and checklist desk, not medical, legal or financial advice. It does not diagnose, does not check medicine interactions or doses and does not contact any clinician, pharmacy or insurer. In an emergency, call your local emergency number. The review score describes how complete the brief is, not anyone's health.</p>
+
+  <div class="ko" lang="ko">
+    <h2>개인정보 안내 (한국어)</h2>
+    <p><b>저장하는 것</b>: 직접 입력한 돌봄 브리프(이름, 관계, 생년월일, 혈액형, 알레르기, 지병, 메모, 주치의, 보험·약국 정보, 약마다의 이름·용량·시간·목적·처방의·처방일·복용 여부, 예약의 날짜·시간·의사·장소·이유·동행, 진료 질문과 답변 여부, 도와주는 사람의 이름·관계·전화·역할·가능한 날, 서류 종류·보관 장소·보관자, 비용의 날짜·항목·금액·결제자·메모·환급 여부, 언어·통화 설정)뿐입니다. 계정도, 사진 업로드도, 의무기록 업로드도 없습니다.</p>
+    <p><b>저장 위치</b>: 이 기기의 브라우저 로컬 저장소(<code>care.v1</code>)에만 남습니다. 서버, 데이터베이스, 클라우드 백업이 없습니다. 서비스 워커는 페이지 자체를 캐시해 오프라인에서도 열리게 할 뿐, 입력한 내용은 어디로도 보내지 않습니다. Google Play에서 설치한 경우에도 같은 페이지를 Trusted Web Activity로 열며, 래퍼가 따로 수집하는 정보는 없습니다.</p>
+    <p><b>하지 않는 것</b>: 업로드, 의무기록·청구서 읽기, 카메라·문자 인식, 서버 AI, 의료진·약국·보험사·가족과의 연락, 분석 스크립트, 쿠키, 광고, 외부 글꼴, 추적 픽셀. 모두 없습니다. 점수와 처방 카운트다운, 경고, 시트는 이 탭 안에서 도는 고정 규칙 엔진이 계산합니다. 받지 않은 정보는 팔거나 넘길 수 없습니다.</p>
+    <p><b>직접 통제</b>: 입력칸을 지우거나 줄을 삭제하거나 ‘모두 지우기’를 누르거나 브라우저 사이트 데이터를 지우면 모두 사라집니다. 인쇄 시트, 캘린더 파일(.ics), CSV, JSON 백업은 브라우저가 내 기기에 파일로 씁니다. 브라우저를 지워도 남기려면 JSON 백업을 안전한 곳에 보관하세요. 비밀번호나 PIN, 계정 로그인은 메모·서류 칸에 적지 마세요. Care는 그것을 묻지 않습니다.</p>
+    <p><b>앱 밖</b>: Care는 기록·체크리스트 데스크이며 의학적·법적·재무적 조언이 아닙니다. 진단하지 않고, 약 상호작용이나 용량을 검토하지 않으며, 의료진·약국·보험사에 연락하지 않습니다. 응급 상황이면 지역 응급 번호로 전화하세요. 점수는 브리프가 얼마나 갖춰졌는지를 나타낼 뿐 건강 상태를 재는 점수가 아닙니다.</p>
+  </div>
+
+  <a class="back" href="./">← Care</a>
+</main>
+</body>
+</html>

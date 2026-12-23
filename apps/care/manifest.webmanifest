@@ -1,0 +1,17 @@
+{
+  "name": "Care: the family care desk",
+  "short_name": "Care",
+  "description": "Keeps one person's allergies, medicines, refill dates, visits, questions, people and papers in one place, prints an emergency sheet and exports a calendar and CSV.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#a3465a",
+  "lang": "en",
+  "categories": ["medical", "health", "productivity"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
