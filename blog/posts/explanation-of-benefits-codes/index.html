@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read an Explanation of Benefits: the allowed amount, the CO, PR and OA codes, and the errors that cost you money</title>
+<meta name="description" content="An Explanation of Benefits is not a bill. It is arithmetic: billed equals allowed plus the CO adjustment, and allowed equals plan paid plus patient responsibility. This guide works the six columns, the CO, PR, OA and CR group codes, thirty reason codes and the remark codes, the 2026 and 2027 out-of-pocket limits, ten arithmetic errors, seven worked cases, seven letters and the appeal clocks.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/explanation-of-benefits-codes/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#130f0f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="How to read an Explanation of Benefits: the allowed amount and the CO, PR and OA codes">
+<meta property="og:description" content="The six columns, the group codes, thirty reason codes, the remark codes, the deductible and coinsurance arithmetic, ten errors, seven worked cases and the appeal clocks.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/explanation-of-benefits-codes/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/itemize/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to read an Explanation of Benefits: the allowed amount and the CO, PR and OA codes">
+<meta name="twitter:description" content="Published 23 December 2026">
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/itemize/assets/og.png">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to read an Explanation of Benefits: the allowed amount, the CO, PR and OA codes, and the errors that cost you money",
+      "description": "An Explanation of Benefits is not a bill. It is arithmetic: billed equals allowed plus the CO adjustment, and allowed equals plan paid plus patient responsibility. This guide works the six columns, the CO, PR, OA and CR group codes, thirty reason codes and the remark codes, the 2026 and 2027 out-of-pocket limits, ten arithmetic errors, seven worked cases, seven letters and the appeal clocks.",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "articleSection": "Money",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/explanation-of-benefits-codes/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/explanation-of-benefits-codes/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Money",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Explanation of Benefits codes",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/explanation-of-benefits-codes/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is an Explanation of Benefits a bill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An EOB is the plan's record of how it processed a claim. It may show an amount the member owes, but the demand for payment comes from the provider. Pay the provider the patient responsibility column, after checking it; never pay a CO amount because it appears on an EOB or a bill. Medicare prints THIS IS NOT A BILL on its Medicare Summary Notice for the same reason."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the allowed amount on an EOB mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The allowed amount, also called the approved amount, contracted rate or eligible expense, is the price the plan recognizes for the service. For an in-network provider it is the contract price. The provider's charge may be higher. On an in-network claim the gap between the charge and the allowed amount is a contractual write-off (CO-45): the provider agreed to accept the allowed amount, so it cannot bill the patient for the gap. On an out-of-network claim the gap can be billable unless a balance billing rule applies, such as the No Surprises Act for emergency services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is included in the patient responsibility column?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually the deductible applied to that line, any copayment and the coinsurance, added together and capped by the plan's out-of-pocket maximum. On a correct EOB, the allowed amount minus the plan paid equals the patient responsibility. If patient responsibility is higher than that, or higher than the allowed amount on an in-network line, the line needs to be reprocessed. The column should say deductible, copay and coinsurance separately, or the portal detail should show them; 45 CFR 147.136 requires the denial code and its meaning in the notice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does CO-45 mean on an EOB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CO-45 is the contractual adjustment: the provider's charge exceeds the fee schedule, maximum allowable amount or contracted rate. The X12 wording is \"Charge exceeds fee schedule/maximum allowable or contracted/legislated fee arrangement.\" The CO group code means contractual obligation and the Medicare manual says such adjustments are generally a write-off for the provider and not billed to the patient. If a provider's bill includes a CO-45 amount on an in-network claim, send the provider the EOB line and ask for a corrected bill."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do PR-1, PR-2 and PR-3 mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are the patient responsibility group (PR) with the three most common reason codes. PR-1 is the deductible amount, PR-2 is the coinsurance amount and PR-3 is the copayment amount. They are the amounts a plan may ask the member to pay. Check them against the plan summary: the deductible should match the accumulator, the coinsurance percentage should match the plan's rate for that service, and the copay should match the plan's copay table."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does CO-96 mean, and can I be billed for it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CO-96 means non-covered charge or service. The X12 code requires at least one remark code, which states the reason (for example, a service the plan excludes or a service included in another payment). The CO group code means the amount is a provider write-off on an in-network claim, so the patient should not be billed for it. If the service was covered, or the denial rests on a wrong fact, the provider can correct the claim or the member can file an internal appeal within 180 days for a group health plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a remark code on an EOB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A remark code (Remittance Advice Remark Code, or RARC) is a short code, starting with M, N or MA, that adds detail to a reason code. Examples: MA130 for an unprocessable claim, M76 for a missing diagnosis, N130 directing the reader to plan benefit documents, N382 for a missing or invalid patient identifier, N517 asking for a new claim with the requested information. Read the remark before acting: it usually names the exact document or correction the plan wants."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the EOB show a higher patient amount than my bill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two common reasons. The provider's bill may be a summary printed before the EOB and may ignore the plan's adjustments; or the EOB may contain an error, such as coinsurance applied to the billed charge rather than the allowed amount, a deductible applied twice or an out-of-pocket maximum ignored. Run the two identities on the EOB: billed equals allowed plus contractual adjustment, and allowed equals plan paid plus patient responsibility. If either fails, ask the plan to reprocess."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it mean when an EOB says a service is not covered under the plan (CO-204)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The X12 wording for 204 is \"This service/equipment/drug is not covered under the patient's current benefit plan.\" Ask the plan for the plan provision or exclusion it relies on, and check the plan document and the Summary of Benefits and Coverage. If the service is a covered benefit, or the exclusion does not match the facts, appeal. If the service was ordered by an in-network physician, the medical necessity rules and the plan's appeal rights still apply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do I have to appeal a health insurance denial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a group health plan or an ACA individual plan, at least 180 days after receiving the notice of adverse benefit determination (29 CFR 2560.503-1(h)(3)(i)). An EOB dated 18 December 2026 and received on 23 December 2026 gives a deadline of 21 June 2027. If the internal appeal is upheld, the external review request is due within four months of the final internal notice (45 CFR 147.136(d)(2)(i)); a final denial dated 16 February 2027 gives 16 June 2027. Read the appeal paragraph on the notice as well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is external review, and how do I request it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "External review is a review of the denial by an independent review organization after the plan's internal appeal is upheld, or after the plan misses its deadline. The request goes to the plan or insurer within four months of the final internal determination. The reviewer decides within 45 days of receiving the request, or within 72 hours for an expedited review. Enclose the final internal denial, the internal appeal, the EOB and the medical record. The decision binds the plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a provider bill me for the difference between the charge and the allowed amount?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For an in-network provider, no: the difference is the contractual adjustment under CO-45. For an out-of-network provider, the answer depends on the service. The No Surprises Act bars a non-participating provider from billing more than the in-network cost sharing for emergency services, for many services at an in-network facility and for air ambulance. For other out-of-network care, a notice and consent signed in advance can change the answer, and state law may add its own protections."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the out-of-pocket maximum include the deductible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, usually. Most plans count the deductible, copays and coinsurance for in-network essential health benefits toward the annual out-of-pocket maximum; premiums never count. Some plans do not count spending on out-of-network care or on non-covered services, and some have separate in-network and out-of-network maximums. For 2026 the federal ceiling is $10,600 for self-only coverage and $21,200 for other than self-only coverage; for 2027 it is $12,000 and $24,000. Once the maximum is met, a correct EOB shows $0 patient responsibility for covered in-network services for the rest of the year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Medicare Summary Notice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the Medicare version of the EOB for Original Medicare (Part A and Part B). medicare.gov describes it as a notice, not a bill, that shows the services billed to Medicare, what Medicare paid and the maximum a beneficiary may owe the provider. The notice is marked THIS IS NOT A BILL. An appeal of an MSN decision is a redetermination, requested from the Medicare Administrative Contractor within 120 days of receiving the notice; the contractor is presumed to have been received five days after the date on the notice (42 CFR 405.942(a))."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I do if my EOB shows a service I never received?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask the provider for the itemized bill and the medical record for that date. If the line is not in the record, tell the provider in writing that the service was not received and ask for a corrected claim. Send a copy to the plan with a request that the line be removed. If the provider does not correct it, ask the plan to investigate; a claim for a service not rendered is a billing error, and some state laws treat it as fraud. Do not pay that line in the meantime."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the EOB is for a newborn or a dependent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the patient name and date of birth, and whether the dependent is on the plan on the date of service. Newborns are often listed under the subscriber's name for the first 30 days; check the plan's newborn rule. A dependent eligibility denial (CO-32) or a \"patient cannot be identified\" denial (CO-31) usually means the plan's records do not match; call the member services number and get the dependent added or the record corrected, then ask for the claim to be reprocessed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Itemize upload my bill to an insurer or send it anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Itemize is a free self-help desk that runs in the browser: it does the arithmetic on the lines the user types, flags what does not add up, totals the dispute, drafts letters and builds a deadline calendar. It does not upload a bill, contact a plan or provider, promise a result or give legal or medical advice. The case is saved in the browser's local storage only. The Itemize Kit, the $19 companion, adds the 24-page playbook, eight worked cases, the workbook, the spreadsheet and seven letters."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="https://kmisuk9999-stack.github.io/kKk/blog/">Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Blog</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">Hub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">Store</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Money</a></p>
+  <h1>How to read an Explanation of Benefits: the allowed amount, the CO, PR and OA codes, and the errors that cost you money</h1>
+  <p class="standfirst">The bill says $5,180. The Explanation of Benefits says the plan allowed $2,470, paid $1,496 and left $974 to the patient. One page of columns and three-character codes decides which number is right. This guide works the six columns, the CO, PR, OA and CR group codes, thirty reason codes and the remark codes that finish the sentence, the deductible and coinsurance arithmetic, the 2026 and 2027 out-of-pocket limits, ten errors visible without a medical record, seven worked claims, seven letters and the appeal clocks, with dates checked against the regulations and agency records as of December 2026.</p>
+  <div class="article-meta">
+    <span>Published 23 December 2026</span>
+    <span>47 min read</span>
+    <span>health insurance &middot; EOB &middot; billing codes</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<h2>The EOB that says allowed $1,900, and the bill that says $3,850</h2>
+
+<p class="lede">A six-line emergency department bill arrives for $5,180. The Explanation of Benefits that lands the same week says the plan allowed $2,470 and left $974 to the patient. The hospital's statement asks for $4,200. Between those three numbers sits a single page of columns and codes, and almost every dispute about a medical bill is settled by reading that page correctly. This guide works the page line by line: what each column means, what the group letters and numbers after it say, the two arithmetic checks every EOB has to pass, the errors that show up again and again, the appeal clocks that start when the notice is dated, and the letters that get a line corrected or a denial reversed.</p>
+
+<p>The claim used throughout comes from a real pattern: an in-network emergency department visit on 5 December 2026, an EOB dated 18 December 2026, and a plan with a $1,500 deductible that had $600 left to meet on the date of service, 20% coinsurance after the deductible, and a $3,000 individual out-of-pocket maximum. The hospital billed $5,180 across six lines. The plan allowed $2,470, paid $1,496 and assigned $974 to the patient. The hospital's own statement, printed before the EOB arrived, asked for $4,200. Every figure in the tables below is produced by one script, <code>calc.py</code>, and every column in the tables matches the free desk at <a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize</a>: type the lines from the itemized bill beside the allowed, paid and patient-share columns from the EOB and it flags what does not add up.</p>
+
+<h3>What an Explanation of Benefits is, and the four documents around it</h3>
+
+<p>An Explanation of Benefits is the insurer's or plan's written account of how it processed a claim. It is not a bill, even when it carries a number the patient owes. The insurer sends it to the member after a claim is adjudicated: a provider submits the claim, the plan checks it against the member's coverage, the network contract and the plan rules, and the EOB records the result. Medicare prints the words THIS IS NOT A BILL at the top of its version, the Medicare Summary Notice, and medicare.gov describes that notice as a record of what Medicare paid and the maximum a beneficiary may owe the provider.</p>
+
+<p>Four documents talk about the same visit, and they answer different questions. Keeping them apart prevents most of the confusion that fills a phone call to the billing office.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Document</th><th>Who sends it</th><th>The question it answers</th><th>What it cannot do</th></tr></thead>
+<tbody>
+<tr><td><b>Explanation of Benefits (EOB)</b></td><td>The health plan or insurer, after a claim is processed</td><td>How the plan processed the claim: what it allowed, paid and left to the member</td><td>It does not create a debt by itself; amounts on it are the plan's calculation, not a bill</td></tr>
+<tr><td><b>Provider bill (summary statement)</b></td><td>The hospital, clinic or practice</td><td>What the provider says the patient owes</td><td>It is a summary; it often omits codes, units and the plan's adjustments</td></tr>
+<tr><td><b>Itemized bill</b></td><td>The provider, on request</td><td>Every line: code, description, units, charge and date</td><td>It shows charges, not what the plan allowed or paid</td></tr>
+<tr><td><b>Medicare Summary Notice (MSN)</b></td><td>Medicare, for Original Medicare (Part A and Part B)</td><td>The Medicare version of the EOB: amount charged, Medicare-approved amount, amount Medicare paid and the maximum a beneficiary may be billed</td><td>It does not cover Medicare Advantage or Part D; those plans send their own notices</td></tr>
+</tbody>
+</table></div>
+
+<p>Two more documents join them for certain visits. The Summary of Benefits and Coverage is the plan's plain-language description of coverage, cost sharing and exclusions. The plan document and the evidence of coverage hold the actual rules: what the deductible is, which services need prior authorization, how coinsurance is set. When an EOB disagrees with what the member thought the plan promised, the plan document is the tiebreaker, and the request in the next chapter is how a member gets it.</p>
+
+<h3>Who has to send one, and what the notice has to say</h3>
+
+<p>Federal law sets two floors for the notice. Employee benefit plans covered by ERISA must send a written or electronic notice of any adverse benefit determination, and the notice must set out, in language calculated to be understood by the claimant: the specific reason for the determination; the specific plan provisions relied on; any additional information needed to perfect the claim and why; a description of the plan's review procedures and time limits, including the right to sue under ERISA section 502(a); and, for a group health plan, either the specific internal rule, guideline or protocol relied on or a statement that it will be provided free on request, an explanation of any medical judgment or a statement that one is available, and a description of the expedited review process for an urgent claim. That is 29 CFR 2560.503-1(g)(1).</p>
+
+<p>For health coverage, 45 CFR 147.136(b)(2)(ii)(E) adds detail that matters to anyone reading an EOB. The notice must identify the claim, including the date of service, the health care provider and the claim amount, and must say that the diagnosis code and treatment code and their meanings are available on request. The plan must supply those codes on request, and a request for them is not treated as an appeal. The reason for the determination must include <b>the denial code and its corresponding meaning</b>, plus a description of the plan's standard if one was used. The notice must describe the internal appeals and external review processes and how to start an appeal, and must give the contact information for any consumer assistance office or ombudsman under PHS Act section 2793.</p>
+
+<p>State law sometimes goes further. New York's Insurance Law section 3234, for example, requires an EOB from most health insurers and lists what the form must contain: the provider, the date of service, the service, the provider's charge, the amount payable after deductibles and copayments, a specific explanation of any denial or reduction, a phone number or address for questions, and the time limit, place and manner for an appeal. New York's Department of Financial Services used that statute to tell an insurer that its form was deficient because a member could not calculate the required figures from it. The details vary by state; the pattern does not. An EOB that gives a number without saying why it is that number is missing the part that lets a member check it.</p>
+
+<p>Original Medicare sends the Medicare Summary Notice. medicare.gov describes it as a notice, not a bill, that people with Original Medicare get for their Part A and Part B covered services, showing the services billed to Medicare, what Medicare paid, and the maximum the beneficiary may owe the provider. The CMS claims processing manual requires the notice to carry the disclaimer THIS IS NOT A BILL, and the sample Part B notice explains its columns the same way this guide explains a commercial one: amount provider charged, Medicare-approved amount, amount Medicare paid, and the maximum a beneficiary may be billed. Medicare Advantage plans send their own EOB and organization determination notices under 42 CFR Part 422.</p>
+
+<h3>The advance EOB: on the books since 2022, still not in force</h3>
+
+<p>Patients reading this in 2026 should also know about the notice they were promised and have not received. Section 111 of the Consolidated Appropriations Act, 2021 added an advanced explanation of benefits requirement: after a provider sends a good faith estimate, the health plan must send the member a notice with the provider's network status, the contracted rate, the good faith estimate, the plan's share of the cost and the member's expected cost sharing, before the service is furnished. The provision is in PHS Act section 2799A-1(f), ERISA section 716(f) and Internal Revenue Code section 9816(f). The Departments deferred enforcement in 2021 while standards for exchanging the data between providers and plans were developed, and the rule has remained at the proposed rule stage. The regulatory agenda lists the rule as a proposed rule; the statute has not been repealed, and enforcement is not active. The advance estimate a patient can rely on today is the good faith estimate for uninsured and self-pay patients under 45 CFR 149.610, covered later in this guide.</p>
+
+<h3>The header: the facts that tell you whether the page is even about your claim</h3>
+
+<p>Before reading a single dollar figure, check the header. An EOB that belongs to another family member, another date or another plan year is not a dispute; it is a misfiled page, and a call usually fixes it. Each plan uses its own labels, but the elements are the same.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Field on the EOB</th><th>What to check</th><th>If it is wrong</th></tr></thead>
+<tbody>
+<tr><td>Member name, member ID, group number</td><td>Your name and the ID on your insurance card</td><td>Call the plan; the claim was paid on the wrong file and the correct one may be billed the full charge</td></tr>
+<tr><td>Patient name and date of birth</td><td>The person who received the care</td><td>Call the plan and the provider; a newborn or a dependent is often listed under the subscriber's name</td></tr>
+<tr><td>Claim number</td><td>One number per claim; quote it in every call and letter</td><td>Ask for the correct number; the provider needs it for a corrected claim</td></tr>
+<tr><td>Date(s) of service</td><td>The day the care was given, not the day it was billed</td><td>An off-by-one date can put the claim in the wrong plan year or break a timely filing rule</td></tr>
+<tr><td>Provider or facility name and NPI</td><td>The hospital, the emergency physician group, the lab, the radiologist: one visit can produce four separate claims</td><td>Each claim is disputed on its own page; check which entity billed the line you question</td></tr>
+<tr><td>Network status</td><td>In network or out of network for this provider on this date</td><td>A wrong network flag changes your cost sharing and, for an emergency, may violate the No Surprises Act</td></tr>
+<tr><td>Claim type and processing date</td><td>Emergency, outpatient, professional, inpatient, preventive</td><td>The claim type sets which rules and deadlines apply</td></tr>
+<tr><td>In-network? / Plan year / Page</td><td>Some EOBs show year-to-date deductible and out-of-pocket totals; some show only this claim</td><td>If no year-to-date row exists, ask the plan for the accumulator totals in writing</td></tr>
+</tbody>
+</table></div>
+
+<p>One visit often produces several EOBs. When the hospital, the emergency department physician group, the radiologist, the pathologist and the ambulance each bill separately, each one sends its own claim, and the plan sends a separate EOB for each. That is why a patient who disputed the hospital's bill can still receive a bill from a second entity for the same visit. Read the provider name on each page before matching it to a bill.</p>
+
+<h3>The columns: six numbers, each answering one question</h3>
+
+<p>The names change from one insurer to another. The meaning does not. Find the six columns on the page and write their labels down once; every later EOB from that plan will use the same words.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Column label you may see</th><th>The question it answers</th><th>How it behaves on a correct EOB</th></tr></thead>
+<tbody>
+<tr><td><b>Billed</b>, Submitted charge, Amount charged, Provider's charge</td><td>What did the provider ask for?</td><td>Matches the charge column on the itemized bill, line for line</td></tr>
+<tr><td><b>Allowed</b>, Approved amount, Eligible expense, Contracted rate, Plan allowance, Medicare-approved amount</td><td>What price did the plan agree to recognize?</td><td>For an in-network provider this is the contract price; the gap under it cannot be billed to the patient</td></tr>
+<tr><td><b>Plan paid</b>, Paid amount, Benefit paid, Amount paid by plan</td><td>What did the plan send to the provider?</td><td>Zero on a denied line; otherwise the allowed amount minus the patient's share</td></tr>
+<tr><td><b>Patient responsibility</b>, Amount you owe, Your share, Patient share</td><td>What may the patient be asked to pay?</td><td>Deductible plus copayment plus coinsurance, capped by the out-of-pocket maximum; for an in-network line it never exceeds the allowed amount</td></tr>
+<tr><td><b>Adjustment</b>, Not covered, Denied, Provider adjustment, Savings</td><td>What came off the bill, and why?</td><td>Usually the gap between billed and allowed (the contractual write-off), plus any amount denied</td></tr>
+<tr><td><b>Codes</b>, Reason, Remark, Notes, EOB code</td><td>Why was this line processed this way?</td><td>One group code and reason code per adjustment (for example CO-45), sometimes followed by a remark code (for example N130)</td></tr>
+</tbody>
+</table></div>
+
+<p>Four other labels appear on many forms and are worth knowing. <i>Deductible</i> is the amount applied to this line for the year's deductible; <i>coinsurance</i> is the percentage you pay after the deductible; <i>copay</i> (or copayment) is a flat dollar amount; <i>out-of-pocket maximum</i> (or maximum out-of-pocket) is the yearly ceiling on that cost sharing. Some EOBs print all of them on one line; others print only the total patient responsibility and hide the breakdown in a portal. If the breakdown is not on the paper, the portal's claim detail shows it, and the plan must send a notice with the denial code and its meaning on request.</p>
+
+<h3>The two identities every EOB has to satisfy</h3>
+
+<p>An EOB is arithmetic. On every line that was processed, the numbers must satisfy two equations, and on the totals of the claim they must satisfy the same two again.</p>
+
+<pre>Line identity 1 (the charge is divided)
+  Billed charge = Allowed amount + Contractual adjustment (group code CO)
+                  + Other adjustments (group code OA)
+
+Line identity 2 (the allowed amount is divided)
+  Allowed amount = Plan paid + Patient responsibility
+
+Patient responsibility (for a covered, in-network line)
+  Patient responsibility = Deductible applied + Copayment + Coinsurance
+  Coinsurance = (Allowed amount minus deductible minus copayment) x coinsurance rate
+  and the running patient total stops at the out-of-pocket maximum</pre>
+
+<p>Take the 99285 line from the emergency claim. The hospital billed $3,850. The plan allowed $1,900 and wrote off $1,950 under CO-45, the contractual adjustment. The plan paid $1,040. The patient share is $860: $600 of remaining deductible plus 20% of $1,300, which is $260. Check the first identity: $1,900 + $1,950 = $3,850. Check the second: $1,040 + $860 = $1,900. Check the coinsurance: $1,900 minus $600 = $1,300; 20% of $1,300 = $260; $600 + $260 = $860. All three hold, and the line is correctly processed, even though the bill asked for $3,850.</p>
+
+<p>Now the whole claim, line by line, as the EOB shows it.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Code and service</th><th>Billed</th><th>Allowed</th><th>Contractual adjustment</th><th>Deductible</th><th>Coinsurance</th><th>Patient responsibility</th><th>Plan paid</th><th>Code</th></tr></thead>
+<tbody>
+<tr><td>99285 Emergency department visit, level 5</td><td>$3,850</td><td>$1,900</td><td>$1,950</td><td>$600</td><td>$260</td><td>$860</td><td>$1,040</td><td>CO-45</td></tr>
+<tr><td>71046 Chest X-ray, 2 views</td><td>$486</td><td>$130</td><td>$356</td><td>$0</td><td>$26</td><td>$26</td><td>$104</td><td>CO-45</td></tr>
+<tr><td>96374 IV push, single drug</td><td>$312</td><td>$250</td><td>$62</td><td>$0</td><td>$50</td><td>$50</td><td>$200</td><td>CO-45</td></tr>
+<tr><td>80053 Comprehensive metabolic panel</td><td>$248</td><td>$100</td><td>$148</td><td>$0</td><td>$20</td><td>$20</td><td>$80</td><td>CO-45</td></tr>
+<tr><td>93010 Electrocardiogram, interpretation and report</td><td>$196</td><td>$90</td><td>$106</td><td>$0</td><td>$18</td><td>$18</td><td>$72</td><td>CO-45</td></tr>
+<tr><td>J1885 Ketorolac tromethamine, 1 unit</td><td>$88</td><td>$0</td><td>$88</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td><td>CO-96</td></tr>
+<tr><td><b>Totals</b></td><td><b>$5,180</b></td><td><b>$2,470</b></td><td><b>$2,710</b></td><td><b>$600</b></td><td><b>$374</b></td><td><b>$974</b></td><td><b>$1,496</b></td><td></td></tr>
+</tbody>
+</table></div>
+
+<p>The totals pass both identities: $2,470 + $2,710 = $5,180, and $1,496 + $974 = $2,470. The allowed amount is 47.7% of what was billed. The contractual write-off is 52.3%. Neither percentage is unusual for an emergency department charge at an in-network hospital. The bill that asked for $4,200 ignored the allowed amount: the allowed amount, not the charge, is the cap on what an in-network provider may collect for covered services.</p>
+
+<p>Two lines in that table carry a lesson before any dispute starts. The J1885 drug line was denied under CO-96, non-covered charge. The allowed amount is zero, the plan paid zero and the patient responsibility is zero: the provider writes off the $88 unless the plan's denial was a mistake. The hospital cannot bill the patient for a CO amount on an in-network claim; if a bill includes it, that is an error in the bill, not a debt. The 99285 line carries both deductible and coinsurance, which is why its patient share of $860 is larger than everything else on the claim combined.</p>
+
+<h3>What the EOB does not tell you</h3>
+
+<p>An EOB is a summary of a decision, not the record behind it. It does not show the medical record, the prior authorization, the fee schedule or the plan's internal guideline, and it often hides the itemized lines behind a claim-level total. Three rights fill the gap. Under 29 CFR 2560.503-1(h)(2)(iii), the plan must give a claimant, on request and free of charge, reasonable access to and copies of all documents, records and other information relevant to the claim; the regulation defines relevant at (m)(8) to include documents relied on to decide the claim, documents submitted to the plan, and any statute, regulation or guideline the plan used. Under 45 CFR 147.136(b)(2)(ii)(E)(2), the plan must give the diagnosis code and treatment code and their meanings on request, and that request is not an appeal. For a Medicare beneficiary, the MSN and the plan's notice carry the appeal instructions and the specific reason for a denial.</p>
+
+<p>From the provider side, the itemized bill is a separate request. Federal law does not set one national deadline for a hospital to produce an itemized bill, but state law often does and many hospitals supply it within days. When the itemized bill arrives, match it to the EOB in three passes: codes and units against the EOB's service lines; charges against the billed column; and dates against the date of service. Lines that appear on one document and not the other are the first thing to ask about, because a service that never happened cannot be a covered service.</p>
+
+<h3>The free desk, and the companion worksheet</h3>
+
+<p>Reading a page of codes by hand is fine for one claim; a year of claims is easier with a ledger. The free desk at <a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize</a> keeps one line per charge: description, code, units, charge, and the allowed, plan-paid and patient-share figures copied from the EOB. It marks each line duplicate, not received, upcoded, unbundled, denied or surprise, runs the two identities on every line and on the totals, totals the amount in dispute, shows your share of it, and drafts the itemized bill request, the billing dispute, the No Surprises Act notice, the internal appeal, the external review request and the financial assistance cover letter, with a deadline calendar from the dates you enter. Nothing is uploaded; the case lives in the browser's local storage. <a href="https://kismet43.gumroad.com/l/itemize-kit">The Itemize Kit</a> ($19 once) is the companion: the 24-page playbook, eight worked cases, the workbook, the spreadsheet and seven letters.</p>
+
+<p>The next chapter takes the letters and numbers apart: the four group codes, the reason code dictionary, and the remark codes that turn a one-word denial into a sentence you can answer.</p>
+
+<h2>The four group letters and the reason code: how to read CO-45, PR-1 and OA-23</h2>
+
+<p class="lede">A reason code is a sentence in three characters. The letters say who carries the money; the number says why. Once a reader knows the four group letters, an EOB turns from a wall of fragments into a list of decisions that can be checked: pay this, do not pay that, ask the provider about this one. This chapter sets out the group codes as the X12 standard and the Medicare manual define them, lists the thirty reason codes that appear most on a commercial EOB, and shows the remark codes that finish the sentence.</p>
+
+<h3>Group codes: who carries the money</h3>
+
+<p>The X12 standard, which maintains the codes used on the electronic remittance advice behind every EOB, defines five claim adjustment group codes. The two letters before the number tell the reader who is expected to bear the adjustment.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Group code</th><th>X12 name</th><th>What it means on an EOB</th><th>Can the patient be billed for it?</th></tr></thead>
+<tbody>
+<tr><td><b>CO</b></td><td>Contractual Obligation</td><td>The payer and the provider have a contract, or a regulation applies, and the difference is written off. The Medicare manual says CO adjustments are generally "considered a write off for the provider and are not billed to the patient".</td><td>No, for an in-network provider on a covered service</td></tr>
+<tr><td><b>PR</b></td><td>Patient Responsibility</td><td>The amount "may be billed to the patient or insured". Deductible, copayment and coinsurance are the usual PR amounts.</td><td>Yes</td></tr>
+<tr><td><b>OA</b></td><td>Other Adjustment</td><td>Used when no other group code applies. Duplicates, coordination of benefits adjustments and some administrative denials carry OA.</td><td>Not by itself; read the reason code</td></tr>
+<tr><td><b>PI</b></td><td>Payer Initiated Reductions</td><td>An adjustment the payer made on its own initiative, such as a reduction under a payer rule.</td><td>No, as a rule</td></tr>
+<tr><td><b>CR</b></td><td>Corrections and Reversal</td><td>Used to reverse or correct an earlier claim. The X12 note says this value is not used with version 005010 and later.</td><td>No</td></tr>
+</tbody>
+</table></div>
+
+<p>The Medicare rule is the cleanest statement of what the letters mean. The CMS Medicare Claims Processing Manual says Medicare beneficiaries may be billed only when Group Code PR is used with an adjustment. CO adjustments are contractual obligations of the provider; OA adjustments are "other" and are not patient liability; PR adjustments are the ones that may be billed. Commercial plans follow the same convention through the X12 standard, though a plan's own member contract controls what it may collect. That is why a bill that includes a CO-45 amount is an error to challenge, not a balance to pay: the provider agreed to the allowed amount when it signed the network contract.</p>
+
+<h3>How the code is printed</h3>
+
+<p>An EOB may print the code in one of three ways. On a portal table the group code is often its own column labeled <i>Group</i> or <i>Group Code</i>, followed by a <i>Reason Code</i> column and a <i>Remark Code</i> column. On a paper notice it is run together: CO-45, PR-2, OA-18. On older or shorter forms only the number appears in a column headed "Reason", and the group has to be inferred from the column where the adjustment landed: an amount in the "Not covered" or "Savings" column is usually CO; an amount in "You owe" is usually PR. When the group is missing and the amount matters, ask the plan in writing which group code applies to the adjustment.</p>
+
+<p>An EOB line can carry more than one code. A single line can have a CO-45 adjustment for the gap between billed and allowed, a PR-1 adjustment for the deductible and a PR-2 adjustment for coinsurance, all on the same service. Some plans print a single combined code; others print three rows. Read each adjustment amount with its own code, not the line total.</p>
+
+<h3>The thirty reason codes you will meet most</h3>
+
+<p>The X12 Claim Adjustment Reason Code list is long, with roughly three hundred active codes and a stop date printed beside the retired ones. Thirty of them explain most of what a patient sees on a commercial or Medicare EOB. The wording in the second column is the X12 code text, shortened where the original carries usage instructions; the last column is what it means at the kitchen table.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Code</th><th>X12 wording (shortened)</th><th>What it means for you</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>Deductible Amount</td><td>This part of the allowed amount goes to your yearly deductible. Check it against your year-to-date deductible.</td></tr>
+<tr><td><b>2</b></td><td>Coinsurance Amount</td><td>Your percentage share after the deductible. Check the rate against your plan (20% is typical).</td></tr>
+<tr><td><b>3</b></td><td>Co-payment Amount</td><td>A flat dollar amount for the visit or service. Check the plan's copay table.</td></tr>
+<tr><td><b>4</b></td><td>The procedure code is inconsistent with the modifier used.</td><td>The claim used a code pairing the payer's edit rejects. Often a coding fix by the provider, not a bill for you.</td></tr>
+<tr><td><b>11</b></td><td>The diagnosis is inconsistent with the procedure.</td><td>The diagnosis code the provider sent does not support the service. Ask the provider to correct and resubmit.</td></tr>
+<tr><td><b>16</b></td><td>Claim/service lacks information or has submission/billing error(s).</td><td>A billing error on the provider's side; a remark code follows. Not a medical decision.</td></tr>
+<tr><td><b>18</b></td><td>Exact duplicate claim/service (use only with Group Code OA except in workers' compensation).</td><td>The same service was already billed. Check the earlier claim number before doing anything.</td></tr>
+<tr><td><b>19</b></td><td>This is a work-related injury/illness and thus the liability of the Worker's Compensation Carrier.</td><td>The plan thinks another payer is primary. If the injury was not work related, tell the plan and provider in writing.</td></tr>
+<tr><td><b>22</b></td><td>This care may be covered by another payer per coordination of benefits.</td><td>The plan believes you have other coverage. Send the other plan's EOB or a statement that none exists.</td></tr>
+<tr><td><b>23</b></td><td>The impact of prior payer(s) adjudication including payments and/or adjustments. (Use only with Group Code OA.)</td><td>This is the primary plan's adjustment being passed through. The secondary plan may still pay.</td></tr>
+<tr><td><b>29</b></td><td>The time limit for filing has expired.</td><td>The provider missed the plan's filing deadline. Ask the plan for the appeal route; a late filing is often the provider's error, not yours.</td></tr>
+<tr><td><b>31</b></td><td>Patient cannot be identified as our insured.</td><td>The plan could not match you: wrong member ID, name or date of birth, or the wrong plan. Call and get the claim reprocessed.</td></tr>
+<tr><td><b>32</b></td><td>Our records indicate the patient is not an eligible dependent.</td><td>A dependent eligibility issue. Check the plan's dependent rules and the date of coverage.</td></tr>
+<tr><td><b>39</b></td><td>Services denied at the time authorization/pre-certification was requested.</td><td>A prior authorization was requested and denied at the time. Ask for the authorization record.</td></tr>
+<tr><td><b>45</b></td><td>Charge exceeds fee schedule/maximum allowable or contracted/legislated fee arrangement.</td><td>The contractual write-off. The provider cannot bill you for it on an in-network claim.</td></tr>
+<tr><td><b>50</b></td><td>These are non-covered services because this is not deemed a 'medical necessity' by the payer.</td><td>A medical necessity denial. Read the remark, get the medical record, and appeal.</td></tr>
+<tr><td><b>95</b></td><td>Plan procedures not followed.</td><td>The claim skipped a plan rule, often notification or authorization. Ask which rule and whether the plan waived it.</td></tr>
+<tr><td><b>96</b></td><td>Non-covered charge(s).</td><td>The plan says the service is not covered. A remark code must follow and says why. Read it before paying.</td></tr>
+<tr><td><b>97</b></td><td>The benefit for this service is included in the payment/allowance for another service/procedure that has already been adjudicated.</td><td>Bundling: the plan considers this part of a larger service. Check whether the services were truly separate.</td></tr>
+<tr><td><b>109</b></td><td>Claim/service not covered by this payer/contractor. You must send the claim/service to the correct payer/contractor.</td><td>The claim went to the wrong payer. The provider needs to send it to the right one.</td></tr>
+<tr><td><b>119</b></td><td>Benefit maximum for this time period or occurrence has been reached.</td><td>A limit was hit (visits, units, frequency). Check the plan's benefit schedule for that service.</td></tr>
+<tr><td><b>151</b></td><td>Payment adjusted because the payer deems the information submitted does not support this many/frequency of services.</td><td>The payer doubts that the number of units was medically supported. The record decides; ask for the remark and appeal with notes.</td></tr>
+<tr><td><b>167</b></td><td>This (these) diagnosis(es) is (are) not covered.</td><td>The diagnosis is on an exclusion list for this plan. Ask the plan for the list and the appeal path.</td></tr>
+<tr><td><b>197</b></td><td>Precertification/authorization/notification/pre-treatment absent.</td><td>No authorization on file. Check whether authorization was required for this service on this date.</td></tr>
+<tr><td><b>204</b></td><td>This service/equipment/drug is not covered under the patient's current benefit plan.</td><td>The plan says the benefit does not exist in your plan. Read the plan document and the exclusion wording.</td></tr>
+<tr><td><b>234</b></td><td>This procedure is not paid separately.</td><td>Another bundling code. The remark says which service swallowed it.</td></tr>
+<tr><td><b>251</b></td><td>The attachment/other documentation that was received was incomplete or deficient.</td><td>The plan needs a document from the provider. A remark code must follow.</td></tr>
+<tr><td><b>256</b></td><td>Service not payable per managed care contract.</td><td>The plan's contract with the provider excludes this service or setting. Usually a provider-level issue and a CO adjustment.</td></tr>
+<tr><td><b>272</b></td><td>Coverage/program guidelines were not met.</td><td>A program or plan rule was not satisfied. Ask which rule and whether an exception applies.</td></tr>
+<tr><td><b>288</b></td><td>Referral absent</td><td>The plan wanted a referral on file. Check whether the plan requires one for this visit type.</td></tr>
+<tr><td><b>302</b></td><td>Precertification/notification/authorization/pre-treatment time limit has expired.</td><td>An authorization existed but expired before the service. Ask the provider and plan to correct the date.</td></tr>
+</tbody>
+</table></div>
+
+<p>Three of those codes cover most of the money on a normal EOB. Code 1, code 2 and code 3 are patient responsibility by design: they are not errors, and they are what the patient actually owes when the plan has calculated them correctly. Code 45 is the contractual adjustment and is never patient liability on an in-network claim. Codes 96 and 50 are denials: they may be right, they may be wrong, and either way they deserve a remark code and a second look before a dollar is paid.</p>
+
+<h3>The first question for any line: is the adjustment a CO or a PR?</h3>
+
+<p>Read the group letter before the amount. If the amount is CO, the provider wrote it off, and the patient's bill should not include it. If the amount is PR, the patient may owe it, subject to the two identities in the first chapter and to the out-of-pocket maximum. If the amount is OA, the answer depends on the reason code: OA-18 (duplicate) means check whether the earlier claim was paid; OA-23 (prior payer adjudication) means the secondary plan still has a move; OA-22 (coordination of benefits) means the plan needs to hear about other coverage.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>What you see</th><th>Who is responsible</th><th>The next move</th></tr></thead>
+<tbody>
+<tr><td>PR-1, PR-2, PR-3</td><td>Patient</td><td>Check the deductible, coinsurance rate and copay against the plan. Pay if correct; appeal if the calculation is off.</td></tr>
+<tr><td>CO-45</td><td>Provider (write-off)</td><td>Not in your bill. If the provider bills it, send the provider a copy of the EOB line and ask for a corrected bill.</td></tr>
+<tr><td>CO-96 or CO-50</td><td>Provider, unless the denial is wrong</td><td>Read the remark code, request the plan's denial basis, and file the internal appeal within 180 days.</td></tr>
+<tr><td>CO-97, CO-234, CO-4, CO-11, CO-16, CO-251</td><td>Provider (coding or documentation)</td><td>Ask the provider to correct and resubmit. This is not a bill for the patient.</td></tr>
+<tr><td>OA-18</td><td>Check the first claim</td><td>If the earlier claim was never paid, the provider needs to resubmit it, not bill twice.</td></tr>
+<tr><td>OA-22, OA-23, CO-19, CO-32</td><td>Depends</td><td>Send proof of other coverage, or a written statement that the injury was not work related, or a correction of the dependent record.</td></tr>
+<tr><td>CO-29, CO-109, CO-197, CO-302, CO-288</td><td>Provider, usually</td><td>Ask for the filing or authorization record. A plan may allow a late or corrected filing.</td></tr>
+<tr><td>PR on a denied line</td><td>Patient column, but check</td><td>A denial should not create patient liability for an in-network covered service. Ask why the patient column is not zero.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Remark codes: the rest of the sentence</h3>
+
+<p>Some reason codes are too generic to answer a question by themselves, which is why the X12 code list notes that a remark code must accompany them. Remark codes (Remittance Advice Remark Codes, or RARCs) come in three shapes: those beginning with M, those beginning with N, and those beginning with MA (Medicare-specific alerts). They are maintained by CMS but used by any health plan that applies them. On an EOB they appear as a short code beside the reason, or as a sentence in a notes column.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Remark code</th><th>Wording (shortened)</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><b>MA01</b></td><td>Alert: If you do not agree with what we approved for these services, you may appeal our decision ... you must write to us within 120 days of the date you received this notice.</td><td>The notice itself states the appeal window. Diary the date.</td></tr>
+<tr><td><b>MA04</b></td><td>Secondary payment cannot be considered without the identity of or payment information from the primary payer.</td><td>Send the primary plan's EOB to the secondary plan.</td></tr>
+<tr><td><b>MA130</b></td><td>Your claim contains incomplete and/or invalid information, and no appeal rights are afforded because the claim is unprocessable.</td><td>The provider must submit a new, corrected claim. No appeal is available on this version.</td></tr>
+<tr><td><b>M76</b></td><td>Missing/incomplete/invalid diagnosis or condition.</td><td>Provider corrects the diagnosis code and resubmits.</td></tr>
+<tr><td><b>N95</b></td><td>This provider type/provider specialty may not bill this service.</td><td>Check the provider's specialty and the code billed; usually a provider correction.</td></tr>
+<tr><td><b>N115</b></td><td>This decision was based on a Local Coverage Determination (LCD).</td><td>Ask for a copy of the LCD and read the criteria the denial relies on.</td></tr>
+<tr><td><b>N130</b></td><td>Consult plan benefit documents/guidelines for information about restrictions for this service.</td><td>The plan is pointing at its own rule. Request the rule in writing.</td></tr>
+<tr><td><b>N290</b></td><td>Missing/incomplete/invalid rendering provider primary identifier.</td><td>The provider's ID was missing. Provider correction.</td></tr>
+<tr><td><b>N382</b></td><td>Missing/incomplete/invalid patient identifier.</td><td>The member ID or date of birth was missing or wrong. Call the plan and provider with the correct one.</td></tr>
+<tr><td><b>N479</b></td><td>Missing Explanation of Benefits (Coordination of Benefits or Medicare Secondary Payer).</td><td>Send the other plan's EOB as described in MA04.</td></tr>
+<tr><td><b>N517</b></td><td>Resubmit a new claim with the requested information.</td><td>Provider resubmits. Keep the original claim number.</td></tr>
+<tr><td><b>N657</b></td><td>This should be billed with the appropriate code for these services.</td><td>A coding correction for the provider. Not a patient bill.</td></tr>
+<tr><td><b>N706</b></td><td>Missing documentation.</td><td>The provider sends the note or record. Ask which document.</td></tr>
+<tr><td><b>N823</b></td><td>Incomplete/Invalid procedure modifier(s).</td><td>Provider corrects the modifier and resubmits.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Three lines read out loud</h3>
+
+<p><b>Line one: CO-45, $1,950.</b> "The hospital billed $3,850 for the level 5 emergency visit. The plan's contracted rate for that code is $1,900, so $1,950 is written off as a contractual adjustment under CO-45. My share on that line is $600 of deductible and $260 of coinsurance, $860. The plan paid $1,040. The bill should ask for $860 on this line, not $3,850." That is the whole argument in four sentences, and every number comes from the EOB.</p>
+
+<p><b>Line two: PR-2, $260.</b> "Coinsurance on an allowed amount of $1,900 after $600 of deductible is 20% of $1,300, which is $260. If the plan applied 30%, the coinsurance would be $570 and the difference is $190. I am asking the plan to reprocess it at the 20% rate in my plan summary." The letter is short because the arithmetic is short.</p>
+
+<p><b>Line three: OA-18 with remark N517.</b> "The plan marked this line an exact duplicate and asks for a new claim with the requested information. I am asking the provider whether the first claim, number [x], was paid; if it was not, the provider should resubmit it once. I am not paying the duplicate line while that is open." Note that the code is OA, not PR: the patient is not the payer of a duplicate claim the provider submitted twice.</p>
+
+<h3>Codes that look alarming and are not</h3>
+
+<p>CO-45 looks like a denial and is not one: it is the discount the provider agreed to. PR-2 looks like a penalty and is the plan's normal coinsurance. CO-281 (deductible waived per contractual agreement) is good news, and the code says explicitly that it is used only with group code CO. MA01 is an appeal-rights notice, not an appeal. CO-253 (sequestration, a reduction in federal payment) is a federal budget adjustment that can appear on a Medicare claim; it is not a charge to the patient. ROM (a line that is a correction or reversal) carries no patient liability. A reader who treats a CO line as a bill will pay the hospital twice: once in the write-off and once in the patient share.</p>
+
+<h3>Codes that should start a letter the same day</h3>
+
+<p>Five families deserve a written question rather than a phone call. A medical necessity denial (CO-50, or CO-96 with a remark about medical necessity) starts an appeal clock and needs the clinical record. A bundling denial (CO-97, CO-234) needs the operative note or the order that shows the services were separate. A "not covered" denial (CO-96, CO-204, CO-167) needs the plan's exclusion wording and, where the service was ordered by an in-network physician, the reason it was excluded. An authorization denial (CO-197, CO-302, CO-39) needs the authorization record and the plan's notice that authorization was required. A duplicate (OA-18) needs the claim history. In each case the letter is the same shape: quote the claim number, the line, the code, the amount, the plan document or the record that contradicts it, and ask for reprocessing or a written determination with the appeal rights.</p>
+
+<p>The next chapter turns to the dollar columns: deductible, coinsurance, copay, the out-of-pocket maximum and the errors that show up when one of them is applied in the wrong order.</p>
+
+<h2>Deductible, coinsurance, copay and the out-of-pocket maximum: the four numbers behind the patient column</h2>
+
+<p class="lede">The patient responsibility column is built from four numbers. If the plan applied them in the right order and at the right rate, the column is arithmetic that can be checked in a minute. If it applied one of them twice, applied coinsurance to the billed charge, or ignored the yearly ceiling, the error is visible without a medical record and without a lawyer. This chapter sets out the order, the federal ceilings for 2026 and 2027, a year of six claims against one plan, the ten arithmetic errors that recur, and seven worked cases.</p>
+
+<h3>The order the plan applies them</h3>
+
+<p>Plans vary in detail, but the sequence on a covered, in-network line is usually the same. The plan starts with the allowed amount, the contracted price for that code. It takes the deductible first: the part of the allowed amount that has not yet been met for the year. Then it applies coinsurance to what remains, and on some services a flat copay instead. The patient share is the sum of those pieces, and the whole patient share stops at the plan's annual out-of-pocket maximum.</p>
+
+<pre>Allowed amount, for one line or one claim
+  minus deductible remaining for the year
+  = amount subject to coinsurance
+  x the plan's coinsurance rate (for example 20%)
+  = coinsurance
+  patient responsibility = deductible applied + copay (if any) + coinsurance
+  plan paid = allowed amount minus patient responsibility
+  patient responsibility for the year is capped at the out-of-pocket maximum</pre>
+
+<p>Three details surprise people. First, the deductible is taken from the allowed amount, not from the bill: a $3,850 charge whose allowed amount is $1,900 cannot put more than $1,900 toward the deductible. Second, a copay is a fixed dollar amount for a visit or drug and often does not count toward the deductible, though most plans count it toward the out-of-pocket maximum; the plan summary says which. Third, once the out-of-pocket maximum is met, the plan pays 100% of the allowed amount for in-network essential benefits, so a correct EOB shows $0 patient responsibility for the rest of the year.</p>
+
+<h3>The federal ceiling on cost sharing: 2026 and 2027</h3>
+
+<p>The Affordable Care Act caps out-of-pocket spending for non-grandfathered plans. Section 1302(c) of the Act and 45 CFR 156.130 require HHS to set the maximum annual limitation on cost sharing each year; the limit applies to essential health benefits and covers deductibles, copays and coinsurance, but not premiums. HHS published the 2027 figures on 29 January 2026. The 2026 figures are the ones in force for a claim dated December 2026; the 2027 figures apply to plan years beginning on or after 1 January 2027.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Plan year</th><th>Self-only coverage</th><th>Other than self-only coverage</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>2026</td><td>$10,600</td><td>$21,200</td><td>the limit in force for this claim</td></tr>
+<tr><td>2027</td><td>$12,000</td><td>$24,000</td><td>up $1,400, or 13.2%, from 2026</td></tr>
+</tbody>
+</table></div>
+
+<p>Two rules sit underneath the table. The family limit is twice the self-only limit, and each enrollee in a family plan has an embedded individual limit that cannot be higher than the self-only figure: one family member who reaches the individual limit stops paying for covered in-network essential benefits even if the family has not spent its whole limit. The federal numbers are ceilings, not what a particular plan charges: an employer plan may set a deductible of $1,500 and an out-of-pocket maximum of $3,000, both below the limit. High-deductible health plans that pair with a health savings account have their own limits set by the Internal Revenue Service, which are generally lower than the ACA ceilings. Grandfathered plans are not bound by the ACA limit; their own plan documents say what applies.</p>
+
+<h3>The accumulator: one plan, six claims, a $3,000 ceiling</h3>
+
+<p>The plan in this table is a common employer design: a $1,500 annual deductible, 20% coinsurance after the deductible, and a $3,000 individual out-of-pocket maximum. Claim 0 in January uses the first $900 of the deductible. Claim A is the emergency visit from the first chapter: allowed $2,470, with $600 of deductible still to meet, so $600 goes to the deductible and 20% of the remaining $1,870, which is $374, goes to coinsurance. The patient share is $974 and the plan pays $1,496. The rest of the year shows how the two running totals behave, and how the out-of-pocket maximum caps a large claim.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Claim</th><th>Date (illustrative 2027)</th><th>Allowed</th><th>Deductible applied</th><th>Coinsurance before the cap</th><th>Patient pays</th><th>Plan pays</th><th>Deductible used after</th><th>Out-of-pocket used after</th></tr></thead>
+<tbody>
+<tr><td>0 Office visit</td><td>5 January</td><td>$900</td><td>$900</td><td>$0</td><td>$900</td><td>$0</td><td>$900</td><td>$900</td></tr>
+<tr><td>A Emergency visit</td><td>12 February</td><td>$2,470</td><td>$600</td><td>$374</td><td>$974</td><td>$1,496</td><td>$1,500</td><td>$1,874</td></tr>
+<tr><td>B Outpatient colonoscopy</td><td>4 April</td><td>$2,400</td><td>$0</td><td>$480</td><td>$480</td><td>$1,920</td><td>$1,500</td><td>$2,354</td></tr>
+<tr><td>C Laboratory panel</td><td>19 May</td><td>$700</td><td>$0</td><td>$140</td><td>$140</td><td>$560</td><td>$1,500</td><td>$2,494</td></tr>
+<tr><td>D Imaging and injection</td><td>8 July</td><td>$4,000</td><td>$0</td><td>$800</td><td>$506</td><td>$3,494</td><td>$1,500</td><td>$3,000</td></tr>
+<tr><td>E Office visit</td><td>14 September</td><td>$500</td><td>$0</td><td>$100</td><td>$0</td><td>$500</td><td>$1,500</td><td>$3,000</td></tr>
+<tr><td><b>Totals</b></td><td></td><td><b>$10,970</b></td><td><b>$1,500</b></td><td></td><td><b>$3,000</b></td><td><b>$7,970</b></td><td></td><td></td></tr>
+</tbody>
+</table></div>
+
+<p>Two rows do the teaching. Claim D is where the ceiling bites: 20% of $4,000 is $800, but only $506 was left under the $3,000 maximum before the claim, so the patient pays $506 and the plan pays $3,494. A plan that posted the uncapped $800 would overcharge by $294. Claim E shows the year after the maximum is met: coinsurance of $100 is computed and then erased by the cap, so the patient pays $0 and the plan pays $500. Across the six claims, $10,970 of allowed charges were divided into $3,000 of patient cost sharing and $7,970 of plan payments, and the two identities still hold on the totals.</p>
+
+<h3>The ten arithmetic errors you can catch without a medical degree</h3>
+
+<p>These errors can be found with the EOB and a calculator. Each one has a check and a question.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Error</th><th>What it looks like</th><th>The check</th><th>What to ask for</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Coinsurance on the billed charge instead of the allowed amount</td><td>20% of $3,850 is $770 where 20% of $1,900 is $380. The difference on one line is $390.</td><td>Take 20% of the allowed column, never the billed column</td><td>Reprocessing at the plan's coinsurance rate on the allowed amount</td></tr>
+<tr><td>2</td><td>The wrong coinsurance tier</td><td>The plan applies 30% where the plan summary says 20%: $570 instead of $380, a $190 difference on one $1,900 line.</td><td>Find the rate on the plan summary or the SBC and compare it with the percentage the EOB implies</td><td>Reprocessing at the plan's rate, with the page of the plan summary attached</td></tr>
+<tr><td>3</td><td>Patient column does not equal allowed minus plan paid</td><td>Allowed $1,900, plan paid $1,040, patient column $900. The gap is $40.</td><td>Subtract the plan paid column from the allowed column; it must equal the patient column</td><td>A corrected EOB, and an explanation of which amount is right</td></tr>
+<tr><td>4</td><td>Deductible applied after it was met</td><td>The EOB shows $600 deductible on a March claim after the January and February EOBs show the $1,500 deductible met</td><td>Add the deductible applied on each earlier EOB for the year</td><td>Reprocessing with the accumulator corrected</td></tr>
+<tr><td>5</td><td>Out-of-pocket maximum ignored</td><td>Claim D above: $800 of coinsurance posted instead of the $506 left under the maximum, a $294 overcharge</td><td>Compare the running patient total with the plan's out-of-pocket maximum</td><td>Reprocessing to the maximum, and a refund of anything paid above it</td></tr>
+<tr><td>6</td><td>Contractual write-off passed to the patient</td><td>The provider's bill asks for the CO-45 amount, $1,950 on the level 5 visit line</td><td>Match the bill to the EOB's patient responsibility column</td><td>A corrected bill from the provider that drops every CO amount</td></tr>
+<tr><td>7</td><td>Patient responsibility on a denied in-network line</td><td>A CO-96 line shows patient responsibility where the allowed amount is $0 and the plan paid $0</td><td>Allowed minus plan paid equals patient responsibility, so a denial on an in-network covered service should leave $0 to the patient</td><td>The denial reason and the appeal rights; an appeal if the denial is wrong</td></tr>
+<tr><td>8</td><td>Wrong network status</td><td>An in-network hospital's emergency claim is processed as out of network, raising coinsurance or adding a balance bill</td><td>Compare the network column with the plan's directory and the date of service</td><td>Reprocessing as in network, and a No Surprises Act complaint if a balance bill follows</td></tr>
+<tr><td>9</td><td>Wrong member, date or provider</td><td>The EOB names another family member, or a date of service you did not have care</td><td>Read the header against the bill and the visit</td><td>Correction from the plan and the provider; the claim may need to be refiled</td></tr>
+<tr><td>10</td><td>Duplicate line paid twice, or paid once and billed twice</td><td>An OA-18 line, or two EOBs for the same service on the same date</td><td>Sort the EOBs by claim number and date of service</td><td>The provider's claim history; a refund from the provider for any amount paid twice</td></tr>
+</tbody>
+</table></div>
+
+<h3>Worked case 1: the emergency claim, seven checks in order</h3>
+
+<p><b>Check the header.</b> Member ID, date of birth, date of service 5 December 2026, provider name. All match.</p>
+
+<p><b>Check the line count.</b> The itemized bill has six lines; the EOB has six. A missing line means a service was bundled or not submitted; an extra line means a charge you did not receive.</p>
+
+<p><b>Check each code.</b> Five lines carry CO-45, the contractual adjustment. One line, J1885, carries CO-96 with a remark about the drug being included in another service. The remark is the reason; the next step is to ask the plan whether the remark is correct, not to pay the $88.</p>
+
+<p><b>Check the identities on each line.</b> $3,850 minus $1,900 is $1,950. $1,900 minus $1,040 is $860. $600 plus $260 is $860. For line two, $486 minus $130 is $356; $130 minus $104 is $26; 20% of $130 is $26. All hold.</p>
+
+<p><b>Check the deductible.</b> The EOB shows $600 applied. The member's accumulator before the visit shows $900 of the $1,500 used; $600 remains. The $600 fits.</p>
+
+<p><b>Check the totals.</b> Billed $5,180; allowed $2,470; contractual adjustment $2,710; patient $974; plan paid $1,496. $2,470 + $2,710 = $5,180. $1,496 + $974 = $2,470.</p>
+
+<p><b>Check the bill.</b> The hospital's statement asks for $4,200. The EOB's patient responsibility is $974. The difference is $3,226, which is the contractual adjustment minus the denied $88 plus an unexplained $436 that the itemization will explain. Until the itemized bill arrives, the patient pays $974 and asks for the rest in writing. When the itemized bill has a line for a service the patient did not receive, or a charge above the allowed amount, the billing dispute letter in the next chapter does the work.</p>
+
+<h3>Worked case 2: the wrong coinsurance tier</h3>
+
+<p>A plan summary says 20% coinsurance for outpatient surgery. An EOB shows a $1,900 allowed line with $570 in coinsurance and $1,330 paid by the plan. The implied rate is 30%. On a line with no deductible left, the correct coinsurance is 20% of $1,900, which is $380, and the plan should have paid $1,520. The overcharge is $190. The correction request is one paragraph: quote the plan summary page, show both calculations, ask the plan to reprocess the claim, and ask for the $190 difference back if it has already been paid. Most plans call this a level of care or provider classification error if the wrong provider tier was used. The same letter serves: the arithmetic is the argument.</p>
+
+<h3>Worked case 3: the denial that is not a bill</h3>
+
+<p>The J1885 line was denied CO-96 for non-covered charge with a remark that the drug was included in another service. The allowed amount is $0 and the patient responsibility is $0. Three things follow. The provider cannot bill the patient for the CO amount on an in-network claim. If the remark is wrong (a separate drug that was not bundled), the provider can correct and resubmit the claim. If the plan is wrong about coverage, the internal appeal runs from the adverse benefit determination notice: for a group health plan the member has at least 180 days to file, under 29 CFR 2560.503-1(h)(3)(i), and the appeal should attach the note, the administration record and the order. A denial on a drug given in the emergency department is usually a coding question (J-code units, the NDC, the route), which the provider's revenue cycle office can fix faster than an appeal.</p>
+
+<h3>Worked case 4: the out-of-network emergency physician and the No Surprises Act</h3>
+
+<p>Balance billing, the money not in an EOB, is its own column. The No Surprises Act, at 42 U.S.C. 300gg-131 (PHS Act section 2799B-1) and 45 CFR 149.410, bars a non-participating provider or emergency facility from billing a patient more than the in-network cost sharing for emergency services. The cost sharing is calculated on the qualifying payment amount, the plan's in-network rate for that service. The notice-and-consent exception is narrow: the treating physician must determine the patient can travel to a participating provider within a reasonable distance, the patient must be in a condition to give informed consent, and the notice and consent must be signed in the form the rule requires. It cannot be used for emergency services in most situations, and it never applies to ancillary services, hospital services or air ambulance.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Line</th><th>Amount</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Out-of-network emergency physician's bill</td><td>$1,240</td><td>The billed charge is not the patient's liability</td></tr>
+<tr><td>Qualifying payment amount (in-network rate)</td><td>$420</td><td>The base for cost sharing under the Act</td></tr>
+<tr><td>Plan paid (80% of the QPA)</td><td>$336</td><td>The plan's share at the in-network rate</td></tr>
+<tr><td>Patient cost sharing (20% of the QPA)</td><td>$84</td><td>The most the patient can be asked to pay</td></tr>
+<tr><td>Amount above the QPA</td><td>$820</td><td>Balance billing: prohibited for emergency services</td></tr>
+<tr><td>Billed charge minus the patient's cost sharing</td><td>$1,156</td><td>Not billable; if a bill asks for it, that is the dispute</td></tr>
+</tbody>
+</table></div>
+
+<p>An EOB that shows the physician's claim processed at an out-of-network rate, with a patient responsibility above the in-network cost sharing, is the evidence for a complaint. The No Surprises Help Desk takes calls at 1-800-985-3059 and complaints at cms.gov/nosurprises; it also refers complaints to state insurance departments where state law applies. The complaint wants the bill, the EOB, the insurance card and a short timeline. Separately, the plan must process the claim at the in-network cost-sharing rate; ask for reprocessing in writing as well as filing the complaint.</p>
+
+<h3>Worked case 5: the out-of-pocket maximum</h3>
+
+<p>By claim D the member had paid $2,494 toward a $3,000 maximum, leaving $506. The allowed amount was $4,000 and the uncapped coinsurance would have been $800. The correct patient share is $506 and the plan pays $3,494. A correct EOB shows the claim D patient column at $506 and the year-to-date row at $3,000. On claim E the coinsurance line reads $100 but the patient column reads $0. When an EOB shows a patient amount after the maximum has been met, the letter quotes the out-of-pocket maximum, the year-to-date total from the plan's own portal and the two EOB dates, and asks for reprocessing and a refund. If the plan has a separate in-network and out-of-network maximum, the letter should say which one the member reached; the plan summary will say whether they are combined. A plan with a separate out-of-network maximum can still leave the member an unlimited balance for out-of-network care, which is the argument for keeping a hospital in network where possible.</p>
+
+<h3>Worked case 6: coordination of benefits</h3>
+
+<p>When a patient has two plans (through a job and a spouse, for example), one is primary. The primary plan processes the claim first; the secondary plan takes the primary's EOB and pays up to what it would have paid if it were primary, minus what the primary paid. The common code on the primary EOB is OA-23, the impact of prior payer adjudication. The code is not a denial by the secondary plan: it is a signal that the secondary plan has a move. Suppose the primary allows $2,000 and pays $1,500. If the secondary plan would have paid 80% of $2,000 ($1,600) as primary, it pays $100 as secondary. On the secondary EOB, look for a CO adjustment that is only the write-off and a patient column of zero after the secondary pays; anything the secondary leaves as PR is subject to the usual checks.</p>
+
+<p>The order of the two plans is set by the plan documents and, for children covered by two parents' plans, often by the birthday rule: the parent whose birthday comes earlier in the year is primary. A bare CO-22 ("may be covered by another payer per coordination of benefits") means the plan does not have the other coverage on file; the member sends the other plan's name, member ID and EOB, and the claim is reprocessed. A CO-19 (workers' compensation liability) works the same way when the injury was not work related: a letter from the member saying so, and the employee's statement that no claim was filed, is the usual fix.</p>
+
+<h3>Worked case 7: uninsured or self-pay, the good faith estimate and the $400 line</h3>
+
+<p>An uninsured or self-pay patient has a different document from an EOB: the good faith estimate. Under 45 CFR 149.610, a provider or facility must give an uninsured or self-pay patient a written estimate of expected charges, on request and on scheduling, and the estimate must list the items and services expected. Under 45 CFR 149.620, if the initial bill is at least $400 more than the good faith estimate, the patient can start the patient-provider dispute resolution process: a notification to HHS through the Federal IDR portal, within 120 calendar days of receiving the initial bill, with a $25 administrative fee. An independent third party decides a reasonable payment amount. If the patient prevails, the $25 fee is credited against the bill; if the parties settle, the provider reduces the bill by at least half the fee, $12.50.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>This case</th></tr></thead>
+<tbody>
+<tr><td>Good faith estimate</td><td>$5,100</td></tr>
+<tr><td>Initial bill dated 1 December 2026</td><td>$6,400</td></tr>
+<tr><td>Amount above the estimate</td><td>$1,300 (above the $400 threshold)</td></tr>
+<tr><td>Filing deadline, 120 days from the bill date</td><td>31 March 2027</td></tr>
+<tr><td>Administrative fee</td><td>$25</td></tr>
+<tr><td>Net amount at stake if the patient prevails</td><td>$1,275 ($1,300 minus the $25 fee)</td></tr>
+<tr><td>Bill reduction if the parties settle</td><td>at least $12.50 (half the fee)</td></tr>
+</tbody>
+</table></div>
+
+<p>The dispute is available only for uninsured or self-pay patients, and only when the patient held a good faith estimate and the provider is billed at least $400 above it. An insured patient with a surprise out-of-network emergency bill uses the No Surprises Act process, not the good faith estimate process. The two look alike on the page; the eligibility rule is what decides which door to knock on.</p>
+
+<h3>What the statistics say about denials and appeals</h3>
+
+<p>An EOB error is not rare, and an appeal is rare. KFF analyzed CMS's transparency data for the 2024 plan year, published in March 2026: HealthCare.gov insurers reported about 496 million claims, 451 million of them in-network; about 85 million in-network claims were denied, an average denial rate of 19%, and 44 million out-of-network claims carried a 37% denial rate. Of the 85 million denied in-network claims, consumers appealed at least 262,982, a rate of 0.31%, or one appeal for every 323 denied claims. Insurers upheld 165,863 of the appeals, which KFF reports as 66% of appeals decided; the appeals not upheld come to 97,119, or 36.9% of the appeals filed. At least 5,881 claims went on to external review in 2024.</p>
+
+<p>An analysis by MoneyGeek of the CMS plan year 2027 transparency file, which reports claims from 2025 and was posted in October 2026, puts the in-network denial rate at 15.7% of 534 million claims. It counts 241,557 internal appeals, with 26.8% reversed, and 4,918 external appeals, of which 1,092 (22.2%) were overturned. The 2024 and 2025 files count slightly different things and cannot be lined up without care, but they agree on the shape of the picture: many denials, very few appeals, and a real chance that a denial does not survive a review.</p>
+
+<p>The Medicare side has its own number. CMS reported a Medicare fee-for-service improper payment rate of 6.55%, or $28.83 billion, for fiscal year 2025, down from 7.66% and $31.70 billion in fiscal year 2024 (a reduction of $2.87 billion). An improper payment is not proof of fraud; CMS lists insufficient documentation and services not deemed medically necessary among the main causes. The point for a patient is modest: the payment system makes mistakes at a measurable rate, the EOB is where a mistake becomes visible, and the appeal is the correction mechanism.</p>
+
+<p>The bill for those mistakes lands on households. KFF's analysis of federal survey data, published in February 2024, estimated that people in the United States owed at least $220 billion in medical debt; about 20 million adults, or 8.6%, owed more than $250, and about 14 million owed more than $1,000. KFF's 2022 health care debt survey found that 41% of adults had some form of health care debt, including on credit cards. A single missed EOB error can become a months-long bill; the arithmetic checks in this chapter cost a calculator and a few minutes.</p>
+
+<p>The next chapter turns the checks into letters and dates.</p>
+
+<h2>From EOB to letter: the seven-day plan, the seven letters and the clocks that decide them</h2>
+
+<p class="lede">An EOB dispute is won by the document that arrives before the deadline and quotes the right code. The clocks start on the date of the notice, not on the date the bill is paid, and the notices are specific about what they must contain. This chapter sets out the deadlines for each kind of coverage, seven letters with wording that can be copied, the questions for the phone call, the offices that take complaints, and the mistakes that lose a claim that was otherwise sound.</p>
+
+<h3>The first 24 hours: what to pull and what to write down</h3>
+
+<p>Before writing anything, build the file. Six items are enough for most disputes and they fit in one folder or one scanned PDF.</p>
+
+<ol>
+<li><b>The EOB or MSN</b>, every page, including the back page where the appeal rights and address are printed. Note the date on the notice and the date it arrived.</li>
+<li><b>The provider's bill</b>, every page, and the envelope or the portal screenshot that shows the date it was issued.</li>
+<li><b>The itemized bill</b>: request it in writing from the provider's billing office, with the account number and date of service. Ask for the CPT or HCPCS codes and the units on each line, the revenue codes for a hospital, and the diagnosis codes.</li>
+<li><b>The plan's word on the service</b>: the Summary of Benefits and Coverage, the plan document or the evidence of coverage page that sets the deductible, coinsurance, copay, out-of-pocket maximum, exclusions and prior-authorization rules.</li>
+<li><b>The medical record for the service</b>: the emergency department note, discharge papers, the order, the operative note or the test result. One request to the provider's health information department covers them; HIPAA gives a right to a copy of the record, and 45 CFR 164.524 sets the outside limit at 30 days for a response, with one 30-day extension allowed.</li>
+<li><b>A one-page timeline</b>: date of service, date of each bill, date of the EOB, the codes in dispute, the amounts, the dates already written or called, and the deadline the notice gives. Every letter and every call starts from this page.</li>
+</ol>
+
+<p>Write the dates on the timeline the same day. The two dates that matter most are the date printed on the notice (which the rule uses to presume receipt, usually five days later for Medicare) and the date the member actually received it. For an appeal window, the regulation allows at least 180 days "following receipt of a notification of an adverse benefit determination"; keeping the envelope or an email header with the received date is how a late appeal is saved.</p>
+
+<h3>The clocks, by coverage type</h3>
+
+<p>One table holds the deadlines for the five systems a US patient is likely to meet. Every figure is in a regulation or a CMS page, and the dates in the last column are worked from the claim in this guide: an EOB dated 18 December 2026 received on 23 December 2026.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Coverage</th><th>Step</th><th>Deadline</th><th>Source</th><th>Date in this case</th></tr></thead>
+<tbody>
+<tr><td rowspan="3">Group health plan or ACA individual plan</td><td>Initial decision, urgent care claim</td><td>72 hours</td><td>29 CFR 2560.503-1(f)(2)(i)</td><td>9:00 on 26 December 2026 for a claim received at 9:00 on 23 December</td></tr>
+<tr><td>Initial decision, pre-service claim</td><td>15 days, one 15-day extension allowed</td><td>29 CFR 2560.503-1(f)(2)(iii)(A)</td><td>7 January 2027 (22 January with the extension)</td></tr>
+<tr><td>Initial decision, post-service claim</td><td>30 days, one 15-day extension allowed</td><td>29 CFR 2560.503-1(f)(2)(iii)(B)</td><td>30 December 2026 (14 January 2027 with the extension) for a claim received 30 November</td></tr>
+<tr><td rowspan="3">Group health plan or ACA individual plan</td><td>Internal appeal, filing window</td><td>at least 180 days after receipt</td><td>29 CFR 2560.503-1(h)(3)(i)</td><td>21 June 2027</td></tr>
+<tr><td>Decision on internal appeal</td><td>urgent 72 hours; pre-service 30 days (one level) or 15 days per level (two levels); post-service 60 days (one level) or 30 days per level (two levels)</td><td>29 CFR 2560.503-1(i)(2)</td><td>post-service, one level: 21 February 2027; two levels: 22 January 2027 for the first level</td></tr>
+<tr><td>External review: filing window and decision</td><td>file within 4 months of the adverse or final notice; IRO decides within 45 days (72 hours expedited)</td><td>45 CFR 147.136(c)(2)(vi), (d)(2)(i), (d)(2)(vi)</td><td>filed by 16 June 2027 for a final denial dated 16 February 2027</td></tr>
+<tr><td rowspan="2">Original Medicare (Part A and B)</td><td>Redetermination (first level)</td><td>120 days from receipt of the MSN; receipt presumed 5 days after the notice date; MAC decides within 60 days</td><td>42 CFR 405.942(a); 42 CFR 405.950(a)</td><td>MSN dated 10 December 2026, received presumed 15 December, filed by 14 April 2027</td></tr>
+<tr><td>Reconsideration (second level)</td><td>180 days from receipt of the redetermination; QIC decides within 60 days</td><td>42 CFR 405.962(a); 42 CFR 405.970(a)</td><td>redetermination dated 30 March 2027, received presumed 4 April, filed by 1 October 2027</td></tr>
+<tr><td>Medicare (higher levels)</td><td>ALJ hearing, Council review, federal court</td><td>60 days after each prior decision; ALJ needs $200 in controversy in 2026, federal court $1,960</td><td>42 CFR 405.1002; 42 CFR 405.1102; 42 CFR 405.1136; CMS appeals flowchart for 2026</td><td>each 60-day window starts from the date the prior decision is received</td></tr>
+<tr><td>Medicare Advantage (Part C)</td><td>Plan reconsideration</td><td>60 days after receipt under 42 CFR 422.582(b); medicare.gov tells enrollees 65 days from the date on the notice</td><td>42 CFR 422.582(b); medicare.gov</td><td>21 February 2027 on either count for a notice dated 18 December 2026</td></tr>
+<tr><td>Medicaid</td><td>Fair hearing request</td><td>the state sets it; 42 CFR 431.221(d) allows up to 90 days from the date the notice is mailed, and states use 30 to 90 days</td><td>42 CFR 431.221(d); CMS Medicaid fair hearing factsheet</td><td>90 days from 18 December 2026 is 18 March 2027 (check the state's shorter window)</td></tr>
+<tr><td>Uninsured or self-pay</td><td>Patient-provider dispute over a good faith estimate</td><td>120 days from the initial bill; $400 above the estimate; $25 fee</td><td>45 CFR 149.620(c)</td><td>bill dated 1 December 2026, filed by 31 March 2027</td></tr>
+</tbody>
+</table></div>
+
+<p>Two cautions about the table. First, the group health plan deadlines are minimum standards: a plan may give a claimant more time than the regulation requires, and the notice itself sets the address and the date. Read the notice's appeal paragraph and diary its date as well as the regulatory one. Second, a claim can be an "adverse benefit determination" even when the plan paid something: the Department of Labor's guidance on 29 CFR 2560.503-1 (question C-12) says that when a plan pays less than the full expense submitted, the decision is an adverse benefit determination and carries the procedural rights, including the right to challenge a wrong copayment or deductible. That is what makes an arithmetic error appealable rather than just a phone complaint.</p>
+
+<h3>Letter 1: the claim file, the codes and the plan's rule</h3>
+
+<p>This is the first letter for almost every dispute, and it goes to the plan's claims or appeals address on the EOB. It asks for the record the plan used, the codes it applied and the plan provision behind them. Send it certified mail with return receipt, or through the plan's secure portal with the confirmation saved.</p>
+
+<pre>To: [plan name], Appeals and Grievances, [address on the EOB]
+Re: Claim [claim number], date of service [date], member [name], ID [member ID]
+
+I am requesting the documents and information the plan relied on to
+process the claim above, under 29 CFR 2560.503-1(h)(2)(iii) and 45 CFR
+147.136(b)(2)(ii)(E):
+  1. The claim file, the claim form submitted by the provider, and any
+     medical record, note or documentation the plan used.
+  2. The diagnosis code and its meaning, and the treatment code and its
+     meaning, for each service line. A request under this paragraph is
+     not an appeal.
+  3. The denial code and its meaning, and the plan provision, policy or
+     guideline relied on for each adjustment shown on the EOB.
+  4. The plan's fee schedule or allowed amount for each code on the
+     date of service, and the plan's network status for the provider.
+  5. The plan's appeals and external review procedures, including the
+     address and deadline for an appeal.
+
+Please provide these free of charge. I am also enclosing a copy of the
+EOB at issue.
+
+Sincerely, [name, address, phone, email]   Enclosure: copy of EOB</pre>
+
+<p>Why this letter first: the EOB rarely shows the rule it applied. Once the plan writes down the guideline and the code, the member knows whether the dispute is about a calculation, a code the provider submitted wrong, or a coverage rule the plan reads differently. The request is free and does not use up the appeal.</p>
+
+<h3>Letter 2: the arithmetic correction request</h3>
+
+<p>When the error is in the numbers, the letter goes to the plan with a copy to the provider's billing office. It quotes the two identities, shows the recalculation and asks for reprocessing and a refund. It is short enough to paste into the plan's online message form.</p>
+
+<pre>Re: Claim [number], date of service [date], line [code and service]
+
+The EOB for this claim shows [allowed] allowed, [plan paid] paid by the
+plan and [patient responsibility] as patient responsibility. Patient
+responsibility should equal the allowed amount minus the plan paid,
+which is [amount]. The plan's summary states that the coinsurance for
+this service is 20%. Twenty percent of the allowed amount after the
+[deductible] deductible is [amount]. The EOB applied [rate]%, which is
+[wrong amount], an overcharge of [difference].
+
+Please reprocess the claim at the plan's published coinsurance rate and
+the correct accumulator, send a corrected EOB, and refund [difference]
+to [who/where] if that amount was paid. If the plan believes a different
+rate or deductible applies, please state the plan provision and the
+amount it relies on in writing.
+
+Enclosures: EOB page, plan summary page [page], proof of payment.</pre>
+
+<p>Two numbers from the worked claims show how this reads in practice. If a plan charged 30% on a $1,900 allowed line instead of 20%, the coinsurance is $570 against the correct $380, and the ask is $190. If it calculated coinsurance on the $3,850 billed charge instead of the $1,900 allowed amount, it is $770 against $380, and the ask is $390.</p>
+
+<h3>Letter 3: the internal appeal of a denial</h3>
+
+<p>A denial for medical necessity, bundling, coverage or authorization is an adverse benefit determination, and the internal appeal is its formal answer. The letter names the claim, the lines, the codes and the amounts, quotes the plan provision and the clinical record, and asks for the specific determination. The regulation gives the appeal at least 180 days for a group health plan and requires that the reviewer not be the person who made the first decision; where the denial rests on medical judgment, the plan must consult a health care professional with appropriate training in the field.</p>
+
+<pre>Re: Internal appeal of adverse benefit determination
+Claim [number], date of service [date], member [name], ID [member ID]
+
+The EOB dated [date] denied [service, code, amount] under [group and
+reason code, e.g. CO-96 / CO-50] and assigned [amount] to the patient.
+This appeal is filed within 180 days of receipt of the notice, as
+29 CFR 2560.503-1(h)(3)(i) provides.
+
+The service was ordered by [doctor, specialty] on [date] for
+[diagnosis, code and description]. It was medically necessary because
+[two or three sentences from the record, with page citations]. The
+record attached at [page] shows [finding].
+
+The plan provision cited in the EOB is [quote]. The record shows the
+service meets it because [reason]. The denial is inconsistent with
+[plan provision, guideline or the plan's own criteria].
+
+Please reverse the denial, reprocess the claim at the in-network rate
+and send a written determination with the plan's reasons and the
+external review instructions. Please also send the claim file, the
+identity of any medical or vocational expert consulted, and any
+internal guideline relied on, as 29 CFR 2560.503-1(h)(3)(iv) requires.
+
+Enclosures: EOB, denial notice, medical record, order, plan page,
+timeline.</pre>
+
+<p>Where the denial is about a code rather than medical need (bundling under CO-97 or CO-234, a modifier issue under CO-4, a missing authorization under CO-197), the same letter works with the record attached: the operative note showing a separate site, the order showing the service, the authorization number. Where the plan's notice does not state the reason or the plan provision, the letter should say so: 29 CFR 2560.503-1(g)(1) requires both, and a defective notice is an argument in itself.</p>
+
+<h3>Letter 4: the external review request</h3>
+
+<p>If the internal appeal is upheld, or the plan fails to decide in time, the next step is external review by an independent review organization. The request is filed with the plan or issuer within four months after the date of the final internal denial. The letter is short: it identifies the final adverse determination, attaches it and the internal appeal, and asks for review.</p>
+
+<pre>Re: Request for external review
+Claim [number], final internal adverse benefit determination dated [date]
+
+I request an external review of the final internal adverse benefit
+determination dated [date]. This request is filed within four months of
+receipt of that determination as 45 CFR 147.136(d)(2)(i) provides.
+
+Service in dispute: [service, code, date of service, amount].
+The determination denied [amount] under [code and meaning].
+The plan's internal appeal was filed on [date] and upheld on [date].
+
+Enclosures: final internal determination, internal appeal, EOB, denial
+notice, medical record [pages], plan provision.
+
+Please send me the preliminary review result in writing and assign the
+independent review organization. My contact details: [name, address,
+phone, email].</pre>
+
+<p>The independent review organization must issue its decision within 45 days after it receives the request, or within 72 hours for an expedited review. An expedited review is available where the adverse determination concerns an admission, availability of care, continued stay or emergency services for which the claimant has not been discharged, or another medical condition where the standard timeframe would seriously jeopardize life or health. The decision binds the plan.</p>
+
+<h3>Letter 5: to the provider about a bill that includes CO amounts</h3>
+
+<p>The other half of a dispute is the provider's bill. A provider that bills the contractual write-off, or bills a denied charge on a covered in-network service, has made a billing error. This letter is short, attaches the EOB and asks for a corrected statement.</p>
+
+<pre>Re: Account [number], date of service [date]
+
+Your statement of [date] asks for [amount]. The EOB for this claim shows
+an allowed amount of [amount], plan paid of [amount], and patient
+responsibility of [amount]. The difference of [amount] is the
+contractual adjustment under CO-45, which the provider agreed to write
+off as an in-network provider. A CO amount is not patient liability.
+
+Please send a corrected statement showing only the patient
+responsibility on the EOB, [amount], and a line-item breakdown of that
+amount (deductible, coinsurance and copay). Please do not report the
+account to collections while this correction is pending.
+
+Enclosures: EOB page, your statement, itemized bill request.</pre>
+
+<p>When the provider bills a denied line (CO-96, CO-50) on a covered service, add one sentence: "If the plan has denied a service you provided, the appeal is between you and the plan; please do not bill the patient for a CO adjustment on an in-network service." Most hospitals will hold the account while the appeal runs; the ones that will not can be reported to the state insurance department and, for a surprise bill, to the No Surprises Help Desk.</p>
+
+<h3>Letter 6: the No Surprises Act complaint</h3>
+
+<p>A balance bill for emergency services, for non-emergency services by an out-of-network provider at an in-network facility, or for air ambulance can be a violation of the No Surprises Act. The complaint is filed online at cms.gov/nosurprises or by phone at 1-800-985-3059. The written cover letter to the provider and the plan is three paragraphs.</p>
+
+<pre>Re: Balance bill for emergency services, claim [number], date [date]
+
+I received emergency services at [facility] on [date]. The facility was
+in network. [Provider] billed me $[amount] above the in-network cost
+sharing, shown on the enclosed bill and EOB. Under 42 U.S.C. 300gg-131
+and 45 CFR 149.410 the provider may not bill me more than the in-network
+cost sharing for emergency services, which the EOB shows as [amount].
+
+Please withdraw the balance bill, correct the claim to the in-network
+rate, and confirm in writing. I have filed a complaint with the No
+Surprises Help Desk (confirmation [number]).
+
+Enclosures: bill, EOB, insurance card copy, dates and timeline.</pre>
+
+<h3>Letter 7: the Medicare redetermination</h3>
+
+<p>For Original Medicare, the first appeal is a redetermination requested from the Medicare Administrative Contractor named on the MSN, within 120 days of receiving the notice. The request must be in writing; CMS accepts the CMS-20027 form or a written request that includes the items below, which are among the elements the Medicare Claims Processing Manual lists for a redetermination request.</p>
+
+<pre>Re: Request for redetermination, MSN dated [date], claim [number]
+
+Beneficiary: [name], Medicare number [number]
+Date of service: [date]    Provider: [name]
+Item in dispute: [service, code, amount denied]
+The MSN shows [reason and code]. I disagree because [reason, with the
+record pages attached].
+
+I request a redetermination by a Medicare contractor employee not
+involved in the initial determination. The service was covered because
+[the record at page X shows]. I am enclosing the MSN, the provider's
+itemized statement and the medical record.
+
+Signature: [name]   Date: [date]   Phone: [number]</pre>
+
+<p>For a Medicare Advantage plan the first step is a reconsideration requested from the plan, in writing for a standard service request and orally or in writing for an expedited one, within 60 days after receipt under 42 CFR 422.582(b) (medicare.gov tells enrollees 65 days from the date on the notice). The plan decides an expedited request within 72 hours, a standard pre-service request within 30 days, a payment request within 60 days and a Part B drug request within 7 days. If the plan upholds the denial it must send the case file to the independent review entity for automatic review.</p>
+
+<h3>The phone call: seven questions and a log line</h3>
+
+<p>Phone calls are for speed, not for the record. Get the reference number and the name of the representative, then send the letter. Seven questions cover most calls.</p>
+
+<ol>
+<li>What is the claim number and the EOB date, and what is the exact code on each disputed line?</li>
+<li>What is the allowed amount, the plan paid, the deductible applied and the coinsurance rate on this line?</li>
+<li>Which plan document or guideline gives that answer, and can you send it to me?</li>
+<li>Was this provider in network on the date of service, and is there an authorization or referral on file?</li>
+<li>What is the deadline to appeal, what address or portal receives it, and what is the appeal form or reference?</li>
+<li>Is the out-of-pocket accumulator on the account, and what are the year-to-date deductible and out-of-pocket totals?</li>
+<li>What is the reference number for this call, and can you put the answer in writing by email or portal message?</li>
+</ol>
+
+<pre>Call log line
+  2026-12-29 10:42  Plan appeals line 1-800-000-0000  Rep: [name/id]
+  Ref: [number]  Asked: CO-96 remark on J1885, appeal address.
+  Said: remark N130, plan guideline X; appeal by 2027-06-21 to [address].
+  Sent letter 1 and 2 by certified mail [tracking number].</pre>
+
+<h3>Where to complain</h3>
+
+<p>Escalation has addresses. Each one takes a complaint only about its own jurisdiction, so match the complaint to the coverage.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Who</th><th>What they handle</th><th>How to reach them</th></tr></thead>
+<tbody>
+<tr><td>Your plan or insurer</td><td>Every dispute starts with the internal appeal on the EOB</td><td>The appeals address, portal or number printed on the EOB</td></tr>
+<tr><td>US Department of Labor, Employee Benefits Security Administration (EBSA)</td><td>Employer-provided private group health plans under ERISA</td><td>askebsa.dol.gov; 1-866-444-3272</td></tr>
+<tr><td>State insurance department</td><td>Individual and employer insurance policies issued in the state; state external review</td><td>The department's consumer division (NAIC consumer map)</td></tr>
+<tr><td>CMS No Surprises Help Desk</td><td>Surprise billing violations, balance bills, out-of-network emergency bills</td><td>1-800-985-3059; cms.gov/nosurprises</td></tr>
+<tr><td>Medicare</td><td>Original Medicare claims, MSN questions, Medicare Advantage and Part D appeals</td><td>1-800-MEDICARE (1-800-633-4227); medicare.gov</td></tr>
+<tr><td>State Medicaid agency</td><td>Medicaid coverage and fair hearings</td><td>The number and address on the state notice</td></tr>
+<tr><td>State consumer assistance program (CAP)</td><td>Help filing appeals and complaints about insurance</td><td>Listed by the state insurance department and CMS</td></tr>
+</tbody>
+</table></div>
+
+<h3>Ten mistakes that lose a good claim</h3>
+
+<ol>
+<li><b>Paying before reading the code.</b> A paid bill is harder to reopen; the EOB's patient responsibility is the ceiling to pay, and a code can show it is wrong.</li>
+<li><b>Appealing the bill instead of the EOB.</b> The adverse benefit determination is the plan's decision. The appeal is addressed to the plan, with the provider's bill attached.</li>
+<li><b>Missing the 180-day window.</b> For a group health plan the window runs from receipt of the notice; the envelope or email date is evidence. Calendar the date with a margin.</li>
+<li><b>Appealing without the reason.</b> 29 CFR 2560.503-1(g)(1) requires the specific reason and plan provision. If the notice lacks them, ask for them in writing first; a letter that quotes a generic denial cannot be answered.</li>
+<li><b>Quoting the billed charge as the dispute.</b> The allowed amount is the base. The dispute is the difference between the allowed amount and what the EOB or bill asks the patient to pay.</li>
+<li><b>Treating a CO amount as a patient bill.</b> CO-45 is the provider's write-off. Paying it pays the provider twice.</li>
+<li><b>Not asking for the claim file and the codes.</b> The plan must supply the documents relevant to the claim under 29 CFR 2560.503-1(h)(2)(iii) and the codes under 45 CFR 147.136(b)(2)(ii)(E)(2). The record usually decides the appeal.</li>
+<li><b>Skipping internal appeal and going straight to external review.</b> Most consumers must exhaust internal review first (the notice states the exceptions); a premature external request comes back as ineligible.</li>
+<li><b>Thinking a phone call is an appeal.</b> For a standard claim the appeal must be in writing unless the plan accepts otherwise. Get a reference number for the call and send the letter the same day.</li>
+<li><b>Letting the provider's collections process run while the appeal is pending.</b> Send the provider the letter in case 5, ask for a hold and send it again if the account goes to collections. For a surprise bill, the help desk complaint is the paper trail that a collector needs to see.</li>
+</ol>
+
+<h3>A seven-day plan</h3>
+
+<p><b>Day 1:</b> read the EOB, write the timeline, note the date on the notice and the date received, and work out the 180-day or 120-day date. <b>Day 2:</b> request the itemized bill and the medical record from the provider. <b>Day 3:</b> send letter 1 to the plan for the claim file, codes and guideline. <b>Day 4:</b> run the two identities on every line with a calculator; flag any line where allowed minus plan paid does not equal patient responsibility, or where the coinsurance rate differs from the plan summary. <b>Day 5:</b> call the plan with the seven questions, log the call, and pay only the patient responsibility that checks out (or ask the provider for a hold if a dispute is open). <b>Day 6:</b> send letter 2 for arithmetic errors, or letter 3 for a denial. <b>Day 7:</b> update the timeline, send the provider letter 5 where the bill includes CO amounts, and file a No Surprises complaint where a balance bill appeared. Then put the next date in the calendar: the plan's decision deadline and the external review deadline four months after the final internal decision.</p>
+
+<p>The next chapter answers the questions the letters leave out, and ends with a one-page checklist, a glossary and the full source list.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is an Explanation of Benefits a bill?</h3>
+<p>No. An EOB is the plan's record of how it processed a claim. It may show an amount the member owes, but the demand for payment comes from the provider. Pay the provider the patient responsibility column, after checking it; never pay a CO amount because it appears on an EOB or a bill. Medicare prints THIS IS NOT A BILL on its Medicare Summary Notice for the same reason.</p>
+
+<h3>What does the allowed amount on an EOB mean?</h3>
+<p>The allowed amount, also called the approved amount, contracted rate or eligible expense, is the price the plan recognizes for the service. For an in-network provider it is the contract price. The provider's charge may be higher. On an in-network claim the gap between the charge and the allowed amount is a contractual write-off (CO-45): the provider agreed to accept the allowed amount, so it cannot bill the patient for the gap. On an out-of-network claim the gap can be billable unless a balance billing rule applies, such as the No Surprises Act for emergency services.</p>
+
+<h3>What is included in the patient responsibility column?</h3>
+<p>Usually the deductible applied to that line, any copayment and the coinsurance, added together and capped by the plan's out-of-pocket maximum. On a correct EOB, the allowed amount minus the plan paid equals the patient responsibility. If patient responsibility is higher than that, or higher than the allowed amount on an in-network line, the line needs to be reprocessed. The column should say deductible, copay and coinsurance separately, or the portal detail should show them; 45 CFR 147.136 requires the denial code and its meaning in the notice.</p>
+
+<h3>What does CO-45 mean on an EOB?</h3>
+<p>CO-45 is the contractual adjustment: the provider's charge exceeds the fee schedule, maximum allowable amount or contracted rate. The X12 wording is "Charge exceeds fee schedule/maximum allowable or contracted/legislated fee arrangement." The CO group code means contractual obligation and the Medicare manual says such adjustments are generally a write-off for the provider and not billed to the patient. If a provider's bill includes a CO-45 amount on an in-network claim, send the provider the EOB line and ask for a corrected bill.</p>
+
+<h3>What do PR-1, PR-2 and PR-3 mean?</h3>
+<p>They are the patient responsibility group (PR) with the three most common reason codes. PR-1 is the deductible amount, PR-2 is the coinsurance amount and PR-3 is the copayment amount. They are the amounts a plan may ask the member to pay. Check them against the plan summary: the deductible should match the accumulator, the coinsurance percentage should match the plan's rate for that service, and the copay should match the plan's copay table.</p>
+
+<h3>What does CO-96 mean, and can I be billed for it?</h3>
+<p>CO-96 means non-covered charge or service. The X12 code requires at least one remark code, which states the reason (for example, a service the plan excludes or a service included in another payment). The CO group code means the amount is a provider write-off on an in-network claim, so the patient should not be billed for it. If the service was covered, or the denial rests on a wrong fact, the provider can correct the claim or the member can file an internal appeal within 180 days for a group health plan.</p>
+
+<h3>What is a remark code on an EOB?</h3>
+<p>A remark code (Remittance Advice Remark Code, or RARC) is a short code, starting with M, N or MA, that adds detail to a reason code. Examples: MA130 for an unprocessable claim, M76 for a missing diagnosis, N130 directing the reader to plan benefit documents, N382 for a missing or invalid patient identifier, N517 asking for a new claim with the requested information. Read the remark before acting: it usually names the exact document or correction the plan wants.</p>
+
+<h3>Why does the EOB show a higher patient amount than my bill?</h3>
+<p>Two common reasons. The provider's bill may be a summary printed before the EOB and may ignore the plan's adjustments; or the EOB may contain an error, such as coinsurance applied to the billed charge rather than the allowed amount, a deductible applied twice or an out-of-pocket maximum ignored. Run the two identities on the EOB: billed equals allowed plus contractual adjustment, and allowed equals plan paid plus patient responsibility. If either fails, ask the plan to reprocess.</p>
+
+<h3>What does it mean when an EOB says a service is not covered under the plan (CO-204)?</h3>
+<p>The X12 wording for 204 is "This service/equipment/drug is not covered under the patient's current benefit plan." Ask the plan for the plan provision or exclusion it relies on, and check the plan document and the Summary of Benefits and Coverage. If the service is a covered benefit, or the exclusion does not match the facts, appeal. If the service was ordered by an in-network physician, the medical necessity rules and the plan's appeal rights still apply.</p>
+
+<h3>How long do I have to appeal a health insurance denial?</h3>
+<p>For a group health plan or an ACA individual plan, at least 180 days after receiving the notice of adverse benefit determination (29 CFR 2560.503-1(h)(3)(i)). An EOB dated 18 December 2026 and received on 23 December 2026 gives a deadline of 21 June 2027. If the internal appeal is upheld, the external review request is due within four months of the final internal notice (45 CFR 147.136(d)(2)(i)); a final denial dated 16 February 2027 gives 16 June 2027. Read the appeal paragraph on the notice as well.</p>
+
+<h3>What is external review, and how do I request it?</h3>
+<p>External review is a review of the denial by an independent review organization after the plan's internal appeal is upheld, or after the plan misses its deadline. The request goes to the plan or insurer within four months of the final internal determination. The reviewer decides within 45 days of receiving the request, or within 72 hours for an expedited review. Enclose the final internal denial, the internal appeal, the EOB and the medical record. The decision binds the plan.</p>
+
+<h3>Can a provider bill me for the difference between the charge and the allowed amount?</h3>
+<p>For an in-network provider, no: the difference is the contractual adjustment under CO-45. For an out-of-network provider, the answer depends on the service. The No Surprises Act bars a non-participating provider from billing more than the in-network cost sharing for emergency services, for many services at an in-network facility and for air ambulance. For other out-of-network care, a notice and consent signed in advance can change the answer, and state law may add its own protections.</p>
+
+<h3>Does the out-of-pocket maximum include the deductible?</h3>
+<p>Yes, usually. Most plans count the deductible, copays and coinsurance for in-network essential health benefits toward the annual out-of-pocket maximum; premiums never count. Some plans do not count spending on out-of-network care or on non-covered services, and some have separate in-network and out-of-network maximums. For 2026 the federal ceiling is $10,600 for self-only coverage and $21,200 for other than self-only coverage; for 2027 it is $12,000 and $24,000. Once the maximum is met, a correct EOB shows $0 patient responsibility for covered in-network services for the rest of the year.</p>
+
+<h3>What is the Medicare Summary Notice?</h3>
+<p>It is the Medicare version of the EOB for Original Medicare (Part A and Part B). medicare.gov describes it as a notice, not a bill, that shows the services billed to Medicare, what Medicare paid and the maximum a beneficiary may owe the provider. The notice is marked THIS IS NOT A BILL. An appeal of an MSN decision is a redetermination, requested from the Medicare Administrative Contractor within 120 days of receiving the notice; the contractor is presumed to have been received five days after the date on the notice (42 CFR 405.942(a)).</p>
+
+<h3>What should I do if my EOB shows a service I never received?</h3>
+<p>Ask the provider for the itemized bill and the medical record for that date. If the line is not in the record, tell the provider in writing that the service was not received and ask for a corrected claim. Send a copy to the plan with a request that the line be removed. If the provider does not correct it, ask the plan to investigate; a claim for a service not rendered is a billing error, and some state laws treat it as fraud. Do not pay that line in the meantime.</p>
+
+<h3>What if the EOB is for a newborn or a dependent?</h3>
+<p>Check the patient name and date of birth, and whether the dependent is on the plan on the date of service. Newborns are often listed under the subscriber's name for the first 30 days; check the plan's newborn rule. A dependent eligibility denial (CO-32) or a "patient cannot be identified" denial (CO-31) usually means the plan's records do not match; call the member services number and get the dependent added or the record corrected, then ask for the claim to be reprocessed.</p>
+
+<h3>Can Itemize upload my bill to an insurer or send it anywhere?</h3>
+<p>No. Itemize is a free self-help desk that runs in the browser: it does the arithmetic on the lines the user types, flags what does not add up, totals the dispute, drafts letters and builds a deadline calendar. It does not upload a bill, contact a plan or provider, promise a result or give legal or medical advice. The case is saved in the browser's local storage only. The Itemize Kit, the $19 companion, adds the 24-page playbook, eight worked cases, the workbook, the spreadsheet and seven letters.</p>
+
+
+<h2>One-page checklist</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Check</th><th>Tick</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Header matches: member, patient, date of birth, date of service, provider, network status</td><td>☐</td></tr>
+<tr><td>2</td><td>Every itemized bill line appears on the EOB, and no line appears that was not received</td><td>☐</td></tr>
+<tr><td>3</td><td>Every reason code read with its group letter: CO, PR, OA, PI, CR</td><td>☐</td></tr>
+<tr><td>4</td><td>Line check: billed = allowed + contractual adjustment (CO)</td><td>☐</td></tr>
+<tr><td>5</td><td>Line check: allowed = plan paid + patient responsibility</td><td>☐</td></tr>
+<tr><td>6</td><td>Coinsurance calculated on the allowed amount, at the rate in the plan summary</td><td>☐</td></tr>
+<tr><td>7</td><td>Deductible applied only up to what remains for the year</td><td>☐</td></tr>
+<tr><td>8</td><td>Running patient total does not exceed the out-of-pocket maximum</td><td>☐</td></tr>
+<tr><td>9</td><td>No CO amount appears on the provider's bill for an in-network claim</td><td>☐</td></tr>
+<tr><td>10</td><td>No patient responsibility on a denied in-network line with allowed $0 and plan paid $0</td><td>☐</td></tr>
+<tr><td>11</td><td>Denials (CO-96, CO-50, CO-97, CO-234, CO-197, CO-302) read with the remark code and appeal rights</td><td>☐</td></tr>
+<tr><td>12</td><td>Notice date and received date written in the timeline; 180-day, 120-day or 4-month date diarised</td><td>☐</td></tr>
+<tr><td>13</td><td>Itemized bill, medical record, plan summary and claim file requested in writing</td><td>☐</td></tr>
+<tr><td>14</td><td>Balance bill for emergency or out-of-network care checked against the No Surprises Act</td><td>☐</td></tr>
+<tr><td>15</td><td>Provider asked to hold the account while the appeal is pending</td><td>☐</td></tr>
+<tr><td>16</td><td>Paying only the patient responsibility that passes the checks</td><td>☐</td></tr>
+</tbody>
+</table></div>
+
+<h2>Worked claims at a glance</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Case</th><th>What the EOB or bill said</th><th>What the arithmetic shows</th><th>The amount in dispute</th></tr></thead>
+<tbody>
+<tr><td>0 Office visit</td><td>Allowed $900, all to deductible</td><td>Patient $900, plan $0</td><td>none</td></tr>
+<tr><td>A Emergency visit</td><td>Billed $5,180, allowed $2,470, patient $974, plan $1,496</td><td>Both identities hold; CO-45 write-off $2,710</td><td>Bill asks $4,200, EOB says $974</td></tr>
+<tr><td>A line 99285, error 1</td><td>Coinsurance posted on the billed charge</td><td>20% of $3,850 is $770; 20% of $1,900 is $380</td><td>$390</td></tr>
+<tr><td>F, error 2</td><td>Plan applied a 30% tier where the summary says 20%</td><td>$570 against the correct $380 on a $1,900 allowed line</td><td>$190</td></tr>
+<tr><td>Error 3</td><td>Patient column $900 where allowed $1,900 and paid $1,040</td><td>$1,900 minus $1,040 is $860</td><td>$40</td></tr>
+<tr><td>D, error 5</td><td>Uncapped coinsurance $800 after the maximum is nearly met</td><td>Only $506 was left under the $3,000 maximum</td><td>$294</td></tr>
+<tr><td>E</td><td>Coinsurance $100 after the maximum is met</td><td>Cap erases it: patient $0, plan $500</td><td>none if processed correctly</td></tr>
+<tr><td>No Surprises</td><td>Emergency physician bill $1,240</td><td>20% of the $420 QPA is $84; $1,156 is not billable</td><td>$1,156</td></tr>
+<tr><td>Good faith estimate</td><td>Estimate $5,100, bill $6,400</td><td>Excess $1,300; $25 fee; $1,275 net if the patient prevails</td><td>$1,300 above the estimate</td></tr>
+<tr><td>Medicare redetermination</td><td>MSN dated 10 December 2026</td><td>Received presumed 15 December; 120 days runs to 14 April 2027</td><td>the denied amount</td></tr>
+<tr><td>External review</td><td>Final internal denial 16 February 2027</td><td>Four months to 16 June 2027</td><td>the upheld denial</td></tr>
+</tbody>
+</table></div>
+
+<h2>Glossary</h2>
+
+<p><b>Adverse benefit determination.</b> A denial, reduction or termination of a benefit, or a failure to pay in whole or in part, including a payment that is less than the plan thinks it owes. Under 29 CFR 2560.503-1(m)(4) and the Department of Labor's C-12 guidance, a decision that pays less than the amount submitted is an adverse benefit determination, so the notice and appeal rights attach.</p>
+
+<p><b>Allowed amount.</b> The price the plan recognizes for a service: the contracted rate for in-network care, the fee schedule for Medicare, or the qualifying payment amount for out-of-network care under the No Surprises Act.</p>
+
+<p><b>Balance billing.</b> A provider billing the patient for the gap between its charge and the plan's allowed amount. Prohibited for emergency services and certain other care under the No Surprises Act; a contractual write-off for in-network care.</p>
+
+<p><b>Claim Adjustment Reason Code (CARC).</b> The number after the group letter (for example 45 in CO-45) that states why an amount was adjusted. Maintained by the X12 code committee and updated three times a year.</p>
+
+<p><b>Coordination of benefits (COB).</b> The rules that decide which of two plans pays first and how the second plan pays on the first plan's EOB.</p>
+
+<p><b>Coinsurance.</b> The percentage of the allowed amount the patient pays after the deductible (for example 20%).</p>
+
+<p><b>Copayment.</b> A flat dollar amount the patient pays for a visit, service or drug, often not subject to the deductible.</p>
+
+<p><b>Deductible.</b> The amount the patient pays for covered care before most cost sharing begins for the year.</p>
+
+<p><b>Explanation of Benefits (EOB).</b> The plan's written account of how it processed a claim: allowed, paid, patient responsibility, adjustments and codes.</p>
+
+<p><b>External review.</b> Review of a denial by an independent review organization after the internal appeal, requested within four months of the final internal denial.</p>
+
+<p><b>Good faith estimate (GFE).</b> A written estimate of expected charges that a provider or facility must give an uninsured or self-pay patient under 45 CFR 149.610.</p>
+
+<p><b>Group code.</b> The two-letter prefix on a reason code: CO (contractual obligation), PR (patient responsibility), OA (other adjustment), PI (payer initiated reductions), CR (corrections and reversal).</p>
+
+<p><b>Itemized bill.</b> The provider's line-by-line statement of codes, units, dates and charges.</p>
+
+<p><b>Medicare Summary Notice (MSN).</b> The notice Original Medicare sends for Part A and Part B claims; not a bill.</p>
+
+<p><b>Out-of-pocket maximum.</b> The yearly ceiling on in-network cost sharing for essential health benefits; for 2026, $10,600 self-only and $21,200 family on ACA plans; for 2027, $12,000 and $24,000.</p>
+
+<p><b>Patient responsibility.</b> The part of the allowed amount the plan assigns to the patient: deductible plus copay plus coinsurance, capped by the out-of-pocket maximum.</p>
+
+<p><b>Pre-service and post-service claim.</b> A pre-service claim asks for approval before care (prior authorization); a post-service claim seeks payment after care. The rules set different clocks for each.</p>
+
+<p><b>Qualifying payment amount (QPA).</b> The plan's in-network rate for an out-of-network service, used to calculate the patient's cost sharing under the No Surprises Act.</p>
+
+<p><b>Remittance Advice Remark Code (RARC).</b> An M, N or MA code that adds detail to a reason code, such as a missing document or a direction to the plan documents.</p>
+
+<p><b>Summary of Benefits and Coverage (SBC).</b> The plan's short description of coverage, cost sharing and exclusions; the page to check before disputing a coinsurance rate or deductible.</p>
+
+<p><b>Write-off.</b> The part of the provider's charge the provider agrees not to collect, usually the CO-45 adjustment on an in-network claim.</p>
+
+<h2>Where to go next</h2>
+
+<p>This guide is the fifth in the hospital bill series. Four earlier guides work the same desk: <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">Hospital bill errors: how to audit an itemized bill against your EOB</a> works the six letters and the eight error types; <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-code-errors-upcoding-unbundling-duplicate/">Hospital bill code errors</a> covers upcoding, unbundling, the NCCI edits and the corrected-claim letter; <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-charity-care-501r-financial-assistance-application/">Hospital charity care and 501(r)</a> handles the financial assistance application and the 240-day clock; and <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/no-surprises-act-balance-billing-qpa/">No Surprises Act balance bills</a> covers the qualifying payment amount, the notice and consent and the 120-day dispute. For the insurance claim side, see <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/should-i-claim-or-pay-out-of-pocket/">Should I claim or pay out of pocket?</a>; for the credit side of an unpaid medical bill, see <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/credit-report-dispute-letter-7-year-rule/">Credit report errors: the 7-year rule and the dispute letter</a>.</p>
+
+<p>The free desk at <a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize</a> does the arithmetic in this guide on your own lines, flags the errors, totals the dispute and drafts the letters and dates. <a href="https://kismet43.gumroad.com/l/itemize-kit">The Itemize Kit</a> ($19 once) carries the 24-page playbook, eight worked cases, the workbook, the spreadsheet and seven letters. It is general information, not legal, medical or financial advice.</p>
+
+<p class="note"><b>Sources (checked December 2026)</b></p>
+<p class="note">Codes: X12, Claim Adjustment Reason Codes (list dated 30 October 2026; group codes CO, CR, OA, PI and PR; the reason code wording used in the tables) and Remittance Advice Remark Codes, at x12.org/codes; CMS, Health Care Payment and Remittance Advice (updated 10 September 2024) and CMS Medicare Claims Processing Manual, Pub. 100-04, Chapter 22 (group codes, CARCs and RARCs; beneficiaries may be billed only when Group Code PR is used with an adjustment) and Chapter 21 (Medicare Summary Notice: THIS IS NOT A BILL; mailing cycle). Claims and appeals: Employee Retirement Income Security Act, 29 U.S.C. 1133; 29 CFR 2560.503-1(f)(2) (72 hours urgent, 15 days pre-service, 30 days post-service, one 15-day extension), (g)(1) (manner and content of adverse benefit determination notice), (h)(2)(iii) (access to documents relevant to the claim), (h)(3)(i) (180 days to appeal), (h)(4) and (i)(2) (decision on review: 72 hours urgent, 30 days pre-service one level or 15 days per level for two levels, 60 days post-service one level or 30 days per level for two levels), (m)(4) and (m)(8); 45 CFR 147.136(b)(2)(ii)(E) (denial code and its meaning, diagnosis and treatment codes on request, appeal and ombudsman information), (c)(2)(vi) and (c)(2)(xii) (state external review: four months to file, 45 days to decide, expedited 72 hours), (d)(2)(i) (four months to request federal external review), (d)(2)(vi) (45 days for the IRO decision; 72 hours expedited); US Department of Labor, EBSA, Benefit Claims Procedure Regulation FAQs, Q-C12 (payment of less than the amount submitted is an adverse benefit determination) and Filing a Claim for Your Health Benefits. Cost sharing: Patient Protection and Affordable Care Act section 1302(c) and 45 CFR 156.130 (maximum annual limitation on cost sharing); CMS, Premium Adjustment Percentage, Maximum Annual Limitation on Cost Sharing, Reduced Maximum Annual Limitation on Cost Sharing, and Required Contribution Percentage for the 2027 Benefit Year (29 January 2026; 2027 limits $12,000 self-only and $24,000 other than self-only; 2026 limits $10,600 and $21,200). Balance billing and estimates: No Surprises Act, 42 U.S.C. 300gg-131 to 300gg-135 (PHS Act sections 2799A-1 to 2799A-7 and 2799B-1 to 2799B-7); 45 CFR 149.410 and 149.420 (balance billing for emergency services and notice and consent, including the 72-hour and 3-hour timing); 45 CFR 149.610 (good faith estimate for uninsured or self-pay individuals) and 149.620 (patient-provider dispute resolution: $400 substantially in excess, 120 calendar days from the initial bill, $25 administrative fee, half-fee reduction on settlement); CMS, Dispute a medical bill (last modified 2 October 2026) and Submit a provider or insurer complaint (No Surprises Help Desk, 1-800-985-3059; page last modified 2 November 2026); Consolidated Appropriations Act, 2021, section 111 and PHS Act section 2799A-1(f), ERISA section 716(f), Internal Revenue Code section 9816(f) (advanced explanation of benefits); CMS, FAQs About Affordable Care Act and Consolidated Appropriations Act, 2021 Implementation Part 49 (20 August 2021) and Progress Toward Advanced Explanation of Benefits Rulemaking and Implementation (23 April 2024); Unified Agenda RIN 1210-AC14 (proposed rule stage). Medicare and Medicaid: 42 CFR 405.942(a) (120 days from receipt of the initial determination; receipt presumed 5 days after the notice), 405.950(a) (60-day decision), 405.962(a) (180 days for reconsideration), 405.970(a) (60-day decision), 405.1002 (60 days to request an ALJ hearing), 405.1102 (60 days for Council review), 405.1136 (judicial review); CMS appeals pages (first level redetermination, CMS-20027; second level reconsideration; fifth level judicial review: $1,960 for 2026 and $2,000 for 2027); CMS, Original Medicare (Parts A and B) Initial Determination/Appeals Process flowchart (2026 amounts: $200 for an ALJ hearing, $1,960 for federal district court); medicare.gov, Medicare Summary Notice and Appeals in Medicare health plans (65 days from the date on the notice; 72 hours expedited, 30 days pre-service, 60 days payment, 7 days Part B drug); 42 CFR 422.582(b) and 422.584(b)(1) (60 calendar days after receipt), 422.590; 42 CFR 431.221(d) (Medicaid fair hearing request, up to 90 days from the date the notice is mailed) and CMS, Understanding Medicaid Fair Hearings (March 2024; states use 30 to 90 days; 90-day decision); 45 CFR 164.524 (access to protected health information; 30 days with one 30-day extension). State law: New York Insurance Law section 3234 and New York Department of Financial Services OGC Opinion 07-08-03 (EOB content requirements). Statistics: KFF, Claims Denials and Appeals in ACA Marketplace Plans in 2024 (24 March 2026; 496 million claims, 451 million in-network, 85 million in-network denials at 19%, 44 million out-of-network claims at 37%, 262,982 internal appeals, 165,863 upheld reported as 66%, at least 5,881 external appeals); MoneyGeek, ACA Claim Denial Rates by State and Insurer (analysis of the CMS Transparency in Coverage Public Use File for plan year 2027, posted 22 October 2026; 534 million in-network claims, 15.7% denied, 241,557 internal appeals, 26.8% reversed, 4,918 external appeals, 1,092 overturned at 22.2%); CMS, Fiscal Year 2025 Improper Payments Fact Sheet (15 January 2026; Medicare fee-for-service improper payment rate 6.55% or $28.83 billion, against 7.66% or $31.70 billion in fiscal year 2024); KFF, The Burden of Medical Debt in the United States (12 February 2024; at least $220 billion owed, about 20 million adults with more than $250, about 14 million with more than $1,000) and KFF Health Care Debt Survey (16 June 2022; 41% of adults with health care debt). All arithmetic and date examples come from work/revenue-sprint/guide78/calc.py (calc.json), which reproduces every figure in the tables. This guide is general information, not legal, medical or financial advice. Confirm the plan document and any state rule before relying on a date.</p>
+</div></div>
+
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">Nothing to install</p>
+  <h2>Itemize: put the EOB columns beside the bill lines and see what does not add up</h2>
+  <p>Type each line from the itemized bill with the allowed, plan-paid and patient-share figures from the EOB, and mark the issue. Itemize runs the two identities on every line, flags duplicates, services not received, upcoding, unbundling, denials and surprise bills, totals the amount in dispute, and drafts the itemized bill request, the billing dispute, the No Surprises Act notice, the internal appeal, the external review request and the financial assistance letter, with a deadline calendar from the dates you enter. No account, no bill upload, nothing leaves the tab. The $19 Itemize Kit adds the 24-page playbook, eight worked cases, the workbook, the spreadsheet and seven letters.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Open Itemize &rarr;</a>
+  <p><a href="https://kismet43.gumroad.com/l/itemize-kit">The Itemize Kit ($19 once)</a></p>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">Hospital bill errors: how to audit an itemized bill against your EOB, the federal clocks, and the six letters that get a correction<span>31 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-code-errors-upcoding-unbundling-duplicate/">Hospital bill code errors: upcoding, unbundling and duplicate charges, the NCCI edit rules behind them, and the corrected-claim letter<span>38 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-charity-care-501r-financial-assistance-application/">Hospital charity care and the 501(r) financial assistance policy: the income bands, the amounts generally billed cap, the 240-day clock and the application<span>41 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/no-surprises-act-balance-billing-qpa/">No Surprises Act balance bills: the qualifying payment amount, the notice that can waive the protection, and the 120-day patient-provider dispute<span>33 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/should-i-claim-or-pay-out-of-pocket/">Should I claim or pay out of pocket? The break-even for a small insurance claim, the five-year rebuild and the letter that gets it paid<span>25 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/credit-report-dispute-letter-7-year-rule/">Credit report errors: the 7-year rule, the 180 days for collections, and the dispute letter that gets an item corrected or deleted<span>42 min</span></a></li>
+  </ul>
+</nav>
+
+</article>
+</main>
+
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send and the money around them: documents, deadlines, pay, health costs and the letters that follow.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize: the hospital bill audit desk.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/bureau/">Bureau: the credit report error desk.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/owed/">Owed: the pay-check desk.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">The store</a>
+    </div>
+    <p class="colophon">Written and built by hand. Static HTML and CSS: no cookies, no analytics, no third-party scripts. Not legal, medical or financial advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>

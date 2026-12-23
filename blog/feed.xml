@@ -5,8 +5,16 @@
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
     <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send, and the money around them.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 17:10:51 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 19:05:49 +0900</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>How to read an Explanation of Benefits: the allowed amount, the CO, PR and OA codes, and the errors that cost you money</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/explanation-of-benefits-codes/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/explanation-of-benefits-codes/</guid>
+    <pubDate>Wed, 23 Dec 2026 19:05:49 +0900</pubDate>
+    <category>Money</category>
+    <description>An Explanation of Benefits is not a bill. It is arithmetic: billed equals allowed plus the CO adjustment, and allowed equals plan paid plus patient responsibility. This guide works the six columns, the CO, PR, OA and CR group codes, thirty reason codes and the remark codes, the 2026 and 2027 out-of-pocket limits, ten arithmetic errors, seven worked cases, seven letters and the appeal clocks.</description>
+  </item>
   <item>
     <title>Unauthorized credit inquiries: what 15 U.S.C. 1681b lets a creditor look at, the dispute under 1681i, and what a violation is worth</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/unauthorized-credit-inquiries-dispute/</link>
