@@ -1,5 +1,5 @@
 /* Excess: offline copy of the page itself. No data is ever cached or sent. */
-var CACHE = "excess-v1";
+var CACHE = "excess-v2";
 var SHELL = [
   "./", "./index.html", "./app.css", "./app.js", "./core.js",
   "./privacy.html", "./manifest.webmanifest", "./assets/icon.svg",

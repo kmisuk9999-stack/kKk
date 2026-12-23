@@ -1,5 +1,5 @@
 /* Care: offline copy of the page itself. No care data is ever cached or sent. */
-var CACHE = "care-v1";
+var CACHE = "care-v2";
 var SHELL = [
   "./", "./index.html", "./app.css", "./app.js", "./core.js",
   "./privacy.html", "./manifest.webmanifest", "./assets/icon.svg",
