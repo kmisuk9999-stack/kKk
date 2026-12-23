@@ -7,6 +7,11 @@ window.STORE_CONFIG = {
   brand: "Halftone Studio",
   currency: "$",
   products: {
+    bundle: {
+      title: "The All-Access Bundle — all 17 working kits",
+      price: 49,
+      gumroad: "https://kismet43.gumroad.com/l/halftone-all-access"
+    },
     p1: {
       title: "The Local Analyst — SQL & CSV Cleaning Playbook",
       price: 9,
