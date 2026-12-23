@@ -311,7 +311,7 @@
     html += '<div class="meter" role="img" aria-label="' + esc(L("Readiness", "준비도")) + " " + res.score + '"><i style="width:' + res.score + '%"></i></div>';
     html += '<p class="verdict__line">' + esc(res.grade.line[lang]) + '</p>';
 
-    var nextTxt = res.nextVisit ? (res.nextVisit.days === 0 ? L("today", "오늘") : res.nextVisit.days === 1 ? L("tomorrow", "내일") : L("in " + res.nextVisit.days + " days", res.nextVisit.days + "일 뒤")) : "–";
+    var nextTxt = res.nextVisit ? (res.nextVisit.days === 0 ? L("today", "오늘") : res.nextVisit.days === 1 ? L("tomorrow", "내일") : L("in " + res.nextVisit.days + " days", res.nextVisit.days + "일 뒤")) : "-";
     var due = res.refillOverdue.length + res.refillSoon.length;
     html += '<div class="statRow">' +
       '<div><b>' + res.dosesToday + '</b><span>' + esc(L("doses today", "오늘 복용")) + '</span></div>' +
@@ -467,17 +467,17 @@
 
     h += '<div class="block">';
     h += '<h2>' + esc(L("Insurance & doctors", "보험과 의료진")) + '</h2>';
-    h += '<div class="lineRow"><span>' + esc(L("Plan", "보험")) + '</span><div>' + esc(ins.plan || "—") + (ins.memberId ? " · " + esc(ins.memberId) : "") + '</div></div>';
+    h += '<div class="lineRow"><span>' + esc(L("Plan", "보험")) + '</span><div>' + esc(ins.plan || "-") + (ins.memberId ? " · " + esc(ins.memberId) : "") + '</div></div>';
     if (ins.phone) h += '<div class="lineRow"><span>' + esc(L("Insurer", "보험사")) + '</span><div class="phone">' + esc(ins.phone) + '</div></div>';
-    h += '<div class="lineRow"><span>' + esc(L("Pharmacy", "약국")) + '</span><div>' + esc(ins.pharmacy || "—") + (ins.pharmacyPhone ? ' · <span class="phone">' + esc(ins.pharmacyPhone) + '</span>' : "") + '</div></div>';
-    h += '<div class="lineRow"><span>' + esc(L("Doctor", "주치의")) + '</span><div>' + esc(p.doctor || "—") + (p.doctorPhone ? ' · <span class="phone">' + esc(p.doctorPhone) + '</span>' : "") + '</div></div>';
+    h += '<div class="lineRow"><span>' + esc(L("Pharmacy", "약국")) + '</span><div>' + esc(ins.pharmacy || "-") + (ins.pharmacyPhone ? ' · <span class="phone">' + esc(ins.pharmacyPhone) + '</span>' : "") + '</div></div>';
+    h += '<div class="lineRow"><span>' + esc(L("Doctor", "주치의")) + '</span><div>' + esc(p.doctor || "-") + (p.doctorPhone ? ' · <span class="phone">' + esc(p.doctorPhone) + '</span>' : "") + '</div></div>';
     h += '</div></div>';
 
     h += '<h2>' + esc(L("Medicines · dose · times · refill", "약 · 용량 · 시간 · 처방일")) + '</h2>';
     if (res.activeMeds.length) {
       h += '<table><thead><tr><th>' + esc(L("Medicine", "약")) + '</th><th>' + esc(L("Dose", "용량")) + '</th><th>' + esc(L("Times", "복용 시간")) + '</th><th>' + esc(L("For", "목적")) + '</th><th>' + esc(L("Refill", "처방일")) + '</th></tr></thead><tbody>';
       res.activeMeds.forEach(function (m) {
-        h += '<tr><td>' + esc(m.name || "—") + '</td><td>' + esc(m.dose || none(L("missing", "미기록"))) + '</td><td>' +
+        h += '<tr><td>' + esc(m.name || "-") + '</td><td>' + esc(m.dose || none(L("missing", "미기록"))) + '</td><td>' +
           esc(m.times.length ? m.times.map(function (t) { return C.timeLabel(t, lang); }).join(", ") : L("missing", "미기록")) + '</td><td>' +
           esc(m.purpose || "") + '</td><td>' + esc(m.refillDate ? shortDate(m.refillDate) : "") + '</td></tr>';
       });
@@ -503,7 +503,7 @@
       h += '<table><tbody>';
       res.docs.forEach(function (d) {
         var dt = C.docTypeById(d.type);
-        h += '<tr><td>' + esc(dt ? dt[lang] : "") + '<br /><span style="color:#6b665f">' + esc(d.name || "") + '</span></td><td>' + esc(d.where || "—") + (d.holder ? '<br /><span style="color:#6b665f">' + esc(L("held by ", "보관 ")) + esc(d.holder) + '</span>' : "") + '</td></tr>';
+        h += '<tr><td>' + esc(dt ? dt[lang] : "") + '<br /><span style="color:#6b665f">' + esc(d.name || "") + '</span></td><td>' + esc(d.where || "-") + (d.holder ? '<br /><span style="color:#6b665f">' + esc(L("held by ", "보관 ")) + esc(d.holder) + '</span>' : "") + '</td></tr>';
       });
       h += '</tbody></table>';
     } else { h += '<div>' + none(L("No documents recorded.", "기록 없음.")) + '</div>'; }
