@@ -1,0 +1,17 @@
+{
+  "name": "밤길 — 야간 안심 귀가 지도",
+  "short_name": "밤길",
+  "description": "서울 CCTV·안전비상벨·지구대·파출소·안심지킴이집·심야약국·보안등 공공데이터 지도와 안심 경로 비교.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a1120",
+  "theme_color": "#0a1120",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

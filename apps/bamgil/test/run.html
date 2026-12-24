@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>밤길 엔진 테스트</title>
+<style>
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; margin: 20px; background: #fff; color: #111; }
+  h1 { font-size: 18px; }
+  #sum { font-weight: 700; margin: 8px 0 14px; }
+  li { font-size: 13px; line-height: 1.7; list-style: none; }
+  .pass { color: #146c43; } .fail { color: #b02a37; font-weight: 700; }
+  ul { padding: 0; margin: 0; }
+</style>
+</head>
+<body>
+<h1>밤길 엔진 테스트</h1>
+<p id="sum">실행 중…</p>
+<ul id="out"></ul>
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.BamgilCore;
+  var out = [], pass = 0, fail = 0;
+  function ok(name, cond, detail) {
+    if (cond) { pass++; out.push('<li class="pass">PASS ' + name + (detail ? " :: " + detail : "") + "</li>"); }
+    else { fail++; out.push('<li class="fail">FAIL ' + name + (detail ? " :: " + detail : "") + "</li>"); }
+  }
+
+  // distance
+  ok("haversine zero", C.haversine(37.5, 127.0, 37.5, 127.0) === 0);
+  var d1 = C.haversine(37.4979, 127.0276, 37.4979, 127.0376);
+  ok("haversine 0.01 lng at Seoul ~879m", d1 > 860 && d1 < 900, d1.toFixed(1));
+  ok("haversine 0.01 lat ~1112m", Math.abs(C.haversine(37.49, 127.0, 37.50, 127.0) - 1111.95) < 5);
+
+  // inSeoul
+  ok("inSeoul true gangnam", C.inSeoul(37.4979, 127.0276));
+  ok("inSeoul false busan", !C.inSeoul(35.1796, 129.0756));
+  ok("inSeoul false daejeon", !C.inSeoul(36.3511, 127.3850));
+
+  // polyline (valhalla precision 6): two points decoded
+  var shape = "}`uofAkxchqFj@tCjFhXdCpLnQl{@hNjp@rLpk@^dBlAzFzAlHVlA_FlB";
+  var pts = C.decodeShape(shape, 6);
+  ok("decodeShape returns points", pts.length > 5, pts.length);
+  ok("decodeShape first lat/lng", Math.abs(pts[0][0] - 37.4979) < 0.001 && Math.abs(pts[0][1] - 127.0276) < 0.001, pts[0].join(","));
+  ok("decodeShape points in Seoul", pts.every(function (p) { return C.inSeoul(p[0], p[1]); }));
+
+  // densify
+  var dn = C.densify([[37.5, 127.0], [37.5, 127.01]], 30);
+  ok("densify adds intermediate points", dn.length > 20, dn.length);
+  ok("densify keeps endpoints", dn[0][1] === 127.0 && Math.abs(dn[dn.length - 1][1] - 127.01) < 1e-9);
+  ok("densify empty", C.densify([], 30).length === 0);
+
+  // grades
+  ok("grade great at 80", C.gradeFor(80).key === "great");
+  ok("grade good at 65", C.gradeFor(65).key === "good");
+  ok("grade fair at 50", C.gradeFor(50).key === "fair");
+  ok("grade thin at 49", C.gradeFor(49).key === "thin");
+
+  // areaScore — full data
+  var full = C.areaScore({ cctv: 25, bells: 4, keepers: 2, lights: 20, lightData: true, policeDist: 300, pharmacyDist: 500 });
+  ok("area full score 100", full.score === 100, full.score);
+  ok("area full rows 6", full.rows.length === 6);
+  ok("area cctv 30 pts", full.rows[0].pts === 30);
+  ok("area police 15 pts", full.rows[4].pts === 15 && full.rows[4].value === 300);
+  ok("area pharmacy 5 pts", full.rows[5].pts === 5);
+
+  var low = C.areaScore({ cctv: 0, bells: 0, keepers: 0, lights: 0, lightData: true, policeDist: 3500, pharmacyDist: 5000 });
+  ok("area zero", low.score === 0 && low.grade.key === "thin", low.score);
+
+  var mid = C.areaScore({ cctv: 6, bells: 1, keepers: 1, lights: 3, lightData: true, policeDist: 1500, pharmacyDist: 1200 });
+  // 16 + 8 + 10 + 7 + 5 + 3 = 49
+  ok("area mid 49", mid.score === 49, mid.score + " (" + mid.got + "/" + mid.max + ")");
+
+  // lights missing → excluded and rescaled
+  var noLight = C.areaScore({ cctv: 20, bells: 3, keepers: 2, lights: null, lightData: false, policeDist: 400, pharmacyDist: 600 });
+  ok("area lights excluded max 85", noLight.max === 85 && noLight.score === 100, noLight.score + "/" + noLight.max);
+  ok("area lights missing row", noLight.rows[3].value === null && noLight.rows[3].pts === null);
+
+  // police missing
+  var noPolice = C.areaScore({ cctv: 10, bells: 2, keepers: 1, lights: 8, lightData: true, policeDist: null, pharmacyDist: null });
+  ok("area police/pharmacy null excluded", noPolice.max === 80, noPolice.max);
+  ok("area noPolice score", noPolice.score === Math.round(100 * (24 + 14 + 10 + 11) / 80), noPolice.score);
+
+  // police thresholds
+  ok("area police 500m 15", C.areaScore({ cctv: 0, bells: 0, keepers: 0, lights: 0, lightData: true, policeDist: 500, pharmacyDist: 9999 }).rows[4].pts === 15);
+  ok("area police 501m 10", C.areaScore({ cctv: 0, bells: 0, keepers: 0, lights: 0, lightData: true, policeDist: 501, pharmacyDist: 9999 }).rows[4].pts === 10);
+  ok("area police 2001m 0", C.areaScore({ cctv: 0, bells: 0, keepers: 0, lights: 0, lightData: true, policeDist: 2001, pharmacyDist: 9999 }).rows[4].pts === 0);
+  ok("area pharmacy 801m 3", C.areaScore({ cctv: 0, bells: 0, keepers: 0, lights: 0, lightData: true, policeDist: 9999, pharmacyDist: 801 }).rows[5].pts === 3);
+  ok("area pharmacy 1501m 0", C.areaScore({ cctv: 0, bells: 0, keepers: 0, lights: 0, lightData: true, policeDist: 9999, pharmacyDist: 1501 }).rows[5].pts === 0);
+
+  // routeScore
+  var r = C.routeScore({ km: 4.0, cctv: 100, bells: 20, keepers: 2, lights: 200, policeDist: 100, pharmacyDist: 200 });
+  ok("route full 100", r.score === 100, r.score);
+  var r2 = C.routeScore({ km: 4.0, cctv: 60, bells: 12, keepers: 1, lights: 80, policeDist: 350, pharmacyDist: 500 });
+  // cctv 15/km→20; bells 3/km→16; keepers 1→10; lights 20/km→8; police 350→11; pharmacy 500→3 = 68
+  ok("route mid 68", r2.score === 68, r2.score + " (" + r2.got + "/" + r2.max + ")");
+  var r3 = C.routeScore({ km: 2.0, cctv: 10, bells: null, keepers: null, lights: null, policeDist: null, pharmacyDist: null });
+  ok("route nulls excluded", r3.max === 30 && r3.score === Math.round(100 * 7 / 30), r3.score + "/" + r3.max);
+  ok("route rule rows", r.rows.length === 6 && r.rows[0].key === "cctv");
+
+  // formatting
+  ok("fmtDist 320", C.fmtDist(320) === "320m");
+  ok("fmtDist 1200", C.fmtDist(1200) === "1.2km");
+  ok("fmtDist null", C.fmtDist(null) === "—");
+  ok("fmtTime 60s", C.fmtTime(60) === "1분");
+  ok("fmtTime 3600s", C.fmtTime(3600) === "1시간 0분");
+  ok("fmtTime 4500s", C.fmtTime(4500) === "1시간 15분");
+  ok("clamp", C.clamp(15, 11, 19) === 15 && C.clamp(5, 11, 19) === 11 && C.clamp(30, 11, 19) === 19);
+
+  document.getElementById("sum").textContent = "결과: " + pass + " 통과 / " + fail + " 실패 (총 " + (pass + fail) + ")";
+  document.getElementById("out").innerHTML = out.join("");
+  window.__testResult = { pass: pass, fail: fail, total: pass + fail };
+})();
+</script>
+</body>
+</html>

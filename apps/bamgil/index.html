@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>밤길 — 야간 안심 귀가 지도 | 서울 공공 치안 시설 한 장에</title>
+<meta name="description" content="서울의 CCTV, 안전비상벨, 지구대·파출소, 안전지킴이집, 심야약국, 보안등을 공공데이터로 한 장에. 우리 동네 밤길 안전도를 확인하고 최단 경로와 안심 경로를 나란히 비교하세요. 무료, 계정 없음." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/bamgil/" />
+<meta name="theme-color" content="#0a1120" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://valhalla1.openstreetmap.de; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="밤길" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="밤길 — 집 가는 길, 밝은 쪽으로." />
+<meta property="og:description" content="CCTV·안전비상벨·지구대·파출소·안전지킴이집·심야약국·보안등을 공공데이터로 한 장에. 우리 동네 밤길 안전도와 두 갈래 귀갓길을 비교합니다." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/bamgil/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/bamgil/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="밤길 — 야간 안심 귀가 지도" />
+<meta name="twitter:description" content="집 가는 길, 밝은 쪽으로. 서울 공공 치안 시설 지도와 안심 경로 비교." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/bamgil/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="./app.css?v=20261225b" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "밤길 — 야간 안심 귀가 지도",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/bamgil/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "name": "밤길",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "description": "서울 공공 치안 시설 지도, 동네 안전도 점수, 최단·안심 경로 비교, 안전도 카드 공유."
+  },
+  "description": "서울의 공개 공공 치안 인프라(CCTV, 안전비상벨, 지구대·파출소, 안전지킴이집, 심야약국, 보안등)를 지도에 표시하고, 지도 중심의 안전도 점수와 최단 경로·안심 경로를 비교해 주는 무료 웹 앱."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "밤길 안전도 점수는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "지도 중심 반경 300m 안의 CCTV·안전비상벨·안전지킴이집 수, 반경 150m 안의 보안등·가로등 수, 가장 가까운 지구대·파출소와 심야약국까지의 거리를 각 배점에 따라 합산해 100점으로 매깁니다. 공공데이터에 등록된 시설 수 기준이며, 범죄 발생률이나 실제 체감 안전도가 아닙니다. 항목별 배점은 지도 옆에 그대로 표시합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "성범죄자 알림e 정보나 전자발찌 위치는 왜 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "성범죄자 신상 공개와 위치추적 전자장치(전자발찌) 위치 정보는 법률이 정한 절차와 보호를 받는 정보입니다. 밤길은 공원, 도로, 건물처럼 공개된 공공 시설 데이터만 다루며, 이 정보들은 조회·수집·표시하지 않습니다. 성범죄자 알림e는 공식 누리집(safe182.go.kr)에서 직접 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "안심 경로는 어떻게 고르나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "출발지와 도착지 사이의 도보 경로 후보(최단 경로와 대안 경로)를 불러와, 각 경로 60m 안에 있는 CCTV·안전비상벨·보안등·안전지킴이집 수와 파출소·심야약국까지의 거리로 안전 지수를 매깁니다. 대안 경로가 최단 경로와 같으면 경로 중간의 파출소를 지나는 길을 한 번 더 비교합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "서울인데 시설이 없는 곳으로 나오거나 데이터가 다를 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "자치구마다 공개 현황과 기준일이 다릅니다. 보안등처럼 일부 구에 공개 자료가 없는 항목은 '자료 없음'으로 빼고 나머지 항목으로 점수를 다시 매깁니다. 시설은 이전·철거될 수 있어 현장과 다를 수 있으며, 급한 상황에서는 112가 먼저입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "내 위치는 어디로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "브라우저 위치 권한은 '내 위치' 표시와 길 찾기에만 쓰며 서버에 저장하지 않습니다. 경로 비교를 누르면 출발·도착 좌표만 공개 도보 길찾기 서버(Valhalla)로 전달됩니다. 계정도, 위치 이력도 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "오프라인에서도 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "한 번 열어 두면 앱 화면과 공공데이터 시설 표시는 오프라인에서도 열립니다. 다만 지도 타일과 길 찾기는 네트워크 연결이 필요합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#map-section">지도로 건너뛰기</a>
+<noscript><div class="wrap" style="padding-top:12px"><div class="lawbox"><b>자바스크립트를 켜야 지도가 보입니다.</b> 밤길은 별도 서버 없이 브라우저 안에서 도는 지도라서 스크립트 없이는 시설을 표시할 수 없습니다. 아래 '데이터 출처와 한계'에서 어떤 공공데이터를 쓰는지는 그대로 읽을 수 있습니다.</div></div></noscript>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="밤길 홈">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 4v3.4" />
+        <rect x="10.2" y="7.4" width="11.6" height="14.2" rx="4.2" />
+        <path d="M12.4 21.6h7.2M14 24.4h4" />
+        <circle cx="16" cy="14.4" r="2.5" fill="currentColor" stroke="none" />
+        <path d="M4 27.5c4.6-2.6 8.2-2.6 12 0 3.8-2.6 7.4-2.6 12 0" opacity=".55" />
+      </svg>
+      <span>밤길</span>
+    </a>
+    <nav class="top__nav" aria-label="주요 메뉴">
+      <a href="#map-section">지도</a>
+      <a href="#routeCard">귀갓길 비교</a>
+      <a href="#sources">데이터 출처</a>
+    </nav>
+    <span class="top__note">무료 · 계정 없음 · 위치 저장 없음</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="kicker">서울 야간 안심 귀가 지도</p>
+      <h1>집 가는 길,<br />밝은 쪽으로.</h1>
+      <p class="lede">어두운 골목을 지나야 한다면, 어떤 길이 더 밝고 든든한지 먼저 보세요. 공개된 공공 치안 시설만 모아 지도에 올렸습니다. 계정도, 위치 저장도 없습니다.</p>
+      <div class="sx-cta-row">
+        <a class="sx-btn sx-btn--primary" href="#map-section">지도 열기 <span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <button class="sx-btn sx-btn--ghost" type="button" id="heroGps">내 주변 안전도 보기</button>
+      </div>
+      <ul class="hero__stats" aria-label="지도에 담긴 서울 공공 시설">
+        <li><b id="statCctv">43,596</b>CCTV</li>
+        <li><b id="statBells">26,343</b>안전비상벨</li>
+        <li><b id="statPolice">217</b>지구대·파출소</li>
+        <li><b id="statKeepers">687</b>안심지킴이집</li>
+        <li><b id="statPharmacy">39</b>심야약국</li>
+        <li><b id="statLights">28,150</b>보안등·가로등</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 광고 슬롯 (상단) — AdSense 승인 후 kkk-ad__box 안에 <ins class="adsbygoogle"> 를 붙입니다 -->
+  <aside class="kkk-ad" data-ad-slot="bamgil-top" aria-label="광고">
+    <div class="kkk-ad__box" id="adTop">
+      <span class="kkk-ad__label">AD · 광고 자리</span>
+      <span class="kkk-ad__house"><strong>여기에 Google AdSense 광고가 들어갑니다.</strong><em>광고 슬롯은 승인 전까지 비워 두었습니다.</em></span>
+    </div>
+  </aside>
+
+  <section class="app" id="map-section" aria-labelledby="mapTitle">
+    <h2 class="sr-only" id="mapTitle" style="position:absolute;left:-9999px">야간 안심 귀가 지도</h2>
+    <div class="wrap app__grid">
+
+      <div class="map-col">
+        <div class="map-card">
+          <div class="map__chips" role="group" aria-label="주요 권역으로 이동">
+            <button class="chip" type="button" data-hub="gangnam" data-lat="37.4979" data-lng="127.0276">강남역</button>
+            <button class="chip" type="button" data-hub="seocho" data-lat="37.4923" data-lng="127.0077">서초역</button>
+            <button class="chip" type="button" data-hub="bangbae" data-lat="37.4812" data-lng="126.9977">방배역</button>
+            <button class="chip" type="button" data-hub="hongdae" data-lat="37.5572" data-lng="126.9245">홍대입구</button>
+            <button class="chip" type="button" data-hub="konkuk" data-lat="37.5404" data-lng="127.0692">건대입구</button>
+            <button class="chip" type="button" data-hub="cityhall" data-lat="37.5665" data-lng="126.9780">시청</button>
+          </div>
+          <button class="map__gps" type="button" id="gpsBtn" aria-label="내 위치로 이동">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.6" opacity=".5"/></svg>
+            내 위치
+          </button>
+          <div id="map" class="map" role="application" aria-label="서울 야간 안심 귀가 지도. 시설을 누르면 정보가 표시됩니다."></div>
+          <div class="map__status" id="mapStatus" role="status" aria-live="polite"></div>
+          <div class="feature" id="feature" role="status" aria-live="polite"></div>
+          <div class="map__loading" id="mapLoading">
+            <div>
+              <div class="spinner" aria-hidden="true"></div>
+              <p id="loadingText">공공데이터를 불러오는 중…</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="layers">
+          <div class="layers__head">
+            <h2>지도에 보여 줄 시설</h2>
+            <span id="layerSub">버튼을 눌러 켜고 끌 수 있어요</span>
+          </div>
+          <div class="layer-grid" role="group" aria-label="레이어 켜기 끄기">
+            <button class="layer-btn" type="button" data-layer="cctv" aria-pressed="true" style="--c:#6cc4ff">
+              <span class="layer-btn__dot" aria-hidden="true"></span>
+              <span class="layer-btn__text"><span class="layer-btn__name">CCTV</span><span class="layer-btn__count" data-count="cctv">…</span></span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="bells" aria-pressed="true" style="--c:#ff8a73">
+              <span class="layer-btn__dot" aria-hidden="true"></span>
+              <span class="layer-btn__text"><span class="layer-btn__name">안전비상벨</span><span class="layer-btn__count" data-count="bells">…</span></span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="police" aria-pressed="true" style="--c:#5fe3b6">
+              <span class="layer-btn__dot" aria-hidden="true"></span>
+              <span class="layer-btn__text"><span class="layer-btn__name">지구대·파출소</span><span class="layer-btn__count" data-count="police">…</span></span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="keepers" aria-pressed="true" style="--c:#c59cff">
+              <span class="layer-btn__dot" aria-hidden="true"></span>
+              <span class="layer-btn__text"><span class="layer-btn__name">안심지킴이집</span><span class="layer-btn__count" data-count="keepers">…</span></span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="pharmacy" aria-pressed="true" style="--c:#ffc857">
+              <span class="layer-btn__dot" aria-hidden="true"></span>
+              <span class="layer-btn__text"><span class="layer-btn__name">심야약국</span><span class="layer-btn__count" data-count="pharmacy">…</span></span>
+            </button>
+            <button class="layer-btn" type="button" data-layer="lights" aria-pressed="false" style="--c:#ffe9a8">
+              <span class="layer-btn__dot" aria-hidden="true"></span>
+              <span class="layer-btn__text"><span class="layer-btn__name">보안등·가로등</span><span class="layer-btn__count" data-count="lights">…</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-col">
+
+        <section class="card" id="scoreCard" aria-labelledby="scoreTitle">
+          <div class="score-head">
+            <h2 id="scoreTitle">우리 동네 밤길 안전도</h2>
+            <span class="area-name" id="areaName">지도 중심</span>
+          </div>
+          <div class="score-row">
+            <div class="score-num" id="scoreNum">—</div>
+            <div class="score-of">/ 100</div>
+            <div class="grade" id="scoreGrade">계산 중</div>
+          </div>
+          <ul class="score-list" id="scoreList"></ul>
+          <p class="score-note">지도 중심 반경 300m(보안등은 150m) 기준입니다. 공공데이터에 등록된 시설 수로 계산하며, 실제 체감 안전이나 범죄 발생률과는 다릅니다.</p>
+          <div class="btn-row">
+            <button class="btn btn--amber" type="button" id="cardBtn">안전도 카드 만들기</button>
+            <button class="btn" type="button" id="shareBtn">공유하기</button>
+          </div>
+        </section>
+
+        <section class="card" id="nowCard" aria-labelledby="nowTitle">
+          <h2 id="nowTitle">가장 가까운 지구대·파출소</h2>
+          <p class="card__sub">지금 보고 있는 동네에서 가장 가까운 곳입니다.</p>
+          <div class="nearest">
+            <span class="nearest__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5.4c0 4.3-2.8 7.6-7 9.2-4.2-1.6-7-4.9-7-9.2V6z"/><path d="m9 11.6 2.2 2.2 3.9-4.1"/></svg>
+            </span>
+            <div class="nearest__txt"><b id="nearName">—</b><span id="nearDist">—</span></div>
+          </div>
+          <div class="emergency-row">
+            <a class="btn btn--danger" href="tel:112">112에 신고</a>
+            <a class="btn" href="https://play.google.com/store/apps/details?id=kr.go.seoul.ansimi.woman" target="_blank" rel="noopener">서울 안심이 앱</a>
+          </div>
+          <p class="score-note" style="margin:10px 0 0">아이폰은 <a href="https://apps.apple.com/kr/app/%EC%84%9C%EC%9A%B8%EC%95%88%EC%8B%AC%EC%9D%B4/id1204100862" target="_blank" rel="noopener" style="color:var(--amber)">앱스토어에서 안심이</a>를 받을 수 있어요. 안심이 앱은 서울시 CCTV 관제센터와 연결해 귀가를 지켜 봅니다.</p>
+        </section>
+
+        <section class="card" id="routeCard" aria-labelledby="routeTitle">
+          <h2 id="routeTitle">귀갓길 비교</h2>
+          <p class="card__sub">최단 경로와 CCTV·비상벨·파출소가 많은 길을 나란히 비교합니다.</p>
+          <div class="route-fields">
+            <div class="route-field">
+              <label for="fromSel">출발</label>
+              <select id="fromSel" aria-label="출발지 선택">
+                <option value="">출발지를 고르세요</option>
+                <option value="my">내 위치</option>
+                <option value="gangnam">강남역</option>
+                <option value="seocho">서초역</option>
+                <option value="bangbae">방배역</option>
+                <option value="hongdae">홍대입구역</option>
+                <option value="konkuk">건대입구역</option>
+                <option value="cityhall">서울시청</option>
+              </select>
+              <button class="btn btn--sm" type="button" data-pick="from" aria-label="지도에서 출발지 찍기">지도에서 찍기</button>
+              <div class="route-picked" id="fromPicked">아직 정하지 않았어요</div>
+            </div>
+            <div class="route-field">
+              <label for="toSel">도착</label>
+              <select id="toSel" aria-label="도착지 선택">
+                <option value="">도착지를 고르세요</option>
+                <option value="my">내 위치</option>
+                <option value="gangnam">강남역</option>
+                <option value="seocho">서초역</option>
+                <option value="bangbae">방배역</option>
+                <option value="hongdae">홍대입구역</option>
+                <option value="konkuk">건대입구역</option>
+                <option value="cityhall">서울시청</option>
+              </select>
+              <button class="btn btn--sm" type="button" data-pick="to" aria-label="지도에서 도착지 찍기">지도에서 찍기</button>
+              <div class="route-picked" id="toPicked">아직 정하지 않았어요</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--amber" type="button" id="routeBtn">경로 비교하기</button>
+            <button class="btn" type="button" id="routeClear">지우기</button>
+          </div>
+          <div class="route-out" id="routeOut">
+            <p class="route-empty">출발과 도착을 정하면 두 갈래 길의 시간과 안전 지수를 비교해 드려요.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 광고 슬롯 (하단) -->
+  <aside class="kkk-ad" data-ad-slot="bamgil-bottom" aria-label="광고">
+    <div class="kkk-ad__box" id="adBottom">
+      <span class="kkk-ad__label">AD · 광고 자리</span>
+      <span class="kkk-ad__house"><strong>여기에 Google AdSense 광고가 들어갑니다.</strong><em>광고 슬롯은 승인 전까지 비워 두었습니다.</em></span>
+    </div>
+  </aside>
+
+  <section class="sources" id="sources" aria-labelledby="sourcesTitle">
+    <div class="wrap">
+      <p class="kicker">데이터 출처와 한계</p>
+      <h2 id="sourcesTitle">무엇을 보고, 무엇을 보지 않는지</h2>
+      <p class="intro">밤길은 지자체와 경찰청이 공개한 공공 시설 데이터만 담습니다. 실시간 위치 추적이나 개인의 신상 정보는 다루지 않습니다.</p>
+
+      <div class="lawbox">
+        <b>법적 보호 정보는 제공하지 않습니다.</b> 성범죄자 알림e 정보와 위치추적 전자장치(전자발찌) 위치는 법률이 정한 절차와 보호를 받는 정보라 조회·수집·표시하지 않습니다. 성범죄자 정보는 공식 <a href="https://www.safe182.go.kr/" target="_blank" rel="noopener">성범죄자 알림e</a>에서 직접 확인하세요. 급한 상황이라면 언제나 <a href="tel:112">112</a>가 먼저입니다.
+      </div>
+
+      <div class="src-grid">
+        <div class="src" style="--c:#6cc4ff">
+          <div class="src__head"><i aria-hidden="true"></i>CCTV<span>43,596개 지점</span></div>
+          <p><b>행정안전부 전국CCTV표준데이터</b> (2026-12-24 내려받기, 지자체별 기준일이 다름). 공공목적 실외 CCTV만 있고 상가·아파트 등 민간 CCTV는 빠집니다. 한 지점에 여러 대가 달린 경우 대수를 함께 표시합니다.</p>
+        </div>
+        <div class="src" style="--c:#ff8a73">
+          <div class="src__head"><i aria-hidden="true"></i>안전비상벨<span>26,343개</span></div>
+          <p><b>행정안전부 안전비상벨위치정보</b> (2025-11-27 기준). 공원·가로변·화장실·주차장 등에 설치된 공공 비상벨입니다. 편의점 비상벨은 안심지킴이집으로 따로 보여 줍니다.</p>
+        </div>
+        <div class="src" style="--c:#5fe3b6">
+          <div class="src__head"><i aria-hidden="true"></i>지구대·파출소<span>217곳</span></div>
+          <p><b>경찰청 전국 지구대 파출소 주소 현황</b> (2025-12-31 기준, 서울 243곳 중 217곳). 좌표는 공개 지도(OpenStreetMap) 건물·도로 기준이며, 일부는 도로 중심의 근사 위치입니다(시설을 누르면 표시).</p>
+        </div>
+        <div class="src" style="--c:#c59cff">
+          <div class="src__head"><i aria-hidden="true"></i>안심지킴이집<span>687곳</span></div>
+          <p><b>행정안전부 전국안심지킴이집표준데이터</b> (2026-11 기준, 운영 Y만). 24시간 운영 편의점 등이 위급한 사람이 대피할 수 있도록 지정된 곳입니다.</p>
+        </div>
+        <div class="src" style="--c:#ffc857">
+          <div class="src__head"><i aria-hidden="true"></i>심야약국<span>39곳</span></div>
+          <p><b>서울시 공공심야약국 지정현황</b> (2026-10-28 수정). 운영시간은 밤 10시~새벽 1시이며, 좌표는 지자체 인허가 데이터의 도로명주소 기준입니다. 방문 전에 전화로 확인하세요.</p>
+        </div>
+        <div class="src" style="--c:#ffe9a8">
+          <div class="src__head"><i aria-hidden="true"></i>보안등·가로등<span>28,150개</span></div>
+          <p><b>서초구 보안등 현황</b>(2024-05-13), <b>광진구 가로등 위치정보</b>(2022-02-14), <b>서울특별시 가로등 위치 정보</b>(2022-11-08). 자치구마다 공개 현황이 달라 일부 구는 자료가 없고, 없는 항목은 점수에서 '자료 없음'으로 뺍니다.</p>
+        </div>
+      </div>
+      <p class="intro" style="margin-top:14px;font-size:12.5px;color:var(--ink-3)">지도 타일 © OpenStreetMap contributors · 도보 길찾기 Valhalla 공개 서버. 시설 정보는 이전·철거되거나 공개 시점과 달라질 수 있습니다. 이 지도는 안전을 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <p class="kicker">자주 묻는 질문</p>
+      <h2 id="faqTitle">점수와 경로, 어디까지 믿을 수 있나요?</h2>
+      <details>
+        <summary>밤길 안전도 점수는 어떻게 계산하나요?</summary>
+        <p>지도 중심 반경 300m 안의 CCTV·안전비상벨·안전지킴이집 수, 반경 150m 안의 보안등·가로등 수, 가장 가까운 지구대·파출소와 심야약국까지의 거리를 배점에 따라 합산해 100점으로 매깁니다. 공공데이터에 등록된 시설 수 기준이며 범죄 발생률이나 실제 체감 안전도가 아닙니다. 항목별 배점은 점수 바로 아래에 그대로 보여 드립니다.</p>
+      </details>
+      <details>
+        <summary>성범죄자 알림e 정보나 전자발찌 위치는 왜 없나요?</summary>
+        <p>성범죄자 신상 공개와 위치추적 전자장치(전자발찌) 위치는 법률이 정한 절차와 보호를 받는 정보입니다. 밤길은 공원, 도로, 건물처럼 공개된 공공 시설만 다루며 이 정보들은 조회·수집·표시하지 않습니다. 성범죄자 정보는 <a href="https://www.safe182.go.kr/" target="_blank" rel="noopener">성범죄자 알림e</a> 공식 누리집에서 확인하세요.</p>
+      </details>
+      <details>
+        <summary>안심 경로는 어떻게 고르나요?</summary>
+        <p>출발지와 도착지 사이의 도보 경로 후보(최단 경로와 대안 경로)를 불러와, 각 경로 60m 안에 있는 CCTV·안전비상벨·보안등·안전지킴이집 수와 파출소·심야약국까지의 거리로 안전 지수를 매깁니다. 대안 경로가 최단 경로와 같으면 경로 중간의 파출소를 지나는 길을 한 번 더 비교합니다. 경로는 도보 기준이며 실제 조도나 공사·통제 상황은 반영하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>서울인데 시설이 없거나 데이터가 다를 수 있나요?</summary>
+        <p>자치구마다 공개 현황과 기준일이 다릅니다. 보안등처럼 일부 구에 공개 자료가 없는 항목은 '자료 없음'으로 빼고 나머지 항목으로 점수를 다시 매깁니다. 시설은 이전·철거될 수 있어 현장과 다를 수 있고, 급한 상황에서는 112가 먼저입니다. 서울 밖 좌표는 점수를 계산하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>내 위치는 어디로 전송되나요?</summary>
+        <p>브라우저 위치 권한은 '내 위치' 표시와 길 찾기에만 쓰며 서버에 저장하지 않습니다. 경로 비교를 누르면 출발·도착 좌표만 공개 도보 길찾기 서버(Valhalla)로 전달됩니다. 계정도, 위치 이력도 없습니다.</p>
+      </details>
+      <details>
+        <summary>오프라인에서도 쓸 수 있나요?</summary>
+        <p>한 번 열어 두면 앱 화면과 공공데이터 시설 표시는 오프라인에서도 열립니다. 다만 지도 타일과 길 찾기는 네트워크 연결이 필요합니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker">밤길 · 야간 안심 귀가 지도</p>
+        <h2 class="sx-mega__head">어둠을 밝히는 건 가로등과, 제대로 된 데이터입니다.</h2>
+        <p class="sx-mega__pitch">공개된 공공 치안 시설을 한 장에 모았습니다. 서울 어디서든 지도 중심의 안전도와 두 갈래 귀갓길을 비교해 보세요. 무료, 계정 없음, 위치 저장 없음.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="#map-section">지도 열기</a>
+          <a class="sx-btn sx-btn--ghost" href="#sources">데이터 출처 보기</a>
+        </div>
+        <p class="sx-micro">공공데이터 기준 · 서울 · 지도 타일 OpenStreetMap · 도보 길찾기 Valhalla</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="바닥글">
+        <div>
+          <h3>지도</h3>
+          <ul>
+            <li><a href="#map-section">시설 지도</a><span>CCTV, 비상벨, 파출소, 안심지킴이집, 심야약국, 보안등</span></li>
+            <li><a href="#scoreCard">동네 안전도</a><span>반경 300m 시설 수와 거리로 100점</span></li>
+            <li><a href="#routeCard">귀갓길 비교</a><span>최단 경로와 안심 경로</span></li>
+            <li><a href="#sources">데이터 출처</a><span>무엇을 보고 무엇을 빼는지</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>함께 쓰면</h3>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=kr.go.seoul.ansimi.woman" target="_blank" rel="noopener">서울 안심이 앱</a><span>관제센터 연결 귀가 모니터링</span></li>
+            <li><a href="https://www.safe182.go.kr/" target="_blank" rel="noopener">성범죄자 알림e</a><span>공식 누리집에서 직접 확인</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/">모든 도구</a><span>작은 브라우저 도구 31개</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/store/">스토어</a><span>작업 키트와 워크북</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>안전</h3>
+          <ul>
+            <li><a href="tel:112">112 신고</a><span>위급할 때 가장 먼저</span></li>
+            <li><a href="./privacy.html">개인정보 처리방침</a><span>서버 저장 없음</span></li>
+            <li><a href="#faq">자주 묻는 질문</a><span>점수와 경로의 한계</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word" aria-hidden="true">밤길</div>
+    <div class="sx-mega__base">
+      <p>무료 · 계정 없음 · 위치 저장 없음</p>
+      <p>© 2026 밤길 · a tool from Offprint Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <h2 id="cardModalTitle">우리 동네 밤길 안전도 카드</h2>
+      <button class="modal__close" type="button" id="cardModalClose" aria-label="카드 닫기">×</button>
+    </div>
+    <canvas class="modal__canvas" id="cardCanvas" width="1080" height="1350" aria-label="우리 동네 밤길 안전도 카드 미리보기"></canvas>
+    <div class="btn-row">
+      <button class="btn btn--amber" type="button" id="cardSave">이미지 저장</button>
+      <button class="btn" type="button" id="cardShare">카드 공유</button>
+    </div>
+    <p class="score-note" style="margin:0">카드에는 지금 지도 중심의 점수와 공공데이터 기준일이 담깁니다. 개인 위치는 적히지 않습니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./data/meta.js"></script>
+<script src="./vendor/leaflet/leaflet.js"></script>
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js?v=20261225b" defer></script>
+</body>
+</html>
