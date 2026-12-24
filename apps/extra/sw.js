@@ -1,6 +1,6 @@
 /* Extra — offline shell. Network first so a deploy shows up on the next visit,
  * cache as the fallback. Nothing is posted anywhere. */
-const CACHE = 'extra-v1';
+const CACHE = 'extra-v2';
 const ASSETS = [
   './', './index.html', './app.css', './app.js', './core.js',
   './manifest.webmanifest', './privacy.html', './assets/icon.svg',
