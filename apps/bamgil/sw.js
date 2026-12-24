@@ -1,7 +1,7 @@
 /* 밤길 service worker — caches the app shell and facility data.
    Map tiles (tile.openstreetmap.org) and routing (valhalla1.openstreetmap.de)
    are cross-origin and always go to the network. */
-var CACHE = "bamgil-v1";
+var CACHE = "bamgil-v2";
 var SHELL = [
   "./",
   "./index.html",
