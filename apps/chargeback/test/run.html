@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chargeback: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 980px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Chargeback: engine tests</h1>
+<p class="note">Rule engine on the facts typed in: date arithmetic, the dispute code for each reason, the 120-day window and 540-day cap, the US FCBA clock, the UK section 75 check, the letters, the calendar file and the examples. No network, no storage.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.ChargebackCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 240)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+  function hasDash(s, label) {
+    if (/[\u2012-\u2015\u2212]/.test(String(s))) throw new Error("dash found in " + (label || "text") + ": " + String(s).slice(0, 120));
+  }
+
+  var TODAY = "2026-12-26";
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function ex(id, lang) {
+    return C.examples(lang || "en", TODAY).filter(function (e) { return e.id === id; })[0].input;
+  }
+  function base(over) {
+    var b = C.emptyInput();
+    b.buyer.name = "Maya Chen"; b.buyer.contact = "maya@example.com";
+    b.merchant.name = "Northline Furniture"; b.merchant.orderRef = "NL-20418";
+    b.card.network = "visa"; b.card.kind = "credit"; b.card.last4 = "4821"; b.card.issuer = "Northbank";
+    b.country = "US"; b.currency = "USD"; b.amount = "1240";
+    b.transactionDate = "2026-09-12"; b.expectedDate = "2026-10-15";
+    b.reason = "not_received";
+    if (over) for (var k in over) b[k] = over[k];
+    return b;
+  }
+  function E(over, today) { return C.evaluate(base(over), today || TODAY); }
+
+  /* ---------- dates ---------- */
+
+  t("validDate accepts a real day and rejects rollovers", function () {
+    ok(C.validDate("2026-12-26"));
+    ok(C.validDate("2028-02-29"));
+    ok(!C.validDate("2026-02-29"));
+    ok(!C.validDate("2026-02-30"));
+    ok(!C.validDate("2026-13-01"));
+    ok(!C.validDate(""));
+    ok(!C.validDate("26/12/2026"));
+  });
+
+  t("addDays crosses months and years", function () {
+    eq(C.addDays("2026-12-31", 1), "2027-01-01");
+    eq(C.addDays("2026-01-01", -1), "2025-12-31");
+    eq(C.addDays("2028-02-28", 1), "2028-02-29");
+    eq(C.addDays("2026-02-28", 1), "2026-03-01");
+    eq(C.addDays("2026-10-15", 120), "2027-02-12");
+    eq(C.addDays("bad", 5), "");
+  });
+
+  t("addYears clamps 29 February to the 28th", function () {
+    eq(C.addYears("2028-02-29", 1), "2029-02-28");
+    eq(C.addYears("2026-06-10", 6), "2032-06-10");
+    eq(C.addYears("2026-01-01", 3), "2029-01-01");
+  });
+
+  t("daysBetween and daysUntil count calendar days", function () {
+    eq(C.daysBetween("2026-12-26", "2027-01-01"), 6);
+    eq(C.daysUntil("2027-02-12", TODAY), 48);
+    eq(C.daysUntil("2026-12-26", TODAY), 0);
+    eq(C.daysBetween("a", "b"), null);
+  });
+
+  /* ---------- numbers ---------- */
+
+  t("num reads plain, grouped and European amounts", function () {
+    eq(C.num("1240"), 1240);
+    eq(C.num("1,240.50"), 1240.5);
+    eq(C.num("1.240,50"), 1240.5);
+    eq(C.num("€59.90"), 59.9);
+    eq(C.num("$  89.50 "), 89.5);
+    eq(C.num(""), 0);
+    eq(C.num("abc"), 0);
+    eq(C.num("-50"), 0);
+    eq(C.num(0), 0);
+  });
+
+  t("fmtNumber groups thousands and trims .00", function () {
+    eq(C.fmtNumber(1240), "1,240");
+    eq(C.fmtNumber(59.9), "59.90");
+    eq(C.fmtNumber(1234567.5), "1,234,567.50");
+    eq(C.fmtNumber(0.5), "0.50");
+  });
+
+  t("money uses the symbol for the currency", function () {
+    eq(C.money(1240, "USD"), "$1,240");
+    eq(C.money(59.9, "EUR"), "€59.90");
+    eq(C.money(480, "GBP"), "£480");
+    eq(C.money(12000, "KRW"), "₩12,000");
+    eq(C.money(10, "ZZZ"), "ZZZ 10");
+  });
+
+  /* ---------- codes ---------- */
+
+  t("Visa condition codes map to each reason", function () {
+    eq(C.codeFor("not_received", "visa").code, "13.1");
+    eq(C.codeFor("cancelled_recurring", "visa").code, "13.2");
+    eq(C.codeFor("not_as_described", "visa").code, "13.3");
+    eq(C.codeFor("defective", "visa").code, "13.3");
+    eq(C.codeFor("counterfeit", "visa").code, "13.4");
+    eq(C.codeFor("misrepresentation", "visa").code, "13.5");
+    eq(C.codeFor("refund_not_received", "visa").code, "13.6");
+    eq(C.codeFor("cancelled_service", "visa").code, "13.7");
+    eq(C.codeFor("duplicate", "visa").code, "12.6");
+    eq(C.codeFor("wrong_amount", "visa").code, "12.5");
+    eq(C.codeFor("unauthorized", "visa").code, "10.4");
+    eq(C.codeFor("not_received", "visa").label, "Visa 13.1");
+  });
+
+  t("Mastercard reason codes map to each reason", function () {
+    eq(C.codeFor("not_received", "mastercard").code, "4853");
+    eq(C.codeFor("duplicate", "mastercard").code, "4834");
+    eq(C.codeFor("unauthorized", "mastercard").code, "4837");
+    eq(C.codeFor("wrong_amount", "mastercard").code, "4834");
+    eq(C.codeFor("refund_not_received", "mastercard").label, "Mastercard 4853");
+  });
+
+  t("PayPal and other networks give an honest label", function () {
+    has(C.codeFor("not_received", "paypal").label, "Buyer Protection");
+    has(C.codeFor("not_received", "amex").label, "Amex");
+    has(C.codeFor("not_received", "discover").label, "Discover");
+    has(C.codeFor("not_received", "other").label, "13.1");
+  });
+
+  t("unknown reason and network fall back safely", function () {
+    eq(C.reasonById("nope").id, "other");
+    eq(C.networkById("nope").id, "other");
+    eq(C.regimeById("nope").id, "OTHER");
+    eq(C.evidenceById("nope"), null);
+  });
+
+  /* ---------- evaluate: basics ---------- */
+
+  t("no transaction date leaves the desk incomplete", function () {
+    var v = E({ transactionDate: "" });
+    eq(v.ok, false); eq(v.status, "incomplete"); eq(v.reasons[0].key, "incomplete");
+  });
+
+  t("no amount leaves the desk incomplete", function () {
+    var v = E({ amount: "" });
+    eq(v.ok, false); eq(v.status, "incomplete");
+  });
+
+  t("not received: the 120 days run from the expected delivery date", function () {
+    var v = E({});
+    eq(v.ok, true);
+    eq(v.anchorDate, "2026-10-15");
+    eq(v.windowEnd, "2027-02-12");
+    eq(v.daysLeft, 48);
+    eq(v.status, "open");
+    eq(v.amountText, "$1,240");
+    eq(v.code.label, "Visa 13.1");
+  });
+
+  t("not received without an expected date falls back to the payment date", function () {
+    var v = E({ expectedDate: "" });
+    eq(v.anchorDate, "2026-09-12");
+    eq(v.windowEnd, "2027-01-10");
+    eq(v.daysLeft, 15);
+    eq(v.status, "open");
+    has(v.reasons[1].en, "the date you paid");
+  });
+
+  t("not as described runs from the day the goods arrived", function () {
+    var v = E({ reason: "not_as_described", receivedDate: "2026-11-01" });
+    eq(v.anchorDate, "2026-11-01");
+    eq(v.windowEnd, "2027-03-01");
+    eq(v.code.code, "13.3");
+  });
+
+  t("defective runs from the day the goods arrived", function () {
+    var v = E({ reason: "defective", receivedDate: "2026-11-20" });
+    eq(v.anchorDate, "2026-11-20");
+    eq(v.windowEnd, "2027-03-20");
+  });
+
+  t("refund not received runs from the date the refund was due", function () {
+    var v = E({ reason: "refund_not_received", refundPromisedDate: "2026-11-01" });
+    eq(v.anchorDate, "2026-11-01");
+    eq(v.windowEnd, "2027-03-01");
+    eq(v.code.code, "13.6");
+  });
+
+  t("cancelled recurring runs from the date of the charge", function () {
+    var v = E({ reason: "cancelled_recurring" });
+    eq(v.anchorDate, "2026-09-12");
+    eq(v.windowEnd, "2027-01-10");
+    eq(v.code.code, "13.2");
+  });
+
+  t("an expected date beyond the 540-day cap is pulled back to the cap", function () {
+    var v = E({ expectedDate: "2028-06-01" });
+    eq(v.capDate, "2028-03-05");
+    eq(v.windowEnd, "2028-03-05");
+    var noted = v.notes.filter(function (x) { return x.key === "cap"; }).length;
+    eq(noted, 1);
+  });
+
+  t("status boundary: 15 days is open, 14 and 0 are urgent, -1 is closed", function () {
+    eq(E({ expectedDate: "2026-10-15" }).daysLeft, 48);
+    eq(E({ expectedDate: "2026-09-11" }).daysLeft, 14);
+    eq(E({ expectedDate: "2026-09-11" }).status, "urgent");
+    eq(E({ expectedDate: "2026-09-12" }).daysLeft, 15);
+    eq(E({ expectedDate: "2026-09-12" }).status, "open");
+    eq(E({ expectedDate: "2026-08-28" }).daysLeft, 0);
+    eq(E({ expectedDate: "2026-08-28" }).status, "urgent");
+    eq(E({ expectedDate: "2026-08-27" }).daysLeft, -1);
+    eq(E({ expectedDate: "2026-08-27" }).status, "closed");
+  });
+
+  t("a closed window is explained in a note", function () {
+    var v = E({ expectedDate: "2026-01-01" });
+    eq(v.status, "closed");
+    var noted = v.notes.filter(function (x) { return x.key === "closed"; }).length;
+    eq(noted, 1);
+    eq(v.altOpen, false);
+  });
+
+  t("PayPal uses a 180-day window from the payment date", function () {
+    var v = E({ card: { network: "paypal", kind: "credit", last4: "", issuer: "" } });
+    eq(v.windowDays, 180);
+    eq(v.anchorDate, "2026-09-12");
+    eq(v.windowEnd, "2027-03-11");
+    eq(v.daysLeft, 75);
+    has(v.reasons[0].en, "180 days");
+  });
+
+  t("the 540-day cap note does not fire when the normal window already fits", function () {
+    var v = E({});
+    eq(v.notes.filter(function (x) { return x.key === "cap"; }).length, 0);
+  });
+
+  /* ---------- US FCBA ---------- */
+
+  t("US: FCBA deadline is 60 days after the statement date", function () {
+    var v = E({ statementDate: "2026-11-20" });
+    eq(v.fcba.deadline, "2027-01-19");
+    eq(v.fcba.daysLeft, 24);
+    eq(v.fcba.open, true);
+    has(v.reasons.map(function (r) { return r.en; }).join(" "), "Fair Credit Billing Act");
+  });
+
+  t("US: a missing statement date asks for it instead of guessing", function () {
+    var v = E({});
+    eq(v.fcba.needsStatement, true);
+    eq(v.fcba.deadline, "");
+    has(v.reasons.map(function (r) { return r.en; }).join(" "), "60 days after the statement");
+  });
+
+  t("US: the earlier FCBA date is flagged when it closes first", function () {
+    var v = E({ statementDate: "2026-09-20" });
+    eq(v.fcba.deadline, "2026-11-19");
+    eq(v.fcba.open, false);
+    eq(v.windowEnd, "2027-02-12");
+    var earliest = v.notes.filter(function (x) { return x.key === "earliest"; }).length;
+    eq(earliest, 0);
+    var v2 = E({ statementDate: "2026-12-10" });
+    eq(v2.fcba.deadline, "2027-02-08");
+    eq(v2.notes.filter(function (x) { return x.key === "earliest"; }).length, 1);
+  });
+
+  t("non-US countries do not get an FCBA block", function () {
+    var v = E({ country: "UK", currency: "GBP", amount: "480" });
+    eq(v.fcba, null);
+  });
+
+  /* ---------- UK section 75 ---------- */
+
+  t("UK: credit card between £100 and £30,000 gets section 75 for six years", function () {
+    var v = E({ country: "UK", currency: "GBP", amount: "480", transactionDate: "2026-06-10", expectedDate: "" });
+    eq(v.s75.eligible, true);
+    eq(v.s75.deadline, "2032-06-10");
+    has(v.reasons.map(function (r) { return r.en; }).join(" "), "Section 75 of the Consumer Credit Act 1974");
+  });
+
+  t("UK: debit card is not section 75", function () {
+    var v = E({ country: "UK", currency: "GBP", amount: "480", card: { network: "visa", kind: "debit", last4: "2210", issuer: "Monzo" } });
+    eq(v.s75.eligible, false);
+    eq(v.s75.why, "debit");
+    has(v.reasons.map(function (r) { return r.en; }).join(" "), "does not apply to a debit card");
+  });
+
+  t("UK: the £100 and £30,000 boundaries", function () {
+    eq(E({ country: "UK", currency: "GBP", amount: "99.99" }).s75.why, "under");
+    eq(E({ country: "UK", currency: "GBP", amount: "100" }).s75.eligible, true);
+    eq(E({ country: "UK", currency: "GBP", amount: "30000" }).s75.eligible, true);
+    eq(E({ country: "UK", currency: "GBP", amount: "30000.01" }).s75.why, "over");
+  });
+
+  t("non-UK countries never get section 75", function () {
+    eq(E({ country: "US" }).s75, null);
+    eq(E({ country: "EU" }).s75, null);
+  });
+
+  t("UK: a closed card window with section 75 open shows the alternative", function () {
+    var v = E({ country: "UK", currency: "GBP", amount: "480", transactionDate: "2026-06-10", expectedDate: "2026-08-01", reason: "refund_not_received", refundPromisedDate: "2026-08-01" });
+    eq(v.status, "alt");
+    eq(v.altOpen, true);
+    has(v.notes.map(function (r) { return r.en; }).join(" "), "Another route is still open");
+  });
+
+  /* ---------- national notes ---------- */
+
+  t("EU adds the 14-day withdrawal note", function () {
+    var v = E({ country: "EU", currency: "EUR", amount: "59.90" });
+    has(v.reasons.map(function (r) { return r.en; }).join(" "), "2011/83/EU");
+  });
+  t("Canada adds the OBSI note", function () {
+    var v = E({ country: "CA", currency: "CAD", amount: "300" });
+    has(v.reasons.map(function (r) { return r.en; }).join(" "), "OBSI");
+  });
+  t("Australia adds the AFCA note", function () {
+    var v = E({ country: "AU", currency: "AUD", amount: "300" });
+    has(v.reasons.map(function (r) { return r.en; }).join(" "), "AFCA");
+  });
+  t("elsewhere tells you to ask the issuer", function () {
+    var v = E({ country: "OTHER", currency: "USD", amount: "300" });
+    has(v.reasons.map(function (r) { return r.en; }).join(" "), "card scheme rules apply");
+  });
+
+  t("unauthorized use adds the liability caps", function () {
+    var v = E({ reason: "unauthorized", transactionDate: "2026-12-20", expectedDate: "" });
+    var text = v.reasons.map(function (r) { return r.en; }).join(" ");
+    has(text, "15 U.S.C. 1643");
+    has(text, "reg. 76");
+    has(text, "PSD2 Art. 73");
+    eq(v.code.code, "10.4");
+  });
+
+  t("urgent windows add a call-today note", function () {
+    var v = E({ expectedDate: "2026-09-07" });
+    eq(v.daysLeft, 10);
+    eq(v.status, "urgent");
+    has(v.notes.map(function (x) { return x.en; }).join(" "), "Call the number on the back of the card today");
+  });
+
+  t("Korean reason text uses the Korean labels", function () {
+    var v = E({});
+    has(v.reasons[0].ko, "Visa 이의 사유 13.1");
+    has(v.reasons[1].ko, "배송·이용을 기대할 수 있었던 마지막 날");
+  });
+
+  t("core evidence for not received includes tracking", function () {
+    ok(E({}).coreEvidence.indexOf("tracking") !== -1);
+    ok(E({ reason: "unauthorized" }).coreEvidence.indexOf("report") !== -1);
+  });
+
+  /* ---------- examples ---------- */
+
+  t("six examples exist in English and Korean and all evaluate", function () {
+    var en = C.examples("en", TODAY), ko = C.examples("ko", TODAY);
+    eq(en.length, 6); eq(ko.length, 6);
+    en.forEach(function (e) { ok(C.evaluate(e.input, TODAY).ok, e.id); });
+    ko.forEach(function (e) { ok(C.evaluate(e.input, TODAY).ok, e.id); });
+  });
+
+  t("example verdicts: couch, trial, tickets, duplicate, unauthorized, urgent", function () {
+    eq(C.evaluate(ex("couch"), TODAY).status, "open");
+    eq(C.evaluate(ex("couch"), TODAY).daysLeft, 48);
+    eq(C.evaluate(ex("trial"), TODAY).daysLeft, 92);
+    eq(C.evaluate(ex("trial"), TODAY).code.code, "13.2");
+    eq(C.evaluate(ex("tickets"), TODAY).status, "alt");
+    eq(C.evaluate(ex("tickets"), TODAY).altOpen, true);
+    eq(C.evaluate(ex("duplicate"), TODAY).daysLeft, 99);
+    eq(C.evaluate(ex("duplicate"), TODAY).code.code, "12.6");
+    eq(C.evaluate(ex("unauthorized"), TODAY).code.code, "10.4");
+    var u = C.evaluate(ex("urgent"), TODAY);
+    eq(u.daysLeft, 10);
+    eq(u.status, "urgent");
+    eq(u.s75.why, "debit");
+  });
+
+  t("Korean examples carry Korean details", function () {
+    var e = C.examples("ko", TODAY)[0];
+    has(e.input.details, "소파");
+    eq(e.input.buyer.name, "김서연");
+  });
+
+  /* ---------- letters ---------- */
+
+  t("letters returns merchant, issuer and escalation", function () {
+    var v = E({ statementDate: "2026-11-20" });
+    var ls = C.letters(base({ statementDate: "2026-11-20" }), v, "en");
+    eq(ls.length, 3);
+    eq(ls.map(function (l) { return l.id; }), ["merchant", "issuer", "escalate"]);
+    ok(ls[0].title.length > 5);
+  });
+
+  t("merchant letter carries the amount, date, reason and the code", function () {
+    var v = E({});
+    var m = C.letters(base({}), v, "en")[0].text;
+    has(m, "Northline Furniture");
+    has(m, "$1,240");
+    has(m, "12 September 2026");
+    has(m, "Goods or service never arrived");
+    has(m, "Visa dispute condition 13.1");
+    has(m, "12 February 2027");
+    has(m, "Maya Chen");
+    has(m, "NL-20418");
+  });
+
+  t("issuer letter is a billing error notice in the US", function () {
+    var input = base({ statementDate: "2026-11-20" });
+    input.evidence.receipt = true; input.evidence.statement = true; input.evidence.promised = true;
+    var v = C.evaluate(input, TODAY);
+    var it = C.letters(input, v, "en")[1].text;
+    has(it, "Fair Credit Billing Act, 15 U.S.C. 1666");
+    has(it, "within 30 days");
+    has(it, "two complete billing cycles");
+    has(it, "Visa dispute condition 13.1");
+    has(it, "- Order confirmation or receipt with the merchant name");
+    has(it, "12 February 2027");
+  });
+
+  t("issuer letter cites section 75 and the FOS in the UK", function () {
+    var input = base({ country: "UK", currency: "GBP", amount: "480", transactionDate: "2026-06-10", expectedDate: "" });
+    var v = C.evaluate(input, TODAY);
+    var it = C.letters(input, v, "en")[1].text;
+    has(it, "section 75 of the Consumer Credit Act 1974");
+    has(it, "Financial Ombudsman Service");
+    has(it, "£480");
+  });
+
+  t("issuer letter cites the EU directive", function () {
+    var input = base({ country: "EU", currency: "EUR", amount: "59.90", reason: "cancelled_recurring", transactionDate: "2026-11-28" });
+    var v = C.evaluate(input, TODAY);
+    var it = C.letters(input, v, "en")[1].text;
+    has(it, "2011/83/EU");
+    has(it, "€59.90");
+  });
+
+  t("escalation letters name the right body in each country", function () {
+    var us = C.letters(base({}), E({}), "en")[2].text;
+    has(us, "Consumer Financial Protection Bureau");
+    has(us, "consumerfinance.gov/complaint");
+    var uk = C.letters(base({ country: "UK", currency: "GBP", amount: "480" }), E({ country: "UK", currency: "GBP", amount: "480" }), "en")[2].text;
+    has(uk, "Financial Ombudsman Service");
+    var au = C.letters(base({ country: "AU", currency: "AUD", amount: "300" }), E({ country: "AU", currency: "AUD", amount: "300" }), "en")[2].text;
+    has(au, "AFCA");
+    var ca = C.letters(base({ country: "CA", currency: "CAD", amount: "300" }), E({ country: "CA", currency: "CAD", amount: "300" }), "en")[2].text;
+    has(ca, "OBSI");
+    var eu = C.letters(base({ country: "EU", currency: "EUR", amount: "300" }), E({ country: "EU", currency: "EUR", amount: "300" }), "en")[2].text;
+    has(eu, "ECC-Net");
+  });
+
+  t("Korean letters are written in Korean", function () {
+    var v = E({ statementDate: "2026-11-20" });
+    var ls = C.letters(base({ statementDate: "2026-11-20" }), v, "ko");
+    has(ls[0].text, "환불");
+    has(ls[1].text, "차지백");
+    has(ls[1].text, "Visa 이의 사유 13.1");
+    has(ls[1].text, "미국 Fair Credit Billing Act");
+    has(ls[2].text, "Consumer Financial Protection Bureau");
+    has(ls[0].title, "환불 요청서");
+  });
+
+  t("no letter in any example contains a dash punctuation mark", function () {
+    C.examples("en", TODAY).concat(C.examples("ko", TODAY)).forEach(function (e) {
+      var v = C.evaluate(e.input, TODAY);
+      ["en", "ko"].forEach(function (lg) {
+        C.letters(e.input, v, lg).forEach(function (l) { hasDash(l.text, e.id + "/" + lg + "/" + l.id); });
+      });
+    });
+  });
+
+  t("letters without ticked evidence list what to attach", function () {
+    var input = base({});
+    var v = C.evaluate(input, TODAY);
+    var it = C.letters(input, v, "en")[1].text;
+    has(it, "to attach");
+    has(it, "Delivery tracking showing nothing arrived");
+  });
+
+  t("a letter sent without contacting the merchant says so honestly", function () {
+    var input = base({ merchantContacted: "no", merchantContactDate: "" });
+    var v = C.evaluate(input, TODAY);
+    var it = C.letters(input, v, "en")[1].text;
+    has(it, "I have not yet sent the written request to the merchant");
+  });
+
+  /* ---------- ics ---------- */
+
+  t("ics is a well formed calendar with CRLF and an alarm", function () {
+    var input = base({ statementDate: "2026-11-20" });
+    var v = C.evaluate(input, TODAY);
+    var s = C.ics(input, v);
+    has(s, "BEGIN:VCALENDAR");
+    has(s, "END:VCALENDAR");
+    has(s, "DTSTART;VALUE=DATE:20270212");
+    has(s, "TRIGGER:-P7D");
+    has(s, "BEGIN:VALARM");
+    ok(s.indexOf("\r\n") !== -1);
+    lacks(s.replace(/\r\n/g, ""), "\n");
+  });
+
+  t("ics adds the FCBA date and the chase date as their own events", function () {
+    var input = base({ statementDate: "2026-12-10" });
+    var v = C.evaluate(input, TODAY);
+    var s = C.ics(input, v);
+    has(s, "DTSTART;VALUE=DATE:20270208");
+    has(s, "DTSTART;VALUE=DATE:20270125");
+    var count = (s.match(/BEGIN:VEVENT/g) || []).length;
+    eq(count, 3);
+  });
+
+  t("ics escapes commas, semicolons and newlines", function () {
+    eq(C.icsEscape("a,b;c\nd"), "a\\,b\\;c\\nd");
+    var input = base({});
+    input.merchant.name = "Cafe, Bar; Grill";
+    var v = C.evaluate(input, TODAY);
+    has(C.ics(input, v), "Cafe\\, Bar\\; Grill");
+  });
+
+  t("foldLine keeps the first line within 75 bytes and later lines within 74", function () {
+    var line = "DESCRIPTION:" + "가나다라마바사아자차".repeat(6);
+    var folded = C.foldLine(line);
+    var parts = folded.split("\r\n");
+    ok(parts.length > 1);
+    ok(C.utf8Len(parts[0]) <= 75, "first " + C.utf8Len(parts[0]));
+    for (var i = 1; i < parts.length; i++) {
+      eq(parts[i].charAt(0), " ");
+      ok(C.utf8Len(parts[i]) <= 74, "line " + C.utf8Len(parts[i]));
+    }
+    eq(C.utf8Len("가"), 3);
+    eq(C.utf8Len("a"), 1);
+  });
+
+  /* ---------- input shape ---------- */
+
+  t("emptyInput holds all twelve evidence keys as false", function () {
+    var b = C.emptyInput();
+    eq(Object.keys(b.evidence).sort(), C.EVIDENCE.map(function (e) { return e.id; }).sort());
+    C.EVIDENCE.forEach(function (e) { eq(b.evidence[e.id], false); });
+    eq(Object.keys(b.evidence).length, 12);
+  });
+
+  t("capArray caps a list at 40 rows", function () {
+    var a = []; for (var i = 0; i < 60; i++) a.push(i);
+    eq(C.capArray(a).length, 40);
+    eq(C.capArray("nope").length, 0);
+  });
+
+  t("every reason id has a core evidence list and an anchor", function () {
+    C.REASONS.forEach(function (r) {
+      ok(r.anchor === "transaction" || r.anchor === "expected" || r.anchor === "received" || r.anchor === "refundDue", r.id);
+      ok(Array.isArray(C.CORE_EVIDENCE[r.id]) && C.CORE_EVIDENCE[r.id].length >= 3, r.id);
+      ok(r.visa && r.mc && r.en && r.ko, r.id);
+    });
+  });
+
+  t("all rule text avoids dash punctuation", function () {
+    var v = E({ statementDate: "2026-11-20" });
+    v.reasons.forEach(function (r) { hasDash(r.en, "reason"); hasDash(r.ko, "reason ko"); });
+    v.notes.forEach(function (x) { hasDash(x.en, "note"); });
+    C.REASONS.forEach(function (r) { hasDash(r.en, r.id); hasDash(r.ko, r.id); });
+  });
+
+  /* ---------- render ---------- */
+
+  var passed = results.filter(function (r) { return r.ok; }).length;
+  var failed = results.length - passed;
+
+  if (typeof document !== "undefined" && document.getElementById) {
+    var sum = document.getElementById("summary");
+    if (sum) {
+      sum.textContent = passed + " / " + results.length + " passed" + (failed ? " · " + failed + " failed" : "");
+      sum.className = failed ? "fail" : "pass";
+    }
+    var tb = document.querySelector("#out tbody");
+    if (tb) {
+      tb.innerHTML = results.map(function (r, i) {
+        return "<tr><td>" + (i + 1) + "</td><td><code>" + r.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</code></td><td class=\"" +
+          (r.ok ? "pass" : "fail") + "\">" + (r.ok ? "pass" : "FAIL: " + String(r.detail).replace(/&/g, "&amp;").replace(/</g, "&lt;")) + "</td></tr>";
+      }).join("");
+    }
+    document.title = "Chargeback: engine tests (" + passed + "/" + results.length + ")";
+  }
+  if (typeof window !== "undefined") window.__chargebackTests = results;
+})();
+</script>
+</body>
+</html>

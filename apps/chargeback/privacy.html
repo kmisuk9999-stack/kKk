@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy · Chargeback</title>
+<meta name="description" content="What Chargeback stores, where it stores it, and what it never does: no account, no upload, no analytics, no third-party scripts." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#15110d" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261226a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Chargeback · privacy</p>
+  <h1>Nothing leaves the tab.</h1>
+  <p class="sub">Last updated 26 December 2026 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>The dispute file you type: the country and currency; the amount and the day you paid; the merchant name and order reference; the card network, card type, card issuer and the last four digits (if you enter them); your name and contact line; the reason and your description; the statement date, expected date, received date and refund date if you enter them; whether and when you contacted the merchant; the twelve evidence checkboxes; your language choice. There is no account, no statement upload, no photo and no bank connection.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In your own browser's local storage, under the key <code>chargeback.v1</code>, on this device only. A service worker caches the page itself so it opens without a network. There is no server, no database, no cloud backup and no copy on our side. If you install Chargeback from Google Play, it opens this same page as a Trusted Web Activity; the wrapper adds no collection of its own.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. Nothing you type is sent anywhere. The page makes no network requests after it loads.</li>
+    <li>No reading of statements or receipts. There is no camera, no file scanning and no text recognition of card documents: you type the rows yourself.</li>
+    <li>No AI model on a server. The code mapping, the deadline, the FCBA and section 75 checks, the letters and the sheet come from a fixed rule engine running in this tab.</li>
+    <li>No contact with any bank, card issuer, merchant or regulator. Chargeback does not send a letter for you and does not read your email or messages.</li>
+    <li>No full card number. The desk asks for the last four digits at most, and you can leave them blank. Never type a full card number, CVV, PIN or online banking password.</li>
+    <li>No analytics, no cookies, no advertising, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+    <li>No sale or sharing of data. We cannot sell what we never receive.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>Clear any field, remove the ticks, press “Clear everything”, or clear this site's data in your browser settings, and it is gone. In private browsing the desk works for that session only.</li>
+    <li>The printed sheet, the calendar file (.ics), the letter .txt files and the JSON backup are written by your own browser to your own device. Keep the JSON backup somewhere safe if you want it to survive a cleared browser.</li>
+    <li>Your drafts of the three letters are never stored: they live in the open tab and go when you close it.</li>
+  </ul>
+
+  <h2>Outside the app</h2>
+  <p>Chargeback is a checklist and letter desk on the facts you type, not legal or financial advice. It does not read statements, does not decide whether a charge is valid, does not contact any bank, merchant or regulator, and does not promise a refund. Card network rules and national time limits change. The rules were checked in December 2026; confirm the window with your issuer before filing.</p>
+
+  <div class="ko" lang="ko">
+    <h2>개인정보 안내 (한국어)</h2>
+    <p><b>저장하는 것</b>: 직접 입력한 분쟁 파일(국가·통화, 금액과 결제일, 가맹점 이름과 주문 번호, 카드망·카드 종류·발급사·끝 네 자리, 성명과 연락처, 사유와 설명, 명세서 날짜·배송 예정일·수령일·환불 예정일, 가맹점 연락 여부와 날짜, 증거 체크 12개, 언어 설정)뿐입니다. 계정도, 명세서 업로드도, 사진도, 은행 연결도 없습니다.</p>
+    <p><b>저장 위치</b>: 이 기기의 브라우저 로컬 저장소(<code>chargeback.v1</code>)에만 남습니다. 서버, 데이터베이스, 클라우드 백업이 없습니다. 서비스 워커는 페이지 자체를 캐시해 오프라인에서도 열리게 할 뿐, 입력한 내용은 어디로도 보내지 않습니다. Google Play에서 설치한 경우에도 같은 페이지를 Trusted Web Activity로 열며, 래퍼가 따로 수집하는 정보는 없습니다.</p>
+    <p><b>하지 않는 것</b>: 업로드, 명세서·영수증 읽기, 카메라·문자 인식, 서버 AI, 은행·카드사·가맹점·규제기관과의 연락, 분석 스크립트, 쿠키, 광고, 외부 글꼴, 추적 픽셀. 모두 없습니다. 사유 코드, 마감일, 미국 FCBA와 영국 제75조 계산, 편지와 시트는 이 탭 안에서 도는 고정 규칙 엔진이 만듭니다. 받지 않은 정보는 팔거나 넘길 수 없습니다.</p>
+    <p><b>카드 번호</b>: 최대 끝 네 자리만 묻고, 비워 둬도 됩니다. 카드 번호 전체, CVV, PIN, 인터넷뱅킹 비밀번호는 절대 적지 마세요. Chargeback은 그것을 묻지 않습니다.</p>
+    <p><b>직접 통제</b>: 입력칸을 지우거나 ‘모두 지우기’를 누르거나 브라우저 사이트 데이터를 지우면 모두 사라집니다. 인쇄 시트, 캘린더 파일(.ics), 편지 .txt, JSON 백업은 브라우저가 내 기기에 파일로 씁니다. 브라우저를 지워도 남기려면 JSON 백업을 안전한 곳에 보관하세요. 편지 초안은 열린 탭 안에만 있고 창을 닫으면 사라집니다.</p>
+    <p><b>앱 밖</b>: Chargeback은 직접 적은 사실로 돌아가는 체크리스트·편지 데스크이며 법률·재무 자문이 아닙니다. 명세서를 읽지 않고, 청구가 정당한지 판단하지 않으며, 어떤 은행·가맹점·규제기관과도 연락하지 않고, 환불을 약속하지 않습니다. 카드망 규정과 국가별 기한은 바뀝니다. 규정은 2026년 12월에 확인했으며, 접수 전에 카드사에 기한을 확인하세요.</p>
+  </div>
+
+  <a class="back" href="./">← Chargeback</a>
+</main>
+</body>
+</html>

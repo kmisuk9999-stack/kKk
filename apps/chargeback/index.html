@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Chargeback: you paid by card. The goods never came.</title>
+<meta name="description" content="A card payment carries a right your bank rarely mentions: within the card network window you can ask the issuer to reverse the charge. Chargeback turns one purchase into a verdict: the reason code, the deadline counted from the right date, the amount, the evidence, the letter to the merchant and the dispute to your card issuer. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/" />
+<meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#15110d" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Chargeback" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Chargeback: you paid by card. The goods never came." />
+<meta property="og:description" content="The reason code, the 120-day window, the US FCBA date, the UK section 75 claim, three letters and a one-page sheet. Free, in the browser, nothing uploaded." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chargeback: the card dispute desk" />
+<meta name="twitter:description" content="One purchase in, one verdict out: code, deadline, amount, letters. Free, no account, no upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261226a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Chargeback: the card dispute desk",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/chargeback/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Chargeback desk", "price": "0", "priceCurrency": "USD", "description": "Maps a card dispute to the network reason code, counts the 120-day window from the right date, checks the US FCBA and UK section 75 clocks, drafts three letters and prints a one-page sheet." }
+  ],
+  "description": "A card dispute desk on the facts you type: the network reason code, the deadline from the transaction, expected delivery or refund date, the Fair Credit Billing Act date, section 75, letters to the merchant and issuer, .ics, and a one-page sheet. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is a chargeback a legal right?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In the United States the Fair Credit Billing Act (15 U.S.C. 1666) and Regulation Z (12 CFR 1026.13) give you a right to a written billing error investigation. In the United Kingdom, section 75 of the Consumer Credit Act 1974 is a statutory claim on a credit card purchase of £100 to £30,000, while chargeback itself runs under the card scheme rules. Elsewhere chargeback is a card-scheme arrangement. The issuer decides the case; a chargeback is not a guarantee." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long do I have to dispute a card charge?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Visa and Mastercard generally give the issuer 120 days from the transaction date, or from the date the goods were due, the date you received them or the date a refund was due, with a cap of 540 days from the transaction. PayPal gives 180 days from the payment. In the US a written billing error notice must reach the issuer within 60 days after the statement that first showed the charge. In the UK a section 75 claim on a credit card can be brought within six years. Rules change: confirm the window with your issuer." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to contact the merchant first?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is not always a formal requirement, but a written request to the merchant creates the record your card issuer will ask for, and many issuers will not open a dispute without it. The desk writes the merchant letter first, with a deadline, and then the chargeback request to the issuer." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I keep paying my card bill during the dispute?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Pay every charge you are not disputing, on time. In the US, once the issuer receives a written billing error notice you may withhold the disputed amount and related finance charges, and the issuer may not report it as delinquent or try to collect it while it investigates. In the UK the bank should not treat the disputed amount as missed. Never stop paying the rest of the balance." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I dispute part of a charge?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Most networks allow a partial dispute, for example where the amount is wrong or one item never arrived. Enter the part you are disputing as the amount." }
+    },
+    {
+      "@type": "Question",
+      "name": "What about a subscription I forgot to cancel?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If you cancelled and were still charged, use the cancelled recurring reason (Visa 13.2). If you did not cancel, the charge is usually valid: cancel now, ask the merchant for a goodwill refund, and dispute only the charges made after your cancellation." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Chargeback read my statement, contact my bank or give legal advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It does not connect to any bank, does not read a statement or upload, does not contact a merchant or issuer, and gives no legal advice. It is a rule desk on the facts you type: you copy or download the letters and send them yourself." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my information stored?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only in this browser, in local storage under chargeback.v1. There is no account, no upload, no analytics and no third-party script. Clearing the site data or pressing Clear everything removes it, so export the JSON backup if you want to keep the file." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Chargeback">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="8" width="23" height="16" rx="3.2" />
+        <path d="M4.5 12.2h23" />
+        <path d="M20.6 18.4h-7.2" />
+        <path d="m16.2 15.6-2.8 2.8 2.8 2.8" />
+      </svg>
+      <span>Chargeback</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#b45309" data-paper="#f8f5ef" data-ink-dark="#f0a542" data-paper-dark="#15110d" data-alpha="0.22" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The card dispute desk · reason code, deadline, letters" data-ko="카드분쟁 데스크 · 사유 코드, 기한, 편지">The card dispute desk · reason code, deadline, letters</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="You paid by card. The goods never came. That is a chargeback." data-ko="카드로 냈는데 물건이 오지 않았습니다. 그게 차지백입니다.">You paid by card. The goods never came. That is a chargeback.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="Every card payment carries a right the bank never mentions: within the card network window, your issuer can ask the merchant's bank to reverse the charge. Chargeback takes one purchase, maps your reason to the network code, counts the deadline from the right date, totals what you can claim, and writes the letter to the merchant and the dispute to your issuer." data-ko="카드 결제에는 은행이 먼저 말해 주지 않는 권리가 붙어 있습니다. 정해진 기간 안에 카드사가 가맹점 은행에 지급 취소를 요청할 수 있습니다. Chargeback은 결제 하나를 넣으면 사유를 카드망 코드로 분류하고, 마감일을 맞는 날짜부터 세고, 청구할 금액을 합산하며, 가맹점에 보낼 편지와 카드사에 낼 이의신청서를 만들어 줍니다.">Every card payment carries a right the bank never mentions: within the card network window, your issuer can ask the merchant's bank to reverse the charge. Chargeback takes one purchase, maps your reason to the network code, counts the deadline from the right date, totals what you can claim, and writes the letter to the merchant and the dispute to your issuer.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open the dispute desk" data-ko="분쟁 데스크 열기">Open the dispute desk</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#steps" data-en="See the five steps" data-ko="다섯 단계 보기">See the five steps</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no upload · nothing leaves this browser." data-ko="무료 · 계정 없음 · 업로드 없음 · 이 브라우저 밖으로 나가지 않습니다.">Free · no account · no upload · nothing leaves this browser.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="hero__facts" data-sx-reveal>
+      <div>
+        <b>286 million</b>
+        <span data-en="chargebacks projected around the world in 2026 (Mastercard with Datos Insights, 2026)" data-ko="2026년 세계 차지백 예상 건수 (Mastercard·Datos Insights, 2026)">chargebacks projected around the world in 2026 (Mastercard with Datos Insights, 2026)</span>
+      </div>
+      <div>
+        <b>$36.9 billion</b>
+        <span data-en="what those disputes are expected to cost in 2026, rising to $41.7 billion by 2028 (Datos Insights via Mastercard)" data-ko="2026년 차지백으로 드는 비용, 2028년에는 417억 달러 전망 (Datos Insights, Mastercard 인용)">what those disputes are expected to cost in 2026, rising to $41.7 billion by 2028 (Datos Insights via Mastercard)</span>
+      </div>
+      <div>
+        <b>120 days</b>
+        <span data-en="the usual Visa and Mastercard window from the transaction date or the date delivery was due, capped at 540 days (Visa rules, 24 October 2026)" data-ko="Visa·Mastercard가 거래일 또는 배송 예정일부터 세는 기간. 거래일부터 540일 상한 (Visa 규정, 2026-10-24)">the usual Visa and Mastercard window from the transaction date or the date delivery was due, capped at 540 days (Visa rules, 24 October 2026)</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Chargeback works">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Chargeback works" data-ko="Chargeback이 하는 일">How Chargeback works</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="The statement has a line. The merchant has the money." data-ko="명세서에는 한 줄이 찍혔고, 돈은 가맹점에 있습니다.">The statement has a line. The merchant has the money.</h3>
+                <p data-en="Start with one purchase: merchant, amount, card network, the day you paid, and the day the goods or refund were due. Chargeback counts 120 days from the right date, not from today, and applies the 540-day cap from the transaction date." data-ko="결제 하나로 시작합니다. 가맹점, 금액, 카드망, 결제한 날, 그리고 물건이나 환불이 도착하기로 한 날. Chargeback은 오늘이 아니라 맞는 기준일부터 120일을 세고, 거래일부터 540일 상한을 적용합니다.">Start with one purchase: merchant, amount, card network, the day you paid, and the day the goods or refund were due. Chargeback counts 120 days from the right date, not from today, and applies the 540-day cap from the transaction date.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="The reason you pick decides the code the bank files." data-ko="고르는 사유가 카드사가 접수할 코드를 정합니다.">The reason you pick decides the code the bank files.</h3>
+                <p data-en="Visa 13.1 is goods or services not received. 13.3 is not as described or defective. 13.2 is a cancelled recurring charge. Mastercard files most of these under 4853. The desk maps the reason, lists the evidence that decides it, and adds the national clocks: the US FCBA 60-day notice and the UK section 75 claim." data-ko="Visa 13.1은 물건·서비스 미수령, 13.3은 설명 불일치·불량, 13.2는 해지된 정기결제입니다. Mastercard는 대부분을 4853으로 접수합니다. 사유를 코드로 바꾸고 결정에 쓰이는 증거를 늘어놓으며, 국가별 기한까지 붙입니다. 미국 FCBA 60일 통지와 영국 제75조 청구입니다.">Visa 13.1 is goods or services not received. 13.3 is not as described or defective. 13.2 is a cancelled recurring charge. Mastercard files most of these under 4853. The desk maps the reason, lists the evidence that decides it, and adds the national clocks: the US FCBA 60-day notice and the UK section 75 claim.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="Two letters, one deadline, one page." data-ko="편지 두 통, 마감일 하나, 한 장 시트.">Two letters, one deadline, one page.</h3>
+                <p data-en="A written refund request to the merchant with a ten-day deadline. A chargeback request to your card issuer that names the code, the amount and the evidence, and is worded as a billing error notice where the law says so. An escalation letter if the issuer stays silent. The calendar file and a one-page sheet go with them." data-ko="가맹점에 보내는 10일 기한의 서면 환불 요청서, 사유 코드와 금액, 증거를 적어 카드사에 내는 차지백 신청서. 해당 국가 법이 요구하면 청구 오류 통지서 문구까지 넣습니다. 카드사가 침묵하면 보낼 불만·신고서, 캘린더 파일과 한 장 시트도 함께 만듭니다.">A written refund request to the merchant with a ten-day deadline. A chargeback request to your card issuer that names the code, the amount and the evidence, and is worded as a billing error notice where the law says so. An escalation letter if the issuer stays silent. The calendar file and a one-page sheet go with them.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="34" y="34" width="220" height="268" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="54" y="62" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.3" fill="var(--ink-3)">STATEMENT · OCT</text>
+                <rect x="54" y="82" width="150" height="9" rx="4.5" fill="var(--paper-2)" />
+                <rect x="54" y="106" width="120" height="9" rx="4.5" fill="var(--paper-2)" />
+                <rect x="48" y="132" width="192" height="58" rx="8" fill="var(--accent-wash)" stroke="var(--accent)" />
+                <text x="58" y="152" font-family="system-ui, sans-serif" font-size="9.4" font-weight="700" fill="var(--ink)">NORTHLINE FURNITURE</text>
+                <text x="58" y="172" font-family="Georgia, serif" font-size="18" fill="var(--accent)">$1,240.00</text>
+                <rect x="54" y="208" width="140" height="9" rx="4.5" fill="var(--paper-2)" />
+                <rect x="54" y="232" width="100" height="9" rx="4.5" fill="var(--paper-2)" />
+                <text x="54" y="276" font-family="ui-monospace, monospace" font-size="8.4" fill="var(--ink-3)">PAID 12 SEP</text>
+                <rect x="296" y="48" width="190" height="150" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <path d="M296 86h190" stroke="var(--rule)" />
+                <path d="M391 48v150" stroke="var(--rule)" stroke-dasharray="4 4" />
+                <text x="314" y="72" font-family="system-ui, sans-serif" font-size="10" fill="var(--ink-2)">Expected 15 Oct</text>
+                <text x="314" y="112" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--ink-3)">NOT DELIVERED</text>
+                <rect x="318" y="128" width="146" height="52" rx="8" fill="var(--accent)" />
+                <text x="391" y="159" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.4" letter-spacing="1" fill="#fff">120 DAYS · 12 FEB</text>
+                <g stroke="var(--accent)" stroke-width="1.6" fill="none" stroke-dasharray="4 5">
+                  <path d="M240 160 C 262 160, 274 160, 294 148" />
+                </g>
+                <circle cx="34" cy="334" r="4.5" fill="var(--accent)" />
+                <text x="46" y="338" font-family="system-ui, sans-serif" font-size="11" fill="var(--ink-3)">paid 12 Sep</text>
+                <circle cx="176" cy="334" r="4.5" fill="var(--accent)" />
+                <text x="188" y="338" font-family="system-ui, sans-serif" font-size="11" fill="var(--ink-3)">due 15 Oct</text>
+                <circle cx="330" cy="334" r="4.5" fill="var(--accent)" />
+                <text x="342" y="338" font-family="system-ui, sans-serif" font-size="11" fill="var(--ink-3)">window closes</text>
+                <line x1="34" y1="352" x2="486" y2="352" stroke="var(--rule)" />
+                <text x="34" y="378" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.2" fill="var(--ink-3)">GREAT CIRCLE OF THE CLOCK: FROM THE RIGHT DATE</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="36" y="34" width="218" height="194" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="56" y="60" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.3" fill="var(--ink-3)">VISA DISPUTE CONDITION</text>
+                <text x="56" y="112" font-family="Georgia, serif" font-size="46" font-weight="700" fill="var(--accent)">13.1</text>
+                <text x="56" y="140" font-family="system-ui, sans-serif" font-size="10.6" fill="var(--ink)">Merchandise/Services</text>
+                <text x="56" y="156" font-family="system-ui, sans-serif" font-size="10.6" fill="var(--ink)">Not Received</text>
+                <rect x="56" y="172" width="178" height="34" rx="8" fill="var(--accent-wash)" stroke="var(--accent)" />
+                <text x="66" y="193" font-family="ui-monospace, monospace" font-size="9" fill="var(--accent)">MASTERCARD 4853</text>
+                <rect x="278" y="34" width="206" height="194" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="298" y="60" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.3" fill="var(--ink-3)">EVIDENCE THAT DECIDES IT</text>
+                <g font-family="system-ui, sans-serif" font-size="10.4" fill="var(--ink)">
+                  <circle cx="304" cy="86" r="4" fill="var(--accent)" /><text x="316" y="90">order confirmation</text>
+                  <circle cx="304" cy="112" r="4" fill="var(--accent)" /><text x="316" y="116">card statement</text>
+                  <circle cx="304" cy="138" r="4" fill="var(--accent)" /><text x="316" y="142">delivery date promised</text>
+                  <circle cx="304" cy="164" r="4" fill="var(--accent)" /><text x="316" y="168">messages with the merchant</text>
+                  <circle cx="304" cy="190" r="4" fill="var(--accent)" /><text x="316" y="194">delivery tracking</text>
+                </g>
+                <rect x="36" y="252" width="448" height="134" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="56" y="278" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.3" fill="var(--ink-3)">OTHER REASONS · OTHER CODES</text>
+                <g font-family="ui-monospace, monospace" font-size="9" fill="var(--ink-2)">
+                  <rect x="56" y="292" width="122" height="30" rx="15" fill="var(--paper-2)" /><text x="117" y="311" text-anchor="middle">13.3 NOT AS DESCRIBED</text>
+                  <rect x="190" y="292" width="134" height="30" rx="15" fill="var(--paper-2)" /><text x="257" y="311" text-anchor="middle">13.2 CANCELLED RECURRING</text>
+                  <rect x="336" y="292" width="120" height="30" rx="15" fill="var(--paper-2)" /><text x="396" y="311" text-anchor="middle">13.6 CREDIT NOT PROCESSED</text>
+                  <rect x="56" y="336" width="130" height="30" rx="15" fill="var(--paper-2)" /><text x="121" y="355" text-anchor="middle">12.6 DUPLICATE CHARGE</text>
+                  <rect x="198" y="336" width="118" height="30" rx="15" fill="var(--paper-2)" /><text x="257" y="355" text-anchor="middle">10.4 DID NOT USE CARD</text>
+                  <rect x="328" y="336" width="128" height="30" rx="15" fill="var(--paper-2)" /><text x="392" y="355" text-anchor="middle">12.5 WRONG AMOUNT</text>
+                </g>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="42" y="38" width="250" height="270" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="62" y="66" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.3" fill="var(--ink-3)">LETTER 1 · TO THE MERCHANT</text>
+                <rect x="62" y="86" width="196" height="9" rx="4.5" fill="var(--paper-2)" />
+                <rect x="62" y="110" width="160" height="9" rx="4.5" fill="var(--paper-2)" />
+                <rect x="62" y="134" width="196" height="9" rx="4.5" fill="var(--paper-2)" />
+                <rect x="62" y="158" width="120" height="9" rx="4.5" fill="var(--paper-2)" />
+                <rect x="62" y="190" width="196" height="42" rx="6" fill="var(--accent-wash)" stroke="var(--accent)" />
+                <text x="72" y="215" font-family="Georgia, serif" font-size="15" fill="var(--accent)">$1,240 refund · reply by 5 Jan</text>
+                <rect x="62" y="248" width="150" height="9" rx="4.5" fill="var(--paper-2)" />
+                <rect x="62" y="272" width="170" height="9" rx="4.5" fill="var(--paper-2)" />
+                <rect x="228" y="74" width="252" height="270" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="248" y="102" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.3" fill="var(--ink-3)">LETTER 2 · TO THE CARD ISSUER</text>
+                <g font-family="system-ui, sans-serif" font-size="9.6" fill="var(--ink-2)">
+                  <text x="248" y="128">Visa dispute condition 13.1</text>
+                  <text x="248" y="148">Merchandise/Services Not Received</text>
+                  <text x="248" y="168">Amount $1,240 · 12 Sep 2026</text>
+                  <text x="248" y="188">15 U.S.C. 1666 · 12 CFR 1026.13</text>
+                </g>
+                <rect x="248" y="206" width="212" height="8" rx="4" fill="var(--paper-2)" />
+                <rect x="248" y="224" width="180" height="8" rx="4" fill="var(--paper-2)" />
+                <rect x="248" y="242" width="212" height="8" rx="4" fill="var(--paper-2)" />
+                <rect x="248" y="272" width="212" height="52" rx="8" fill="var(--accent)" />
+                <text x="354" y="296" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1" fill="#fff">DEADLINE 12 FEB 2027</text>
+                <text x="354" y="314" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" fill="#fff">48 DAYS LEFT</text>
+                <line x1="42" y1="336" x2="480" y2="336" stroke="var(--rule)" />
+                <text x="42" y="362" font-family="system-ui, sans-serif" font-size="11" fill="var(--ink-3)">The sheet: name, amount, code, date, evidence, letter summary.</text>
+                <text x="42" y="386" font-family="ui-monospace, monospace" font-size="8.4" letter-spacing="1.2" fill="var(--ink-3)">PRINT · FOLD · POST</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Put in one purchase. See what you can claim, and by when." data-ko="결제 하나를 넣으면 청구할 수 있는 금액과 기한이 보입니다.">Put in one purchase. See what you can claim, and by when.</h2>
+        <p data-en="Three short tabs: the purchase, what went wrong, and the evidence you have. Every field is optional until you want a verdict. The panel on the right names the network code, the deadline the issuer must file by, and the laws that run beside it." data-ko="탭은 세 개입니다. 결제, 무엇이 잘못됐는지, 그리고 가진 증거. 판정을 원하기 전까지 모든 칸은 비워 둬도 됩니다. 오른쪽 패널이 카드망 코드, 카드사가 접수해야 하는 마감일, 그리고 함께 도는 국가별 법을 알려 줍니다.">Three short tabs: the purchase, what went wrong, and the evidence you have. Every field is optional until you want a verdict. The panel on the right names the network code, the deadline the issuer must file by, and the laws that run beside it.</p>
+      </div>
+
+      <div class="examples" id="examples">
+        <span class="examples__label" data-en="Try one" data-ko="예시 하나">Try one</span>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="The dispute file" data-ko="분쟁 파일">The dispute file</h3>
+            <span data-en="Nothing is sent anywhere" data-ko="어디로도 전송되지 않습니다">Nothing is sent anywhere</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Dispute sections">
+            <button type="button" class="tab" role="tab" id="tab-purchase" aria-controls="pane-purchase" aria-selected="true" data-tab="purchase"><span data-en="Purchase" data-ko="결제">Purchase</span></button>
+            <button type="button" class="tab" role="tab" id="tab-problem" aria-controls="pane-problem" aria-selected="false" data-tab="problem" tabindex="-1"><span data-en="What went wrong" data-ko="무엇이 잘못됐나">What went wrong</span></button>
+            <button type="button" class="tab" role="tab" id="tab-evidence" aria-controls="pane-evidence" aria-selected="false" data-tab="evidence" tabindex="-1"><span data-en="Evidence" data-ko="증거">Evidence</span> <i id="tabN-evidence">0/12</i></button>
+          </div>
+
+          <!-- PURCHASE -->
+          <div class="tabpane" id="pane-purchase" role="tabpanel" aria-labelledby="tab-purchase">
+            <div class="grid">
+              <label class="field">
+                <span class="field__label" data-en="Where is the card from?" data-ko="카드는 어느 나라 발급인가요?">Where is the card from?</span>
+                <select data-bind="country" id="countrySelect">
+                  <option value="US" data-en="United States" data-ko="미국 (US)">United States</option>
+                  <option value="UK" data-en="United Kingdom" data-ko="영국 (UK)">United Kingdom</option>
+                  <option value="EU" data-en="EU / EEA" data-ko="EU·EEA">EU / EEA</option>
+                  <option value="CA" data-en="Canada" data-ko="캐나다">Canada</option>
+                  <option value="AU" data-en="Australia" data-ko="호주">Australia</option>
+                  <option value="OTHER" data-en="Somewhere else" data-ko="그 밖의 국가">Somewhere else</option>
+                </select>
+                <span class="field__hint" data-en="Decides which national clocks sit beside the card scheme rules." data-ko="카드망 규정 옆에 어떤 국가별 기한이 붙는지 정합니다.">Decides which national clocks sit beside the card scheme rules.</span>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Currency" data-ko="통화">Currency</span>
+                <select data-bind="currency" id="currencySelect">
+                  <option value="USD">USD · $</option>
+                  <option value="EUR">EUR · €</option>
+                  <option value="GBP">GBP · £</option>
+                  <option value="AUD">AUD · A$</option>
+                  <option value="CAD">CAD · C$</option>
+                  <option value="CHF">CHF</option>
+                  <option value="KRW">KRW · ₩</option>
+                  <option value="JPY">JPY · ¥</option>
+                  <option value="SGD">SGD · S$</option>
+                  <option value="INR">INR · ₹</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Amount charged (or the part you dispute)" data-ko="청구된 금액 (직접 이의하는 부분)">Amount charged (or the part you dispute)</span>
+                <input type="text" inputmode="decimal" data-bind="amount" maxlength="16" placeholder="1,240" data-ph-en="1,240" data-ph-ko="1,240" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Merchant name (as it appears on the statement)" data-ko="가맹점 이름 (명세서에 찍힌 그대로)">Merchant name (as it appears on the statement)</span>
+                <input type="text" data-bind="merchant.name" maxlength="80" placeholder="Northline Furniture" data-ph-en="Northline Furniture" data-ph-ko="노스라인 가구" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Order or booking reference (optional)" data-ko="주문·예약 번호 (선택)">Order or booking reference (optional)</span>
+                <input type="text" data-bind="merchant.orderRef" maxlength="40" placeholder="NL-20418" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Card network" data-ko="카드망">Card network</span>
+                <select data-bind="card.network" id="networkSelect">
+                  <option value="visa">Visa</option>
+                  <option value="mastercard">Mastercard</option>
+                  <option value="amex">American Express</option>
+                  <option value="discover">Discover</option>
+                  <option value="paypal">PayPal</option>
+                  <option value="other" data-en="Another card network" data-ko="기타 카드망">Another card network</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Card type" data-ko="카드 종류">Card type</span>
+                <select data-bind="card.kind" id="kindSelect">
+                  <option value="credit" data-en="Credit card" data-ko="신용카드">Credit card</option>
+                  <option value="debit" data-en="Debit card" data-ko="체크카드">Debit card</option>
+                  <option value="prepaid" data-en="Prepaid card" data-ko="선불카드">Prepaid card</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Last four digits (optional)" data-ko="끝 네 자리 (선택)">Last four digits (optional)</span>
+                <input type="text" inputmode="numeric" data-bind="card.last4" maxlength="4" placeholder="4821" />
+                <span class="field__hint" data-en="Never type a full card number. The last four are enough for a letter." data-ko="카드 번호 전체는 절대 적지 마세요. 편지에는 끝 네 자리면 충분합니다.">Never type a full card number. The last four are enough for a letter.</span>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Card issuer (bank)" data-ko="카드 발급사 (은행)">Card issuer (bank)</span>
+                <input type="text" data-bind="card.issuer" maxlength="60" placeholder="Northbank" data-ph-en="Northbank" data-ph-ko="국민카드" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Your name" data-ko="성명">Your name</span>
+                <input type="text" data-bind="buyer.name" maxlength="80" placeholder="Maya Chen" data-ph-en="Maya Chen" data-ph-ko="김서연" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Email or phone for the letters" data-ko="편지에 적을 이메일·전화">Email or phone for the letters</span>
+                <input type="text" data-bind="buyer.contact" maxlength="120" placeholder="maya@example.com" data-ph-en="maya@example.com" data-ph-ko="maya@example.com" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="The day you paid" data-ko="결제한 날">The day you paid</span>
+                <input type="date" data-bind="transactionDate" />
+              </label>
+            </div>
+          </div>
+
+          <!-- PROBLEM -->
+          <div class="tabpane" id="pane-problem" role="tabpanel" aria-labelledby="tab-problem" hidden>
+            <div class="grid">
+              <label class="field field--wide">
+                <span class="field__label" data-en="What went wrong?" data-ko="무엇이 잘못됐나요?">What went wrong?</span>
+                <select data-bind="reason" id="reasonSelect">
+                  <option value="not_received">Goods or service never arrived</option>
+                  <option value="not_as_described">Not as described</option>
+                  <option value="defective">Defective or broken</option>
+                  <option value="cancelled_recurring">Charged after I cancelled a subscription</option>
+                  <option value="refund_not_received">Refund promised but never paid</option>
+                  <option value="duplicate">Charged twice for one purchase</option>
+                  <option value="wrong_amount">The amount is different from the price I agreed</option>
+                  <option value="unauthorized">I did not make this charge</option>
+                  <option value="counterfeit">The item is counterfeit</option>
+                  <option value="misrepresentation">The offer was misrepresented</option>
+                  <option value="cancelled_service">The service or event was cancelled</option>
+                  <option value="other">Something else went wrong</option>
+                </select>
+              </label>
+              <label class="field field--wide">
+                <span class="field__label" data-en="What happened, in your own words" data-ko="무슨 일이 있었는지, 직접 쓴 문장으로">What happened, in your own words</span>
+                <textarea data-bind="details" maxlength="1200" rows="3" placeholder="I ordered a sofa and paid in full. It is more than ten days past the delivery date." data-ph-en="I ordered a sofa and paid in full. It is more than ten days past the delivery date." data-ph-ko="소파를 주문하고 전액 결제했는데 배송 예정일이 열흘 넘게 지나도 오지 않았습니다."></textarea>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Last date delivery or service was due (optional)" data-ko="배송·서비스 예정 마지막 날 (선택)">Last date delivery or service was due (optional)</span>
+                <input type="date" data-bind="expectedDate" />
+                <span class="field__hint" data-en="Used for not received and cancelled service. The 120 days run from here." data-ko="미수령·서비스 취소에 씁니다. 이 날부터 120일을 셉니다.">Used for not received and cancelled service. The 120 days run from here.</span>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="The day the goods arrived (optional)" data-ko="물건을 받은 날 (선택)">The day the goods arrived (optional)</span>
+                <input type="date" data-bind="receivedDate" />
+                <span class="field__hint" data-en="Used for not as described, defective, counterfeit." data-ko="설명 불일치·불량·가짜 상품에 씁니다.">Used for not as described, defective, counterfeit.</span>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="The date a refund was due (optional)" data-ko="환불을 받기로 한 날 (선택)">The date a refund was due (optional)</span>
+                <input type="date" data-bind="refundPromisedDate" />
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Statement date that first showed the charge (US, optional)" data-ko="그 결제가 처음 찍힌 명세서 날짜 (미국, 선택)">Statement date that first showed the charge (US, optional)</span>
+                <input type="date" data-bind="statementDate" />
+                <span class="field__hint" data-en="The Fair Credit Billing Act notice must reach the issuer within 60 days of this statement." data-ko="미국 FCBA 서면 통지는 이 명세서 날짜부터 60일 안에 카드사에 도착해야 합니다.">The Fair Credit Billing Act notice must reach the issuer within 60 days of this statement.</span>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="Have you asked the merchant in writing?" data-ko="가맹점에 서면으로 요청했나요?">Have you asked the merchant in writing?</span>
+                <select data-bind="merchantContacted" id="contactedSelect">
+                  <option value="" data-en="Not yet" data-ko="아직">Not yet</option>
+                  <option value="yes" data-en="Yes, in writing" data-ko="네, 서면으로">Yes, in writing</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label" data-en="The day you contacted them (optional)" data-ko="연락한 날 (선택)">The day you contacted them (optional)</span>
+                <input type="date" data-bind="merchantContactDate" />
+              </label>
+            </div>
+          </div>
+
+          <!-- EVIDENCE -->
+          <div class="tabpane" id="pane-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+            <div class="evhead">
+              <p data-en="Tick what you already have. The items outlined in amber are the ones that decide this reason." data-ko="이미 가진 것을 체크하세요. 앰버색 테두리 항목이 이 사유를 가르는 증거입니다.">Tick what you already have. The items outlined in amber are the ones that decide this reason.</p>
+              <span class="evcount" id="evCount">0 / 12</span>
+            </div>
+            <ul class="evlist" id="evList"></ul>
+          </div>
+        </div>
+
+        <aside class="result" id="result" aria-live="polite">
+          <div class="result__status" id="resStatus" data-status="incomplete">…</div>
+          <div class="result__amount" id="resAmount">…</div>
+          <p class="result__sub" id="resSub"></p>
+          <dl class="result__facts" id="resFacts"></dl>
+          <ul class="result__reasons" id="resReasons"></ul>
+          <div class="result__notes" id="resNotes"></div>
+          <div class="sx-cta-row">
+            <a class="sx-btn sx-btn--primary" href="#letters"><span data-en="Read the letters" data-ko="편지 보기">Read the letters</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+            <button class="sx-btn sx-btn--ghost" type="button" id="printBtn" data-en="Print the sheet" data-ko="시트 인쇄">Print the sheet</button>
+          </div>
+          <p class="sx-micro" id="resMicro" data-en="Rules checked December 2026. Confirm the window with your issuer before filing." data-ko="규정 확인 2026년 12월. 접수 전에 카드사에 기한을 확인하세요.">Rules checked December 2026. Confirm the window with your issuer before filing.</p>
+        </aside>
+      </div>
+
+      <div class="desk-actions">
+        <button type="button" class="btn" id="icsBtn" data-en="Calendar (.ics)" data-ko="캘린더 (.ics)">Calendar (.ics)</button>
+        <button type="button" class="btn" id="exportBtn" data-en="JSON backup" data-ko="JSON 백업">JSON backup</button>
+        <button type="button" class="btn" id="importBtn" data-en="Restore backup" data-ko="백업 불러오기">Restore backup</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden />
+        <button type="button" class="btn" id="clearBtn" data-en="Clear everything" data-ko="모두 지우기">Clear everything</button>
+      </div>
+      <p class="save-note" id="saveNote" data-en="Saved only in this browser under chargeback.v1." data-ko="이 브라우저의 chargeback.v1에만 저장됩니다.">Saved only in this browser under chargeback.v1.</p>
+    </div>
+  </section>
+
+  <section class="band" id="letters">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Three letters, already written." data-ko="세 통의 편지가 이미 쓰여 있습니다.">Three letters, already written.</h2>
+        <p data-en="The first asks the merchant for the refund in writing and sets a ten-day deadline. The second asks your card issuer to open the chargeback, with the code, the amount and the evidence attached. The third goes to the regulator if the issuer stays silent. Edit any of them before you send." data-ko="첫째는 가맹점에 환불을 서면으로 요청하고 10일 기한을 답니다. 둘째는 카드사에 사유 코드와 금액, 증거를 붙여 차지백을 요청합니다. 셋째는 카드사가 침묵할 때 규제기관이나 옴부즈만에 보냅니다. 보내기 전에 자유롭게 고쳐 쓰세요.">The first asks the merchant for the refund in writing and sets a ten-day deadline. The second asks your card issuer to open the chargeback, with the code, the amount and the evidence attached. The third goes to the regulator if the issuer stays silent. Edit any of them before you send.</p>
+      </div>
+
+      <div class="card lettercard">
+        <div class="tabs" role="tablist" aria-label="Letters" id="letterTabs">
+          <button type="button" class="tab" role="tab" data-letter="merchant" aria-selected="true"><span data-en="1 · To the merchant" data-ko="1 · 가맹점에">1 · To the merchant</span></button>
+          <button type="button" class="tab" role="tab" data-letter="issuer" aria-selected="false" tabindex="-1"><span data-en="2 · To the card issuer" data-ko="2 · 카드사에">2 · To the card issuer</span></button>
+          <button type="button" class="tab" role="tab" data-letter="escalate" aria-selected="false" tabindex="-1"><span data-en="3 · If nothing happens" data-ko="3 · 해결되지 않으면">3 · If nothing happens</span></button>
+        </div>
+        <label class="field">
+          <span class="field__label" id="letterTitle">Refund request to the merchant</span>
+          <textarea id="letterText" rows="18" spellcheck="true" aria-labelledby="letterTitle"></textarea>
+        </label>
+        <div class="btn-row">
+          <button type="button" class="btn btn--accent" id="copyLetter" data-en="Copy the letter" data-ko="편지 복사">Copy the letter</button>
+          <button type="button" class="btn" id="resetLetter" data-en="Rebuild from the desk" data-ko="데스크 내용으로 다시 만들기">Rebuild from the desk</button>
+          <button type="button" class="btn" id="downloadLetter" data-en="Download .txt" data-ko=".txt 내려받기">Download .txt</button>
+        </div>
+        <p class="sx-micro" data-en="You send it yourself. Chargeback does not contact any merchant, bank or regulator." data-ko="보내는 일은 직접 하시면 됩니다. Chargeback은 어떤 가맹점, 은행, 규제기관과도 연락하지 않습니다.">You send it yourself. Chargeback does not contact any merchant, bank or regulator.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sheet">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The one page you attach or post." data-ko="첨부하거나 우편으로 보낼 한 장.">The one page you attach or post.</h2>
+        <p data-en="This is the claim sheet, built from the file above. Print it, or choose “Save as PDF” in the print dialog. It fits one A4 sheet." data-ko="위 파일로 만든 청구 시트입니다. 인쇄하거나 인쇄 창에서 ‘PDF로 저장’을 고르세요. A4 한 장에 맞춰져 있습니다.">This is the claim sheet, built from the file above. Print it, or choose “Save as PDF” in the print dialog. It fits one A4 sheet.</p>
+      </div>
+      <div class="sheetWrap" data-sx-reveal>
+        <div class="sheetPaper">
+          <div class="sheet" id="sheetPreview"></div>
+        </div>
+        <div class="btn-row" style="justify-content:center">
+          <button type="button" class="btn btn--accent" id="printBtn2" data-en="Print this page" data-ko="이 페이지 인쇄">Print this page</button>
+          <a class="btn" href="#desk" data-en="Back to the desk" data-ko="데스크로 돌아가기">Back to the desk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="steps">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The five steps, in order." data-ko="순서대로 다섯 단계.">The five steps, in order.</h2>
+        <p data-en="A card dispute is a paper trail with a clock. Do these in order and the last one stops being a fight." data-ko="카드 분쟁은 기한이 붙은 서류의 연속입니다. 이 순서대로 하면 마지막 단계가 싸움이 되지 않습니다.">A card dispute is a paper trail with a clock. Do these in order and the last one stops being a fight.</p>
+      </div>
+      <ol class="steps-list">
+        <li>
+          <span class="no">01</span>
+          <h3 data-en="Check the charge" data-ko="결제 내역 확인">Check the charge</h3>
+          <p data-en="Match the statement line to the merchant, the amount and the date. Note whether you paid by credit or debit card, because that decides section 75 in the UK." data-ko="명세서의 한 줄을 가맹점, 금액, 날짜와 맞춰 보세요. 신용카드인지 체크카드인지 적어 두세요. 영국 제75조 적용 여부를 가릅니다.">Match the statement line to the merchant, the amount and the date. Note whether you paid by credit or debit card, because that decides section 75 in the UK.</p>
+        </li>
+        <li>
+          <span class="no">02</span>
+          <h3 data-en="Ask the merchant in writing" data-ko="가맹점에 서면으로 요청">Ask the merchant in writing</h3>
+          <p data-en="Use email or the contact form, not a phone call. State the amount, the date and what you want, and give them ten days. The written record is what your issuer asks for first." data-ko="전화가 아니라 메일이나 문의 폼으로 보내세요. 금액, 날짜, 원하는 바를 적고 10일 기한을 주세요. 카드사가 가장 먼저 요구하는 것이 바로 이 서면 기록입니다.</p>
+        </li>
+        <li>
+          <span class="no">03</span>
+          <h3 data-en="File the dispute with the issuer" data-ko="카드사에 이의 접수">File the dispute with the issuer</h3>
+          <p data-en="Call the number on the back of the card and send the written dispute the same day. Name the network code, the amount, the date and the evidence. In the US say that it is your written billing error notice under 15 U.S.C. 1666." data-ko="카드 뒷면 번호로 전화하고 같은 날 서면 이의를 보내세요. 카드망 코드, 금액, 날짜, 증거를 적으세요. 미국이라면 15 U.S.C. 1666에 따른 서면 청구 오류 통지서라고 밝히세요.">Call the number on the back of the card and send the written dispute the same day. Name the network code, the amount, the date and the evidence. In the US say that it is your written billing error notice under 15 U.S.C. 1666.</p>
+        </li>
+        <li>
+          <span class="no">04</span>
+          <h3 data-en="Keep paying the rest" data-ko="나머지 금액은 계속 결제">Keep paying the rest</h3>
+          <p data-en="Pay every charge you are not disputing, on time. In the US you may withhold the disputed amount once the written notice is received; in the UK the bank should not treat it as missed. A late payment on the rest hurts your credit." data-ko="이의하지 않는 금액은 제때 결제하세요. 미국에서는 서면 통지가 도착한 뒤 이의 금액을 내지 않아도 되고, 영국에서는 은행이 연체로 처리하면 안 됩니다. 나머지 금액을 늦게 내면 신용에 해가 됩니다.</p>
+        </li>
+        <li>
+          <span class="no">05</span>
+          <h3 data-en="Follow the clock and escalate" data-ko="기한을 쫓고 상위로">Follow the clock and escalate</h3>
+          <p data-en="In the US the issuer acknowledges within 30 days and resolves within two billing cycles (no later than 90 days). In the UK you get a final answer within 8 weeks, then the Financial Ombudsman Service within 6 months. Everywhere else, use the escalation letter the desk builds." data-ko="미국 카드사는 30일 안에 접수를 알리고 두 번의 결제 주기(최대 90일) 안에 결과를 냅니다. 영국은 8주 안에 최종 답변을 주고, 그 뒤 6개월 안에 Financial Ombudsman Service에 갈 수 있습니다. 그 밖의 국가에서는 데스크가 만든 불만·신고서를 쓰세요.">In the US the issuer acknowledges within 30 days and resolves within two billing cycles (no later than 90 days). In the UK you get a final answer within 8 weeks, then the Financial Ombudsman Service within 6 months. Everywhere else, use the escalation letter the desk builds.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
+      </div>
+      <details data-sx-reveal>
+        <summary data-en="Is a chargeback a legal right?" data-ko="차지백은 법적 권리인가요?">Is a chargeback a legal right?</summary>
+        <p data-en="In the United States the Fair Credit Billing Act (15 U.S.C. 1666) and Regulation Z (12 CFR 1026.13) give you a right to a written billing error investigation. In the United Kingdom, section 75 of the Consumer Credit Act 1974 is a statutory claim on a credit card purchase of £100 to £30,000, while chargeback itself runs under the card scheme rules. Elsewhere chargeback is a card-scheme arrangement. The issuer decides the case; a chargeback is not a guarantee." data-ko="미국에서는 Fair Credit Billing Act(15 U.S.C. 1666)와 Regulation Z(12 CFR 1026.13)이 서면 청구 오류 조사를 받을 권리를 줍니다. 영국에서는 Consumer Credit Act 1974 제75조가 신용카드 £100에서 £30,000 결제에 법정 청구권을 주고, 차지백 자체는 카드망 규정을 따릅니다. 그 밖의 국가에서 차지백은 카드망 약관의 제도입니다. 결정은 카드사가 하며, 차지백이 보장되는 것은 아닙니다.">In the United States the Fair Credit Billing Act (15 U.S.C. 1666) and Regulation Z (12 CFR 1026.13) give you a right to a written billing error investigation. In the United Kingdom, section 75 of the Consumer Credit Act 1974 is a statutory claim on a credit card purchase of £100 to £30,000, while chargeback itself runs under the card scheme rules. Elsewhere chargeback is a card-scheme arrangement. The issuer decides the case; a chargeback is not a guarantee.</p>
+      </details>
+      <details data-sx-reveal>
+        <summary data-en="How long do I have to dispute a card charge?" data-ko="카드 결제 이의는 언제까지 할 수 있나요?">How long do I have to dispute a card charge?</summary>
+        <p data-en="Visa and Mastercard generally give the issuer 120 days from the transaction date, or from the date the goods were due, the date you received them or the date a refund was due, with a cap of 540 days from the transaction. PayPal gives 180 days from the payment. In the US a written billing error notice must reach the issuer within 60 days after the statement that first showed the charge. In the UK a section 75 claim on a credit card can be brought within six years. Rules change: confirm the window with your issuer." data-ko="Visa와 Mastercard는 보통 거래일, 또는 배송 예정일·수령일·환불 예정일부터 120일을 주고, 거래일부터 540일이 상한입니다. PayPal은 결제일부터 180일입니다. 미국은 그 결제가 처음 찍힌 명세서가 나온 날부터 60일 안에 서면 청구 오류 통지가 카드사에 도착해야 합니다. 영국 제75조 청구는 신용카드 결제일부터 6년 안에 할 수 있습니다. 규정은 바뀌므로 접수 전에 카드사에 기한을 확인하세요.">Visa and Mastercard generally give the issuer 120 days from the transaction date, or from the date the goods were due, the date you received them or the date a refund was due, with a cap of 540 days from the transaction. PayPal gives 180 days from the payment. In the US a written billing error notice must reach the issuer within 60 days after the statement that first showed the charge. In the UK a section 75 claim on a credit card can be brought within six years. Rules change: confirm the window with your issuer.</p>
+      </details>
+      <details data-sx-reveal>
+        <summary data-en="Do I have to contact the merchant first?" data-ko="먼저 가맹점에 연락해야 하나요?">Do I have to contact the merchant first?</summary>
+        <p data-en="It is not always a formal requirement, but a written request to the merchant creates the record your card issuer will ask for, and many issuers will not open a dispute without it. The desk writes the merchant letter first, with a deadline, and then the chargeback request to the issuer." data-ko="항상 법적으로 요구되는 것은 아니지만, 가맹점에 서면 요청을 보내면 카드사가 요구하는 기록이 만들어지고, 많은 카드사가 그것 없이는 이의를 접수하지 않습니다. 데스크는 먼저 기한이 붙은 가맹점 편지를 쓰고, 그다음 카드사 차지백 신청서를 씁니다.">It is not always a formal requirement, but a written request to the merchant creates the record your card issuer will ask for, and many issuers will not open a dispute without it. The desk writes the merchant letter first, with a deadline, and then the chargeback request to the issuer.</p>
+      </details>
+      <details data-sx-reveal>
+        <summary data-en="Should I keep paying my card bill during the dispute?" data-ko="분쟁 중에도 카드 대금을 계속 내야 하나요?">Should I keep paying my card bill during the dispute?</summary>
+        <p data-en="Pay every charge you are not disputing, on time. In the US, once the issuer receives a written billing error notice you may withhold the disputed amount and related finance charges, and the issuer may not report it as delinquent or try to collect it while it investigates. In the UK the bank should not treat the disputed amount as missed. Never stop paying the rest of the balance." data-ko="이의하지 않는 금액은 제때 결제하세요. 미국에서는 서면 청구 오류 통지가 카드사에 도착하면 이의 금액과 관련 수수료를 내지 않아도 되고, 조사 중에는 연체로 보고하거나 추심할 수 없습니다. 영국에서는 은행이 이의 금액을 연체로 처리하면 안 됩니다. 나머지 잔액 결제를 멈추면 안 됩니다.">Pay every charge you are not disputing, on time. In the US, once the issuer receives a written billing error notice you may withhold the disputed amount and related finance charges, and the issuer may not report it as delinquent or try to collect it while it investigates. In the UK the bank should not treat the disputed amount as missed. Never stop paying the rest of the balance.</p>
+      </details>
+      <details data-sx-reveal>
+        <summary data-en="Can I dispute part of a charge?" data-ko="결제 금액의 일부만 이의할 수 있나요?">Can I dispute part of a charge?</summary>
+        <p data-en="Yes. Most networks allow a partial dispute, for example where the amount is wrong or one item never arrived. Enter the part you are disputing as the amount." data-ko="네. 대부분 카드망이 부분 이의를 허용합니다. 금액이 틀렸거나 여러 물건 중 하나가 오지 않은 경우입니다. 이의하는 부분의 금액을 적으세요.">Yes. Most networks allow a partial dispute, for example where the amount is wrong or one item never arrived. Enter the part you are disputing as the amount.</p>
+      </details>
+      <details data-sx-reveal>
+        <summary data-en="What about a subscription I forgot to cancel?" data-ko="해지하는 걸 잊은 구독은요?">What about a subscription I forgot to cancel?</summary>
+        <p data-en="If you cancelled and were still charged, use the cancelled recurring reason (Visa 13.2). If you did not cancel, the charge is usually valid: cancel now, ask the merchant for a goodwill refund, and dispute only the charges made after your cancellation." data-ko="해지했는데도 결제됐다면 ‘해지 뒤 결제’ 사유(Visa 13.2)를 쓰세요. 해지하지 않았다면 보통 그 결제는 유효합니다. 지금 해지하고 가맹점에 선의의 환불을 요청하며, 해지 이후에 결제된 것만 이의하세요.">If you cancelled and were still charged, use the cancelled recurring reason (Visa 13.2). If you did not cancel, the charge is usually valid: cancel now, ask the merchant for a goodwill refund, and dispute only the charges made after your cancellation.</p>
+      </details>
+      <details data-sx-reveal>
+        <summary data-en="Does Chargeback read my statement, contact my bank or give legal advice?" data-ko="명세서를 읽거나 은행에 연락하나요? 법률 자문인가요?">Does Chargeback read my statement, contact my bank or give legal advice?</summary>
+        <p data-en="No. It does not connect to any bank, does not read a statement or upload, does not contact a merchant or issuer, and gives no legal advice. It is a rule desk on the facts you type: you copy or download the letters and send them yourself." data-ko="아니요. 어떤 은행과도 연결하지 않고, 명세서를 읽거나 업로드하지 않으며, 가맹점이나 카드사에 연락하지 않고, 법률 자문도 아닙니다. 직접 적은 사실로 돌아가는 규정 데스크입니다. 편지를 복사하거나 내려받아 직접 보내세요.">No. It does not connect to any bank, does not read a statement or upload, does not contact a merchant or issuer, and gives no legal advice. It is a rule desk on the facts you type: you copy or download the letters and send them yourself.</p>
+      </details>
+      <details data-sx-reveal>
+        <summary data-en="Where is my information stored?" data-ko="내 정보는 어디에 저장되나요?">Where is my information stored?</summary>
+        <p data-en="Only in this browser, in local storage under chargeback.v1. There is no account, no upload, no analytics and no third-party script. Clearing the site data or pressing Clear everything removes it, so export the JSON backup if you want to keep the file." data-ko="이 브라우저의 로컬 저장소 chargeback.v1에만 저장됩니다. 계정도, 업로드도, 분석 도구도, 외부 스크립트도 없습니다. 사이트 데이터를 지우거나 ‘모두 지우기’를 누르면 사라지므로, 남겨 두려면 JSON 백업을 내려받으세요.">Only in this browser, in local storage under chargeback.v1. There is no account, no upload, no analytics and no third-party script. Clearing the site data or pressing Clear everything removes it, so export the JSON backup if you want to keep the file.</p>
+      </details>
+      <p class="disclaimer" data-en="Chargeback is a checklist and letter desk on the facts you type, not legal or financial advice. It does not read statements, does not contact any bank or merchant, and does not promise a refund. Card network rules and national time limits change: confirm them with your issuer before filing." data-ko="Chargeback은 직접 적은 사실로 돌아가는 체크리스트·편지 데스크이며 법률·재무 자문이 아닙니다. 명세서를 읽지 않고, 어떤 은행·가맹점과도 연락하지 않으며, 환불을 약속하지 않습니다. 카드망 규정과 국가별 기한은 바뀌므로 접수 전에 카드사에 확인하세요.">Chargeback is a checklist and letter desk on the facts you type, not legal or financial advice. It does not read statements, does not contact any bank or merchant, and does not promise a refund. Card network rules and national time limits change: confirm them with your issuer before filing.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Chargeback · the card dispute desk" data-ko="Chargeback · 카드분쟁 데스크">Chargeback · the card dispute desk</p>
+        <h2 class="sx-mega__head" data-en="The bank never mentions the window. The window still closes." data-ko="은행은 기한을 말해 주지 않습니다. 기한은 그대로 닫힙니다.">The bank never mentions the window. The window still closes.</h2>
+        <p class="sx-mega__pitch" data-en="One purchase in, one verdict out: the network code, the deadline, the amount, the evidence, three letters and a one-page sheet. Free, in the tab, with nothing uploaded." data-ko="결제 하나를 넣으면 판정 하나가 나옵니다. 카드망 코드, 마감일, 금액, 증거, 세 통의 편지와 한 장 시트. 탭 안에서 무료로, 업로드 없이 씁니다.">One purchase in, one verdict out: the network code, the deadline, the amount, the evidence, three letters and a one-page sheet. Free, in the tab, with nothing uploaded.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open the dispute desk" data-ko="분쟁 데스크 열기">Open the dispute desk</span></a>
+          <a class="sx-btn sx-btn--ghost" href="https://kismet43.gumroad.com/l/halftone-all-access" target="_blank" rel="noopener"><span data-en="All-Access Bundle, $49" data-ko="All-Access Bundle, $49">All-Access Bundle, $49</span></a>
+        </div>
+        <p class="sx-micro" data-en="No account · no upload · works with the network off · .ics, JSON and a one-page A4 sheet." data-ko="계정 없음 · 업로드 없음 · 네트워크 없이도 동작 · .ics, JSON, A4 한 장 시트.">No account · no upload · works with the network off · .ics, JSON and a one-page A4 sheet.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Open the dispute file" data-ko="분쟁 파일 열기">Open the dispute file</a><span data-en="Purchase, reason, evidence" data-ko="결제, 사유, 증거">Purchase, reason, evidence</span></li>
+            <li><a href="#letters" data-en="Three letters" data-ko="세 통의 편지">Three letters</a><span data-en="Merchant, issuer, escalation" data-ko="가맹점, 카드사, 상위 기관">Merchant, issuer, escalation</span></li>
+            <li><a href="#sheet" data-en="The one-page sheet" data-ko="한 장 시트">The one-page sheet</a><span data-en="A4 to attach or post" data-ko="첨부·우편용 A4">A4 to attach or post</span></li>
+            <li><a href="#faq" data-en="Questions" data-ko="자주 묻는 질문">Questions</a><span data-en="What Chargeback is and is not" data-ko="Chargeback이 하는 일과 하지 않는 일">What Chargeback is and is not</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/gate/">Gate</a><span data-en="A delayed flight, what it is worth" data-ko="지연된 항공편 보상 계산">A delayed flight, what it is worth</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/bureau/">Bureau</a><span data-en="Credit report errors, 7 years and 180 days" data-ko="신용보고서 오류와 7년·180일">Credit report errors, 7 years and 180 days</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/care/">Care</a><span data-en="The family care desk and the ER page" data-ko="가족 돌봄 데스크, 응급실 한 장">The family care desk and the ER page</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/bamgil/">Bamgil</a><span data-en="Seoul night walk-home map and safety score" data-ko="서울 야간 귀가 지도, 동네 안전도">Seoul night walk-home map and safety score</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/hoecha/">Hoecha</a><span data-en="Korean PT and pilates studio ledger" data-ko="1인 필라테스·PT 수강권·출결 장부">Korean PT and pilates studio ledger</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Thirty-two small browser tools" data-ko="작은 브라우저 도구 32개">Thirty-two small browser tools</span></li>
+            <li><a href="https://kismet43.gumroad.com/l/halftone-all-access" target="_blank" rel="noopener" data-en="All-Access Bundle" data-ko="All-Access Bundle">All-Access Bundle</a><span data-en="All 17 working kits, $49" data-ko="17종 작업 키트 전체, $49">All 17 working kits, $49</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/gate/privacy.html" data-en="Gate privacy" data-ko="Gate 개인정보">Gate privacy</a><span data-en="The same local-first rule" data-ko="같은 로컬 우선 원칙">The same local-first rule</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/store/" data-en="The store" data-ko="스토어">The store</a><span data-en="Workbooks and kits" data-ko="워크북과 키트">Workbooks and kits</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word sx-mega__word--long" aria-hidden="true">Chargeback</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Chargeback · a tool from Offprint Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<section class="sheet printSheet" id="printSheet" aria-hidden="true"></section>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

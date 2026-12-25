@@ -1,0 +1,17 @@
+{
+  "name": "Chargeback: the card dispute desk",
+  "short_name": "Chargeback",
+  "description": "Maps a card dispute to the network reason code, counts the 120-day window from the right date, checks the US FCBA and UK section 75 clocks, drafts three letters and prints a one-page sheet.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#b45309",
+  "lang": "en",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
