@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card chargeback: the 120 days run from one of four dates, and the reason code decides what you attach</title>
+<meta name="description" content="Visa and Mastercard give the issuer 120 days from a date that depends on what went wrong, capped at 540 days from the purchase. This guide maps twelve disputes to the Visa condition and Mastercard reason code, works six purchases on a 26 December 2026 calendar, and gives the evidence list and the 30-minute sequence.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/chargeback-deadline-reason-code/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#130f0f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="Card chargeback: the date the 120 days run from, and the code that decides the evidence">
+<meta property="og:description" content="Four anchor dates, the 540-day cap, twelve reason codes, the US 60-day notice date that expires first, six worked purchases and the 30-minute sequence.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/chargeback-deadline-reason-code/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Card chargeback: the date the 120 days run from, and the code that decides the evidence">
+<meta name="twitter:description" content="Published 26 December 2026">
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/assets/og.png">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Card chargeback: the 120 days run from one of four dates, and the reason code decides what you attach",
+      "description": "Visa and Mastercard give the issuer 120 days from a date that depends on what went wrong, capped at 540 days from the purchase. This guide maps twelve disputes to the Visa condition and Mastercard reason code, works six purchases on a 26 December 2026 calendar, and gives the evidence list and the 30-minute sequence.",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "en",
+      "articleSection": "Money",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/chargeback-deadline-reason-code/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/chargeback-deadline-reason-code/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Money",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Card chargeback: the date and the reason code",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/chargeback-deadline-reason-code/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long do I have to dispute a card charge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Visa and Mastercard give the issuer 120 days from the payment date, the date delivery was due, the day you received the goods or the date a refund was due, capped at 540 days from the purchase. PayPal allows 180 days. In the US the written billing error notice runs 60 days from the statement that first showed the charge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the 60-day Fair Credit Billing Act deadline replace the 120-day window?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It protects a separate right: a written investigation, and the chance to withhold the disputed amount. It runs from the statement that first showed the charge. In the sofa example it was due on 20 November 2026 while the card window stayed open to 12 February 2027."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does section 75 apply in the UK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a credit card purchase of £100 to £30,000 the issuer is jointly liable with the supplier, for 6 years from the purchase. Debit and prepaid cards are outside it. The bank has 8 weeks to answer, and the Financial Ombudsman Service is free for 6 months after that."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a chargeback guaranteed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The issuer decides on the documents and the card scheme rules, the merchant can answer, and the outcome can go either way. A written request to the merchant and the five or six documents the code asks for are what the decision turns on."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="https://kmisuk9999-stack.github.io/kKk/blog/">Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Blog</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">Hub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">Store</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Money</a></p>
+  <h1>Card chargeback: the 120 days run from one of four dates, and the reason code decides what you attach</h1>
+  <p class="standfirst">An order that never arrived is not counted from the day you paid. For a delivery that never came the clock runs from the last day delivery was due: on a 26 December 2026 calendar that moves a $1,240 sofa's deadline from 11 January 2027 to 12 February 2027. The reason code your issuer files fixes both the date and the documents the case is decided on. This guide sets out the four anchor dates, the 540-day cap, the US 60-day notice date that often expires first, six purchases worked from the Chargeback desk, the twelve reasons and the sequence that takes 30 minutes.</p>
+  <div class="article-meta">
+    <span>Published 26 December 2026</span>
+    <span>4 min read</span>
+    <span>chargeback &middot; card dispute &middot; reason code &middot; FCBA</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<h2>The date the 120 days run from</h2>
+
+<p class="lede">Visa and Mastercard give the issuer 120 days to file a chargeback for most consumer claims. The date that starts those 120 days depends on what went wrong.</p>
+
+<ul>
+<li><b>Paid date</b>: a subscription charged after you cancelled, a duplicate, a wrong amount, a charge you did not make.</li>
+<li><b>Due date</b>: goods that never arrived, a service or event cancelled.</li>
+<li><b>Receipt day</b>: not as described, defective, counterfeit, misrepresented.</li>
+<li><b>Refund due date</b>: a refund promised and never paid.</li>
+</ul>
+
+<div class="table-wrap"><table>
+<thead><tr><th>What went wrong</th><th>Code</th><th>Clock from</th><th>On the 26 Dec 2026 calendar</th></tr></thead>
+<tbody>
+<tr><td>Goods never arrived</td><td>Visa 13.1</td><td>Due date</td><td>15 Oct 2026 + 120 = 12 Feb 2027</td></tr>
+<tr><td>Not as described</td><td>Visa 13.3</td><td>Receipt day</td><td>7 Sep 2026 + 120 = 5 Jan 2027</td></tr>
+<tr><td>Charged after cancelling</td><td>Visa 13.2</td><td>Paid date</td><td>28 Nov 2026 + 120 = 28 Mar 2027</td></tr>
+<tr><td>Refund promised, not paid</td><td>Mastercard 4853</td><td>Refund due date</td><td>1 Aug 2026 + 120 = 29 Nov 2026</td></tr>
+</tbody>
+</table></div>
+
+<p>The networks cap the filing at 540 days from the purchase, and PayPal counts 180 days from the payment. A $320 order paid on 13 August 2025 with delivery due 16 December 2026 runs to 15 April 2027 on the anchor, but the 540-day cap is 4 February 2027: 40 days left on 26 December 2026. The free <a href="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/">Chargeback desk</a> does this arithmetic on the dates you type.</p>
+
+<h2>The reason code decides the clock and the evidence</h2>
+
+<p>The issuer files under a code: a Visa dispute condition or a Mastercard reason code. The code fixes the anchor date and the documents the case is decided on.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>The problem</th><th>Visa</th><th>Mastercard</th><th>Clock from</th></tr></thead>
+<tbody>
+<tr><td>Goods or service never arrived</td><td>13.1</td><td>4853</td><td>Due</td></tr>
+<tr><td>Not as described</td><td>13.3</td><td>4853</td><td>Received</td></tr>
+<tr><td>Defective or broken</td><td>13.3</td><td>4853</td><td>Received</td></tr>
+<tr><td>Charged after cancelling</td><td>13.2</td><td>4853</td><td>Paid</td></tr>
+<tr><td>Refund promised, not paid</td><td>13.6</td><td>4853</td><td>Refund due</td></tr>
+<tr><td>Charged twice</td><td>12.6</td><td>4834</td><td>Paid</td></tr>
+<tr><td>Amount differs from the price</td><td>12.5</td><td>4834</td><td>Paid</td></tr>
+<tr><td>Charge I did not make</td><td>10.4</td><td>4837</td><td>Paid</td></tr>
+<tr><td>Counterfeit goods</td><td>13.4</td><td>4853</td><td>Received</td></tr>
+<tr><td>Misrepresented offer</td><td>13.5</td><td>4853</td><td>Received</td></tr>
+<tr><td>Service or event cancelled</td><td>13.7</td><td>4853</td><td>Due</td></tr>
+<tr><td>Something else</td><td>13.3</td><td>4853</td><td>Paid</td></tr>
+</tbody>
+</table></div>
+
+<p>The code also sets the evidence: not received asks for the receipt, statement, promised delivery date, messages and tracking; cancelled recurring for the trial proof and cancellation email; refund not paid for the cancellation email, messages and promised refund date; unauthorized for the bank or police report. Two of the twelve run from the due date, four from receipt, one from the refund date and five from the paid date. Amex uses the Visa names here, Discover the Mastercard numbers, and PayPal has its own 180-day claim.</p>
+
+<h2>Six purchases on the 26 December 2026 calendar</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Purchase</th><th>Amount</th><th>Code</th><th>Clock from</th><th>Deadline</th><th>Days left</th></tr></thead>
+<tbody>
+<tr><td>Sofa, delivery missed, US Visa</td><td>$1,240</td><td>Visa 13.1</td><td>15 Oct 2026</td><td>12 Feb 2027</td><td>48</td></tr>
+<tr><td>Trial cancelled, still charged, EU Visa</td><td>€59.90</td><td>Visa 13.2</td><td>28 Nov 2026</td><td>28 Mar 2027</td><td>92</td></tr>
+<tr><td>Concert cancelled, refund due 1 Aug 2026, UK Mastercard</td><td>£480</td><td>Mastercard 4853</td><td>1 Aug 2026</td><td>29 Nov 2026</td><td>-27</td></tr>
+<tr><td>Dinner charged twice, US Visa</td><td>$89.50</td><td>Visa 12.6</td><td>5 Dec 2026</td><td>4 Apr 2027</td><td>99</td></tr>
+<tr><td>Not as described, received 7 Sep 2026, US Visa</td><td>$260</td><td>Visa 13.3</td><td>7 Sep 2026</td><td>5 Jan 2027</td><td>10</td></tr>
+<tr><td>Paid 13 Aug 2025, delivery due 16 Dec 2026, US Visa</td><td>$320</td><td>Visa 13.1</td><td>16 Dec 2026</td><td>4 Feb 2027 (cap)</td><td>40</td></tr>
+</tbody>
+</table></div>
+
+<p><b>The sofa has 48 days left, and its US notice date is gone.</b> The written billing error notice under the Fair Credit Billing Act was due on 20 November 2026, 36 days ago, because its 60 days run from the 21 September 2026 statement. Only the card network chargeback remains.</p>
+
+<p><b>The concert's card window closed 27 days ago.</b> At £480 on a credit card it is inside the £100 to £30,000 range, so section 75 stays open 6 years from the purchase, to 10 June 2032 (1,993 days). A flight with a promised refund sits beside this clock in <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/flight-delay-compensation-eu261/">flight delay compensation</a>.</p>
+
+<p><b>The dinner has two dates, and the earlier one wins.</b> The network deadline is 4 April 2027 (99 days); a US written notice by 6 February 2027 (42 days) protects the statutory right.</p>
+
+<p>Two edges: a £480 UK debit card gets no section 75, so the due-date window (26 November 2026 to 26 March 2027, 90 days) is the only route. A $412.30 charge not recognised, paid 17 December 2026, runs to 16 April 2027 (111 days), with a US notice date of 19 February 2027.</p>
+
+<h2>What national law adds</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Country</th><th>What the law adds</th><th>Clock</th><th>If the issuer refuses</th></tr></thead>
+<tbody>
+<tr><td>United States</td><td>Fair Credit Billing Act, 15 U.S.C. 1666: written notice; the disputed amount may be withheld</td><td>60 days from the statement; acknowledge 30 days; resolve in at most 90 days</td><td>CFPB, consumerfinance.gov/complaint</td></tr>
+<tr><td>United Kingdom</td><td>Section 75, Consumer Credit Act 1974: credit card only, £100 to £30,000</td><td>6 years from purchase; final answer in 8 weeks</td><td>Financial Ombudsman Service, free, 6 months</td></tr>
+<tr><td>EU and EEA</td><td>Consumer Rights Directive 2011/83/EU: 14-day withdrawal</td><td>14 days from delivery; refund in 14 days</td><td>European Consumer Centre</td></tr>
+</tbody>
+</table></div>
+
+<p>Canada and Australia use the same 120 days, with OBSI and AFCA free if the bank refuses. A charge you did not make: US credit cards cap liability at $50 (15 U.S.C. 1643), debit $50 within 2 business days and up to $500 later; UK banks refund immediately (Payment Services Regulations 2017, reg. 76); EU PSD2 article 73 caps it at €50 before you report. Report it the same day and freeze the card.</p>
+
+<h2>Five ways a winnable dispute gets refused</h2>
+
+<ol>
+<li><b>Counting from the paid date on a delivery that never came.</b> For the sofa that gives 11 January 2027 instead of 12 February 2027: 32 days lost.</li>
+<li><b>Using the wrong reason.</b> A charge after cancelling is Visa 13.2 from the paid date; filed as 13.1 it leans on a delivery date and a different evidence list. The cancellation letter is in <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/cancel-gym-membership-letter/">the gym cancellation guide</a>, the renewal date in <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/annual-auto-renewal-notice-deadline/">the auto-renewal guide</a>.</li>
+<li><b>Letting the US notice date pass while the card window looks open.</b> The sofa's was 20 November 2026; the window runs to 12 February 2027.</li>
+<li><b>Attaching the order confirmation alone.</b> Each code wants five or six documents, including the promised date, the messages and the cancellation email.</li>
+<li><b>Phoning the merchant and stopping there.</b> The issuer asks whether you asked in writing. Send the merchant letter first, with a 10-day reply date and the window date, then the issuer letter.</li>
+</ol>
+
+<h2>The 30-minute sequence</h2>
+
+<ol>
+<li>Write down the paid date, statement date, due date and receipt date.</li>
+<li>Pick one of the twelve reasons and note the code.</li>
+<li>Add 120 days to the anchor; check the 540-day cap; in the US add 60 days to the statement date.</li>
+<li>Collect the five or six core documents for that code.</li>
+<li>Send the merchant letter: amount, date, what went wrong, a refund request, a reply date 10 days out and the window date.</li>
+<li>Send the issuer letter: code, anchor date, window date, evidence.</li>
+<li>Calendar the deadline, the acknowledgement date (30 days US, 8 weeks UK) and the resolve date (90 days US).</li>
+<li>If the issuer misses a date or refuses, escalate: CFPB, FOS, OBSI, AFCA or ECC-Net.</li>
+</ol>
+
+<h2>Questions</h2>
+
+<h3>How long do I have to dispute a card charge?</h3>
+<p>Visa and Mastercard give the issuer 120 days from the payment date, the date delivery was due, the day you received the goods or the date a refund was due, capped at 540 days from the purchase. PayPal allows 180 days. In the US the written billing error notice runs 60 days from the statement that first showed the charge.</p>
+
+<h3>Does the 60-day Fair Credit Billing Act deadline replace the 120-day window?</h3>
+<p>No. It protects a separate right: a written investigation, and the chance to withhold the disputed amount. It runs from the statement that first showed the charge. In the sofa example it was due on 20 November 2026 while the card window stayed open to 12 February 2027.</p>
+
+<h3>When does section 75 apply in the UK?</h3>
+<p>For a credit card purchase of £100 to £30,000 the issuer is jointly liable with the supplier, for 6 years from the purchase. Debit and prepaid cards are outside it. The bank has 8 weeks to answer, and the Financial Ombudsman Service is free for 6 months after that.</p>
+
+<h3>Is a chargeback guaranteed?</h3>
+<p>No. The issuer decides on the documents and the card scheme rules, the merchant can answer, and the outcome can go either way. A written request to the merchant and the five or six documents the code asks for are what the decision turns on.</p>
+
+
+<p class="note"><b>Sources (checked December 2026)</b></p>
+<p class="note">Card network rules: Visa dispute conditions and dispute rules (Visa, 24 October 2026); Mastercard Chargeback Guide (120 days from the central settlement, delivery, cancellation or refund date, with a 540-day cap); American Express dispute reasons; PayPal Buyer Protection (180 days from the payment). Statute and regulation: Fair Credit Billing Act, 15 U.S.C. 1666, and Regulation Z, 12 CFR 1026.13 (60 days after the statement that first showed the charge; acknowledgement within 30 days; resolution within two complete billing cycles, no later than 90 days; the disputed amount may be withheld while the issuer investigates); 15 U.S.C. 1643 ($50 credit card liability cap); Consumer Credit Act 1974, section 75 (United Kingdom: credit card only, £100 to £30,000, six years); Payment Services Regulations 2017, regulation 76; PSD2 article 73 (EUR 50 before reporting); Directive 2011/83/EU (14-day withdrawal for a distance sale, refund within 14 days); Australian Consumer Law; Ombudsman for Banking Services and Investments (Canada); Australian Financial Complaints Authority; Financial Ombudsman Service (8-week final response, 6 months to refer); Consumer Financial Protection Bureau (consumerfinance.gov/complaint). All dates, days and amounts in the tables come from work/daily-1226-revenue/calc_chargeback.py, which runs the Chargeback core engine (apps/chargeback/core.js) with today fixed at 26 December 2026 and writes chargeback-calc-1226.json; every printed figure is asserted in that script. This guide is general information, not legal or financial advice. Card network rules and national time limits change: confirm the window and the reason code with your issuer before filing.</p>
+</div></div>
+
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">Nothing to install</p>
+  <h2>Chargeback: one purchase in, one deadline out</h2>
+  <p>Type the amount, the date you paid, the statement date and the date delivery or a refund was due. Chargeback picks the Visa condition or Mastercard reason code, counts the 120 days and the 540-day cap, checks the US 60-day notice date and UK section 75, then drafts the merchant letter, the issuer letter and the escalation, with a one-page claim sheet and an .ics calendar. No account, no upload, nothing leaves the tab.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/">Open Chargeback &rarr;</a>
+  <p>The <a href="https://kismet43.gumroad.com/l/all-access-bundle">$49 All-Access Bundle</a> collects all 17 titles on the store: the 12 $19 claim and letter kits (Extra, Panel, Unsent, Docket, Notice, Opener, Gate, Debrief, Excess, Owed, Itemize, Bureau), the 4 creator workbooks and Hoecha Pro. Bought one at a time the list is $292.</p>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/flight-delay-compensation-eu261/">Flight delay compensation: what EU261 pays, what the airline's excuse is worth, and the letter that asks for it<span>11 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/cancel-gym-membership-letter/">The gym cancellation letter that actually ends the contract<span>11 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/annual-auto-renewal-notice-deadline/">The annual auto-renewal notice deadline: one date a year decides the next twelve months<span>10 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">Hospital bill errors: how to audit an itemized bill against your EOB, the federal clocks, and the six letters that get a correction<span>31 min</span></a></li>
+  </ul>
+</nav>
+
+</article>
+</main>
+
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send and the money around them: documents, deadlines, pay, health costs and the letters that follow.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/">Chargeback: the card dispute desk.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/gate/">Gate: the flight delay desk.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/bureau/">Bureau: the credit report error desk.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize: the hospital bill audit desk.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">The store</a>
+    </div>
+    <p class="colophon">Written and built by hand. Static HTML and CSS: no cookies, no analytics, no third-party scripts. Not legal, medical or financial advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>

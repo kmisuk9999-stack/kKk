@@ -5,8 +5,16 @@
     <link>https://kmisuk9999-stack.github.io/kKk/blog/</link>
     <description>Practical guides to photo metadata, CSV and SQL, PDF pages and QR campaigns — written for the files people actually have to send, and the money around them.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 01:13:58 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 05:03:40 +0900</lastBuildDate>
     <atom:link href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Card chargeback: the 120 days run from one of four dates, and the reason code decides what you attach</title>
+    <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/chargeback-deadline-reason-code/</link>
+    <guid isPermaLink="true">https://kmisuk9999-stack.github.io/kKk/blog/posts/chargeback-deadline-reason-code/</guid>
+    <pubDate>Sat, 26 Dec 2026 05:03:40 +0900</pubDate>
+    <category>Money</category>
+    <description>Visa and Mastercard give the issuer 120 days from a date that depends on what went wrong, capped at 540 days from the purchase. This guide maps twelve disputes to the Visa condition and Mastercard reason code, works six purchases on a 26 December 2026 calendar, and gives the evidence list and the 30-minute sequence.</description>
+  </item>
   <item>
     <title>Credit freeze, credit lock or fraud alert: what 15 U.S.C. 1681c-1 makes free, the one-hour thaw, what a freeze stops, and the letters that put it in place</title>
     <link>https://kmisuk9999-stack.github.io/kKk/blog/posts/credit-freeze-vs-credit-lock-fraud-alert/</link>
