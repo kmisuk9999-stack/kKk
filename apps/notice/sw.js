@@ -1,5 +1,5 @@
 /* Notice — offline copy of the page itself. No data is ever cached or sent. */
-var CACHE = "notice-v2";
+var CACHE = "notice-v3";
 var SHELL = [
   "./", "./index.html", "./app.css", "./app.js", "./core.js",
   "./privacy.html", "./manifest.webmanifest", "./assets/icon.svg",
