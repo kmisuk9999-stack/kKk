@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Issue a Sieve Pro licence key with the development signing key.
+"""Issue a Sieve Pro licence key with the production signing key.
 
     python3 tools/make_license.py --email buyer@example.com --days 365
 

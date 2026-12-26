@@ -10,7 +10,7 @@ export const LIMITS = {
 
 export const PRODUCTS = [
   { id: 'free', name: 'Free', price: '$0', cadence: 'forever' },
-  { id: 'pro', name: 'Pro', price: '$6', cadence: 'per month', alt: '$49 once, launch price' },
+  { id: 'pro', name: 'Pro', price: '$6', cadence: 'per month, planned', alt: '$49 once, planned — not on sale yet' },
 ];
 
 function read() {

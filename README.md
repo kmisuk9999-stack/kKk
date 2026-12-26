@@ -128,8 +128,9 @@ npx vercel --prod        # "Other" framework preset, no build command, output = 
 
 ### Before you point a domain at it
 
-1. Rotate the licence key: `python3 tools/rotate-keys.py` (see *Payments*). The development
-   signing key is git-ignored and never published.
+1. The licence signing key was rotated on 2026-12-27 (`tools/rotate-keys.py`); the private
+   key lives in `tools/dev-keys/`, is git-ignored and never published. Rotate again only
+   after re-issuing the demo licence and any buyer licences.
 2. Update the `<title>`/OG tags and the footer year if you want.
 
 ---
@@ -157,7 +158,8 @@ payload = {"v":1,"p":"sieve-pro","sub":"buyer@example.com","iat":1730000000,"exp
 works offline, never phones home, and buying one reveals nothing about the buyer's files.
 
 Try it: the Upgrade dialog has a **Use the demo licence** button, and
-`tools/make_license.py` issues real keys with the development signing key:
+`tools/make_license.py` issues real keys with the production signing key (kept in
+`tools/dev-keys/`, git-ignored):
 
 ```bash
 python3 tools/make_license.py --email you@example.com --days 365
@@ -165,8 +167,14 @@ python3 tools/make_license.py --email you@example.com --days 365
 
 ### Wiring a real checkout (Lemon Squeezy, ~20 minutes)
 
+> **Status (2026-12-27): Sieve Pro is not on sale yet.** No checkout is connected, so the
+> pricing card is marked *Coming soon*, the JSON-LD offers list only the free plan, and the
+> Upgrade dialog explains that nothing is charged and offers the demo licence. When a
+> checkout exists, update the pricing card (`#pricing-upgrade`), the modal in `src/app.js`,
+> and restore the Pro offer in the landing page's JSON-LD.
+
 1. Create a product in Lemon Squeezy: *Sieve Pro*, $6/month with a $49 lifetime variant.
-2. Copy the checkout URL and put it behind the “Get a licence key” button
+2. Copy the checkout URL and put it behind the “Preview Pro features” button
    (`#pricing-upgrade` in `index.html`, and the modal in `src/app.js`).
 3. Add a webhook endpoint for `order_created` on any small host — a Cloudflare Worker is free:
 

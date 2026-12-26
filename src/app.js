@@ -879,30 +879,30 @@ export class App {
     const pill = this.el.planPill;
     pill.textContent = this.state.pro ? 'Pro' : 'Free';
     pill.classList.toggle('is-pro', this.state.pro);
-    pill.title = this.state.pro ? `Pro licence — ${this.state.licencedUntil}` : 'Free plan — click for Pro';
+    pill.title = this.state.pro ? `Pro licence — ${this.state.licencedUntil}` : 'Free plan — about Pro';
   }
 
   openUpgrade(feature) {
     const body = document.createElement('div');
     body.innerHTML = `
-      <p>${feature ? `<b>${escapeHtml(feature)}</b> is part of Pro. ` : ''}Sieve is free for everyday files. Pro removes the row limit and adds batch exports plus workspace backup.</p>
+      <p>${feature ? `<b>${escapeHtml(feature)}</b> is part of Pro. ` : ''}Sieve is free for everyday files. Pro lifts the row limit to 500,000 rows and adds 2× PNG chart export, batch CSV export of every table and workspace backup.</p>
       <div class="licence-state" id="licence-state">${this.state.pro ? `Pro active — ${escapeHtml(this.state.licencedUntil)}` : 'Free plan — up to 50,000 rows per file'}</div>
+      <p style="font-size:12px"><b>Pro is not on sale yet.</b> There is no checkout and nothing is charged today. To try the Pro features now, use the demo licence below — it stays in this browser. A licence key is checked offline with a public key (ECDSA P-256), so no request is made and nothing is tied to your files.</p>
       <div class="field">
         <label for="licence-input">Licence key</label>
         <textarea id="licence-input" placeholder="SV1.…" spellcheck="false">${escapeHtml(settings.licence || '')}</textarea>
       </div>
-      <p style="font-size:12px">The key is checked offline with a public key (ECDSA P-256). No request is made, nothing is tied to your files. Checkout is not connected in this build — paste a key from your purchase email.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-ghost btn-sm" id="try-demo">Use the demo licence</button>
         <button class="btn btn-ghost btn-sm" id="remove-licence">Remove licence</button>
       </div>
     `;
     const modal = this.openModal({
-      title: 'Sieve Pro',
+      title: 'Sieve Pro — coming soon',
       body,
       footer: [
         buttonEl('Close', 'btn btn-ghost', () => this.closeModal()),
-        buttonEl('Verify key', 'btn btn-primary', async () => {
+        buttonEl('Apply key', 'btn btn-primary', async () => {
           const input = body.querySelector('#licence-input');
           const stateEl = body.querySelector('#licence-state');
           const result = await verifyLicence(input.value);
