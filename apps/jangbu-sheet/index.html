@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>틈새 시장 3일 검증 시트 · 장부 도감 무료 자료</title>
+<meta name="description" content="만들기 전에 3일이면 충분합니다. 후보 업종 3개를 고르는 기준, 커뮤니티에서 반복 질문 10개를 걷는 표, 사람 3명에게 묻는 질문 7개, 판정 신호 6개와 가격 계산 공식을 담은 A4 시트." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/jangbu-sheet/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/jangbu-sheet/" />
+<meta property="og:site_name" content="장부 도감" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="틈새 시장 3일 검증 시트 | 장부 도감 무료 자료" />
+<meta property="og:description" content="인터뷰 3명으로 팔릴 아이디어를 가려내는 질문과 판정표. 후보 업종 3개 고르기, 반복 질문 10개 걷기, 질문 7개, 판정 신호 6개와 가격 공식. A4 1장." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="틈새 시장 3일 검증 시트 | 장부 도감 무료 자료" />
+<meta name="twitter:description" content="만들기 전에 3일이면 충분합니다. 인터뷰 3명으로 팔릴 아이디어를 가려내는 질문과 판정표, A4 한 장." />
+<style>
+  :root { --ink:#1f1c18; --ink2:#4a433a; --ink3:#857a6c; --line:#ded5c5; --bg:#f4efe6; --card:#fffdf9; --accent:#9c3d27; --soft:#faf3e8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing:-0.012em; word-break:keep-all; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 26px 16px 70px; }
+  .hero { background: var(--ink); color:#fff; border-radius: 20px; padding: 30px 30px 26px; margin-bottom: 16px; }
+  .kicker { font-size: 12.5px; letter-spacing: .08em; color:#c9bfae; font-weight:700; }
+  .hero h1 { font-family:"Noto Serif KR","Nanum Myeongjo",Georgia,serif; font-size: 34px; line-height:1.3; letter-spacing:-0.03em; margin: 8px 0 10px; }
+  .hero p { color:#d8cfc0; font-size: 15.5px; margin: 0 0 14px; max-width: 600px; }
+  .hero .btn { display:inline-block; background:#fff; color:var(--ink); font-weight:800; font-size:14px; text-decoration:none; padding:10px 18px; border-radius:10px; }
+  .hero .btn-pdf { background:transparent; color:#fff; border:1px solid #8a7f6d; margin-left:8px; }
+  .sheet { background: var(--card); border:1px solid var(--line); border-radius: 18px; padding: 28px 30px 26px; box-shadow: 0 14px 36px -28px rgba(60,40,20,.4); }
+  h2 { font-size: 20px; letter-spacing:-0.025em; margin: 26px 0 8px; padding-top: 4px; }
+  h2:first-child { margin-top: 0; }
+  h2 small { font-size: 12.5px; color: var(--ink3); font-weight: 600; margin-left: 6px; letter-spacing: 0; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 15.5px; color: var(--ink2); }
+  ol, ul { padding-left: 20px; margin: 0 0 12px; }
+  li { margin-bottom: 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 8px; text-align: left; vertical-align: top; }
+  th { background: #f6f0e5; font-size: 12.5px; color: var(--ink2); }
+  td.fill { height: 30px; }
+  .box { display:inline-block; width: 14px; height: 14px; border: 1.5px solid var(--ink3); border-radius: 3px; vertical-align: -2px; }
+  .blank { display:inline-block; min-width: 70px; border-bottom: 1px solid var(--ink3); height: 15px; }
+  .formula { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 14px 16px; font-size: 16px; font-weight: 700; margin: 8px 0 14px; }
+  .signals td:last-child { text-align: center; width: 46px; }
+  .tmpl { background:#f7f2e9; border: 1px dashed var(--ink3); border-radius: 12px; padding: 14px 16px; font-size: 14.5px; line-height: 1.75; color: var(--ink2); }
+  .cta { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; display:flex; align-items:center; justify-content:space-between; gap: 14px; flex-wrap: wrap; }
+  .cta b { font-size: 17px; display:block; }
+  .cta span { font-size: 13.5px; color: var(--ink3); }
+  .cta .btn { display:inline-block; background: var(--accent); color:#fff; font-weight:800; font-size:14px; text-decoration:none; padding:11px 20px; border-radius:10px; }
+  .foot { text-align:center; font-size:12px; color:var(--ink3); margin-top:14px; }
+  @media print {
+    body { background:#fff; font-size: 11pt; }
+    .wrap { max-width:none; padding: 0; }
+    .hero { background:#fff; color:#111; border: 1.5pt solid #222; border-radius: 0; padding: 0 0 10px; }
+    .hero .kicker, .hero p { color:#333; }
+    .hero .btn, .cta .btn { display:none; }
+    .sheet, .cta { box-shadow:none; border:0; padding: 8px 0 0; border-radius: 0; }
+    h2 { break-after: avoid; }
+    table { font-size: 9.5pt; }
+    .cta { display:block; }
+    @page { size: A4; margin: 14mm 13mm; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding: 22px 18px 20px; }
+    .hero h1 { font-size: 26px; }
+    .sheet { padding: 20px 15px; }
+    table { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">장부 도감 · 무료 자료</div>
+    <h1>틈새 시장 3일 검증 시트</h1>
+    <p>인터뷰 3명으로 팔릴 아이디어를 가려내는 질문 12개와 판정표. 만들기 전에 3일이면 충분합니다.</p>
+    <a class="btn" href="https://jangbu.substack.com/subscribe">장부 도감 무료 구독하기</a>
+    <a class="btn btn-pdf" href="./lead-magnet.pdf">PDF로 받기 (A4)</a>
+  </header>
+
+  <main class="sheet">
+    <p class="lead">아이디어가 좋은지 나쁜지 판단하려고 앱을 먼저 만들 필요는 없습니다. 3일 동안 커뮤니티 3곳, 사람 3명만 보면 "계속할지, 접을지"를 정할 수 있습니다. 이 시트는 A4 한 장으로 인쇄해 써도 됩니다.</p>
+
+    <h2>0일차 <small>후보 업종 3개 고르기</small></h2>
+    <p>후보마다 세 질문에 O/X로 답합니다. O가 2개 미만이면 후보에서 뺍니다.</p>
+    <table>
+      <thead><tr><th style="width:24%">후보 업종</th><th>① 이 일을 하는 사람이 모인 곳(카페·오픈채팅·협회)이 30명 이상인가</th><th>② 이들에게 지금 돈을 받고 파는 유료 도구가 있는가</th><th>③ 기한·과태료·환불처럼 틀리면 손실이 나는 계산이 있는가</th><th style="width:11%">개수</th></tr></thead>
+      <tbody>
+        <tr><td class="fill">후보 1: <span class="blank" style="min-width:80px"></span></td><td><span class="box"></span> O &nbsp; <span class="box"></span> X</td><td><span class="box"></span> O &nbsp; <span class="box"></span> X</td><td><span class="box"></span> O &nbsp; <span class="box"></span> X</td><td>__ / 3</td></tr>
+        <tr><td class="fill">후보 2: <span class="blank" style="min-width:80px"></span></td><td><span class="box"></span> O &nbsp; <span class="box"></span> X</td><td><span class="box"></span> O &nbsp; <span class="box"></span> X</td><td><span class="box"></span> O &nbsp; <span class="box"></span> X</td><td>__ / 3</td></tr>
+        <tr><td class="fill">후보 3: <span class="blank" style="min-width:80px"></span></td><td><span class="box"></span> O &nbsp; <span class="box"></span> X</td><td><span class="box"></span> O &nbsp; <span class="box"></span> X</td><td><span class="box"></span> O &nbsp; <span class="box"></span> X</td><td>__ / 3</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13.5px;color:var(--ink3)">①은 사람을 만날 수 있는지, ②는 지불 의사가 있는지, ③은 "엑셀로 버티는 이유"가 있는지 보는 질문입니다. 세 개가 모두 O인 후보가 있으면 그 후보로 1일차를 시작합니다.</p>
+
+    <h2>1일차 <small>커뮤니티 3곳에서 반복 질문 10개 걷기</small></h2>
+    <p>업종 커뮤니티 3곳(네이버 카페, 오픈채팅, 인스타 해시태그, 해외 포럼)에서 최근 1년 글을 훑고, <b>같은 질문이 두 번 이상 나온 것</b>만 적습니다. 먼저 검색해 볼 말 다섯 개: <b>① 업종명 + 엑셀 ② 업종명 + 양식·서식 ③ 업종명 + 환불·과태료·기한 ④ 업종명 + 어떻게 하나요 ⑤ 업종명 + 추천</b>.</p>
+    <table>
+      <thead><tr><th style="width:6%">#</th><th>본문에 나온 질문 원문</th><th style="width:16%">나온 곳</th><th style="width:9%">몇 번</th><th style="width:22%">지금 해결 방법(답글에서)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="fill"></td><td></td><td></td><td></td></tr>
+        <tr><td>2</td><td class="fill"></td><td></td><td></td><td></td></tr>
+        <tr><td>3</td><td class="fill"></td><td></td><td></td><td></td></tr>
+        <tr><td>4</td><td class="fill"></td><td></td><td></td><td></td></tr>
+        <tr><td>5</td><td class="fill"></td><td></td><td></td><td></td></tr>
+        <tr><td>6</td><td class="fill"></td><td></td><td></td><td></td></tr>
+        <tr><td>7</td><td class="fill"></td><td></td><td></td><td></td></tr>
+        <tr><td>8</td><td class="fill"></td><td></td><td></td><td></td></tr>
+        <tr><td>9</td><td class="fill"></td><td></td><td></td><td></td></tr>
+        <tr><td>10</td><td class="fill"></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13.5px;color:var(--ink3)"><b>보는 법</b>: "지금 해결 방법" 칸에 "엑셀 템플릿", "수첩", "카톡 질문", "직접 계산"이 반복되면 신호가 좋습니다. "OO 앱 쓰세요"라는 답이 3번 이상 나오면 그 앱의 가격과 무료 범위를 먼저 확인합니다.</p>
+
+    <h2>2일차 <small>사람 3명에게 묻는 질문 7개</small></h2>
+    <p>커뮤니티 인기 글에 댓글을 단 사람, 지인, 동네 가게에 연락해 15분씩 이야기합니다. 판매 설명은 넣지 않습니다. 질문만 합니다.</p>
+    <table>
+      <thead><tr><th style="width:6%">#</th><th>질문</th><th style="width:38%">왜 묻나</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>지금 이 일을 가장 마지막으로 하신 게 언제인가요?</td><td>실제로 반복하는지, 기억이 선명한지 봅니다</td></tr>
+        <tr><td>2</td><td>그때 어떻게 하셨나요? 화면을 보여 주실 수 있나요?</td><td>지금 도구(엑셀·수첩·앱)를 눈으로 확인합니다</td></tr>
+        <tr><td>3</td><td>그 일에서 가장 귀찮은 순간은 어디인가요?</td><td>기능 우선순위의 원문 표현을 얻습니다</td></tr>
+        <tr><td>4</td><td>실수하거나 늦으면 무슨 일이 생기나요? 얼마가 날아갔나요?</td><td>지불 의사의 크기를 가늠합니다</td></tr>
+        <tr><td>5</td><td>지금 쓰는 유료 도구가 있나요? 한 달에 얼마인가요?</td><td>기존 지불 금액을 그대로 확인합니다</td></tr>
+        <tr><td>6</td><td>그 도구에서 아쉬운 점이 있나요?</td><td>경쟁 도구의 빈틈을 고객 말로 확인합니다</td></tr>
+        <tr><td>7</td><td>이 문제를 해결해 주는 도구가 월 2만 원이면 쓰시겠어요? 4만 원이면요?</td><td>가격 감각을 확인합니다. 금액을 두 개 제시합니다</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13.5px;color:var(--ink3)"><b>기록은 인터뷰 3명 각각 1장.</b> 답을 요약하지 말고 원문 그대로 옮깁니다. 그 문장이 나중에 판매 페이지 제목이 됩니다.</p>
+
+    <h2>3일차 <small>판정표와 가격 계산</small></h2>
+    <table class="signals">
+      <thead><tr><th style="width:6%">#</th><th>신호 (인터뷰 3명 전체에서)</th><th>여부</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>불편을 시키지 않았는데 먼저 말했다</td><td><span class="box"></span></td></tr>
+        <tr><td>2</td><td>지금 이미 돈을 쓰고 있다(유료 도구·대행·직원 시간)</td><td><span class="box"></span></td></tr>
+        <tr><td>3</td><td>기한·과태료·환불처럼 틀리면 손실이 난다</td><td><span class="box"></span></td></tr>
+        <tr><td>4</td><td>해결 방법이 엑셀·수첩·카톡이다</td><td><span class="box"></span></td></tr>
+        <tr><td>5</td><td>7번 질문에 "2만 원은 쓰겠다"고 답한 사람이 1명 이상</td><td><span class="box"></span></td></tr>
+        <tr><td>6</td><td>인터뷰 다음 날 답을 더 주거나 소개를 해 주겠다고 했다</td><td><span class="box"></span></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>4개 이상</b>: 진행. 14일 안에 가장 작은 버전(입력 3개, 출력 1개)을 만듭니다.</li>
+      <li><b>2~3개</b>: 보류. 질문이나 업종을 바꿔 1일차부터 다시 합니다.</li>
+      <li><b>0~1개</b>: 접습니다. 아까운 느낌이 들어도 접습니다.</li>
+    </ul>
+    <div class="formula">일회성 가격 상한 = 대체 도구의 월 구독료 × 12 ÷ 4</div>
+    <p>예: 하우스매니저 스타터 월 22,000원이면 22,000 × 12 ÷ 4 = 66,000원. 여기서 조금 낮게 39,000~49,000원을 첫 가격으로 둡니다. 무료 대체 도구만 있다면 월 구독료 대신 "한 번 실수했을 때 날아가는 금액 ÷ 10"을 넣습니다.</p>
+
+    <h2>첫 판매 문장 템플릿</h2>
+    <div class="tmpl">"(업종) 하시는 분께. (반복 업무)를 (도구 이름)으로 바꿨습니다. (지금 방법)만 하던 분이 5분 만에 끝내고, (기한·문서)를 놓치지 않게 됩니다. (무료 범위)까지 무료, (가격) 한 번 결제, 서버 저장 없음. 샘플로 먼저 보세요: (링크)"</div>
+  </main>
+
+  <div class="cta" id="subscribe">
+    <div><b>이 시트를 다 채웠다면 결과 한 줄을 보내 주세요.</b><span>다음 호의 "독자 검증 노트"에 익명으로 싣습니다. 장부 도감은 매주 월요일 아침에 도착합니다.</span></div>
+    <a class="btn" href="https://jangbu.substack.com/subscribe">무료 구독하기</a>
+  </div>
+  <div class="foot">장부 도감 · 매주 월요일 · <a href="https://jangbu.substack.com/" style="color:inherit">jangbu.substack.com</a></div>
+</div>
+</body>
+</html>
