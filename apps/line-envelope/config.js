@@ -1,7 +1,7 @@
 /* 한 줄 봉투 설정 — 결제 링크와 광고 자리. */
 window.ENVEL_CONFIG = {
   /* Gumroad 상품 직링크 (상품 생성 후 입력) */
-  payUrl: '',
+  payUrl: 'https://kismet43.gumroad.com/l/line-envelope-pro',
   /* Pro 일회성 결제 가격 */
   priceKRW: 4900,
   priceUSD: 4.99,

@@ -1,5 +1,5 @@
 /* 한 줄 봉투 서비스 워커 — 앱 껍데기만 캐시한다. 편지는 브라우저 저장소(localStorage)에만 있다. */
-var CACHE = 'line-envelope-v1';
+var CACHE = 'line-envelope-v2';
 var ASSETS = ['./', './index.html', './app.css', './core.js', './config.js', './sample.js', './app.js', './manifest.webmanifest', './assets/icon.svg', './privacy.html'];
 
 self.addEventListener('install', function (e) {

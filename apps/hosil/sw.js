@@ -1,5 +1,5 @@
 /* 호실지기 서비스 워커 — 앱 껍데기만 캐시한다. 기록은 브라우저 저장소(localStorage)에만 있다. */
-var CACHE = 'hosil-v1';
+var CACHE = 'hosil-v2';
 var ASSETS = ['./', './index.html', './app.css', './core.js', './config.js', './sample.js', './app.js', './manifest.webmanifest', './assets/icon.svg', './privacy.html'];
 
 self.addEventListener('install', function (e) {
