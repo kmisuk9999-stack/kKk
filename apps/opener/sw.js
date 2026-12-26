@@ -1,5 +1,5 @@
 /* Opener — offline copy of the page itself. No data is ever cached or sent. */
-var CACHE = "opener-v2";
+var CACHE = "opener-v3";
 var SHELL = [
   "./", "./index.html", "./app.css", "./app.js", "./core.js",
   "./privacy.html", "./manifest.webmanifest", "./assets/icon.svg",
