@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>한 줄 봉투 | 스무 글자 한 줄, 내일 아침에 열리는 봉투</title>
+<meta name="description" content="오늘 있었던 일을 스무 글자 안에 한 줄로 적어 봉투에 넣으세요. 봉투는 내일 아침에 열립니다. 100% 브라우저 저장, 회원가입 없음, 서버 전송 없음. 일곱 줄은 엽서 한 장이 됩니다." />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#b0472f" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/line-envelope/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/line-envelope/" />
+<meta property="og:site_name" content="한 줄 봉투" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="한 줄 봉투 | 스무 글자 한 줄, 내일 아침에 열리는 봉투" />
+<meta property="og:description" content="오늘의 한 줄을 봉투에 넣어 봉인하면 내일 아침에 다시 열립니다. 일곱 줄은 엽서 한 장이 됩니다. 계정 없음, 서버 전송 0." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/line-envelope/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/line-envelope/assets/og.png" />
+<meta name="twitter:title" content="한 줄 봉투 | 스무 글자, 내일 아침에 열리는 한 줄" />
+<meta name="twitter:description" content="스무 글자 안에 오늘을 남기세요. 내일 아침에 봉투가 열립니다. 브라우저에만 저장." />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./app.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "한 줄 봉투",
+  "alternateName": "Line Envelope",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any modern browser",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "description": "하루 한 줄, 스무 글자 안에 오늘을 적어 봉투에 넣으면 내일 아침에 다시 열립니다. 일주일 일곱 줄은 엽서 이미지 한 장으로 묶입니다. 모든 기록은 브라우저에만 저장됩니다.",
+  "featureList": [
+    "스무 글자 제한 한 줄 기록",
+    "오늘의 봉투는 다음 날 아침에 열리는 봉인 방식",
+    "연속 기록(스트릭)과 최장 연속 기록",
+    "일곱 줄을 엽서 이미지(1080×1350)로 저장·공유",
+    "1년 전 오늘의 한 줄",
+    "월간 달력과 편지함, 검색(Pro)",
+    "100% 브라우저 로컬 저장, 계정·서버 없음"
+  ],
+  "offers": { "@type": "Offer", "price": "4900", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+          <rect x="3.5" y="7" width="25" height="18" rx="3.5" fill="#fff" opacity=".92"/>
+          <path d="M4.5 9l11.5 8.5L27.5 9" stroke="#b0472f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="16" cy="17.2" r="3.4" fill="#b0472f"/>
+        </svg>
+      </span>
+      <span class="brand-text"><b>한 줄 봉투</b><small>ONE LINE · SEALED TILL TOMORROW</small></span>
+    </div>
+    <div class="streak-chip" id="streak-chip" title="연속으로 봉투를 넣은 날"><span class="flame" aria-hidden="true"></span><b id="streak-n">0</b><span>일 연속</span></div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabs" id="tabs" aria-label="주 메뉴">
+    <button type="button" data-tab="today" class="tab active">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.6"/><path d="M3.5 7.5L12 14l8.5-6.5"/></svg>
+      <span>오늘</span>
+    </button>
+    <button type="button" data-tab="archive" class="tab">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+      <span>편지함</span>
+    </button>
+    <button type="button" data-tab="card" class="tab">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M7 9.5h6M7 13h4M15.5 9.5h2M15.5 13h2"/></svg>
+      <span>엽서</span>
+    </button>
+    <button type="button" data-tab="settings" class="tab">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></svg>
+      <span>설정</span>
+    </button>
+  </nav>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="offscreen" width="1080" height="1350" hidden></canvas>
+
+<script src="./config.js"></script>
+<script src="./core.js"></script>
+<script src="./sample.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

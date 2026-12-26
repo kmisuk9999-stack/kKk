@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>한 줄 봉투 — 계산 로직 검산</title>
+<meta name="robots" content="noindex" />
+<style>
+  body { margin: 0; padding: 26px 18px 70px; font: 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f6f2ea; color: #2a2520; }
+  h1 { font-size: 19px; font-family: ui-sans-serif, system-ui, "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.02em; }
+  .sum { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; padding: 12px 16px; border-radius: 10px; background: #fff; border: 1px solid #e2d7c5; display: inline-block; margin: 4px 0 14px; }
+  .sum b { font-size: 20px; }
+  .ok { color: #2f6b4c; } .bad { color: #a3372b; font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; max-width: 1080px; background: #fff; }
+  td { padding: 4px 10px 4px 0; vertical-align: top; border-bottom: 1px solid #eee5d6; }
+  td.n { width: 38px; color: #8a7c6b; text-align: right; }
+  td.r { width: 50px; }
+  td.got { max-width: 380px; overflow-wrap: anywhere; }
+  td.want { color: #8a7c6b; max-width: 300px; overflow-wrap: anywhere; }
+  tr.grp td { padding-top: 16px; font-weight: 700; font-family: ui-sans-serif, system-ui, sans-serif; border-bottom: 0; background: #f6f2ea; }
+  a { color: #8d3520; }
+</style>
+</head>
+<body>
+<h1>한 줄 봉투 — 계산 로직 검산</h1>
+<div class="sum" id="summary">running…</div>
+<p><a href="../">← 앱으로 돌아가기</a></p>
+<table id="out"><tbody></tbody></table>
+<script src="../core.js"></script>
+<script src="../sample.js"></script>
+<script>
+(function () {
+  var EC = window.EnvelCore;
+  var rows = [], total = 0, passed = 0;
+  function section(name) { rows.push({ grp: name }); }
+  function eq(name, got, want) {
+    total++;
+    var ok = JSON.stringify(got) === JSON.stringify(want) || (typeof got === 'number' && typeof want === 'number' && Math.abs(got - want) < 1e-6);
+    if (ok) passed++;
+    rows.push({ n: total, name: name, got: got, want: want, ok: ok });
+  }
+  function ok(name, cond, detail) { eq(name + (detail ? ' [' + detail + ']' : ''), !!cond, true); }
+
+  var T = '2026-12-26';
+
+  /* ---------- 날짜 ---------- */
+  section('날짜');
+  eq('daysBetween', EC.daysBetween('2026-12-01', '2026-12-26'), 25);
+  eq('daysBetween 음수', EC.daysBetween('2026-12-26', '2026-12-11'), -15);
+  eq('addDays 크로스', EC.addDays('2026-12-30', 3), '2027-01-02');
+  eq('addMonths 말일', EC.addMonths('2026-01-31', 1), '2026-02-28');
+  eq('addYears 윤년', EC.addYears('2028-02-29', 1), '2029-02-28');
+  eq('daysInMonth 2028-02', EC.daysInMonth('2028-02'), 29);
+  eq('weekdayIdx 월', EC.weekdayIdx('2026-12-21'), 0);
+  eq('weekdayIdx 일', EC.weekdayIdx('2026-12-27'), 6);
+  eq('weekday 토', EC.weekday('2026-12-26'), '토');
+  eq('weekdayFull 토요일', EC.weekdayFull('2026-12-26'), '토요일');
+  eq('weekStart 2026-12-26 → 월요일', EC.weekStart('2026-12-26'), '2026-12-21');
+  eq('weekDates 7일', EC.weekDates('2026-12-26'), ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27']);
+  eq('weekStart 일요일도 같은 주', EC.weekStart('2026-12-27'), '2026-12-21');
+  eq('shiftMonth -1', EC.shiftMonth('2027-01', -1), '2026-12');
+  eq('shiftMonth +1', EC.shiftMonth('2026-12', 1), '2027-01');
+  eq('monthLabel', EC.monthLabel('2026-12'), '2026년 12월');
+  eq('shortDate', EC.shortDate('2026-12-26'), '12월 26일');
+  eq('yearAgo', EC.yearAgo('2026-12-26'), '2025-12-26');
+  eq('yearAgo 윤년', EC.yearAgo('2028-02-29'), '2027-02-28');
+  eq('isoWeek', EC.isoWeek('2026-12-26'), { year: 2026, week: 52 });
+  eq('ISO 주 시작일', EC.isoWeek('2027-01-01'), { year: 2026, week: 53 });
+  eq('isDate 정상', EC.isDate('2026-12-26'), true);
+  eq('isDate 2월 30일 거짓', EC.isDate('2026-02-30'), false);
+
+  /* ---------- 20자 규칙 ---------- */
+  section('20자 규칙');
+  eq('count 한글', EC.count('가나다라마'), 5);
+  eq('count 공백만 → 0', EC.count('   '), 0);
+  eq('count 앞뒤 공백 제외', EC.count('  오늘  '), 2);
+  eq('clamp20 20자 유지', EC.clamp20('아침 공기가 벌써 겨울 냄새'), '아침 공기가 벌써 겨울 냄새');
+  var long21 = '가나다라마바사아자차카타파하가나다라마바사';
+  eq('clamp20 21자 → 20자', EC.count(EC.clamp20(long21)), 20);
+  eq('clamp20 결과가 원문 앞 20자', EC.clamp20(long21), Array.from(long21).slice(0, 20).join(''));
+  eq('clamp20 이모지 코드포인트 기준', EC.count(EC.clamp20('😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀')), 20);
+  eq('clamp20 줄바꿈 → 공백', EC.clamp20('첫줄\n둘째줄'), '첫줄 둘째줄');
+  eq('clamp20 빈 값', EC.clamp20(null), '');
+  ok('MAX_CHARS 20', EC.MAX_CHARS === 20);
+
+  /* ---------- 상태 ---------- */
+  section('상태');
+  eq('blankState 기본 테마', EC.blankState().settings.theme, 'paper');
+  eq('normalize 빈 입력', EC.normalize(null).entries, {});
+  eq('normalize entries 배열은 버린다', EC.normalize({ entries: [1, 2] }).entries, {});
+  eq('normalize 모르는 테마 → paper', EC.normalize({ settings: { theme: 'nope' } }).settings.theme, 'paper');
+  eq('getEntry 문자열 형식', EC.getEntry({ '2026-12-25': '한 줄' }, '2026-12-25'), { text: '한 줄', sealedAt: '' });
+  eq('getEntry 없음', EC.getEntry({}, '2026-12-25'), null);
+  eq('datesOf 정렬', EC.datesOf({ '2026-12-26': { text: 'b' }, '2026-12-01': { text: 'a' }, 'bad': {} }), ['2026-12-01', '2026-12-26']);
+
+  /* ---------- 연속 기록 ---------- */
+  section('연속 기록');
+  function mk(days) { var e = {}; days.forEach(function (d) { e[d] = { text: '한 줄', sealedAt: '' }; }); return e; }
+  var six = mk(['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25']);
+  eq('어제까지 6일 → streak 6', EC.streak(six, T), 6);
+  eq('오늘까지 7일 → streak 7', EC.streak(mk(['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26']), T), 7);
+  eq('어제·오늘만 → 2', EC.streak(mk(['2026-12-25', '2026-12-26']), T), 2);
+  eq('어제만 있고 오늘 비어 있음 → 1', EC.streak(mk(['2026-12-25']), T), 1);
+  eq('오늘만 → 1', EC.streak(mk(['2026-12-26']), T), 1);
+  eq('어제 없고 오늘만 → 1 (끊김)', EC.streak(mk(['2026-12-24', '2026-12-26']), T), 1);
+  eq('빈 편지함 → 0', EC.streak({}, T), 0);
+  eq('미래 날짜만 → 0', EC.streak(mk(['2026-12-27']), T), 0);
+  eq('longestStreak 3', EC.longestStreak(mk(['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-05', '2026-12-06'])), 3);
+  eq('longestStreak 빈 값', EC.longestStreak({}), 0);
+  var stE = mk(['2025-12-31', '2026-11-30', '2026-12-24', '2026-12-25', '2026-12-26']);
+  var stats = EC.stats(stE, T);
+  eq('stats total', stats.total, 5);
+  eq('stats thisMonth', stats.thisMonth, 3);
+  eq('stats thisYear', stats.thisYear, 4);
+  eq('stats streak', stats.streak, 3);
+  eq('stats longest', stats.longest, 3);
+  eq('stats firstDate', stats.firstDate, '2025-12-31');
+  eq('stats lastDate', stats.lastDate, '2026-12-26');
+
+  /* ---------- 편지함 ---------- */
+  section('편지함');
+  eq('14일 전 경계는 열림', EC.isArchiveLocked('2026-12-12', T, false), false);
+  eq('15일 전은 잠김', EC.isArchiveLocked('2026-12-11', T, false), true);
+  eq('Pro면 15일 전도 열림', EC.isArchiveLocked('2026-12-11', T, true), false);
+  var archE = mk(['2026-10-01', '2026-12-11', '2026-12-12', '2026-12-25', '2026-12-26', '2026-12-27']);
+  var arch = EC.archive(archE, T, false);
+  eq('archive 미래 제외 5통', arch.length, 5);
+  eq('archive 최신순 첫 항목 = 오늘', arch[0].date, '2026-12-26');
+  eq('archive 오늘 sealed', arch[0].sealed, true);
+  eq('archive 12-25 sealed 아님', arch[1].sealed, false);
+  eq('archive 잠김: 10-01', arch.filter(function (e) { return e.date === '2026-10-01'; })[0].locked, true);
+  eq('archive 잠김: 12-11', arch.filter(function (e) { return e.date === '2026-12-11'; })[0].locked, true);
+  eq('archive 열림: 12-12', arch.filter(function (e) { return e.date === '2026-12-12'; })[0].locked, false);
+  eq('archive Pro 잠김 0', EC.archive(archE, T, true).filter(function (e) { return e.locked; }).length, 0);
+  eq('archive weekday', arch[0].weekday, '토');
+  eq('monthEntries 12월 5통', EC.monthEntries(archE, '2026-12').length, 5);
+  var sE = { '2026-12-20': { text: '아침 커피가 좋았다' }, '2026-12-25': { text: '저녁에 커피 한 잔' }, '2026-11-01': { text: '먼 옛날 커피' }, '2026-12-26': { text: 'Coffee and rain' } };
+  eq('검색 무료: 열린 것만', EC.searchEntries(sE, '커피', T, false).length, 2);
+  eq('검색 Pro: 전체', EC.searchEntries(sE, '커피', T, true).length, 3);
+  eq('검색 대소문자 무시', EC.searchEntries(sE, 'coffee', T, false).length, 1);
+  eq('검색 빈 값 → []', EC.searchEntries(sE, '   ', T, true), []);
+  eq('1년 전 오늘 찾기', EC.lastYearToday({ '2025-12-26': { text: '작년 오늘' } }, T), { date: '2025-12-26', text: '작년 오늘' });
+  eq('1년 전 오늘 없음', EC.lastYearToday({}, T), null);
+  var grid = EC.monthGrid({ '2026-12-01': { text: 'a' }, '2026-12-26': { text: 'b' } }, '2026-12');
+  eq('달력 12월 칸 수 35', grid.length, 35);
+  eq('12월 1일은 화요일 → 앞 빈칸 1', grid[0].date, null);
+  eq('12월 1일 칸', grid[1].date, '2026-12-01');
+  eq('12월 1일 has', grid[1].has, true);
+  eq('12월 2일 has false', grid[2].has, false);
+  eq('12월 26일 has', grid.filter(function (c) { return c.date === '2026-12-26'; })[0].has, true);
+
+  /* ---------- 테마·질문 ---------- */
+  section('테마·질문');
+  eq('테마 6종', EC.THEMES.length, 6);
+  eq('무료 테마 1종', EC.THEMES.filter(function (t) { return !t.pro; }).length, 1);
+  eq('무료 테마는 paper', EC.THEMES.filter(function (t) { return !t.pro; })[0].id, 'paper');
+  eq('themeById night pro', EC.themeById('night').pro, true);
+  eq('themeById 없음 → null', EC.themeById('x'), null);
+  eq('질문 목록 12개', EC.PROMPTS.length, 12);
+  eq('promptFor 같은 날 같은 질문', EC.promptFor(T), EC.promptFor(T));
+  ok('promptFor 목록 안의 값', EC.PROMPTS.indexOf(EC.promptFor(T)) >= 0, EC.promptFor(T));
+
+  /* ---------- 라이선스 ---------- */
+  section('라이선스');
+  eq('가격 4900', EC.PRO_PRICE, 4900);
+  eq('가격 USD 4.99', EC.PRO_PRICE_USD, 4.99);
+  eq('isPro 빈 값', EC.isPro(EC.blankState()), false);
+  var k = EC.makeKey();
+  ok('makeKey 검증', EC.verifyLicense(k).ok === true, k);
+  eq('verifyLicense 빈 값', EC.verifyLicense('').reason, 'empty');
+  eq('verifyLicense 형식 오류', EC.verifyLicense('ENVEL-1234-5678').reason, 'format');
+  eq('verifyLicense 한 글자 변조', EC.verifyLicense(k.slice(0, -1) + (k.slice(-1) === '0' ? '1' : '0')).ok, false);
+  ok('파이썬 생성기 키 1 호환', EC.verifyLicense('ENVEL-01018782-B4F9B22A25199A08').ok === true);
+  ok('파이썬 생성기 키 2 호환', EC.verifyLicense('ENVEL-010106B9-524C6C5B1B7D1A63').ok === true);
+  ok('소문자·공백 키', EC.verifyLicense(' envel-01018782-b4f9b22a25199a08 ').ok === true);
+  var proState = EC.blankState(); proState.meta.license = 'ENVEL-01018782-B4F9B22A25199A08';
+  eq('isPro 등록 후 true', EC.isPro(proState), true);
+
+  /* ---------- 샘플 ---------- */
+  section('샘플');
+  var S = window.EnvelSample.build(T, '');
+  var keys = Object.keys(S.entries);
+  eq('샘플 7통', keys.length, 7);
+  eq('샘플 어제 포함', !!S.entries['2026-12-25'], true);
+  eq('샘플 7일 전 포함', !!S.entries['2026-12-19'], true);
+  ok('샘플 모두 20자 이내', keys.every(function (d) { return EC.count(S.entries[d].text) <= 20; }));
+  ok('샘플 모두 s 표시', keys.every(function (d) { return S.entries[d].s === 1; }));
+  eq('샘플 meta.sample', S.meta.sample, true);
+  eq('샘플 onboarded', S.meta.onboarded, true);
+  eq('샘플 streak 7 (어제까지)', EC.streak(S.entries, T), 7);
+  eq('샘플 오늘 넣으면 8', EC.streak(Object.assign({}, S.entries, { '2026-12-26': { text: '오늘의 한 줄' } }), T), 8);
+  eq('샘플 라이선스 유지', window.EnvelSample.build(T, 'ENVEL-01018782-B4F9B22A25199A08').meta.license, 'ENVEL-01018782-B4F9B22A25199A08');
+
+  /* ---------- 출력 ---------- */
+  var tb = document.querySelector('#out tbody');
+  var html = '';
+  rows.forEach(function (r) {
+    if (r.grp) { html += '<tr class="grp"><td colspan="5">' + r.grp + '</td></tr>'; return; }
+    html += '<tr><td class="n">' + r.n + '</td><td class="r ' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? 'OK' : 'FAIL') + '</td><td>' + r.name + '</td><td class="got">' + (r.ok ? '' : 'got: ' + JSON.stringify(r.got)) + '</td><td class="want">' + (r.ok ? '' : 'want: ' + JSON.stringify(r.want)) + '</td></tr>';
+  });
+  tb.innerHTML = html;
+  document.getElementById('summary').innerHTML = '<b class="' + (passed === total ? 'ok' : 'bad') + '">' + passed + ' / ' + total + '</b> 통과' + (passed === total ? ' — 전부 통과' : ' — 실패 ' + (total - passed) + '건');
+  window.__testResult = { passed: passed, total: total, fails: rows.filter(function (r) { return r.grp === undefined && !r.ok; }) };
+})();
+</script>
+</body>
+</html>

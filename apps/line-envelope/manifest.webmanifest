@@ -1,0 +1,14 @@
+{
+  "name": "한 줄 봉투 — 스무 글자, 내일 아침에 열리는 한 줄",
+  "short_name": "한 줄 봉투",
+  "description": "오늘의 한 줄을 스무 글자 안에 적어 봉투에 넣으면 내일 아침에 열립니다. 일곱 줄은 엽서 한 장이 됩니다. 모든 기록은 브라우저에만 저장됩니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3ede1",
+  "theme_color": "#b0472f",
+  "lang": "ko",
+  "icons": [
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

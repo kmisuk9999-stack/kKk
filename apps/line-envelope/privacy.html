@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>한 줄 봉투 · 개인정보 처리 안내</title>
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+<style>
+  body { margin: 0; background: #f3ede1; color: #2a2520; font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; letter-spacing: -0.01em; word-break: keep-all; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 70px; }
+  .card { background: #fffdf8; border: 1px solid #eee5d6; border-radius: 20px; padding: 28px 28px 26px; box-shadow: 0 12px 28px -18px rgba(60, 40, 20, .25); }
+  h1 { font-size: 23px; letter-spacing: -0.03em; margin: 0 0 4px; }
+  .sub { color: #8a7c6b; font-size: 13px; margin-bottom: 20px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; letter-spacing: -0.02em; }
+  p, li { font-size: 14px; color: #574c40; }
+  ul { padding-left: 20px; margin: 6px 0; }
+  .box { background: #faf6ee; border: 1px solid #eee5d6; border-radius: 14px; padding: 13px 15px; font-size: 13.5px; }
+  a { color: #8d3520; }
+  footer { margin-top: 16px; text-align: center; font-size: 12.5px; color: #8a7c6b; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>한 줄 봉투 개인정보 처리 안내</h1>
+    <div class="sub">최종 수정 2026-12-26 · v1.0.0</div>
+    <div class="box"><b>한 줄 요약:</b> 한 줄 봉투는 회원가입이 없고, 적은 편지를 서버로 보내지 않습니다. 봉투와 설정은 사용자의 브라우저 저장소(localStorage)에만 남습니다.</div>
+
+    <h2>1. 수집하지 않는 정보</h2>
+    <p>계정을 만들지 않으며 이름·전화번호·이메일·주소를 묻지 않습니다. 쿠키, 방문 분석 도구, 외부 스크립트를 쓰지 않습니다. 페이지의 Content-Security-Policy는 외부 연결(<code>connect-src 'none'</code>)을 차단합니다.</p>
+
+    <h2>2. 브라우저에 저장되는 정보</h2>
+    <ul>
+      <li>날짜별 봉투: 스무 글자 이내의 한 줄, 봉인 시각</li>
+      <li>설정: 엽서 테마, 샘플 여부</li>
+      <li>Pro 라이선스 키 (입력한 경우)</li>
+    </ul>
+    <p>이 내용은 사용자의 기기 안 브라우저(localStorage)에만 저장됩니다. 운영자는 편지 내용을 보거나 받을 수 없습니다.</p>
+
+    <h2>3. 엽서 이미지와 백업</h2>
+    <p>엽서 이미지(주간·월간)는 사용자의 브라우저 안에서 캔버스로 그려져 기기에 저장됩니다. 이미지를 다른 사람에게 보내거나 공유하는 것은 사용자가 직접 누를 때만 일어납니다. JSON 백업 파일도 사용자가 누를 때 기기에 만들어집니다.</p>
+
+    <h2>4. 광고</h2>
+    <p>기본 설정에서는 광고가 표시되지 않습니다. 운영자가 Google AdSense 게재를 켜는 경우, 광고 표시와 관련된 정보 처리는 Google의 정책을 따르며 앱 화면에 광고 위치와 안내 문구를 표시합니다.</p>
+
+    <h2>5. 보관과 삭제</h2>
+    <p>편지는 사용자가 브라우저 데이터를 지우거나 앱의 「모든 편지 지우기」를 누를 때까지 기기에 남습니다. 브라우저 데이터를 지우기 전에 JSON 백업을 받아 두시길 권합니다.</p>
+
+    <h2>6. 결제</h2>
+    <p>Pro 라이선스 결제는 외부 결제 대행 서비스(Gumroad)의 페이지에서 진행되며, 결제 정보에는 해당 서비스의 개인정보 처리방침이 적용됩니다. 앱은 결제 정보를 저장하지 않습니다.</p>
+
+    <h2>7. 문의</h2>
+    <p>개인정보 처리에 관한 문의는 <a href="./index.html">앱 첫 화면</a>으로 돌아가 설정 화면의 안내를 확인하거나, 배포 페이지에 안내된 연락처로 보내 주세요.</p>
+  </div>
+  <footer>한 줄 봉투 · 매일 스무 글자, 내일 아침에 열리는 봉투</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>호실지기 · 개인정보 처리 안내</title>
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+<style>
+  body { margin: 0; background: #f2f4f7; color: #17202b; font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; letter-spacing: -0.01em; word-break: keep-all; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 70px; }
+  .card { background: #fff; border: 1px solid #e7ecf1; border-radius: 16px; padding: 28px 28px 26px; box-shadow: 0 10px 26px -18px rgba(20, 32, 48, .25); }
+  h1 { font-size: 23px; letter-spacing: -0.03em; margin: 0 0 4px; }
+  .sub { color: #6b7a8c; font-size: 13px; margin-bottom: 20px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; letter-spacing: -0.02em; }
+  p, li { font-size: 14px; color: #3d4b5c; }
+  ul { padding-left: 20px; margin: 6px 0; }
+  .box { background: #f7f9fb; border: 1px solid #e7ecf1; border-radius: 12px; padding: 13px 15px; font-size: 13.5px; }
+  a { color: #234b7a; }
+  footer { margin-top: 16px; text-align: center; font-size: 12.5px; color: #6b7a8c; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>호실지기 개인정보 처리 안내</h1>
+    <div class="sub">최종 수정 2026-12-26 · v1.0.0</div>
+    <div class="box"><b>한 줄 요약:</b> 호실지기는 회원가입이 없고, 입력한 기록을 서버로 보내지 않습니다. 건물·호실·임차인 정보·보증금·입금 기록은 사용자의 브라우저 저장소(localStorage)에만 남습니다.</div>
+
+    <h2>1. 수집하지 않는 정보</h2>
+    <p>호실지기는 계정을 만들지 않고, 이름·연락처·주소·결제 정보를 수집하지 않습니다. 쿠키, 광고, 방문 분석 도구, 외부 스크립트를 쓰지 않으며 페이지의 Content-Security-Policy는 외부 연결(<code>connect-src 'none'</code>)을 차단합니다.</p>
+
+    <h2>2. 브라우저에 저장되는 정보</h2>
+    <ul>
+      <li>임대인 정보: 이름, 연락처, 입금 계좌 (문서에 표시하려고 입력한 경우)</li>
+      <li>건물·호실 정보: 이름, 주소, 유형, 메모</li>
+      <li>임대차 계약 정보: 임차인 이름·연락처, 보증금·월세·관리비, 납부일, 계약 기간, 신고 완료 여부</li>
+      <li>입금 기록·지출 기록: 금액, 날짜, 방법, 메모</li>
+      <li>Pro 라이선스 키 (입력한 경우)</li>
+    </ul>
+    <p>이 내용은 사용자의 기기 안 브라우저(localStorage)에만 저장됩니다. 호실지기 운영자는 이 내용을 보거나 받을 수 없습니다. 실행 파일은 GitHub Pages의 정적 파일만 내려받으며, 기록을 전송하지 않습니다.</p>
+
+    <h2>3. 내보내기와 백업</h2>
+    <p>사용자가 직접 누를 때만 JSON 백업 파일(.json), CSV 파일(.csv), 인쇄용 문서가 사용자의 기기에 만들어집니다. 이 파일은 사용자가 보관·전송·삭제를 결정합니다.</p>
+
+    <h2>4. 보관과 삭제</h2>
+    <p>기록은 사용자가 브라우저 데이터 또는 사이트 데이터를 지우거나, 앱의 「모든 기록 지우기」를 누를 때까지 기기에 남습니다. 브라우저 데이터를 지우기 전에 JSON 백업을 받아 두시길 권합니다.</p>
+
+    <h2>5. 결제</h2>
+    <p>Pro 라이선스 결제는 외부 결제 대행 서비스(Gumroad)의 페이지에서 진행됩니다. 결제 과정에서 결제 대행사가 처리하는 정보에는 해당 서비스의 개인정보 처리방침이 적용됩니다. 호실지기 앱은 결제 정보를 저장하지 않습니다.</p>
+
+    <h2>6. 이용 중 참고</h2>
+    <p>호실지기는 임대 관리 기록을 돕는 도구이며 법률·세무 자문이 아닙니다. 주택임대차보호법·상가건물임대차보호법·주택임대차 신고 제도의 해석과 개별 분쟁은 변호사·법무사·세무사 등 전문가와 확인하세요.</p>
+
+    <h2>7. 문의</h2>
+    <p>개인정보 처리에 관한 문의는 <a href="./index.html">앱 첫 화면</a>으로 돌아가 「백업·설정」을 확인하거나, 배포 페이지에 안내된 연락처로 보내 주세요.</p>
+  </div>
+  <footer>호실지기 (Hosil) · 로컬 저장 임대 장부</footer>
+</main>
+</body>
+</html>

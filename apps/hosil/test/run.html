@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>호실지기 — 계산 로직 검산</title>
+<meta name="robots" content="noindex" />
+<style>
+  body { margin: 0; padding: 26px 18px 70px; font: 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f4f5f0; color: #16211d; }
+  h1 { font-size: 19px; font-family: ui-sans-serif, system-ui, "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.02em; }
+  .sum { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; padding: 12px 16px; border-radius: 10px; background: #fff; border: 1px solid #dbe2db; display: inline-block; margin: 4px 0 14px; }
+  .sum b { font-size: 20px; }
+  .ok { color: #17604a; } .bad { color: #a8362c; font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; max-width: 1080px; background: #fff; }
+  td { padding: 4px 10px 4px 0; vertical-align: top; border-bottom: 1px solid #e8ede7; }
+  td.n { width: 38px; color: #6c7b74; text-align: right; }
+  td.r { width: 50px; }
+  td.got { max-width: 380px; overflow-wrap: anywhere; }
+  td.want { color: #5c6a63; max-width: 300px; overflow-wrap: anywhere; }
+  tr.grp td { padding-top: 16px; font-weight: 700; font-family: ui-sans-serif, system-ui, sans-serif; border-bottom: 0; background: #f4f5f0; }
+  a { color: #17604a; }
+</style>
+</head>
+<body>
+<h1>호실지기 — 계산 로직 검산</h1>
+<div class="sum" id="summary">running…</div>
+<p><a href="../">← 장부로 돌아가기</a></p>
+<table id="out"><tbody></tbody></table>
+<script src="../core.js"></script>
+<script src="../sample.js"></script>
+<script>
+(function () {
+  var HS = window.HosilCore;
+  var rows = [], total = 0, passed = 0;
+
+  function section(name) { rows.push({ grp: name }); }
+  function eq(name, got, want) {
+    total++;
+    var ok = JSON.stringify(got) === JSON.stringify(want) ||
+      (typeof got === 'number' && typeof want === 'number' && Math.abs(got - want) < 1e-6);
+    if (ok) passed++;
+    rows.push({ n: total, name: name, got: got, want: want, ok: ok });
+  }
+  function ok(name, cond, detail) { eq(name + (detail ? ' [' + detail + ']' : ''), !!cond, true); }
+
+  var T = '2026-12-26';
+  function mkLease(o) {
+    return Object.assign({ id: 'x', unitId: 'u', tenantName: '홍길동', kind: 'home', deposit: 10000000, rent: 500000, manageFee: 0, payDay: 5, start: '2026-10-01', end: '2028-09-30', reported: false }, o);
+  }
+
+  /* ---------- 날짜 ---------- */
+  section('날짜 유틸');
+  eq('daysBetween', HS.daysBetween('2026-12-01', '2026-12-26'), 25);
+  eq('daysBetween 음수', HS.daysBetween('2026-12-26', '2026-12-10'), -16);
+  eq('addDays 크로스', HS.addDays('2026-12-30', 3), '2027-01-02');
+  eq('addMonths 말일 보정', HS.addMonths('2026-01-31', 1), '2026-02-28');
+  eq('addMonths 음수', HS.addMonths('2027-03-11', -2), '2027-01-11');
+  eq('addMonths 윤년', HS.addMonths('2028-02-29', 12), '2029-02-28');
+  eq('addYears 윤년', HS.addYears('2028-02-29', 1), '2029-02-28');
+  eq('prevMonth 1월→12월', HS.prevMonth('2027-01'), '2026-12');
+  eq('nextMonth 12월→1월', HS.nextMonth('2026-12'), '2027-01');
+  eq('shiftMonth -1', HS.shiftMonth('2026-01', -1), '2025-12');
+  eq('weekday 2026-12-26', HS.weekday('2026-12-26'), '토');
+  eq('monthLabel', HS.monthLabel('2026-12'), '2026년 12월');
+  eq('shortDate', HS.shortDate('2026-12-26'), '12월 26일');
+  eq('daysInMonth 2028-02', HS.daysInMonth('2028-02'), 29);
+  eq('monthRange 크로스', HS.monthRange('2026-10', '2027-01'), ['2026-10', '2026-11', '2026-12', '2027-01']);
+  eq('monthRange 빈 범위', HS.monthRange('2027-02', '2026-12'), []);
+  eq('dueDate 2월 31일→28일', HS.dueDate(31, '2026-02'), '2026-02-28');
+  eq('dueDate 정상', HS.dueDate(5, '2026-12'), '2026-12-05');
+  eq('dueDate 11월 31일→30일', HS.dueDate(31, '2026-11'), '2026-11-30');
+  eq('isDate 정상', HS.isDate('2026-12-26'), true);
+  eq('isDate 2월 30일 거짓', HS.isDate('2026-02-30'), false);
+
+  /* ---------- 숫자·문자 ---------- */
+  section('숫자·문자');
+  eq('num', HS.num(1234567), '1,234,567');
+  eq('won', HS.won(500000), '500,000원');
+  eq('parseNum "1,234,000원"', HS.parseNum('1,234,000원'), 1234000);
+  eq('parseNum 빈값', HS.parseNum(''), 0);
+  eq('parseNum 음수', HS.parseNum('-25000'), -25000);
+  eq('esc', HS.esc('<a href="x">&\'</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;');
+  eq('normalize 빈 데이터', HS.normalize({ buildings: [{ id: 'b' }] }).units.length, 0);
+  eq('blankState 기본값', HS.blankState().owner.phone, '');
+  ok('uid 중복 없음', (function () { var a = {}, i, k; for (i = 0; i < 500; i++) { k = HS.uid('t'); a[k] = 1; } return Object.keys(a).length === 500; })());
+
+  /* ---------- 청구·수납 ---------- */
+  section('청구·수납');
+  var L3 = mkLease({ id: 'l3', rent: 580000, manageFee: 60000, payDay: 20, start: '2026-05-20', end: '2028-05-19' });
+  eq('chargeOf', HS.chargeOf(L3), 640000);
+  eq('monthCharge 시작 월', HS.monthCharge(L3, '2026-05'), 640000);
+  eq('monthCharge 종료 월', HS.monthCharge(L3, '2028-05'), 640000);
+  eq('monthCharge 시작 전', HS.monthCharge(L3, '2026-04'), 0);
+  eq('monthCharge 종료 후', HS.monthCharge(L3, '2028-06'), 0);
+  var L2 = mkLease({ id: 'l2', rent: 500000, manageFee: 50000, payDay: 10, start: '2025-03-11', end: '2027-03-11' });
+  var st = { leases: [L2], payments: [{ leaseId: 'l2', month: '2026-12', amount: 300000 }] };
+  var ms = HS.monthStat(st, L2, '2026-12', T);
+  eq('부분납 state', ms.state, 'partial');
+  eq('부분납 balance', ms.balance, 250000);
+  eq('부분납 overdueDays', ms.overdueDays, 16);
+  eq('부분납 dueDate', ms.dueDate, '2026-12-10');
+  var ms2 = HS.monthStat({ leases: [L2], payments: [] }, L2, '2026-12', T);
+  eq('미납 state', ms2.state, 'unpaid');
+  eq('미납 overdueDays', ms2.overdueDays, 16);
+  var ms3 = HS.monthStat({ leases: [L2], payments: [] }, L2, '2027-01', T);
+  eq('납부일 전 state', ms3.state, 'upcoming');
+  eq('납부일 전 overdueDays', ms3.overdueDays, 0);
+  var ms4 = HS.monthStat({ leases: [L2], payments: [{ leaseId: 'l2', month: '2026-12', amount: 550000 }] }, L2, '2026-12', T);
+  eq('완납 state', ms4.state, 'paid');
+  eq('완납 balance', ms4.balance, 0);
+  eq('완납 overdueDays', ms4.overdueDays, 0);
+  var ms5 = HS.monthStat({ leases: [L2], payments: [{ leaseId: 'l2', month: '2026-12', amount: 600000 }] }, L2, '2026-12', T);
+  eq('초과 입금 overpaid', ms5.overpaid, 50000);
+  var ms6 = HS.monthStat({ leases: [L2], payments: [] }, L2, '2025-02', T);
+  eq('기간 밖 monthStat', ms6.state, 'none');
+  var Lfeb = mkLease({ id: 'f', payDay: 31, start: '2026-01-01', end: '2028-12-31' });
+  var ms7 = HS.monthStat({ leases: [Lfeb], payments: [] }, Lfeb, '2027-02', T);
+  eq('납부일 31일 2월 보정', ms7.dueDate, '2027-02-28');
+  var L25 = mkLease({ id: 'p', payDay: 25, start: '2026-01-01', end: '2028-12-31' });
+  var ms8 = HS.monthStat({ leases: [L25], payments: [{ leaseId: 'p', month: '2026-12', amount: 100 }] }, L25, '2026-12', '2026-12-10');
+  eq('기한 전 부분납 state', ms8.state, 'partial');
+  eq('기한 전 부분납 overdueDays', ms8.overdueDays, 0);
+  eq('stateLabel unpaid', HS.stateLabel('unpaid'), '미납');
+
+  /* ---------- 계약 조건 이력 (재계약) ---------- */
+  section('계약 조건 이력 (재계약)');
+  var TL = mkLease({ id: 'tl', rent: 500000, manageFee: 0, start: '2026-10-01', end: '2028-09-30', terms: [
+    { from: '2026-10-01', deposit: 10000000, rent: 500000, manageFee: 0 },
+    { from: '2027-01-01', deposit: 10000000, rent: 520000, manageFee: 50000 }] });
+  eq('조건 이력 2026-12', HS.chargeOf(TL, '2026-12'), 500000);
+  eq('조건 이력 2027-01', HS.chargeOf(TL, '2027-01'), 570000);
+  eq('조건 이력 인자 없음 최신', HS.chargeOf(TL), 570000);
+  eq('조건 이력 monthCharge 2026-12', HS.monthCharge(TL, '2026-12'), 500000);
+  eq('조건 이력 monthCharge 2027-01', HS.monthCharge(TL, '2027-01'), 570000);
+  var TLst = { leases: [TL], payments: [{ leaseId: 'tl', month: '2026-12', amount: 500000 }, { leaseId: 'tl', month: '2027-01', amount: 570000 }] };
+  eq('이력 있으면 12월 완납 유지', HS.monthStat(TLst, TL, '2026-12', '2027-01-15').state, 'paid');
+  eq('이력 없으면 기본 조건 1개', HS.termsOf(mkLease({})).length, 1);
+
+  /* ---------- 연체 ---------- */
+  section('연체');
+  var storeLease = mkLease({ id: 's', kind: 'store', rent: 2800000, manageFee: 0, payDay: 15, start: '2026-10-01', end: '2027-09-30' });
+  var sPay = { leases: [storeLease], payments: [
+    { leaseId: 's', month: '2026-10', amount: 2800000 }, { leaseId: 's', month: '2026-11', amount: 2800000 }] };
+  var ar = HS.arrears(sPay, storeLease, T);
+  eq('상가 1개월 미납 amount', ar.amount, 2800000);
+  eq('상가 1개월 미납 months', ar.months.length, 1);
+  eq('상가 1개월 미납 maxOverdue', ar.maxOverdue, 11);
+  eq('상가 threshold 3', ar.threshold, 3);
+  eq('상가 1기 reached', ar.reached, false);
+  var sPay3 = { leases: [storeLease], payments: [] };
+  var ar3 = HS.arrears(sPay3, storeLease, T);
+  eq('상가 3개월 미납 amount', ar3.amount, 8400000);
+  eq('상가 3기 reached', ar3.reached, true);
+  var homeLease = mkLease({ id: 'h', rent: 500000, payDay: 5, start: '2026-10-01', end: '2028-09-30' });
+  var hPay1 = { leases: [homeLease], payments: [{ leaseId: 'h', month: '2026-10', amount: 500000 }, { leaseId: 'h', month: '2026-11', amount: 500000 }] };
+  eq('주택 1개월 미납 재적', HS.arrears(hPay1, homeLease, T).reached, false);
+  var hPay2 = { leases: [homeLease], payments: [{ leaseId: 'h', month: '2026-10', amount: 500000 }] };
+  var ar2 = HS.arrears(hPay2, homeLease, T);
+  eq('주택 2개월 미납 amount', ar2.amount, 1000000);
+  eq('주택 2기 reached', ar2.reached, true);
+  eq('주택 threshold 2', ar2.threshold, 2);
+  var futureLease = mkLease({ id: 'fu', start: '2027-01-05', end: '2029-01-04' });
+  eq('입주 전 연체 0', HS.arrears({ leases: [futureLease], payments: [] }, futureLease, T).amount, 0);
+
+  /* ---------- 계약 단계 ---------- */
+  section('계약 단계');
+  eq('phase upcoming', HS.leasePhase(futureLease, T), 'upcoming');
+  eq('phase active', HS.leasePhase(homeLease, T), 'active');
+  eq('phase ended 날짜 지남', HS.leasePhase(mkLease({ end: '2026-12-01' }), T), 'ended');
+  eq('phase ended 상태값', HS.leasePhase(mkLease({ status: 'ended' }), T), 'ended');
+
+  /* ---------- 법정 갱신 통지 기간 ---------- */
+  section('갱신 통지 기간');
+  var n1 = HS.leaseNotice(mkLease({ kind: 'home', end: '2027-02-05' }), T);
+  eq('주택 통지 마감일', n1.deadline, '2026-12-05');
+  eq('주택 통지 시작일', n1.open, '2026-08-05');
+  eq('주택 지남 phase', n1.phase, 'passed');
+  eq('주택 지남 daysToEnd', n1.daysToEnd, 41);
+  eq('주택 지남 daysToDeadline', n1.daysToDeadline, -21);
+  var n2 = HS.leaseNotice(mkLease({ kind: 'home', end: '2027-03-11' }), T);
+  eq('주택 window phase', n2.phase, 'window');
+  eq('주택 window daysToDeadline', n2.daysToDeadline, 16);
+  eq('주택 갱신 기간 2년', n2.renewYears, 2);
+  var n3 = HS.leaseNotice(mkLease({ kind: 'home', end: '2028-05-19' }), T);
+  eq('주택 wait phase', n3.phase, 'wait');
+  ok('주택 wait daysToEnd > 90', n3.daysToEnd > 90, n3.daysToEnd);
+  var n4 = HS.leaseNotice(mkLease({ kind: 'store', end: '2027-02-15' }), T);
+  eq('상가 통지 마감일 = 1개월 전', n4.deadline, '2027-01-15');
+  eq('상가 window phase', n4.phase, 'window');
+  eq('상가 window daysToDeadline', n4.daysToDeadline, 20);
+  eq('상가 갱신 기간 1년', n4.renewYears, 1);
+  var n5 = HS.leaseNotice(mkLease({ kind: 'store', end: '2027-01-10' }), T);
+  eq('상가 지남 phase', n5.phase, 'passed');
+  eq('상가 지남 daysToDeadline', n5.daysToDeadline, -16);
+  var n6 = HS.leaseNotice(mkLease({ end: '2026-12-01' }), T);
+  eq('만료 phase', n6.phase, 'ended');
+  eq('phase 라벨 window', HS.noticePhaseLabel('window'), '통지 기간');
+  eq('법 이름 주택', n1.law, '주택임대차보호법');
+  eq('법 이름 상가', n4.law, '상가건물임대차보호법');
+
+  /* ---------- 주택임대차 신고 ---------- */
+  section('주택임대차 신고');
+  eq('경계값 6000만/30만 → 대상 아님', HS.reportInfo(mkLease({ deposit: 60000000, rent: 300000 }), T).applicable, false);
+  eq('보증금 6000만 초과 → 대상', HS.reportInfo(mkLease({ deposit: 60000001, rent: 100000 }), T).applicable, true);
+  eq('월세 30만 초과 → 대상', HS.reportInfo(mkLease({ deposit: 10000000, rent: 300001 }), T).applicable, true);
+  eq('상가는 신고 대상 아님', HS.reportInfo(mkLease({ kind: 'store', deposit: 100000000, rent: 5000000 }), T).applicable, false);
+  var rp = HS.reportInfo(mkLease({ start: '2026-12-01', rent: 500000, reported: false }), T);
+  eq('신고 기한 = 계약일 +30일', rp.due, '2026-12-31');
+  eq('신고 남은 날', rp.daysLeft, 5);
+  eq('신고 overdue 아님', rp.overdue, false);
+  var rp2 = HS.reportInfo(mkLease({ start: '2026-09-01', rent: 520000, reported: false }), T);
+  eq('신고 기한 지남 overdue', rp2.overdue, true);
+  eq('신고 기한 지남 daysLeft', rp2.daysLeft, -86);
+  eq('신고 완료 → needsAction false', HS.reportInfo(mkLease({ start: '2026-09-01', rent: 520000, reported: true }), T).needsAction, false);
+  var rp3 = HS.reportInfo(mkLease({ start: '2026-11-26', rent: 300001, reported: false }), T);
+  eq('신고 기한 당일 daysLeft 0', rp3.daysLeft, 0);
+  eq('신고 기한 당일 overdue 아님', rp3.overdue, false);
+
+  /* ---------- 샘플 자료 ---------- */
+  section('샘플 자료');
+  var S = window.HosilSample.build(T);
+  eq('샘플 건물 2', S.buildings.length, 2);
+  eq('샘플 호실 7', S.units.length, 7);
+  eq('샘플 계약 6', S.leases.length, 6);
+  eq('샘플 meta.sample', S.meta.sample, true);
+  var dec = HS.monthSummary(S, '2026-12', T);
+  eq('12월 청구 합계', dec.due, 5170000);
+  eq('12월 수납 합계', dec.paid, 2120000);
+  eq('12월 미수 합계', dec.unpaid, 3050000);
+  eq('12월 수납률', dec.rate, 41);
+  eq('12월 계약 수', dec.total, 5);
+  eq('12월 완납', dec.paidCount, 3);
+  eq('12월 부분납', dec.partialCount, 1);
+  eq('12월 미납', dec.unpaidCount, 1);
+  var jan = HS.monthSummary(S, '2027-01', T);
+  eq('1월 청구 (신규 계약 포함)', jan.due, 5670000);
+  eq('1월 예정 합계', jan.expected, 5670000);
+  eq('1월 미수 0', jan.unpaid, 0);
+  eq('1월 계약 6', jan.total, 6);
+  eq('1월 upcoming 6', jan.upcomingCount, 6);
+  var ys = HS.yearSummary(S, '2026', T);
+  eq('2026 총 청구', ys.totals.due, 54920000);
+  eq('2026 총 수납', ys.totals.paid, 51870000);
+  eq('2026 미수', ys.totals.unpaid, 3050000);
+  eq('2026 지출', ys.totals.expenses, 775000);
+  eq('2026 순수입', ys.totals.net, 51095000);
+  eq('2026 12월 행 수납', ys.months[11].paid, 2120000);
+  eq('2026 1월 행 수납', ys.months[0].paid, 610000 + 550000 + 2800000);
+  eq('건물별 1개 (b1) 수납', ys.byBuilding[0].paid, 21070000);
+  eq('건물별 1개 (b1) 지출', ys.byBuilding[0].expenses, 455000);
+  eq('건물별 1개 (b1) 순수입', ys.byBuilding[0].net, 20615000);
+  eq('건물별 2개 (b2) 수납', ys.byBuilding[1].paid, 30800000);
+  eq('건물별 2개 (b2) 미수', ys.byBuilding[1].unpaid, 2800000);
+  eq('건물별 2개 (b2) 지출', ys.byBuilding[1].expenses, 320000);
+  var l2 = S.leases.filter(function (x) { return x.id === 'l2'; })[0];
+  var l5 = S.leases.filter(function (x) { return x.id === 'l5'; })[0];
+  eq('샘플 l2 연체', HS.arrears(S, l2, T).amount, 250000);
+  eq('샘플 l5 연체', HS.arrears(S, l5, T).amount, 2800000);
+  eq('샘플 l5 1기 (3기 미달)', HS.arrears(S, l5, T).reached, false);
+  var tot = HS.ownerTotals(S, T);
+  eq('totals 건물', tot.buildings, 2);
+  eq('totals 호실', tot.units, 7);
+  eq('totals 임대중', tot.occupied, 5);
+  eq('totals 입주예정', tot.upcoming, 1);
+  eq('totals 공실', tot.vacant, 1);
+  eq('totals 월 예상', tot.monthlyExpected, 5170000);
+  eq('totals 보증금', tot.deposits, 62000000);
+  eq('totals 연체 합계', tot.arrearsTotal, 3050000);
+  eq('totals 연체 계약', tot.arrearsLeases, 2);
+  eq('totals 만기 임박·통지 대상', tot.renewSoon, 3);
+
+  /* ---------- 챙길 일 ---------- */
+  section('챙길 일 (agenda)');
+  var ag = HS.agenda(S, T);
+  eq('agenda 항목 수', ag.length, 7);
+  function hasAg(kind, leaseId) { return ag.some(function (a) { return a.kind === kind && a.leaseId === leaseId; }); }
+  ok('l1 통지기간 지남', hasAg('notice_passed', 'l1'));
+  ok('l2 통지 기간', hasAg('notice', 'l2'));
+  ok('l2 연체', hasAg('arrears', 'l2'));
+  ok('l4 신고 기한 지남', hasAg('report', 'l4'));
+  ok('l5 통지 기간', hasAg('notice', 'l5'));
+  ok('l5 연체', hasAg('arrears', 'l5'));
+  ok('l6 입주 예정', hasAg('movein', 'l6'));
+  ok('상가 l5 는 신고 항목 없음', !hasAg('report', 'l5'));
+  ok('l1 은 통지기간 지남으로 긴급(urgency 1)', ag.filter(function (a) { return a.key === 'notice_passed:l1'; })[0].urgency === 1);
+  eq('첫 항목은 긴급 항목', ag[0].urgency, 1);
+  var l1ar = ag.filter(function (a) { return a.key === 'arrears:l2'; })[0];
+  ok('l2 연체 상세 금액', l1ar.title.indexOf('250,000원') >= 0, l1ar.title);
+
+  /* ---------- 퇴거 정산 ---------- */
+  section('퇴거 정산');
+  var setLease = mkLease({ id: 'set', rent: 500000, manageFee: 0, deposit: 10000000, payDay: 5, start: '2026-10-01', end: '2028-09-30' });
+  var setState = { leases: [setLease], payments: [{ leaseId: 'set', month: '2026-10', amount: 500000 }, { leaseId: 'set', month: '2026-11', amount: 500000 }] };
+  var s1 = HS.settle(setState, setLease, '2026-12-15', [{ label: '공과금', amount: 40000 }, { label: '청소', amount: 60000 }], 0);
+  eq('정산 미납(12월)', s1.arrears, 500000);
+  eq('정산 공제 합계', s1.deductions, 100000);
+  eq('정산 반환금', s1.refund, 9400000);
+  eq('정산 일할 월세', s1.prorated, 241935);
+  eq('정산 사용일수', s1.usedDays, 15);
+  eq('정산 월 일수', s1.daysInMonth, 31);
+  var s2 = HS.settle(setState, setLease, '2026-12-31', [], 0);
+  eq('말일 퇴거 일할=월세', s2.prorated, 500000);
+  eq('말일 퇴거 반환금', s2.refund, 9500000);
+  var s3 = HS.settle(setState, setLease, '2026-12-15', [{ label: '공과금', amount: 40000 }], 200000);
+  eq('정산 조정 +', s3.refund, 9660000);
+  var tiny = mkLease({ id: 'tiny', deposit: 100000, rent: 500000, manageFee: 0, payDay: 5, start: '2026-10-01', end: '2028-09-30' });
+  var s4 = HS.settle(setState, tiny, '2026-12-15', [], 0);
+  eq('정산 반환금 음수 가능', s4.refund, -1400000);
+  var s5 = HS.settle(setState, setLease, '2026-10-20', [], 0);
+  eq('10월 퇴거 미납 0', s5.arrears, 0);
+  eq('10월 퇴거 반환금', s5.refund, 10000000);
+
+  /* ---------- 무료 한도·라이선스 ---------- */
+  section('무료 한도·라이선스');
+  eq('LIMITS units', HS.LIMITS.units, 3);
+  eq('LIMITS payments', HS.LIMITS.payments, 30);
+  eq('샘플 usage 0', HS.usage(S), { units: 0, payments: 0, buildings: 0 });
+  var ownState = HS.blankState();
+  ownState.units = [{ id: 'u1' }, { id: 'u2' }, { id: 'u3' }, { id: 'u4', s: 1 }];
+  ownState.payments = [{ id: 'p1' }, { id: 'p2', s: 1 }];
+  eq('usage 자체 자료만 센다', HS.usage(ownState), { units: 3, payments: 1, buildings: 0 });
+  eq('isPro 빈 라이선스', HS.isPro(HS.blankState()), false);
+  var k = HS.makeKey();
+  ok('makeKey 검증', HS.verifyLicense(k).ok === true, k);
+  eq('verifyLicense 빈 값', HS.verifyLicense('').reason, 'empty');
+  eq('verifyLicense 형식 오류', HS.verifyLicense('HOSIL-1234-5678').reason, 'format');
+  eq('verifyLicense 한 글자 변조', HS.verifyLicense(k.slice(0, -1) + (k.slice(-1) === '0' ? '1' : '0')).ok, false);
+  eq('verifyLicense 앞부분 변조', HS.verifyLicense('HOSIL-01000000-' + k.split('-')[2]).ok, false);
+  ok('파이썬 생성기 키 1 호환', HS.verifyLicense('HOSIL-010199CE-9BA3415CF20F344E').ok === true);
+  ok('파이썬 생성기 키 2 호환', HS.verifyLicense('HOSIL-0101D585-6E408D883ACB124B').ok === true);
+  ok('소문자·공백 키도 통과', HS.verifyLicense(' hosil-010199ce-9ba3415cf20f344e ').ok === true);
+  var proState = HS.blankState(); proState.meta.license = 'HOSIL-010199CE-9BA3415CF20F344E';
+  eq('isPro 키 등록 후 true', HS.isPro(proState), true);
+
+  /* ---------- CSV·문자 ---------- */
+  section('CSV·문자');
+  eq('CSV 이스케이프', HS.toCSV([['a,b', 'c"d', 'e']]).replace('\ufeff', ''), '"a,b","c""d",e');
+  eq('CSV 줄바꿈', HS.toCSV([['1'], ['2']]).replace('\ufeff', ''), '1\r\n2');
+  var sms1 = HS.smsTemplate('remind1', { tenant: '이서연', building: '햇살빌라', unit: '102호', monthText: '12월', amount: 250000, dueDate: '2026-12-10', bank: '기업은행 123' });
+  ok('문자 초안 이름·금액', sms1.indexOf('이서연') >= 0 && sms1.indexOf('250,000원') >= 0, sms1);
+  var sms2 = HS.smsTemplate('expiry', { tenant: '김민수', building: '햇살빌라', unit: '101호', endText: '2027년 2월 5일', replyBy: '12월 20일' });
+  ok('만기 안내 문자', sms2.indexOf('2027년 2월 5일') >= 0, sms2);
+  eq('없는 템플릿', HS.smsTemplate('nope', {}), '');
+
+  /* ---------- 출력 ---------- */
+  var tb = document.querySelector('#out tbody');
+  var html = '';
+  rows.forEach(function (r) {
+    if (r.grp) { html += '<tr class="grp"><td colspan="5">' + r.grp + '</td></tr>'; return; }
+    html += '<tr><td class="n">' + r.n + '</td><td class="r ' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? 'OK' : 'FAIL') + '</td><td>' + r.name + '</td><td class="got">' + (r.ok ? '' : 'got: ' + JSON.stringify(r.got)) + '</td><td class="want">' + (r.ok ? '' : 'want: ' + JSON.stringify(r.want)) + '</td></tr>';
+  });
+  tb.innerHTML = html;
+  var sum = document.getElementById('summary');
+  sum.innerHTML = '<b class="' + (passed === total ? 'ok' : 'bad') + '">' + passed + ' / ' + total + '</b> 통과' + (passed === total ? ' — 전부 통과' : ' — 실패 ' + (total - passed) + '건');
+  window.__testResult = { passed: passed, total: total, fails: rows.filter(function (r) { return r.grp === undefined && !r.ok; }) };
+})();
+</script>
+</body>
+</html>
