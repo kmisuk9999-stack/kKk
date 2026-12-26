@@ -1,7 +1,7 @@
 /* Recur offline shell. Network-first: a deploy is picked up immediately and
  * the cached copy is the fallback, so the audit opens with no network after one
  * visit. Nothing is ever posted. */
-const CACHE = 'recur-v1';
+const CACHE = 'recur-v2';
 const ASSETS = [
   './', './index.html', './app.css', './app.js', './core.js', './sample.js',
   './manifest.webmanifest', './privacy.html', './assets/icon.svg',

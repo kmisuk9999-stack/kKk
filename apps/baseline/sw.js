@@ -1,6 +1,6 @@
 /* Baseline offline shell. Network-first: a deploy shows up on the next visit,
  * the cached copy is the fallback. Nothing is ever posted anywhere. */
-const CACHE = 'baseline-v1';
+const CACHE = 'baseline-v2';
 const ASSETS = [
   './', './index.html', './app.css', './app.js', './core.js', './sample.js',
   './manifest.webmanifest', './privacy.html', './assets/icon.svg',
