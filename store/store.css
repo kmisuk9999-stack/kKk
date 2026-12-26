@@ -127,6 +127,21 @@ details p { margin: 10px 0 0; font-size: 15px; }
 footer.sx-mega { margin-top: 76px; }
 footer .kick { max-width: 40ch; line-height: 1.9; }
 
+/* ---------- new desks ---------- */
+.desks { padding: 72px 0 0; }
+.desks-lede { max-width: 62ch; }
+.desk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.desk {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 18px 18px 17px; border: 1px solid var(--rule); border-radius: 12px;
+  background: #fff; text-decoration: none; color: var(--ink);
+  transition: border-color .18s ease, transform .18s ease;
+}
+.desk:hover, .desk:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.desk-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.desk strong { font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.12; }
+.desk-desc { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+
 /* ---------- lightbox ---------- */
 #lb { position: fixed; inset: 0; background: rgba(23,25,28,.92); display: none; align-items: center; justify-content: center; z-index: 60; padding: 30px; }
 #lb.open { display: flex; }
@@ -134,6 +149,8 @@ footer .kick { max-width: 40ch; line-height: 1.9; }
 #lb .close { position: absolute; top: 18px; right: 22px; color: #F8F6F1; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; background: none; border: 0; cursor: pointer; }
 
 @media (max-width: 900px) {
+  .desks { padding-top: 52px; }
+  .desk-grid { grid-template-columns: 1fr; }
   .hero .grid, .product .cols { grid-template-columns: 1fr; gap: 32px; }
   .thumbs { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: 1fr; }

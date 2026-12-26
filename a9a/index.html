@@ -10,7 +10,7 @@
 <meta name="robots" content="index,follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="a9a000a — 오늘의 룩, 밤길, 그리고 쓸 만한 도구" />
-<meta property="og:description" content="밤 10시 47분, 집 가는 길. 야간 안심 귀가 지도와 야근한 날 쓰는 무료 도구 모음." />
+<meta property="og:description" content="밤길, 그리고 쓸 만한 도구 모음. 야간 안심 귀가 지도와 야근한 날 쓰는 무료 도구." />
 <meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/a9a/" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312100f'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f1e9dd' font-family='sans-serif'%3Ea%3C/text%3E%3C/svg%3E" />
@@ -73,7 +73,7 @@
     <p class="handle">a9a000a</p>
     <h1>오늘의 룩, 밤길,<br />그리고 쓸 만한 도구</h1>
     <p class="sub">AI 가상 모델 · 서울 · 매일 밤 다른 얼굴</p>
-    <span class="stamp">오늘 — 12월 26일 밤 10시 47분</span>
+    <span class="stamp" id="stamp">오늘 · 서울</span>
   </header>
 
   <h2>오늘 밤의 한 장</h2>
@@ -117,6 +117,33 @@
   </div>
   <p class="note">도구는 무료입니다. 편지 서식·체크리스트가 들어 있는 워크북은 $19이고, 17종 전체는 아래 번들 하나로 받습니다.</p>
 
+  <h2>새로 나온 데스크</h2>
+  <a class="card" href="https://kmisuk9999-stack.github.io/kKk/apps/line-envelope/">
+    <span class="tag">무료 · Pro $4.99</span>
+    <span class="title">한 줄 봉투 — 내일 아침에 열리는 봉투</span>
+    <span class="desc">오늘 있었던 일을 스무 글자 한 줄로 적어 봉투에 넣으면 내일 아침에 열립니다. 브라우저 안에만 남고, 일곱 줄은 엽서가 됩니다.</span>
+  </a>
+  <a class="card" href="https://kmisuk9999-stack.github.io/kKk/apps/receipt-lab/">
+    <span class="tag">무료 입구 0원 · 멤버십 월 $19부터</span>
+    <span class="title">영수증 작업실 — 30일 안에 첫 결제 1건</span>
+    <span class="desc">혼자 만든 것이나 가진 기술을 AI로 다듬어 첫 결제를 받는 12주 작업실. 매주 챌린지 하나, 산출물 하나, 판정 기준 하나.</span>
+  </a>
+  <a class="card" href="https://kmisuk9999-stack.github.io/kKk/apps/hosil/">
+    <span class="tag">무료 · Pro $29</span>
+    <span class="title">호실지기 — 1~10채 건물주 월세 장부</span>
+    <span class="desc">호실별 월세 수납·연체, 계약 만기와 갱신 통지 기한, 주택임대차 신고, 퇴거 보증금 정산까지 브라우저 안에서.</span>
+  </a>
+  <a class="card" href="https://kmisuk9999-stack.github.io/kKk/apps/balletjul/">
+    <span class="tag">무료 대기 신청</span>
+    <span class="title">발레줄 — 내 동네 성인 발레 대기명단</span>
+    <span class="desc">정원이 차 못 듣는 성인 발레. 동네·수준·시간대를 남기면 자리가 열릴 때 이메일로 알려 드립니다.</span>
+  </a>
+  <a class="card" href="https://kmisuk9999-stack.github.io/kKk/apps/jangbu-sheet/">
+    <span class="tag">무료 · PDF</span>
+    <span class="title">장부 도감 — 틈새 시장 3일 검증 시트</span>
+    <span class="desc">만들기 전에 3일이면 충분합니다. 후보 업종 3개, 반복 질문 10개, 인터뷰 질문 7개, 판정표와 가격 공식.</span>
+  </a>
+
   <h2>한 번에 전부</h2>
   <a class="card" href="https://kismet43.gumroad.com/l/halftone-all-access">
     <span class="tag">$49 · 17종 · 개별 $292</span>
@@ -142,5 +169,31 @@
   </footer>
 
 </main>
+
+<script>
+/* 오늘 날짜·시각 표시 — 하드코딩된 날짜를 없애고 서울 시간으로 매번 다시 멈춥니다. */
+(function () {
+  var el = document.getElementById('stamp');
+  if (!el) return;
+  try {
+    var now = new Date();
+    var parts = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false
+    }).formatToParts(now);
+    var get = function (type) {
+      for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return parts[i].value;
+      return '';
+    };
+    var month = Number(get('month'));
+    var day = Number(get('day'));
+    var hour = Number(get('hour')) % 24;
+    var minute = Number(get('minute'));
+    var word = hour < 5 ? '새벽' : hour < 12 ? '오전' : hour < 18 ? '오후' : hour < 22 ? '저녁' : '밤';
+    var hour12 = hour % 12;
+    if (hour12 === 0) hour12 = 12;
+    el.textContent = '오늘 — ' + month + '월 ' + day + '일 ' + word + ' ' + hour12 + '시 ' + minute + '분';
+  } catch (e) { /* 구형 브라우저는 기본 문구를 유지 */ }
+})();
+</script>
 </body>
 </html>
