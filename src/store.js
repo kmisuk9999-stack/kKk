@@ -10,7 +10,7 @@ export const LIMITS = {
 
 export const PRODUCTS = [
   { id: 'free', name: 'Free', price: '$0', cadence: 'forever' },
-  { id: 'pro', name: 'Pro', price: '$6', cadence: 'per month, planned', alt: '$49 once, planned — not on sale yet' },
+  { id: 'pro', name: 'Pro', price: '$6', cadence: 'per month', alt: '$49 once, lifetime' },
 ];
 
 function read() {
@@ -43,6 +43,14 @@ export const settings = {
   },
   set licence(value) {
     write({ licence: value || '' });
+  },
+  /** What a Gumroad licence key unlocked (email, plan) — remembered so Pro survives a reload without asking Gumroad again. */
+  get licenceInfo() {
+    const info = read().licenceInfo;
+    return info && typeof info === 'object' ? info : null;
+  },
+  set licenceInfo(value) {
+    write({ licenceInfo: value || null });
   },
   get savedQueries() {
     const list = read().savedQueries;

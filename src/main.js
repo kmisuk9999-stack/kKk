@@ -53,9 +53,9 @@ function openPrivacy() {
   const body = document.createElement('div');
   body.innerHTML = `
     <p><b>Sieve runs on your device.</b> A file you open is read with the browser's File API and parsed in memory. No request carries the file, its name, or your query anywhere.</p>
-    <p>There is no analytics script, no font or script CDN, no cookie and no account. After the page loads, the network tab stays empty — loading a file makes no request at all.</p>
+    <p>There is no analytics script, no font or script CDN, no cookie and no account. After the page loads, the network tab stays empty — loading a file makes no request at all. The one request Sieve can make is the licence check when you apply a Gumroad licence key.</p>
     <p>Preferences (theme, saved queries, history, licence key) are stored in this browser's <code>localStorage</code>. Clearing site data removes them. Closing the tab discards your tables.</p>
-    <p>A licence key is verified offline with a public key — buying one never reports usage back to us.</p>
+    <p>An offline licence key (SV1.…) is verified with a public key and never phones home. A Gumroad licence key is checked with Gumroad once, when you apply it — only the key and the product id are sent, never a file or a query.</p>
     <p style="font-size:12px;color:var(--dim)">Sieve is a static site. The only server involved is whatever serves these files.</p>
   `;
   a.openModal({ title: 'Data handling', body, footer: [] });
@@ -76,6 +76,3 @@ window.addEventListener('hashchange', route);
 route();
 ensureApp(); // the licence pill and modals are reachable from the landing page too
 initServiceWorker();
-
-const pricing = document.getElementById('pricing-upgrade');
-if (pricing) pricing.addEventListener('click', () => ensureApp().openUpgrade());

@@ -165,18 +165,21 @@ Try it: the Upgrade dialog has a **Use the demo licence** button, and
 python3 tools/make_license.py --email you@example.com --days 365
 ```
 
-### Wiring a real checkout (Lemon Squeezy, ~20 minutes)
+### Checkout (live since 2026-12-27)
 
-> **Status (2026-12-27): Sieve Pro is not on sale yet.** No checkout is connected, so the
-> pricing card is marked *Coming soon*, the JSON-LD offers list only the free plan, and the
-> Upgrade dialog explains that nothing is charged and offers the demo licence. When a
-> checkout exists, update the pricing card (`#pricing-upgrade`), the modal in `src/app.js`,
-> and restore the Pro offer in the landing page's JSON-LD.
+> **Status: Sieve Pro is on sale through Gumroad.** Two products:
+> - *Sieve Pro — Monthly*, $6/month — https://kismet43.gumroad.com/l/sieve-pro (product id `eUuVW6uRLu_aOr4rSdVLWw==`)
+> - *Sieve Pro — Lifetime*, $49 once — https://kismet43.gumroad.com/l/sieve-pro-lifetime (product id `ObJAOlAQp4evklVOUhcdnA==`)
+>
+> Both have Gumroad licence keys switched on (Content → License key). The pricing card anchors
+> (`#pricing-upgrade`, `#pricing-lifetime`) and the Upgrade dialog in `src/app.js` open the two
+> Gumroad checkouts. `verifyGumroadLicence()` in `src/license.js` checks a Gumroad key with
+> `api.gumroad.com/v2/licenses/verify` once, when the buyer presses Apply key, and the answer is
+> kept in `localStorage`. Offline `SV1.…` keys still verify with the public key and never touch
+> the network. The JSON-LD offers list Free, Pro Monthly and Pro Lifetime.
 
-1. Create a product in Lemon Squeezy: *Sieve Pro*, $6/month with a $49 lifetime variant.
-2. Copy the checkout URL and put it behind the “Preview Pro features” button
-   (`#pricing-upgrade` in `index.html`, and the modal in `src/app.js`).
-3. Add a webhook endpoint for `order_created` on any small host — a Cloudflare Worker is free:
+1. A signing endpoint (optional) still works the same way: a Cloudflare Worker that lives behind a
+   checkout webhook, holding the private key as a secret and emailing an `SV1.…` key.
 
 ```js
 // worker.js — signs a licence after Lemon Squeezy confirms payment
@@ -199,9 +202,10 @@ export default {
 };
 ```
 
-4. `wrangler secret put SIEVE_PRIVATE_KEY` — the private key never ships to the browser.
+2. `wrangler secret put SIEVE_PRIVATE_KEY` — the private key never ships to the browser.
    `tools/rotate-keys.py` generates the pair; it also rewrites the public JWK in `src/license.js`.
-5. Gumroad works the same way (its “Ping” webhook) if you prefer that checkout.
+3. Gumroad's “Ping” webhook also works if you would rather email `SV1.…` keys than rely on
+   Gumroad licence keys.
 
 **Be honest about the gate.** Client-side licence checks can be bypassed by anyone who edits the
 JavaScript. That is an acceptable trade for a privacy-first tool: the paid features are

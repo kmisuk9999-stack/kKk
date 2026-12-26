@@ -34,9 +34,15 @@ Clearing site data in the browser removes all of it. None of these values are se
 
 ## Licences
 
-A purchase key is verified locally with a public key (ECDSA P-256, WebCrypto). Verifying it makes no
-network request and reports no usage. The email attached to a key exists only inside the key you
-hold — the app never transmits it.
+Sieve Pro is sold through Gumroad ($6 a month or $49 once). A Gumroad licence key
+(XXXX-XXXX-XXXX-XXXX) is checked once, when you apply it, against
+`https://api.gumroad.com/v2/licenses/verify`. That request carries the key and the product id and
+nothing else — no file, table name or query. The result is kept in this browser, so a reload does
+not ask again.
+
+An offline key in the `SV1.…` format is verified locally with a public key (ECDSA P-256,
+WebCrypto). Verifying it makes no network request and reports no usage. The email attached to a
+key exists only inside the key you hold — the app never transmits it.
 
 ## Service worker
 

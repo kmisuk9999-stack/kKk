@@ -11,7 +11,7 @@ import { renderChart, suggestChart, svgToPngBlob } from './ui/chart.js';
 import { FORMATS, serialize, downloadText, downloadBlob, copyText, safeFilename } from './ui/exporters.js';
 import { formatCount, formatDuration, formatCell, compactNumber } from './ui/format.js';
 import { settings, saveQuery, pushHistory, LIMITS } from './store.js';
-import { verifyLicence, formatLicenceSummary, DEMO_LICENCE } from './license.js';
+import { verifyLicence, verifyGumroadLicence, looksLikeGumroadKey, formatLicenceSummary, DEMO_LICENCE, GUMROAD_MONTHLY_URL, GUMROAD_LIFETIME_URL } from './license.js';
 
 const LS_ROW_SOFT_LIMIT = LIMITS.proRows;
 
@@ -860,9 +860,25 @@ export class App {
   }
 
   /* ------------------------------------------------------------- licence */
+  /** A Gumroad key (XXXX-XXXX-XXXX-XXXX) is checked with Gumroad once; an SV1 key verifies offline. */
+  async _verifyToken(token) {
+    const trimmed = String(token || '').trim();
+    if (looksLikeGumroadKey(trimmed)) return verifyGumroadLicence(trimmed);
+    return verifyLicence(trimmed);
+  }
+
   async _loadLicence() {
     const token = settings.licence;
     if (!token) return;
+    if (looksLikeGumroadKey(token)) {
+      // Checked with Gumroad when it was applied — trust it on this device without another request.
+      const info = settings.licenceInfo || { sub: 'Gumroad customer', plan: 'gumroad' };
+      this.state.pro = true;
+      this.state.licencedUntil = formatLicenceSummary(info);
+      this._renderPlan();
+      this._renderStatus();
+      return;
+    }
     const result = await verifyLicence(token);
     if (result.ok) {
       this.state.pro = true;
@@ -887,10 +903,15 @@ export class App {
     body.innerHTML = `
       <p>${feature ? `<b>${escapeHtml(feature)}</b> is part of Pro. ` : ''}Sieve is free for everyday files. Pro lifts the row limit to 500,000 rows and adds 2× PNG chart export, batch CSV export of every table and workspace backup.</p>
       <div class="licence-state" id="licence-state">${this.state.pro ? `Pro active — ${escapeHtml(this.state.licencedUntil)}` : 'Free plan — up to 50,000 rows per file'}</div>
-      <p style="font-size:12px"><b>Pro is not on sale yet.</b> There is no checkout and nothing is charged today. To try the Pro features now, use the demo licence below — it stays in this browser. A licence key is checked offline with a public key (ECDSA P-256), so no request is made and nothing is tied to your files.</p>
+      <p style="font-size:13px"><b>$6 a month</b>, cancel any time, or <b>$49 once</b> for a lifetime licence. Checkout is run by Gumroad — your card details never touch this site.</p>
+      <div class="upgrade-buy">
+        <a class="btn btn-primary btn-sm" id="buy-monthly" href="${GUMROAD_MONTHLY_URL}?wanted=true" target="_blank" rel="noopener">Subscribe — $6/month</a>
+        <a class="btn btn-ghost btn-sm" id="buy-lifetime" href="${GUMROAD_LIFETIME_URL}?wanted=true" target="_blank" rel="noopener">Buy once — $49</a>
+      </div>
+      <p style="font-size:12px">After payment, Gumroad emails a receipt with your licence key (a Gumroad key, or an SV1.… key). Paste it below and press <b>Apply key</b> — the key is checked once and remembered in this browser. Nothing about your files is sent.</p>
       <div class="field">
         <label for="licence-input">Licence key</label>
-        <textarea id="licence-input" placeholder="SV1.…" spellcheck="false">${escapeHtml(settings.licence || '')}</textarea>
+        <textarea id="licence-input" placeholder="SV1.… or your Gumroad licence key" spellcheck="false">${escapeHtml(settings.licence || '')}</textarea>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-ghost btn-sm" id="try-demo">Use the demo licence</button>
@@ -898,16 +919,22 @@ export class App {
       </div>
     `;
     const modal = this.openModal({
-      title: 'Sieve Pro — coming soon',
+      title: 'Sieve Pro',
       body,
       footer: [
         buttonEl('Close', 'btn btn-ghost', () => this.closeModal()),
         buttonEl('Apply key', 'btn btn-primary', async () => {
           const input = body.querySelector('#licence-input');
           const stateEl = body.querySelector('#licence-state');
-          const result = await verifyLicence(input.value);
+          const token = input.value.trim();
+          if (looksLikeGumroadKey(token)) {
+            stateEl.className = 'licence-state';
+            stateEl.textContent = 'Checking the key with Gumroad…';
+          }
+          const result = await this._verifyToken(token);
           if (result.ok) {
-            settings.licence = input.value.trim();
+            settings.licence = token;
+            settings.licenceInfo = looksLikeGumroadKey(token) ? result.payload : null;
             this.state.pro = true;
             this.state.licencedUntil = formatLicenceSummary(result.payload);
             this._renderPlan();
@@ -927,6 +954,7 @@ export class App {
       if (result.ok) {
         body.querySelector('#licence-input').value = DEMO_LICENCE;
         settings.licence = DEMO_LICENCE;
+        settings.licenceInfo = null;
         this.state.pro = true;
         this.state.licencedUntil = formatLicenceSummary(result.payload);
         this._renderPlan();
@@ -941,6 +969,7 @@ export class App {
     });
     body.querySelector('#remove-licence').addEventListener('click', () => {
       settings.licence = '';
+      settings.licenceInfo = null;
       this.state.pro = false;
       this.state.licencedUntil = '';
       this._renderPlan();

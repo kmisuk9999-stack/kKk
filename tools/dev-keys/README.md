@@ -8,12 +8,10 @@ git-ignored and must never be committed or published: the public JWK in
 licence with this key. The long-lived demo key in `src/license.js` was re-signed
 with it as well, so the Upgrade dialog's demo button keeps working.
 
-Sieve Pro is not on sale yet — no checkout is connected. Before selling:
-
-1. Wire a checkout (for example Lemon Squeezy or Gumroad) that calls a small
-   signing endpoint holding this private key as a secret; never ship the key.
-2. If you rotate again with `python3 tools/rotate-keys.py`, re-issue the demo
-   licence (`DEMO_LICENCE` in `src/license.js`) and any outstanding buyer keys.
+Sieve Pro is on sale through Gumroad since 2026-12-27 ($6/month and $49 lifetime). Buyers get a
+Gumroad licence key, which `verifyGumroadLicence()` in `src/license.js` checks with Gumroad once.
+This signing key is only for issuing `SV1.…` keys by hand (`tools/make_license.py`) or from a
+future webhook endpoint; never ship the private key.
 
 Because this build verifies licences entirely offline, anyone who can read the
 JavaScript can also bypass the paywall. That is an acceptable trade for a

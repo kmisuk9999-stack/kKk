@@ -47,6 +47,22 @@
       "name": "Free",
       "price": "0",
       "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Sieve Pro — Monthly",
+      "price": "6",
+      "priceCurrency": "USD",
+      "url": "https://kismet43.gumroad.com/l/sieve-pro",
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "Sieve Pro — Lifetime",
+      "price": "49",
+      "priceCurrency": "USD",
+      "url": "https://kismet43.gumroad.com/l/sieve-pro-lifetime",
+      "availability": "https://schema.org/InStock"
     }
   ],
   "publisher": {
@@ -218,9 +234,9 @@
           <a class="btn btn-ghost" href="#/app">Start free</a>
         </article>
         <article class="price-card price-card-pro">
-          <div class="price-flag">Coming soon</div>
+          <div class="price-flag">Launch price</div>
           <h3>Pro</h3>
-          <p class="price"><span>$6</span>/month <em>or $49 once · planned</em></p>
+          <p class="price"><span>$6</span>/month <em>or $49 once</em></p>
           <ul>
             <li>Everything in Free</li>
             <li>Files up to <b>500,000 rows</b></li>
@@ -229,10 +245,11 @@
             <li>Batch CSV export of every table</li>
             <li>Workspace backup &amp; restore</li>
           </ul>
-          <button class="btn btn-primary" id="pricing-upgrade" type="button">Preview Pro features</button>
+          <a class="btn btn-primary" id="pricing-upgrade" href="https://kismet43.gumroad.com/l/sieve-pro?wanted=true" target="_blank" rel="noopener">Subscribe — $6/month</a>
+          <a class="btn btn-ghost" id="pricing-lifetime" href="https://kismet43.gumroad.com/l/sieve-pro-lifetime?wanted=true" target="_blank" rel="noopener">Buy once — $49</a>
         </article>
       </div>
-      <p class="pricing-note"><b>Pro is not on sale yet</b> — there is no checkout and nothing is charged. The price shown is what it is planned to cost when it launches. Until then you can try the Pro features in the workbench with the demo licence; licence keys are checked offline with a public key, so your files and device never leave this tab.</p>
+      <p class="pricing-note"><b>Pro is on sale.</b> Checkout is run by Gumroad — the buttons above open its secure checkout for $6 a month (cancel any time) or $49 once. After payment, your Gumroad receipt carries a licence key: paste it into the workbench's Pro dialog and Pro switches on in this browser. The key is checked with Gumroad once; your files and your device never leave this tab.</p>
     </section>
 
     <section id="faq" class="section section-alt">
@@ -243,7 +260,7 @@
       <div class="faq">
         <details>
           <summary>Where do my files go?</summary>
-          <p>Nowhere. They are read with the browser's File API and parsed in memory. Sieve makes no network requests at all after the page loads — you can load a 20&nbsp;MB CSV with the network tab open and watch it stay empty. Closing the tab discards the data.</p>
+          <p>Nowhere. They are read with the browser's File API and parsed in memory. Loading or querying a file makes no network request at all — you can load a 20&nbsp;MB CSV with the network tab open and watch it stay empty. The only request Sieve can ever make is the one licence check when you apply a Gumroad licence key. Closing the tab discards the data.</p>
         </details>
         <details>
           <summary>Which SQL is supported?</summary>
