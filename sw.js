@@ -2,7 +2,7 @@
  * Offline support. Network-first so a deploy is picked up immediately, with the
  * cached copy as the fallback — after the first visit Sieve opens with no network.
  */
-const CACHE = 'sieve-v2';
+const CACHE = 'sieve-v3';
 const ASSETS = [
   './',
   './index.html',

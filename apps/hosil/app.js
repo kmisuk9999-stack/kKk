@@ -6,7 +6,9 @@
   var KEY = 'hosil.v1';
   var ROUTES = ['home', 'units', 'rent', 'deadlines', 'settle', 'report', 'data'];
   var state = null;
-  var ui = { route: 'home', month: '', year: '', bFilter: 'all', settleLease: '', settleDate: '', settleDeductions: [], settleAdj: 0, settleTouched: false };
+  var ui = { route: 'home', month: '', year: '', bFilter: 'all', settleLease: '', settleDate: '', settleDeductions: [], settleAdj: 0, settleTouched: false, openUnitId: null, pendingUnit: null, deepLease: null };
+  var lastDeepHash = null;
+  var BASE_TITLE = '호실지기 | 1~10채 건물주 월세 수납·계약 만기·신고·퇴거 정산 로컬 장부';
 
   var IC = {
     home: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>',
@@ -24,7 +26,8 @@
     arrow: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
     key: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2.5 2.5"/></svg>',
     edit: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>',
-    doc: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4.5 4.5v12.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M13.5 3.5V8H18M9 12h6M9 16h6"/></svg>'
+    doc: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4.5 4.5v12.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M13.5 3.5V8H18M9 12h6M9 16h6"/></svg>',
+    share: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'
   };
 
   /* ---------- 상태 ---------- */
@@ -78,6 +81,7 @@
   function closeModal() {
     document.getElementById('modal-root').innerHTML = '';
     document.body.style.overflow = '';
+    ui.openUnitId = null;
   }
   function modalWrap(title, sub, body, foot, size) {
     return '<div class="modal-ov" data-act="modal-ov"><div class="modal ' + (size || '') + '" role="dialog" aria-modal="true">' +
@@ -96,13 +100,144 @@
   }
   function dlClass(days) { return days < 0 ? 'danger' : days <= 7 ? 'danger' : days <= 31 ? 'warn' : 'ok'; }
 
-  /* ---------- 라우팅 ---------- */
-  function currentRoute() {
-    var h = location.hash.replace(/^#\/?/, '');
-    var r = h.split('/')[0] || 'home';
-    return ROUTES.indexOf(r) >= 0 ? r : 'home';
+  /* ---------- 라우팅 · 딥링크 ----------
+   * 화면 주소는 해시 라우트다: #/<route>?<param>=<value>
+   *   #/units?unit=<id>  |  #/units?building=<id>
+   *   #/rent?month=YYYY-MM&lease=<id>
+   *   #/deadlines?lease=<id>
+   *   #/settle?lease=<id>&date=YYYY-MM-DD
+   *   #/report?year=YYYY
+   */
+  function parseHash() {
+    var raw = location.hash || '#/home';
+    var body = raw.replace(/^#\/?/, '');
+    var qi = body.indexOf('?');
+    var path = qi >= 0 ? body.slice(0, qi) : body;
+    var query = qi >= 0 ? body.slice(qi + 1) : '';
+    var r = path.split('/')[0] || 'home';
+    if (ROUTES.indexOf(r) < 0) r = 'home';
+    var params = {};
+    query.split('&').forEach(function (pair) {
+      if (!pair) return;
+      var i = pair.indexOf('=');
+      var k = i >= 0 ? pair.slice(0, i) : pair;
+      var v = i >= 0 ? pair.slice(i + 1) : '';
+      try { k = decodeURIComponent(k); v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+      params[k] = v;
+    });
+    return { route: r, params: params, raw: raw };
   }
+  function currentRoute() { return parseHash().route; }
   function go(route) { location.hash = '#/' + route; }
+
+  function applyDeepLink(p) {
+    if (!p) return;
+    if (ui.route === 'rent') {
+      if (/^\d{4}-\d{2}$/.test(p.month || '')) ui.month = p.month;
+      if (p.lease) {
+        if (lById(p.lease)) ui.deepLease = p.lease;
+        else toast('이 링크의 계약을 이 브라우저 장부에서 찾지 못했어요.', true);
+      }
+    }
+    if (ui.route === 'deadlines' && p.lease) {
+      if (lById(p.lease)) ui.deepLease = p.lease;
+      else toast('이 링크의 계약을 이 브라우저 장부에서 찾지 못했어요.', true);
+    }
+    if (ui.route === 'settle') {
+      if (p.lease && lById(p.lease)) ui.settleLease = p.lease;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(p.date || '')) ui.settleDate = p.date;
+    }
+    if (ui.route === 'units') {
+      if (p.building && bById(p.building)) ui.bFilter = p.building;
+      if (p.unit) {
+        if (uById(p.unit)) { ui.bFilter = 'all'; ui.pendingUnit = p.unit; }
+        else toast('이 링크의 호실을 이 브라우저 장부에서 찾지 못했어요.', true);
+      }
+    }
+    if (ui.route === 'report' && /^\d{4}$/.test(p.year || '')) ui.year = p.year;
+  }
+
+  function afterRenderDeep() {
+    if (ui.pendingUnit) {
+      var uid = ui.pendingUnit; ui.pendingUnit = null;
+      if (uById(uid)) openUnitModal(uid);
+    }
+    if (ui.deepLease && (ui.route === 'rent' || ui.route === 'deadlines')) {
+      var attr = ui.route === 'rent' ? 'data-rent-row' : 'data-lease';
+      var nodes = document.querySelectorAll('[' + attr + ']');
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getAttribute(attr) === ui.deepLease) {
+          nodes[i].classList.add('deep-focus');
+          if (nodes[i].scrollIntoView) nodes[i].scrollIntoView({ block: 'center' });
+          break;
+        }
+      }
+    }
+  }
+
+  function buildDeepLink() {
+    var base = location.origin + location.pathname;
+    var parts = [];
+    function add(k, v) { if (v != null && v !== '') parts.push(k + '=' + encodeURIComponent(v)); }
+    if (ui.route === 'units') {
+      if (ui.openUnitId) add('unit', ui.openUnitId);
+      else if (ui.bFilter && ui.bFilter !== 'all') add('building', ui.bFilter);
+    }
+    if (ui.route === 'rent') { add('month', ui.month); if (ui.deepLease) add('lease', ui.deepLease); }
+    if (ui.route === 'deadlines' && ui.deepLease) add('lease', ui.deepLease);
+    if (ui.route === 'settle') { add('lease', ui.settleLease); if (ui.settleDate) add('date', ui.settleDate); }
+    if (ui.route === 'report') add('year', ui.year);
+    return base + '#/' + ui.route + (parts.length ? '?' + parts.join('&') : '');
+  }
+
+  function shareCopy(url) {
+    var done = function () { toast('이 화면 링크를 복사했어요. 카톡·문자에 붙여 넣으세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopyLink(url); done(); });
+    } else { fallbackCopyLink(url); done(); }
+  }
+  function fallbackCopyLink(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+  }
+
+  function shareUrl(url, title, text) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(function () {}).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        shareCopy(url);
+      });
+      return;
+    }
+    shareCopy(url);
+  }
+
+  function shareCurrent() {
+    var names = { home: '홈', units: '호실·계약', rent: '월세 수납', deadlines: '만기·신고', settle: '퇴거 정산', report: '연간 리포트', data: '백업·설정' };
+    shareUrl(buildDeepLink(), '호실지기 · ' + (names[ui.route] || '홈'), '호실지기 — ' + (names[ui.route] || '홈') + ' 화면 (건물주 월세·계약 로컬 장부)');
+  }
+
+  /* 프로토콜 핸들러(web+hosil://…)·공유 대상(?url=…)으로 들어온 링크를 해시 라우트로 바꾼다. */
+  function incomingHash() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return null; }
+    var raw = sp.get('link') || sp.get('url') || '';
+    if (!raw) {
+      var text = sp.get('text') || '';
+      var tm = text.match(/https?:\/\/[^\s]+/);
+      if (tm) raw = tm[0];
+    }
+    if (!raw) return null;
+    var s = raw.replace(/^web[\s+]+hosil:/i, 'web+hosil:');
+    var proto = s.match(/^web\+hosil:\/*(.*)$/i);
+    if (proto) {
+      var rest = proto[1].replace(/^\/+/, '');
+      return rest ? '#/' + rest : '#/home';
+    }
+    var hi = s.indexOf('#/');
+    if (hi >= 0 && (/kmisuk9999-stack\.github\.io\/kKk\/apps\/hosil\//i.test(s) || hi === 0)) return s.slice(hi);
+    return null;
+  }
 
   function renderChrome() {
     var r = ui.route;
@@ -125,13 +260,21 @@
     var ti = titles[r] || titles.home;
     document.getElementById('page-title').textContent = ti[0];
     document.getElementById('page-sub').textContent = ti[1];
+    document.title = r === 'home' ? BASE_TITLE : (ti[0] + ' · 호실지기 — 건물주 월세·계약 로컬 장부');
   }
 
   function render() {
-    ui.route = currentRoute();
+    var parsed = parseHash();
+    ui.route = parsed.route;
     if (!state.meta.onboarded) { renderOnboarding(); return; }
     if (!ui.month) ui.month = HS.monthOf(today());
     if (!ui.year) ui.year = today().slice(0, 4);
+    if (parsed.raw !== lastDeepHash) {
+      lastDeepHash = parsed.raw;
+      ui.deepLease = null;
+      ui.pendingUnit = null;
+      applyDeepLink(parsed.params);
+    }
     renderChrome();
     var html = '';
     if (ui.route === 'home') html = viewHome();
@@ -143,6 +286,7 @@
     else html = viewData();
     document.getElementById('view').innerHTML = html;
     window.scrollTo(0, 0);
+    afterRenderDeep();
   }
 
   /* ---------- 온보딩 ---------- */
@@ -303,6 +447,7 @@
 
   function openUnitModal(unitId) {
     var c = unitCtx(unitId); var u = c.unit; var t = today();
+    ui.openUnitId = unitId;
     var ls = state.leases.filter(function (l) { return l.unitId === unitId; }).sort(function (a, b) { return a.start < b.start ? 1 : -1; });
     var body = '<div class="info-box"><b>' + esc(c.name) + '</b> · ' + esc(c.building ? c.building.kind : '') + '<br/>' + esc(c.building ? c.building.address || '' : '') + (u.memo ? '<br/>메모: ' + esc(u.memo) : '') + '</div>';
     if (!ls.length) body += '<p class="muted">등록된 계약이 없습니다. 공실이면 그대로 두고, 새 임차인이 들어오면 계약을 등록하세요.</p>';
@@ -319,6 +464,7 @@
     }
     var foot = '';
     if (ls.filter(function (l) { return HS.leasePhase(l, t) === 'active'; }).length === 0) foot += '<button class="btn primary" type="button" data-act="add-lease" data-unit="' + esc(unitId) + '">' + IC.plus + ' 계약 등록</button>';
+    foot += '<button class="btn" type="button" data-act="share-unit" data-id="' + esc(unitId) + '">' + IC.share + ' 공유</button>';
     foot += '<button class="btn" type="button" data-act="edit-unit" data-id="' + esc(unitId) + '">호실 수정</button>';
     foot += '<button class="btn danger" type="button" data-act="delete-unit" data-id="' + esc(unitId) + '">호실 삭제</button>';
     openModal(modalWrap(c.name, '호실 상세', body, foot));
@@ -410,7 +556,7 @@
         acts += '<button class="btn xs" type="button" data-act="doc" data-kind="invoice" data-id="' + esc(l.id) + '" data-month="' + ym + '">청구서</button>';
         if (st.paid > 0) acts += '<button class="btn xs" type="button" data-act="doc" data-kind="receipt" data-id="' + esc(l.id) + '" data-month="' + ym + '">영수증</button>';
         if (st.balance > 0) acts += '<button class="btn xs" type="button" data-act="copy-sms" data-kind="' + (st.overdueDays > 30 ? 'final' : st.overdueDays > 7 ? 'remind2' : 'remind1') + '" data-id="' + esc(l.id) + '" data-month="' + ym + '">문자 복사</button>';
-        h += '<div class="rent-row" data-rent-row="' + esc(l.id) + '">' +
+        h += '<div class="rent-row' + (ui.deepLease === l.id ? ' deep-focus' : '') + '" data-rent-row="' + esc(l.id) + '">' +
           '<div class="rr-unit"><b>' + esc(c.name) + '</b><small>' + esc(l.tenantName || '') + ' · 납부일 ' + l.payDay + '일' + (st.dueDate ? ' (' + st.dueDate.slice(5).replace('-', '/') + ')' : '') + '</small></div>' +
           '<div class="rr-amt"><span>청구</span><b>' + HS.won(st.due) + '</b></div>' +
           '<div class="rr-paid"><span>납부</span><b>' + HS.won(st.paid) + '</b></div>' +
@@ -492,7 +638,7 @@
             ? '통지 기간(' + HS.shortDate(n.open) + ' ~ ' + HS.shortDate(n.deadline) + ')이 지났습니다. 통지하지 않았다면 같은 조건으로 자동 갱신(묵시적 갱신)된 것으로 봅니다. 계속 거주하게 된다면 날짜와 금액을 다시 적어 두세요.'
             : '통지 시작일은 ' + n.open + '입니다. 만료 ' + l.end + ' · 임차인 계약갱신요구권 행사는 ' + n.deadline + '까지입니다.';
         var ar = HS.arrears(state, l, t);
-        h += '<div class="dl-item"><div class="dl-dday ' + dcls + '"><b>' + dmain + '</b><small>' + dsub + '</small></div>' +
+        h += '<div class="dl-item' + (ui.deepLease === l.id ? ' deep-focus' : '') + '" data-lease="' + esc(l.id) + '"><div class="dl-dday ' + dcls + '"><b>' + dmain + '</b><small>' + dsub + '</small></div>' +
           '<div class="dl-main"><b>' + esc(c.name) + ' · ' + esc(l.tenantName || '') + '</b> ' + pill(n.phase === 'passed' ? 'danger' : n.phase === 'window' ? 'warn' : 'info', HS.noticePhaseLabel(n.phase)) + ' ' + pill('', n.kind === 'store' ? '상가' : '주택') +
           '<p>만료 ' + l.end + ' (D-' + n.daysToEnd + ') · 통지 기간 ' + n.open + ' ~ ' + n.deadline + ' · 월 ' + HS.won(HS.chargeOf(l)) + (ar.amount > 0 ? ' · <span class="neg">미납 ' + HS.won(ar.amount) + '</span>' : '') + '</p>' +
           '<p>' + esc(expl) + '</p>' +
@@ -520,7 +666,7 @@
         var cls = r.reported ? 'ok' : r.overdue ? 'danger' : r.daysLeft <= 7 ? 'warn' : 'ok';
         var main = r.reported ? '완료' : r.overdue ? '지남' : 'D-' + r.daysLeft;
         var sub = r.reported ? '신고 완료' : '신고 기한';
-        h += '<div class="dl-item"><div class="dl-dday ' + cls + '"><b>' + main + '</b><small>' + sub + '</small></div>' +
+        h += '<div class="dl-item' + (ui.deepLease === l.id ? ' deep-focus' : '') + '" data-lease="' + esc(l.id) + '"><div class="dl-dday ' + cls + '"><b>' + main + '</b><small>' + sub + '</small></div>' +
           '<div class="dl-main"><b>' + esc(c.name) + ' · ' + esc(l.tenantName || '') + '</b> ' + pill(r.reported ? 'paid' : r.overdue ? 'danger' : 'warn', r.reported ? '신고 완료' : r.overdue ? '기한 지남' : '신고 필요') +
           '<p>계약일 ' + l.start + ' · 신고 기한 ' + r.due + ' · 보증금 ' + HS.won(l.deposit) + ' · 월세 ' + HS.won(l.rent) + '</p>' +
           '<div class="btn-row"><button class="btn xs ' + (r.reported ? '' : 'primary') + '" type="button" data-act="toggle-reported" data-id="' + esc(l.id) + '">' + IC.check + (r.reported ? ' 신고 완료 취소' : ' 신고 완료로 표시') + '</button></div></div></div>';
@@ -1013,6 +1159,7 @@
       }, true);
     }
     if (act === 'open-unit') return openUnitModal(ds.id);
+    if (act === 'share-unit') { shareUrl(buildDeepLink(), '호실지기 · 호실 상세', '호실지기 — 호실 상세 화면'); return; }
     if (act === 'add-lease') { closeModal(); return openLeaseModal('', ds.unit || (state.units[0] ? state.units[0].id : '')); }
     if (act === 'edit-lease') { closeModal(); return openLeaseModal(ds.id, ''); }
     if (act === 'save-lease') {
@@ -1184,9 +1331,14 @@
   document.querySelectorAll('.sidebar .nav-item').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('sidebar').classList.remove('open'); }); });
   document.querySelector('.tabbar [data-act="open-menu"]').addEventListener('click', function () { document.getElementById('sidebar').classList.add('open'); });
   document.getElementById('license-chip').addEventListener('click', function () { showPaywall('호실지기 Pro', '한 번 결제로 이 브라우저에서 평생 사용합니다. 구독·자동결제 없음.'); });
+  document.getElementById('share-btn').addEventListener('click', shareCurrent);
 
   window.addEventListener('hashchange', function () { closeModal(); render(); });
 
+  var inc = incomingHash();
+  if (inc) {
+    try { history.replaceState(null, '', location.pathname + inc); } catch (e) { location.hash = inc.slice(1); }
+  }
   load();
   if (!ui.month) ui.month = HS.monthOf(today());
   if (!ui.year) ui.year = today().slice(0, 4);
@@ -1195,6 +1347,7 @@
   /* 테스트용 노출 */
   window.__hosil = {
     HS: HS, getState: function () { return state; }, today: today, render: render, go: go,
-    openPaymentModal: openPaymentModal, buildDoc: buildDoc, isPro: isPro, save: save
+    openPaymentModal: openPaymentModal, buildDoc: buildDoc, isPro: isPro, save: save,
+    deepLink: buildDeepLink, parseHash: parseHash
   };
 })();

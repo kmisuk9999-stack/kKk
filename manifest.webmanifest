@@ -2,6 +2,7 @@
   "name": "Sieve — SQL for local files",
   "short_name": "Sieve",
   "description": "Query CSV, TSV, JSON and NDJSON files with real SQL in your browser. Nothing is uploaded.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,5 +12,16 @@
     { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "./assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "protocol_handlers": [
+    { "protocol": "web+sieve", "url": "./?link=%s" }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
+  "shortcuts": [
+    { "name": "Open sample workbench", "short_name": "Sample", "url": "./#/app?sample=1" }
   ]
 }

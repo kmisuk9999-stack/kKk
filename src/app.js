@@ -30,6 +30,7 @@ export class App {
       lastSql: '',
       profileTableName: null,
       licencedUntil: '',
+      sampleLoaded: false,
     };
     this.el = {};
     this._bindElements();
@@ -48,7 +49,7 @@ export class App {
     const ids = [
       'app', 'landing', 'table-tabs', 'add-data', 'add-data-2', 'plan-pill', 'shortcuts-btn',
       'schema-list', 'saved-list', 'history-list', 'clear-history', 'load-sample', 'load-sample-2',
-      'example-select', 'format-btn', 'save-query-btn', 'run-btn', 'error-bar', 'grid', 'grid-empty',
+      'example-select', 'format-btn', 'save-query-btn', 'share-btn', 'run-btn', 'error-bar', 'grid', 'grid-empty',
       'chart-controls', 'chart-stage', 'profile-grid', 'status-bar', 'empty-state', 'pick-file',
       'file-input', 'export-workspace', 'import-workspace', 'tab-results', 'tab-chart', 'tab-profile',
       'result-actions',
@@ -82,6 +83,7 @@ export class App {
       this.editor.focus();
     });
     this.el.saveQueryBtn.addEventListener('click', () => this._saveCurrentQuery());
+    this.el.shareBtn.addEventListener('click', () => this.shareQuery());
     this.el.addData.addEventListener('click', () => this.el.fileInput.click());
     this.el.addData2.addEventListener('click', () => this.el.fileInput.click());
     this.el.pickFile.addEventListener('click', () => this.el.fileInput.click());
@@ -266,6 +268,7 @@ export class App {
       this.state.tables.push(table);
     }
     this.state.activeTable = this.state.tables[0];
+    this.state.sampleLoaded = true;
     this._examples = sample.queries.map((q, i) => ({ ...q, tables: ['orders', 'customers'], auto: false }));
     this._populateExamples(this._examples);
     this._renderSidebar();
@@ -1091,6 +1094,47 @@ export class App {
 
   _showUpsellBanner(table) {
     this.toast(`${formatCount(table.rows.length)} rows loaded. Pro lifts the limit to 500,000.`, 'warn');
+  }
+
+  /* Deep link: #/app?sample=1&sql=<query>&tab=chart — the SQL rides in the URL. */
+  shareQuery() {
+    const sql = this.editor.getValue().trim();
+    const params = new URLSearchParams();
+    if (this.state.sampleLoaded) params.set('sample', '1');
+    if (sql) params.set('sql', sql);
+    if (this.state.tab && this.state.tab !== 'results') params.set('tab', this.state.tab);
+    const query = params.toString();
+    const url = `${location.origin}${location.pathname}#/app${query ? `?${query}` : ''}`;
+    const title = 'Sieve — SQL for the files on your desk';
+    const text = this.state.sampleLoaded
+      ? 'Run this SQL on 6,000 sample rows in Sieve — nothing leaves the browser.'
+      : 'Open this SQL in Sieve — your files stay in your browser.';
+    if (navigator.share) {
+      navigator.share({ title, text, url }).then(() => {}).catch((err) => {
+        if (err && err.name === 'AbortError') return;
+        this._shareCopy(url);
+      });
+      return;
+    }
+    this._shareCopy(url);
+  }
+
+  _shareCopy(url) {
+    const done = () => this.toast('Link copied — the query travels in the URL', 'good');
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).then(done, () => { this._fallbackCopy(url); done(); });
+    } else {
+      this._fallbackCopy(url);
+      done();
+    }
+  }
+
+  _fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
   }
 
   toast(message, kind = '') {

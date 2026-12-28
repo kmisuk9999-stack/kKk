@@ -2,6 +2,7 @@
   "name": "호실지기 — 1~10채 건물주 월세·계약 로컬 장부",
   "short_name": "호실지기",
   "description": "원룸·다세대·소형 상가를 직접 관리하는 건물주의 월세 수납·계약 만기·신고·퇴거 정산 장부. 모든 기록은 브라우저에만 저장됩니다.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,5 +11,18 @@
   "lang": "ko",
   "icons": [
     { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "protocol_handlers": [
+    { "protocol": "web+hosil", "url": "./?link=%s" }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
+  "shortcuts": [
+    { "name": "월세 수납", "short_name": "수납", "url": "./#/rent" },
+    { "name": "만기·신고", "short_name": "만기", "url": "./#/deadlines" },
+    { "name": "퇴거 정산", "short_name": "정산", "url": "./#/settle" }
   ]
 }

@@ -1,9 +1,13 @@
-/** Bootstrap: theme, routing, landing demo, lazy workbench, service worker. */
+/** Bootstrap: theme, routing, deep links, landing demo, lazy workbench, service worker. */
 import { settings } from './store.js';
 import { initLanding } from './landing.js';
 import { App } from './app.js';
 
+const BASE_TITLE = 'Sieve — SQL for the files on your desk';
+const APP_TITLE = 'Workbench · Sieve — SQL for the files on your desk';
+
 let app = null;
+let appliedQuery = null;
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -31,21 +35,85 @@ function ensureApp() {
   return app;
 }
 
+/* Deep link: #/app?sample=1&sql=<query>&tab=chart — the workbench opens with the
+ * query loaded (and the built-in sample data, when the link says so). */
+function parseHash() {
+  const raw = location.hash.replace(/^#/, '') || '/';
+  const qi = raw.indexOf('?');
+  const path = qi >= 0 ? raw.slice(0, qi) : raw;
+  const query = qi >= 0 ? raw.slice(qi + 1) : '';
+  return { path, query, params: new URLSearchParams(query) };
+}
+
+function applyDeepLink(params, query) {
+  if (query === appliedQuery) return;
+  appliedQuery = query;
+  const target = ensureApp();
+  const sql = params.get('sql');
+  const wantsSample = params.get('sample') === '1';
+  if (wantsSample) target.loadSample();
+  if (sql) {
+    target.editor.setValue(sql);
+    target.run();
+  }
+  const tab = params.get('tab');
+  if (tab === 'results' || tab === 'chart' || tab === 'profile') target.setTab(tab);
+}
+
+/* Links handed to the installed app: protocol handler (web+sieve://app?…) and
+ * the Web Share Target (?url=… / ?text=… / ?title=…). */
+function incomingRoute() {
+  const sp = new URLSearchParams(location.search);
+  const link = sp.get('link');
+  if (link) {
+    const s = link.replace(/^web[\s+]+sieve:/i, 'web+sieve:');
+    const proto = s.match(/^web\+sieve:\/*(.*)$/i);
+    if (proto) {
+      const rest = proto[1].replace(/^\/+/, '');
+      return '#/' + (rest || 'app');
+    }
+    const hi = s.indexOf('#/');
+    if (hi >= 0 && (hi === 0 || /kmisuk9999-stack\.github\.io\/kKk\//i.test(s))) return s.slice(hi);
+    return null;
+  }
+  const url = sp.get('url') || '';
+  if (url) {
+    const hi = url.indexOf('#/');
+    if (hi >= 0 && (hi === 0 || /kmisuk9999-stack\.github\.io\/kKk\//i.test(url))) return url.slice(hi);
+    return null;
+  }
+  const text = sp.get('text') || '';
+  if (text) {
+    const m = text.match(/https?:\/\/[^\s]+/);
+    if (m) {
+      const hi = m[0].indexOf('#/');
+      if (hi >= 0 && /kmisuk9999-stack\.github\.io\/kKk\//i.test(m[0])) return m[0].slice(hi);
+      return null;
+    }
+    if (/^\s*(select|with)\b/i.test(text) && text.length <= 20000) {
+      return '#/app?sample=1&sql=' + encodeURIComponent(text);
+    }
+  }
+  return null;
+}
+
 function route() {
-  const hash = location.hash.replace(/^#/, '') || '/';
+  const { path, query, params } = parseHash();
   const landing = document.getElementById('landing');
   const workbench = document.getElementById('app');
-  const isApp = hash.startsWith('/app');
+  const isApp = path.startsWith('/app');
   landing.hidden = isApp;
   workbench.hidden = !isApp;
   document.body.classList.toggle('is-app', isApp);
+  document.title = isApp ? APP_TITLE : BASE_TITLE;
   if (isApp) {
     ensureApp();
+    applyDeepLink(params, query);
     requestAnimationFrame(() => app.grid._renderWindow(true));
   } else {
     window.scrollTo({ top: 0 });
   }
-  if (hash.startsWith('/privacy')) openPrivacy();
+  if (path.startsWith('/privacy')) openPrivacy();
 }
 
 function openPrivacy() {
@@ -73,6 +141,10 @@ function initServiceWorker() {
 initTheme();
 initLanding({ onSample: () => { location.hash = '#/app'; setTimeout(() => ensureApp().loadSample(), 60); } });
 window.addEventListener('hashchange', route);
+const incoming = incomingRoute();
+if (incoming) {
+  try { history.replaceState(null, '', location.pathname + incoming); } catch { location.hash = incoming.slice(1); }
+}
 route();
 ensureApp(); // the licence pill and modals are reachable from the landing page too
 initServiceWorker();
