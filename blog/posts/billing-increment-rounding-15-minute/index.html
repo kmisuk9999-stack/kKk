@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing in 15-minute increments: what rounding does to twelve small requests on a $9,600 project</title>
+<meta name="description" content="The rate was $92.31 an hour all along. Twelve small requests, 400 minutes, come to $615.38 at exact minutes, $715.38 in 15-minute blocks, $876.92 at the half hour and $1,200 at the hour. The block, the money rounding step, the rush multiplier and the sentence for the agreement.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/billing-increment-rounding-15-minute/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#130f0f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="Billing in 15-minute increments: the block decides the invoice">
+<meta property="og:description" content="Same twelve requests, four blocks: $615.38 exact, $715.38 at 15 minutes, $876.92 at 30 minutes, $1,200 at the hour. Plus the money rounding step, the rush multiplier and the sentence for the agreement.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/billing-increment-rounding-15-minute/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/extra/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Billing in 15-minute increments: the block decides the invoice">
+<meta name="twitter:description" content="Published 30 December 2026">
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/extra/assets/og.png">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Billing in 15-minute increments: what rounding does to twelve small requests on a $9,600 project",
+      "description": "The rate was $92.31 an hour all along. Twelve small requests, 400 minutes, come to $615.38 at exact minutes, $715.38 in 15-minute blocks, $876.92 at the half hour and $1,200 at the hour. The block, the money rounding step, the rush multiplier and the sentence for the agreement.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "en",
+      "articleSection": "Freelancing",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/billing-increment-rounding-15-minute/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/billing-increment-rounding-15-minute/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Freelancing",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Billing in 15-minute increments",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/billing-increment-rounding-15-minute/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does \"billed in 15-minute increments\" mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each request's time is rounded up to the next 15 minutes before it is priced at the project rate. On this guide's example, at $92.31 an hour, a 10-minute request bills 15 minutes ($23.08), a 20-minute request bills 30 minutes ($46.15) and a 70-minute request bills 75 minutes ($115.38)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should the agreement say rounded up to the next 15 minutes or rounded to the nearest 15 minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are different rules. Rounded up, every started block is paid: 1 minute bills 15. Rounded to the nearest, a 20-minute request can bill 15. The Extra desk rounds up. Write the words you mean in the agreement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the increment change my hourly rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The rate is the fee divided by the hours the project was priced at, $9,600 ÷ 104 = $92.31, and it stays there. The increment changes the hours billed: 400 exact minutes become 465 at 15 minutes, so the extra rises from $615.38 to $715.38."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I bill in 15-minute blocks or 30-minute blocks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the twelve-request month, 15-minute blocks added 65 minutes and $100.00 to the exact-minute total; 30-minute blocks added 170 minutes and $261.54; one-hour blocks added 380 minutes and $584.62. The smaller block is the one a client can check against a timer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the rush multiplier apply before or after the block?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After. Minutes are rounded up to the block first, then multiplied by the project rate and the rush factor, and the line is rounded to the money step last. A 30-minute rush request at 1.5x is 0.5 hours x $92.31 x 1.5 = $69.23, which the default nearest $5 step turns into $70."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the client will not pay for rounding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Exact minutes is one of the four settings: the same month bills $615.38 instead of $715.38 at 15 minutes. The other option is to keep the block and trade one request for another already in scope, which is what the four Extra replies are written for."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="https://kmisuk9999-stack.github.io/kKk/blog/">Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Blog</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">Hub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">Store</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Freelancing</a></p>
+  <h1>Billing in 15-minute increments: what rounding does to twelve small requests on a $9,600 project</h1>
+  <p class="standfirst">A website sold at $9,600 for 104 hours is $92.31 an hour. Twelve small requests arrive in one month, 400 minutes in all. Priced at the exact minute, the extra comes to $615.38. Billed in 15-minute blocks it is $715.38; at the half hour $876.92; at the hour $1,200. The rate never moved. This guide runs the arithmetic the Extra desk uses, the money rounding step that sits after it, the rush multiplier that multiplies one line, and the sentence that puts all three into the agreement.</p>
+  <div class="article-meta">
+    <span>Published 30 December 2026</span>
+    <span>5 min read</span>
+    <span>billing increment &middot; 15-minute rounding &middot; rush fee &middot; change order</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<h2>The block is the number that changes</h2>
+
+<p class="lede">A website sold at $9,600 for 104 hours is $92.31 an hour. Twelve small requests arrive in one month, 400 minutes in all. Priced at the exact minute, the extra comes to $615.38. Billed in 15-minute blocks it is $715.38. In 30-minute blocks $876.92. In one-hour blocks $1,200. The rate never moved. The block did.</p>
+
+<p>Every fixed-fee proposal settles two numbers: the fee and the hours it was priced at. Divide one by the other and the project has a rate, $9,600 ÷ 104 = $92.31. When an extra arrives, the Extra desk asks how long it will take and which block it falls in. "Bill in increments of" is a setting with four choices: exact minutes, 15 minutes (the default), 30 minutes, or 1 hour. The request's minutes are rounded up to the next block before they are multiplied by the project rate.</p>
+
+<p>Round up, not nearest: a 10-minute request becomes one 15-minute block, a 20-minute request becomes two, a 70-minute request becomes five, and at the one-hour setting a 10-minute request becomes a full hour. Here is one month of twelve requests, priced at the default 15-minute block.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>What was asked</th><th>Your minutes</th><th>Billed at 15 minutes</th><th>At $92.31 an hour</th></tr></thead>
+<tbody>
+<tr><td>Swap the hero photo</td><td>10</td><td>15</td><td>$23.08</td></tr>
+<tr><td>Add a second button to the pricing banner</td><td>20</td><td>30</td><td>$46.15</td></tr>
+<tr><td>Change the footer links</td><td>25</td><td>30</td><td>$46.15</td></tr>
+<tr><td>Add one slide to the kickoff deck</td><td>40</td><td>45</td><td>$69.23</td></tr>
+<tr><td>Tweak the chart colour</td><td>15</td><td>15</td><td>$23.08</td></tr>
+<tr><td>Add an FAQ page to the site</td><td>50</td><td>60</td><td>$92.31</td></tr>
+<tr><td>Rewrite the intro paragraph</td><td>35</td><td>45</td><td>$69.23</td></tr>
+<tr><td>Resize the logo for email</td><td>5</td><td>15</td><td>$23.08</td></tr>
+<tr><td>Pull a one-page summary for the board</td><td>70</td><td>75</td><td>$115.38</td></tr>
+<tr><td>Fix the mobile menu spacing</td><td>45</td><td>45</td><td>$69.23</td></tr>
+<tr><td>Make the Friday launch its Wednesday launch</td><td>30</td><td>30</td><td>$46.15</td></tr>
+<tr><td>Add a testimonial section</td><td>55</td><td>60</td><td>$92.31</td></tr>
+<tr><td><b>Total</b></td><td><b>400</b></td><td><b>465</b></td><td><b>$715.38</b></td></tr>
+</tbody>
+</table></div>
+
+<p>Four hundred minutes is 6 hours 40 minutes. The same work at 15-minute blocks bills 7 hours 45 minutes, 65 minutes more, and $100 more than the exact-minute total of $615.38. The smallest line shows the rule most plainly. A five-minute job is a third of a block, so it pays three times what the minute hand says: $23.08 against $7.69. At the one-hour setting the same five minutes is a full $92.31. At the half hour it is $46.15.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>The request</th><th>Exact minutes</th><th>15-minute blocks</th><th>30-minute blocks</th><th>1-hour blocks</th></tr></thead>
+<tbody>
+<tr><td>Resize the logo for email (5 minutes)</td><td>$7.69</td><td>$23.08</td><td>$46.15</td><td>$92.31</td></tr>
+<tr><td>Make the Friday launch its Wednesday launch (30 minutes)</td><td>$46.15</td><td>$46.15</td><td>$46.15</td><td>$92.31</td></tr>
+</tbody>
+</table></div>
+
+<p>A 30-minute request sits exactly on the quarter-hour and half-hour blocks, so its line is the same at all three and jumps only at the hour. A 5-minute request is where the differences live. The rate was $92.31 under every column. Only the smallest billable unit changed, and on that one line it changed the amount by a factor of twelve.</p>
+
+<h2>Four increments, one month</h2>
+
+<p>The same month, priced four ways, with the fee, the rate and the twelve requests held fixed. The last column answers the question behind the pricing: if you absorb the twelve requests instead of billing them, what happens to the rate the project was really sold at?</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Increment</th><th>Billable hours</th><th>Change vs exact minutes</th><th>Extra fee</th><th>Change vs exact fee</th><th>A year, at 12 projects</th><th>Absorbed: rate falls to</th></tr></thead>
+<tbody>
+<tr><td>Exact minutes</td><td>6.667 h</td><td>400 min (baseline)</td><td>$615.38</td><td>baseline</td><td>$7,384.62</td><td>$86.75 (6.0% down)</td></tr>
+<tr><td>15 minutes</td><td>7.75 h</td><td>+65 min (+16.25%)</td><td>$715.38</td><td>+$100.00 (+16.25%)</td><td>$8,584.62</td><td>$85.91 (6.9% down)</td></tr>
+<tr><td>30 minutes</td><td>9.5 h</td><td>+170 min (+42.5%)</td><td>$876.92</td><td>+$261.54 (+42.5%)</td><td>$10,523.08</td><td>$84.58 (8.4% down)</td></tr>
+<tr><td>1 hour</td><td>13 h</td><td>+380 min (+95.0%)</td><td>$1,200.00</td><td>+$584.62 (+95.0%)</td><td>$14,400.00</td><td>$82.05 (11.1% down)</td></tr>
+</tbody>
+</table></div>
+
+<p>Between the smallest and the largest block, one month of the same twelve requests moves by $584.62. That is the size of a whole additional request, decided by a dropdown nobody reads twice. The step from exact minutes to 15 minutes is the modest one, 16.25%. The step from 15 minutes to an hour doubles the line.</p>
+
+<p>Absorbing is the other side of the same table. If the twelve requests are done for free, the $9,600 fee has to cover 110.667 hours at exact minutes ($86.75 an hour, 6.0% below the $92.31), 111.75 hours at 15 minutes ($85.91, 6.9%), 113.5 hours at 30 minutes ($84.58, 8.4%) or 117 hours at the hour ($82.05, 11.1%). Absorbing does not only cost the fee of the extra. It lowers the rate on every hour of the original job.</p>
+
+<p>The "a year" column multiplies the month by 12 projects, the desk's default. It is the number that makes the setting worth ten minutes of thought: $8,584.62 a year at 15 minutes, $14,400 at the hour, on the same twelve requests repeated every month.</p>
+
+<h2>Rounding the money is a second switch</h2>
+
+<p>After each line's hours are priced, the desk rounds the amount to a step: none, $1, $5 (the default), $10 or $25. On the same 15-minute month, the step moves the total in both directions.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Round each line to</th><th>Extra fee</th><th>vs unrounded</th><th>A year, at 12 projects</th></tr></thead>
+<tbody>
+<tr><td>No rounding</td><td>$715.38</td><td>0</td><td>$8,584.62</td></tr>
+<tr><td>Nearest $1</td><td>$713</td><td>-$2.38</td><td>$8,556</td></tr>
+<tr><td>Nearest $5</td><td>$715</td><td>-$0.38</td><td>$8,580</td></tr>
+<tr><td>Nearest $10</td><td>$720</td><td>+$4.62</td><td>$8,640</td></tr>
+<tr><td>Nearest $25</td><td>$775</td><td>+$59.62</td><td>$9,300</td></tr>
+</tbody>
+</table></div>
+
+<p>The nearest $5 step rounds $23.08 up to $25, $46.15 down to $45, $92.31 down to $90 and $115.38 up to $115. Over the twelve lines the ups and downs almost cancel: $715 instead of $715.38. The nearest $1 step lands lower still, at $713, because more lines round down than up. The nearest $25 step rounds every small line to $25 or $50 and lifts the month to $775.</p>
+
+<p>This switch does not change what the work is worth; it changes the last digit of every line. The default nearest $5 is the step that stays closest to the unrounded total on this month, and it is the one the Extra desk writes into the change order. If the agreement names a figure, name the same step in it, or a client who adds the lines on a calculator will get a different number from the invoice.</p>
+
+<h2>The rush line multiplies after the block</h2>
+
+<p>The desk has a third setting, the rush multiplier: 1.25x, 1.5x (the default), 2x or none. It applies only to the lines marked rush. The order matters: the minutes are rounded up to the block first, then the block is multiplied by the project rate and by the rush factor, and the line is rounded to the money step last.</p>
+
+<p>Take the 30-minute request to move the Friday launch to Wednesday. At 15-minute blocks it is 0.5 h and $46.15 at the project rate. Marked as rush, the same line becomes:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Rush factor</th><th>Billable</th><th>That line</th><th>Month, 12 requests</th><th>Project total</th></tr></thead>
+<tbody>
+<tr><td>None</td><td>0.5 h</td><td>$46.15</td><td>$715.38</td><td>$10,315.38</td></tr>
+<tr><td>1.25x</td><td>0.5 h</td><td>$57.69</td><td>$726.92</td><td>$10,326.92</td></tr>
+<tr><td>1.5x</td><td>0.5 h</td><td>$69.23</td><td>$738.46</td><td>$10,338.46</td></tr>
+<tr><td>2x</td><td>0.5 h</td><td>$92.31</td><td>$761.54</td><td>$10,361.54</td></tr>
+</tbody>
+</table></div>
+
+<p>Only one line moves, and it moves by $23.08 at the default 1.5x. The other eleven stay where they were. The project total goes from $10,315.38 to $10,338.46, which is the size of a 25-minute request at the plain rate.</p>
+
+<p>Put the three default settings together, the 15-minute block, the 1.5x rush factor on that one line and the nearest $5 money step, and the month comes to $740. The change order's total becomes $10,340. The absorbed rate is $85.91, 6.9% below the rate the project was sold at, and the year column is $8,880. The Extra desk prints those figures on the same screen as the four reply drafts and the eight-line change order.</p>
+
+<h2>What to put in the agreement</h2>
+
+<p>Three settings and one sentence turn the month into an invoice a client can check against a clock.</p>
+
+<blockquote>"Additional work outside the agreed scope is billed in 15-minute blocks at the project rate of $92.31 an hour. Rush work is billed at 1.5 times that rate. Each line is rounded to the nearest $5."</blockquote>
+
+<p>Each phrase carries one switch. "15-minute blocks" sets the quantity, "$92.31 an hour" restates the fee divided by the hours the client already agreed to, "1.5 times" prices the deadline, and "nearest $5" fixes the last digit. If the agreement says "rounded to the nearest 15 minutes" instead of "billed in 15-minute blocks", the arithmetic runs the other way: a 20-minute request rounds down to 15. Write the direction you mean.</p>
+
+<p>Two more points the table makes plain. The 15-minute block is not a minimum: a 5-minute request still bills one block at $23.08, and a floor above the block has to be written as its own sentence, such as "each request carries a minimum of 30 minutes". And the block is the only one of these settings the client can verify without a calculator, because a quarter hour is the smallest unit a person can watch pass on a clock.</p>
+
+<p>The change order does not print a lump sum. It lists each request with its billable block on its own line, then one line for the whole: 7.75 hours at $92.31 an hour, the rate this project was priced at. On the default settings the additional fee is $740 and the revised project total is $10,340. The <a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra desk</a> runs every figure on this page in the browser: type the fee, the hours, the request and the minutes, and it returns the per-line blocks, the change order and the four replies. No account, and nothing leaves the tab.</p>
+
+<h2>Questions this raises</h2>
+
+<h3>What does "billed in 15-minute increments" mean?</h3>
+<p>Each request's time is rounded up to the next 15 minutes before it is priced at the project rate. On this guide's example, at $92.31 an hour, a 10-minute request bills 15 minutes ($23.08), a 20-minute request bills 30 minutes ($46.15) and a 70-minute request bills 75 minutes ($115.38).</p>
+
+<h3>Should the agreement say rounded up to the next 15 minutes or rounded to the nearest 15 minutes?</h3>
+<p>They are different rules. Rounded up, every started block is paid: 1 minute bills 15. Rounded to the nearest, a 20-minute request can bill 15. The Extra desk rounds up. Write the words you mean in the agreement.</p>
+
+<h3>Does the increment change my hourly rate?</h3>
+<p>No. The rate is the fee divided by the hours the project was priced at, $9,600 ÷ 104 = $92.31, and it stays there. The increment changes the hours billed: 400 exact minutes become 465 at 15 minutes, so the extra rises from $615.38 to $715.38.</p>
+
+<h3>Should I bill in 15-minute blocks or 30-minute blocks?</h3>
+<p>On the twelve-request month, 15-minute blocks added 65 minutes and $100.00 to the exact-minute total; 30-minute blocks added 170 minutes and $261.54; one-hour blocks added 380 minutes and $584.62. The smaller block is the one a client can check against a timer.</p>
+
+<h3>Does the rush multiplier apply before or after the block?</h3>
+<p>After. Minutes are rounded up to the block first, then multiplied by the project rate and the rush factor, and the line is rounded to the money step last. A 30-minute rush request at 1.5x is 0.5 hours x $92.31 x 1.5 = $69.23, which the default nearest $5 step turns into $70.</p>
+
+<h3>What if the client will not pay for rounding?</h3>
+<p>Exact minutes is one of the four settings: the same month bills $615.38 instead of $715.38 at 15 minutes. The other option is to keep the block and trade one request for another already in scope, which is what the four Extra replies are written for.</p>
+
+
+<p class="note"><b>How the numbers were checked</b></p>
+<p class="note">Every figure in this guide comes from work/daily-1230-revenue/calc_guide83.py, which loads the Extra engine (apps/extra/core.js) in a headless browser and asserts each number printed here (guide83-calc-1230.json). The engine rounds each request's hours up to the chosen increment (roundHours), multiplies billable hours by the project rate (fee divided by the hours the project was priced at) and, for rush lines, by the rush factor, then rounds the line to the chosen money step (roundMoney). The twelve requests, the $9,600 fee and the 104 hours are a constructed example, not a client's books. This guide is general information, not legal or accounting advice: check the wording of your own agreement and the tax rules where you work.</p>
+</div></div>
+
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">Nothing to install</p>
+  <h2>Extra: price the request before you do it</h2>
+  <p>Type the fee, the hours it was priced at, and what just landed in your inbox. Extra bills the request in 15-minute blocks, applies the rush multiplier to the lines you mark, shows what absorbing it does to your hourly rate, and writes the change order and four replies. No account, no upload, nothing leaves the tab.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Open Extra &rarr;</a>
+  <p>The <a href="https://kismet43.gumroad.com/l/extra-kit">$19 Extra Kit</a> is the 31-page playbook, the editable change order (Word and print-ready HTML), the client one-pager, the extras log (CSV) and the pricing workbook (XLSX) with the hours, rate, multiplier and rounding formulas. 18 replies, 9 clauses, and the 1, 7, 14 and 30 day ladder for the change order they approved and did not pay. The <a href="https://kismet43.gumroad.com/l/all-access-bundle">$49 All-Access Bundle</a> collects all 17 working kits on the store.</p>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/fee-divided-by-hours/">Fee ÷ hours: the only rate a client cannot argue with<span>8 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/change-order-vs-scope-creep/">Change order vs scope creep: the difference is a decision, not a size<span>7 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/present-a-change-order-to-a-client/">Presenting a change order: how to quote an extra so the client says yes<span>8 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/handle-the-one-small-extra/">How to handle "one small extra" without losing a fixed-price client<span>8 min</span></a></li>
+  </ul>
+</nav>
+
+</article>
+</main>
+
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send and the money around them: documents, deadlines, pay, health costs and the letters that follow.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra: price the request before you do it.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/bulletin/">Bulletin: the month-end client report.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/docket/">Docket: the year of work, written down.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/owed/">Owed: unpaid overtime and breaks.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">The store</a>
+    </div>
+    <p class="colophon">Written and built by hand. Static HTML and CSS: no cookies, no analytics, no third-party scripts. Not legal, medical or financial advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>
