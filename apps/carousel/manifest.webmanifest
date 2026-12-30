@@ -1,0 +1,17 @@
+{
+  "name": "Carousel: the baggage claim desk",
+  "short_name": "Carousel",
+  "description": "Delayed, lost or damaged checked baggage: counts the 7-day, 21-day and 2-year deadlines, values the contents, applies the 1,519 SDR or US$4,700 cap and drafts the written claim. Nothing uploaded.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4ef",
+  "theme_color": "#1c4f82",
+  "lang": "en",
+  "categories": ["travel", "utilities", "productivity"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

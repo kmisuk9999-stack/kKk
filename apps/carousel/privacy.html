@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy · Carousel</title>
+<meta name="description" content="What Carousel stores, where it stores it, and what it never does: no account, no upload, no analytics, no third-party scripts. Your baggage case stays in the tab." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/carousel/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1318" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20261231a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Carousel · privacy</p>
+  <h1>Your baggage claim never leaves the tab.</h1>
+  <p class="sub">Last updated 31 December 2026 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>One thing: the case you type, in your browser's local storage under the key <code>carousel.v1</code>. That is the rule you picked, what happened, the airline, flight and dates, the PIR number, the bag fee, your currency and SDR rate, the wear rate, your expense and contents rows, and the name and contact you put in the letter. It is kept so the countdown survives a reload. The Clear the case button removes it at once. There is no other storage, no cookie and no account.</p>
+
+  <h2>Where your case goes</h2>
+  <p>Nowhere. Carousel has no upload box and no server: every amount, date and letter is produced inside this browser tab. There is no database, no cloud backup and no endpoint that accepts anything from this page.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. After the page loads it makes no network requests; the letters, the calendar file and the print sheet are written by your own browser to your own device.</li>
+    <li>No analytics, no cookies, no advertising, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+    <li>No reading of your ticket, receipts, photos or device. Everything is typed by you; no file is opened, no camera or clipboard is read.</li>
+    <li>No SDR rate, flight status or airline policy is fetched. The rate you type is the rate used; the rules are the published texts named on the page, checked in December 2026.</li>
+    <li>No contact with any airline, airport, government, regulator or court. Nothing is filed or sent for you.</li>
+    <li>No sale or sharing of data. We cannot sell what we never receive.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>Clear the case empties the form, the saved case and the letter. Clear this site's data in your browser settings and the saved case is gone too.</li>
+    <li>Exports (the claim letter .txt, the deadlines .ics and the printed claim sheet) are written by your browser to your device. Keep them where you like.</li>
+    <li>The service worker caches the page shell so the desk opens offline. It caches only code and styles, never your case.</li>
+  </ul>
+
+  <h2>Outside the app</h2>
+  <p>Carousel is a counting, valuing and drafting desk on the flight, dates and amounts you type. It is not legal advice, is not affiliated with any airline, airport or authority, and does not promise that a claim will be paid. Rules were checked in December 2026 against the Montreal Convention (1,519 SDR from 28 December 2024), Regulation (EC) 889/2002, the Canadian Air Passenger Protection Regulations SOR/2019-150 s.23, 14 CFR 254.4, 259.5 and 260.5, and airline conditions of carriage. Limits are reviewed periodically and can change.</p>
+
+  <div class="ko" lang="ko">
+    <h2>개인정보 안내 (한국어)</h2>
+    <p><b>저장하는 것</b>: 직접 입력한 사건 하나뿐입니다. 고른 규칙과 상황, 항공사·편명·날짜, PIR 번호, 수하물 요금, 통화와 SDR 환율, 감가 비율, 지출과 내용물 목록, 청구서에 넣을 이름과 연락처가 브라우저 로컬 저장소의 <code>carousel.v1</code>에 남습니다. 새로고침해도 기한이 유지되도록 두는 것이고, ‘사건 비우기’를 누르면 바로 지워집니다. 다른 저장소도, 쿠키도, 계정도 없습니다.</p>
+    <p><b>사건은 어디로 가나</b>: 어디로도 가지 않습니다. 업로드 칸도 서버도 없고, 금액·날짜·청구서는 모두 이 탭 안에서 만들어집니다. 데이터베이스, 클라우드 백업, 이 페이지가 무언가를 받는 주소가 없습니다.</p>
+    <p><b>하지 않는 것</b>: 업로드, 분석 도구, 쿠키, 광고, 외부 스크립트, 외부 글꼴, 추적 픽셀. 항공권·영수증·사진·기기를 읽지 않습니다. 모든 것은 직접 입력하는 것이고 파일을 열지 않으며 카메라나 클립보드를 읽지 않습니다. SDR 환율, 항공편 상태, 항공사 약관을 대신 조회하지 않습니다. 직접 적은 환율을 쓰고, 규칙은 페이지에 밝힌 2026년 12월 기준 공개 문구를 씁니다. 항공사, 공항, 정부, 규제기관, 법원 어디에도 연락하지 않으며 대신 접수하지 않습니다. 받지 않은 데이터는 팔거나 넘길 수 없습니다.</p>
+    <p><b>직접 통제</b>: ‘사건 비우기’는 양식, 저장된 사건, 청구서를 비웁니다. 브라우저 사이트 데이터를 지우면 저장된 사건도 사라집니다. 내보낸 파일(청구서 .txt, 기한 .ics, 인쇄용 청구 시트)은 브라우저가 내 기기에 씁니다. 서비스 워커는 오프라인 실행을 위해 페이지 껍데기만 캐시하며, 입력한 사건은 캐시하지 않습니다.</p>
+    <p><b>앱 밖</b>: Carousel은 직접 넣은 항공편, 날짜, 금액으로 기한을 세고 값을 매기고 청구서를 쓰는 데스크입니다. 법률 자문이 아니고, 어떤 항공사·공항·기관과도 무관하며, 청구가 지급된다고 약속하지 않습니다. 규칙은 2026년 12월에 몬트리올 협약(2024년 12월 28일부터 1,519 SDR), 규정 (EC) 889/2002, 캐나다 항공여객보호규정 SOR/2019-150 제23조, 14 CFR 254.4·259.5·260.5, 항공사 운송약관에서 확인했습니다. 한도는 주기적으로 검토되며 바뀔 수 있습니다.</p>
+  </div>
+
+  <a class="back" href="./">← Carousel</a>
+  <p class="sub" style="margin-top:26px">© 2026 Carousel · a tool from Offprint Studio</p>
+</main>
+</body>
+</html>

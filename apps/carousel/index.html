@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Carousel: your bag missed the flight. The claim is already on the clock.</title>
+<meta name="description" content="A delayed, lost or damaged checked bag is answered by the Montreal Convention: 7 days to complain in writing about damage, 21 days for a delay, 21 days before a missing bag is treated as lost, and a cap of 1,519 SDR per passenger (US domestic US$4,700). Carousel works out which rule applies to your flight, counts the days left, values the contents, adds up the receipts and drafts the written claim. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/carousel/" />
+<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1318" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Carousel" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Carousel: your bag missed the flight. The claim is already on the clock." />
+<meta property="og:description" content="7 days for damage, 21 days for delay, 21 days before a missing bag is lost, 1,519 SDR per passenger. Carousel counts the deadline, values the bag, adds the receipts and writes the claim. Free, in the tab, nothing uploaded." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/carousel/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/carousel/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Carousel: the baggage claim desk" />
+<meta name="twitter:description" content="Delayed, lost or damaged bag: the treaty has 7, 21 and 21 days and a 1,519 SDR cap. Carousel counts, values and drafts the claim. No upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/carousel/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261231a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Carousel: the baggage claim desk",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/carousel/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Carousel baggage claim desk", "price": "0", "priceCurrency": "USD", "description": "Works out which baggage rule applies to a flight, counts the 7-day, 21-day and 2-year deadlines, values lost contents with wear, applies the 1,519 SDR or US$4,700 cap, and drafts the written claim in English and Korean." }
+  ],
+  "description": "A baggage claim desk for delayed, lost, damaged or pilfered checked bags: Montreal Convention, EU 889/2002, Canada APPR s.23 and US 14 CFR 254 and 260, with deadline countdown, expense log, depreciation, caps, letters and a calendar file. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Carousel upload my ticket, receipts or bag tag?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There is no upload box: you type the flight, the dates and the amounts, and everything stays in this browser tab. No account, no analytics and no third-party script. The service worker caches only the page shell so the desk opens offline. The case you type is kept in local storage under carousel.v1, and the Clear the case button removes it." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a PIR number, and do I need one?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A PIR is the Property Irregularity Report the airline's baggage desk gives you at the airport when a bag is missing or damaged. It is the reference the airline traces the bag by, so file it before you leave the arrivals hall. The desk works without one, and puts a placeholder in the letter for you to fill in." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long do I have to claim?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On an international flight under the Montreal Convention: damage must be complained about in writing within 7 days of receiving the bag, delay expenses within 21 days of the bag being delivered, a bag still missing after 21 days is treated as lost, and a court action must be brought within 2 years. Canada domestic follows the same rules for lost and damaged bags. US domestic flights have no fixed federal deadline; the airline's contract of carriage sets it, so file at the airport and in writing at once." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much can I claim for a lost bag?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The liability limit is 1,519 Special Drawing Rights per passenger under the Montreal Convention, and has been since 28 December 2024. In the United States the domestic limit is US$4,700 per passenger under 14 CFR 254.4, since 22 January 2025. A limit is a maximum, not an automatic payment: you claim the proven value of what was lost, and the airline pays up to the limit." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which expenses are paid while the bag is late?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Reasonable and necessary ones, with receipts: toiletries, medicine, a phone charger, basic clothing, transport to collect the bag. European consumer centres report that hygiene items are often paid in full and clothing at about half, and carriers only pay what was reasonable, so keep the spend modest. That is the duty to keep the loss down." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the value of a lost bag worked out?",
+      "acceptedAnswer": { "@type": "Answer", "text": "At what the suitcase and its contents are worth now, not what you paid. Consumer centres describe 10 to 30 percent off per year of use. The desk uses the rate you pick (20 percent a year by default), never writes an item down below a tenth of its price, and caps the total at the liability limit." }
+    },
+    {
+      "@type": "Question",
+      "name": "The airline has not replied. What now?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Send the follow-up letter; it cites your first letter, the amount and the two-year time limit. Then ask the national enforcement body for aviation in the country concerned, or the European Consumer Centre in the EU. Court is the last step. In the EU a carrier must acknowledge a complaint within 14 days." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this legal advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is arithmetic on the dates and amounts you type, plus the published treaty and regulation text checked in December 2026. The airline decides. The limits are reviewed periodically, by ICAO every five years and by the US DOT every two, so confirm the current figure. Carousel is not affiliated with any airline or authority and does not contact anyone for you." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Carousel">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 9V6.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V9" />
+        <rect x="5" y="9" width="22" height="17" rx="3" />
+        <path d="M5 15.5h22M12 15.5v3.5h8v-3.5" />
+      </svg>
+      <span>Carousel</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#1c4f82" data-paper="#f5f4ef" data-ink-dark="#8ab8ea" data-paper-dark="#0e1318" data-alpha="0.22" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The baggage claim desk · Montreal Convention, 1,519 SDR" data-ko="수하물 청구 데스크 · 몬트리올 협약, 1,519 SDR">The baggage claim desk · Montreal Convention, 1,519 SDR</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="Your bag did not land. The claim is already on the clock." data-ko="가방이 함께 오지 않았습니다. 청구 시계는 이미 돌고 있습니다.">Your bag did not land. The claim is already on the clock.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="A late, lost or damaged checked bag is not a favour the airline does you. The Montreal Convention gives you 7 days to complain in writing about damage, 21 days to claim for a delay, 21 days before a missing bag is treated as lost, and 2 years to bring it to court, under a cap of 1,519 SDR per passenger. Carousel works out which rule covers your flight, counts the days left, values what was in the bag, adds up the receipts and writes the claim letter. The rulebook is public; the airline rarely hands it over. Nothing leaves this tab." data-ko="늦거나 분실되거나 망가진 위탁 수하물은 항공사가 베푸는 호의가 아닙니다. 몬트리올 협약은 파손에는 서면 이의 7일, 지연 비용 청구에는 21일, 분실로 보는 데에는 21일, 소송에는 2년을 주고, 승객 1인당 1,519 SDR의 한도를 둡니다. Carousel은 내 항공편에 어떤 규칙이 붙는지 가려내고, 남은 날을 세고, 가방 안 물건의 지금 값을 매기고, 영수증을 더해 청구서를 씁니다. 규정집은 공개되어 있지만 항공사는 좀처럼 먼저 내밀지 않습니다. 아무것도 이 탭 밖으로 나가지 않습니다.">A late, lost or damaged checked bag is not a favour the airline does you. The Montreal Convention gives you 7 days to complain in writing about damage, 21 days to claim for a delay, 21 days before a missing bag is treated as lost, and 2 years to bring it to court, under a cap of 1,519 SDR per passenger. Carousel works out which rule covers your flight, counts the days left, values what was in the bag, adds up the receipts and writes the claim letter. The rulebook is public; the airline rarely hands it over. Nothing leaves this tab.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open the baggage desk" data-ko="수하물 데스크 열기">Open the baggage desk</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#rules" data-en="See the three clocks" data-ko="세 기한 보기">See the three clocks</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no upload · works offline · the sample case is made up." data-ko="무료 · 계정 없음 · 업로드 없음 · 오프라인 동작 · 표본 사례는 지어낸 것입니다.">Free · no account · no upload · works offline · the sample case is made up.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="hero__facts" data-sx-reveal>
+      <div>
+        <b>7 days</b>
+        <span data-en="to complain in writing about a damaged bag, counted from the day you receive it (Montreal Convention, Article 31). Miss it and the action is barred unless the airline acted fraudulently." data-ko="망가진 가방을 받은 날부터 계산해 서면으로 이의를 내는 기한입니다(몬트리올 협약 제31조). 넘기면 항공사의 사기가 아닌 한 소송할 수 없습니다.">to complain in writing about a damaged bag, counted from the day you receive it (Montreal Convention, Article 31). Miss it and the action is barred unless the airline acted fraudulently.</span>
+      </div>
+      <div>
+        <b>21 days</b>
+        <span data-en="to claim the expenses a delayed bag caused, counted from the day the bag is handed back; and the day a bag still missing is treated as lost. European carriers must acknowledge a complaint in 14 days." data-ko="지연된 가방 때문에 쓴 비용을 청구하는 기한이자, 아직 안 온 가방을 분실로 보는 날입니다. 가방을 돌려받은 날부터 셉니다. EU 항공사는 청구를 받은 날부터 14일 안에 접수를 알려야 합니다.">to claim the expenses a delayed bag caused, counted from the day the bag is handed back; and the day a bag still missing is treated as lost. European carriers must acknowledge a complaint in 14 days.</span>
+      </div>
+      <div>
+        <b>1,519 SDR</b>
+        <span data-en="the cap per passenger since 28 December 2024, converted at the IMF rate of the day (about 1,870 euro when it was set). A US domestic flight is capped at US$4,700 per passenger. The cap is a ceiling, not a payout." data-ko="2024년 12월 28일부터 적용되는 승객 1인당 한도로, 그날의 IMF 환율로 환산합니다. 미국 국내선은 승객 1인당 US$4,700입니다. 한도는 천장이지 자동 지급액이 아닙니다.">the cap per passenger since 28 December 2024, converted at the IMF rate of the day (about 1,870 euro when it was set). A US domestic flight is capped at US$4,700 per passenger. The cap is a ceiling, not a payout.</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Carousel works">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Carousel works" data-ko="Carousel이 하는 일">How Carousel works</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="Report it at the belt. Take the PIR slip." data-ko="벨트에서 바로 신고하고 PIR 종이를 받으세요.">Report it at the belt. Take the PIR slip.</h3>
+                <p data-en="In 2024 airlines mishandled 33.4 million bags, 6.3 per 1,000 passengers: 74 percent late, 18 percent damaged or pilfered, 8 percent lost or stolen. The Property Irregularity Report you file at the arrivals hall is the reference the airline traces the bag by. Keep the bag tag, the boarding pass and the slip." data-ko="2024년 항공사들이 처리하지 못한 가방은 3,340만 개, 승객 1,000명당 6.3개였습니다. 74%가 지연, 18%가 파손·도난, 8%가 분실이었습니다. 도착층에서 쓰는 수하물 이상 신고서(PIR)가 항공사가 가방을 추적하는 번호입니다. 수하물 태그, 탑승권, 신고서 사본을 챙기세요.">In 2024 airlines mishandled 33.4 million bags, 6.3 per 1,000 passengers: 74 percent late, 18 percent damaged or pilfered, 8 percent lost or stolen. The Property Irregularity Report you file at the arrivals hall is the reference the airline traces the bag by. Keep the bag tag, the boarding pass and the slip.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="Day 3 back. Buy the shirt, keep the receipt." data-ko="사흘 만에 돌아온 가방. 셔츠를 사고 영수증을 남기세요.">Day 3 back. Buy the shirt, keep the receipt.</h3>
+                <p data-en="While the bag is late, the carrier owes reasonable and necessary expenses: toiletries, medicine, a charger, basic clothing, transport to collect the bag. Consumer centres report hygiene paid in full and clothing at about half. Keep the spend modest, keep every receipt, and send the written claim within 21 days of getting the bag back." data-ko="가방이 늦는 동안 항공사는 합리적이고 꼭 필요한 비용을 부담합니다. 세면용품, 약, 충전기, 최소한의 옷, 가방을 찾으러 가는 교통비입니다. 소비자센터들은 위생용품은 전액, 의류는 절반 정도가 지급된다고 안내합니다. 지출은 작게, 영수증은 전부, 청구는 가방을 돌려받은 날부터 21일 안에 보내세요.">While the bag is late, the carrier owes reasonable and necessary expenses: toiletries, medicine, a charger, basic clothing, transport to collect the bag. Consumer centres report hygiene paid in full and clothing at about half. Keep the spend modest, keep every receipt, and send the written claim within 21 days of getting the bag back.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="Day 21 it is lost. Then the bag has a price." data-ko="21일이 지나면 분실입니다. 그때는 가방에 값이 붙습니다.">Day 21 it is lost. Then the bag has a price.</h3>
+                <p data-en="A bag still missing after 21 days is treated as lost. Value the suitcase and its contents at what they are worth today (10 to 30 percent a year off), add the bag fee back, and stop at the cap: 1,519 SDR per passenger, or US$4,700 on a US domestic flight. If the airline says no, the court time limit is 2 years." data-ko="21일이 지나도록 안 온 가방은 분실로 봅니다. 가방과 내용물을 오늘 가치로 매기고(연 10~30% 감가), 수하물 요금을 더하고, 한도에서 멈춥니다. 승객 1인당 1,519 SDR, 미국 국내선은 US$4,700입니다. 항공사가 거절하면 소송 기한은 도착일부터 2년입니다.">A bag still missing after 21 days is treated as lost. Value the suitcase and its contents at what they are worth today (10 to 30 percent a year off), add the bag fee back, and stop at the cap: 1,519 SDR per passenger, or US$4,700 on a US domestic flight. If the airline says no, the court time limit is 2 years.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="26" y="34" width="468" height="272" rx="14" fill="var(--card)" stroke="var(--rule)" />
+                <text x="48" y="62" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.3" fill="var(--ink-3)">ARRIVALS · BELT 4 · NW 218</text>
+                <rect x="48" y="82" width="424" height="132" rx="66" fill="var(--paper-2)" stroke="var(--rule-strong)" />
+                <rect x="70" y="100" width="380" height="96" rx="48" fill="none" stroke="var(--rule)" stroke-dasharray="6 6" />
+                <rect x="92" y="114" width="86" height="68" rx="8" fill="var(--card)" stroke="var(--rule-strong)" />
+                <path d="M118 114v-10a8 8 0 0 1 8-8h18a8 8 0 0 1 8 8v10" fill="none" stroke="var(--rule-strong)" stroke-width="2" />
+                <rect x="270" y="114" width="86" height="68" rx="8" fill="none" stroke="var(--accent)" stroke-dasharray="5 5" stroke-width="1.6" />
+                <text x="313" y="154" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="var(--accent)">?</text>
+                <rect x="368" y="122" width="70" height="52" rx="8" fill="var(--accent)" />
+                <text x="403" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" fill="#fff">PIR</text>
+                <text x="403" y="158" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" fill="#fff">JFK44127</text>
+                <rect x="48" y="236" width="204" height="52" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="62" y="258" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1" fill="var(--ink-3)">TAG · NW 218 · LHR TO JFK</text>
+                <text x="62" y="276" font-family="system-ui, sans-serif" font-size="11" fill="var(--ink-2)">Keep the tag and the boarding pass</text>
+                <rect x="268" y="236" width="204" height="52" rx="10" fill="var(--accent-wash)" stroke="var(--accent)" />
+                <text x="282" y="258" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1" fill="var(--accent)">DAY 0 · BEFORE YOU LEAVE</text>
+                <text x="282" y="276" font-family="system-ui, sans-serif" font-size="11" fill="var(--ink-2)">File the PIR at the baggage desk</text>
+                <line x1="26" y1="330" x2="494" y2="330" stroke="var(--rule)" />
+                <text x="26" y="356" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.2" fill="var(--ink-3)">33.4 MILLION BAGS MISHANDLED IN 2024 · SITA</text>
+                <text x="26" y="386" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--ink-3)">A bag missing at the belt is a claim, not a wait.</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="26" y="30" width="268" height="300" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="46" y="56" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="var(--ink-3)">WHILE THE BAG IS LATE</text>
+                <g font-family="system-ui, sans-serif" font-size="10.6" fill="var(--ink)">
+                  <rect x="44" y="72" width="232" height="30" rx="8" fill="var(--paper-2)" />
+                  <text x="56" y="91">Toiletries</text><text x="264" y="91" text-anchor="end">34.50</text>
+                  <rect x="44" y="108" width="232" height="30" rx="8" fill="var(--paper-2)" />
+                  <text x="56" y="127">Clothing</text><text x="264" y="127" text-anchor="end">48.00</text>
+                  <rect x="44" y="144" width="232" height="30" rx="8" fill="var(--paper-2)" />
+                  <text x="56" y="163">Transport</text><text x="264" y="163" text-anchor="end">12.00</text>
+                  <rect x="44" y="180" width="232" height="30" rx="8" fill="var(--paper-2)" />
+                  <text x="56" y="199">Bag fee paid</text><text x="264" y="199" text-anchor="end">70.00</text>
+                  <rect x="44" y="216" width="232" height="34" rx="8" fill="var(--accent)" />
+                  <text x="56" y="238" fill="#fff">Total claimed</text><text x="264" y="238" text-anchor="end" fill="#fff">164.50</text>
+                </g>
+                <text x="46" y="276" font-family="ui-monospace, monospace" font-size="8.4" letter-spacing="1" fill="var(--ink-3)">RECEIPT OR NO RECEIPT · LIST IT</text>
+                <text x="46" y="298" font-family="system-ui, sans-serif" font-size="10.8" fill="var(--ink-2)">Keep the spend reasonable: the duty to keep the loss down.</text>
+                <rect x="312" y="30" width="182" height="142" rx="12" fill="var(--accent)" />
+                <text x="330" y="58" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1" fill="#dbe8f6">DAYS LEFT TO CLAIM</text>
+                <text x="330" y="116" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#fff">11</text>
+                <text x="330" y="142" font-family="system-ui, sans-serif" font-size="11" fill="#fff">from the day the bag came back</text>
+                <rect x="312" y="188" width="182" height="142" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="330" y="216" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1" fill="var(--ink-3)">THE THREE CLOCKS</text>
+                <g font-family="system-ui, sans-serif" font-size="11" fill="var(--ink-2)">
+                  <text x="330" y="244">Damage · 7 days</text>
+                  <text x="330" y="270">Delay · 21 days</text>
+                  <text x="330" y="296">Lost · 21 days</text>
+                </g>
+                <text x="330" y="318" font-family="ui-monospace, monospace" font-size="8.4" fill="var(--ink-3)">COUNTED FROM THE BAG, NOT THE FLIGHT</text>
+                <line x1="26" y1="356" x2="494" y2="356" stroke="var(--rule)" />
+                <text x="26" y="384" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.2" fill="var(--ink-3)">ARTICLE 19 AND ARTICLE 31(2) OF THE MONTREAL CONVENTION</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="26" y="30" width="152" height="210" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="44" y="58" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1" fill="var(--ink-3)">DAMAGE</text>
+                <text x="44" y="122" font-family="Georgia, serif" font-size="46" font-weight="700" fill="var(--ink)">7</text>
+                <text x="86" y="122" font-family="system-ui, sans-serif" font-size="12" fill="var(--ink-3)">days</text>
+                <text x="44" y="150" font-family="system-ui, sans-serif" font-size="10.6" fill="var(--ink-2)">written complaint</text>
+                <text x="44" y="168" font-family="system-ui, sans-serif" font-size="10.6" fill="var(--ink-2)">from receipt</text>
+                <text x="44" y="210" font-family="ui-monospace, monospace" font-size="8.2" fill="var(--ink-3)">ART. 31(2)</text>
+                <rect x="186" y="30" width="152" height="210" rx="12" fill="var(--accent)" />
+                <text x="204" y="58" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1" fill="#dbe8f6">DELAY · LOST</text>
+                <text x="204" y="122" font-family="Georgia, serif" font-size="46" font-weight="700" fill="#fff">21</text>
+                <text x="242" y="122" font-family="system-ui, sans-serif" font-size="12" fill="#fff">days</text>
+                <text x="204" y="150" font-family="system-ui, sans-serif" font-size="10.6" fill="#fff">claim from delivery</text>
+                <text x="204" y="168" font-family="system-ui, sans-serif" font-size="10.6" fill="#fff">then treated as lost</text>
+                <text x="204" y="210" font-family="ui-monospace, monospace" font-size="8.2" fill="#cfe0f3">ART. 19, 22, 31</text>
+                <rect x="346" y="30" width="148" height="210" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="364" y="58" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1" fill="var(--ink-3)">COURT</text>
+                <text x="364" y="122" font-family="Georgia, serif" font-size="46" font-weight="700" fill="var(--ink)">2</text>
+                <text x="392" y="122" font-family="system-ui, sans-serif" font-size="12" fill="var(--ink-3)">years</text>
+                <text x="364" y="150" font-family="system-ui, sans-serif" font-size="10.6" fill="var(--ink-2)">time limit to sue</text>
+                <text x="364" y="168" font-family="system-ui, sans-serif" font-size="10.6" fill="var(--ink-2)">from arrival</text>
+                <text x="364" y="210" font-family="ui-monospace, monospace" font-size="8.2" fill="var(--ink-3)">ART. 35</text>
+                <rect x="26" y="258" width="468" height="66" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="46" y="284" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.1" fill="var(--ink-3)">CAP PER PASSENGER</text>
+                <text x="46" y="310" font-family="Georgia, serif" font-size="20" fill="var(--ink)">1,519 SDR · US$4,700 US domestic</text>
+                <text x="352" y="310" font-family="system-ui, sans-serif" font-size="10.4" fill="var(--ink-3)">since 28 Dec 2024</text>
+                <line x1="26" y1="356" x2="494" y2="356" stroke="var(--rule)" />
+                <text x="26" y="384" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.2" fill="var(--ink-3)">A LIMIT IS A CEILING. CLAIM THE PROVEN VALUE UP TO IT.</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Put in the flight. Get the deadline, the value and the letter." data-ko="항공편을 넣으면 기한, 금액, 청구서가 나옵니다.">Put in the flight. Get the deadline, the value and the letter.</h2>
+        <p data-en="Pick where you flew and what happened, then type the dates from your ticket and the PIR slip. The panel names the rule, counts the days left, adds the bag fee and the receipts, values what was in the bag, applies the cap and drafts the written claim. Nothing leaves this tab." data-ko="어디로 가는 비행이었는지와 무슨 일이 있었는지 고르고, 항공권과 PIR 종이에 적힌 날짜를 넣으세요. 패널이 적용 규칙을 밝히고, 남은 날을 세고, 수하물 요금과 영수증을 더하고, 가방 안 물건의 값을 매기고, 한도를 적용해 서면 청구서를 씁니다. 아무것도 이 탭 밖으로 나가지 않습니다.">Pick where you flew and what happened, then type the dates from your ticket and the PIR slip. The panel names the rule, counts the days left, adds the bag fee and the receipts, values what was in the bag, applies the cap and drafts the written claim. Nothing leaves this tab.</p>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="The case" data-ko="사건">The case</h3>
+            <span data-en="Typed in this tab only" data-ko="이 탭에만 입력합니다">Typed in this tab only</span>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label class="field__label" for="regimeSelect" data-en="Where you flew" data-ko="어떤 비행이었나">Where you flew</label>
+              <select id="regimeSelect"></select>
+              <span class="field__hint" id="regimeHint"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="eventSelect" data-en="What happened" data-ko="무슨 일이 있었나">What happened</label>
+              <select id="eventSelect"></select>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label class="field__label" for="airline" data-en="Airline" data-ko="항공사">Airline</label>
+              <input type="text" id="airline" maxlength="60" autocomplete="off" placeholder="Northwind Air" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="flight" data-en="Flight number" data-ko="편명">Flight number</label>
+              <input type="text" id="flight" maxlength="20" autocomplete="off" placeholder="NW 218" />
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label class="field__label" for="from" data-en="From" data-ko="출발지">From</label>
+              <input type="text" id="from" maxlength="60" autocomplete="off" placeholder="London (LHR)" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="to" data-en="To" data-ko="도착지">To</label>
+              <input type="text" id="to" maxlength="60" autocomplete="off" placeholder="New York (JFK)" />
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label class="field__label" for="flightDate" data-en="Flight date" data-ko="탑승일">Flight date</label>
+              <input type="date" id="flightDate" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="arrivalDate" data-en="Arrived at the destination" data-ko="도착지에 도착한 날">Arrived at the destination</label>
+              <input type="date" id="arrivalDate" />
+              <span class="field__hint" data-en="The day the flight landed, or should have. Every clock is counted from this date." data-ko="비행기가 내린 날, 또는 내렸어야 할 날입니다. 모든 기한을 이 날부터 셉니다.">The day the flight landed, or should have. Every clock is counted from this date.</span>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label class="field__label" for="returnDate" data-en="Bag handed back to you (if it came)" data-ko="가방을 돌려받은 날 (왔을 때만)">Bag handed back to you (if it came)</label>
+              <input type="date" id="returnDate" />
+              <span class="field__hint" data-en="Leave this empty while the bag is still missing. The 21-day delay claim is counted from this day." data-ko="가방이 아직 안 왔으면 비워 두세요. 지연 비용 청구 21일은 이 날부터 셉니다.">Leave this empty while the bag is still missing. The 21-day delay claim is counted from this day.</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="pir" data-en="PIR (baggage report) number" data-ko="PIR(수하물 신고서) 번호">PIR (baggage report) number</label>
+              <input type="text" id="pir" maxlength="40" autocomplete="off" placeholder="JFK44127" />
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label class="field__label" for="bagFee" data-en="Baggage fee paid (optional)" data-ko="낸 수하물 요금 (선택)">Baggage fee paid (optional)</label>
+              <input type="number" id="bagFee" min="0" step="0.01" inputmode="decimal" placeholder="70" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="currency" data-en="Currency (3 letters)" data-ko="통화 (영문 3자)">Currency (3 letters)</label>
+              <input type="text" id="currency" list="currencyList" maxlength="3" autocomplete="off" placeholder="USD" />
+              <datalist id="currencyList">
+                <option value="USD"></option><option value="EUR"></option><option value="GBP"></option><option value="CAD"></option>
+                <option value="AUD"></option><option value="CHF"></option><option value="JPY"></option><option value="KRW"></option>
+                <option value="SGD"></option><option value="INR"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="field" id="sdrField">
+              <label class="field__label" for="sdrRate"><span data-en="1 SDR in your currency (optional)" data-ko="1 SDR을 내 통화로 (선택)">1 SDR in your currency (optional)</span></label>
+              <input type="number" id="sdrRate" min="0" step="0.0001" inputmode="decimal" placeholder="1.33" />
+              <span class="field__hint" data-en="The IMF publishes the SDR rate each day. Type it only to convert the 1,519 SDR cap; leave it empty to keep the cap in SDR." data-ko="IMF가 매일 SDR 환율을 발표합니다. 1,519 SDR 한도를 내 통화로 바꿀 때만 적으세요. 비워 두면 한도가 SDR로 남습니다.">The IMF publishes the SDR rate each day. Type it only to convert the 1,519 SDR cap; leave it empty to keep the cap in SDR.</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="depRate" data-en="Wear on what was in the bag" data-ko="가방 안 물건의 감가">Wear on what was in the bag</label>
+              <select id="depRate">
+                <option value="10" data-en="10% a year" data-ko="연 10%">10% a year</option>
+                <option value="20" selected data-en="20% a year" data-ko="연 20%">20% a year</option>
+                <option value="30" data-en="30% a year" data-ko="연 30%">30% a year</option>
+              </select>
+              <span class="field__hint" data-en="Consumer centres describe 10 to 30 percent a year off. Nothing falls below a tenth of its price." data-ko="소비자센터들은 연 10~30%를 감가로 봅니다. 값은 아무리 오래되어도 산 가격의 10분의 1 아래로 내려가지 않습니다.">Consumer centres describe 10 to 30 percent a year off. Nothing falls below a tenth of its price.</span>
+            </div>
+          </div>
+
+          <div class="rowsBlock" id="expenseBlock">
+            <div class="rowsHead">
+              <h4 data-en="What you had to buy while the bag was late" data-ko="가방이 늦는 동안 사야 했던 것">What you had to buy while the bag was late</h4>
+              <span class="rowsCount" id="expenseCount"></span>
+            </div>
+            <div id="expenseRows" class="rows"></div>
+            <button type="button" class="btn" id="addExpense" data-en="+ Add an expense" data-ko="+ 지출 추가">+ Add an expense</button>
+            <p class="legend" data-en="Reasonable and necessary, with receipts: toiletries, medicine, a charger, basic clothing, transport. Tick receipt only where you have one; the letter still lists the rest." data-ko="합리적이고 꼭 필요한 것, 영수증과 함께: 세면용품, 약, 충전기, 최소한의 옷, 교통비. 영수증이 있을 때만 체크하세요. 없어도 청구서에는 적힙니다.">Reasonable and necessary, with receipts: toiletries, medicine, a charger, basic clothing, transport. Tick receipt only where you have one; the letter still lists the rest.</p>
+          </div>
+
+          <div class="rowsBlock" id="contentBlock">
+            <div class="rowsHead">
+              <h4 data-en="What was in the bag" data-ko="가방 안에 있던 것">What was in the bag</h4>
+              <span class="rowsCount" id="contentCount"></span>
+            </div>
+            <div id="contentRows" class="rows"></div>
+            <button type="button" class="btn" id="addContent" data-en="+ Add an item" data-ko="+ 물건 추가">+ Add an item</button>
+            <p class="legend" data-en="List the suitcase and what was inside: what you paid, and how many years ago. The desk works out the value today, and every column is in the letter." data-ko="가방과 안에 있던 물건을 적으세요. 산 가격과 몇 해 전에 샀는지를 씁니다. 데스크가 오늘 값을 계산하고 그대로 청구서에 넣습니다.">List the suitcase and what was inside: what you paid, and how many years ago. The desk works out the value today, and every column is in the letter.</p>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label class="field__label" for="passenger" data-en="Your name (for the letter)" data-ko="이름 (청구서에 쓸 이름)">Your name (for the letter)</label>
+              <input type="text" id="passenger" maxlength="80" autocomplete="off" placeholder="Alex Morgan" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="contact" data-en="Email or phone (for the letter)" data-ko="이메일 또는 전화 (청구서에 쓸 연락처)">Email or phone (for the letter)</label>
+              <input type="text" id="contact" maxlength="80" autocomplete="off" placeholder="alex@example.com" />
+            </div>
+          </div>
+
+          <div class="stageBar" style="margin-top: 6px;">
+            <button type="button" class="btn btn--accent" id="sampleBtn" data-en="Use the sample case" data-ko="표본 사례 넣기">Use the sample case</button>
+            <button type="button" class="btn" id="sampleLostBtn" data-en="Sample: a lost bag" data-ko="표본: 분실된 가방">Sample: a lost bag</button>
+            <button type="button" class="btn" id="clearBtn" data-en="Clear the case" data-ko="사건 비우기">Clear the case</button>
+          </div>
+          <p class="legend" data-en="Both samples are made up: a fictional airline, a three-day delay and a lost suitcase." data-ko="두 표본은 모두 지어낸 것입니다. 가상의 항공사, 사흘 지연, 분실된 가방입니다.">Both samples are made up: a fictional airline, a three-day delay and a lost suitcase.</p>
+          <noscript><p class="legend">This desk needs JavaScript to count the days and write the letter inside your browser.</p></noscript>
+        </div>
+
+        <aside class="card result" id="result" aria-live="polite">
+          <div class="result__status" id="resStatus" data-status="empty">…</div>
+          <div class="result__amount" id="resAmount">…</div>
+          <p class="result__sub" id="resSub"></p>
+          <ul class="checks" id="resChecks"></ul>
+
+          <div class="noteBox" id="capNotice" hidden>
+            <b data-en="The rule for this flight" data-ko="이 비행에 붙는 규칙">The rule for this flight</b>
+            <p id="capNoticeText"></p>
+          </div>
+
+          <div class="export">
+            <h3 data-en="Take the claim" data-ko="청구서 챙기기">Take the claim</h3>
+            <div class="export__row">
+              <button type="button" class="btn btn--accent" id="copyLetterBtn" data-en="Copy the claim letter" data-ko="청구서 복사">Copy the claim letter</button>
+              <button type="button" class="btn" id="dlLetterBtn" data-en="Download .txt" data-ko=".txt 내려받기">Download .txt</button>
+            </div>
+            <div class="export__row">
+              <button type="button" class="btn" id="copyFollowBtn" data-en="Copy a follow-up letter" data-ko="독촉장 복사">Copy a follow-up letter</button>
+              <button type="button" class="btn" id="icsBtn" data-en="Deadlines · .ics" data-ko="기한 · .ics">Deadlines · .ics</button>
+              <button type="button" class="btn" id="printBtn" data-en="Print the claim sheet" data-ko="청구 시트 인쇄">Print the claim sheet</button>
+            </div>
+            <p class="export__hint" data-en="The letter is plain text in English or Korean, filled from the case above. You send it; Carousel contacts nobody." data-ko="청구서는 위 사건으로 채워진 영어 또는 한국어 일반 텍스트입니다. 보내는 것은 직접 하고, Carousel은 누구에게도 연락하지 않습니다.">The letter is plain text in English or Korean, filled from the case above. You send it; Carousel contacts nobody.</p>
+            <p class="save-note" id="exportNote" aria-live="polite"></p>
+          </div>
+          <p class="save-note" id="saveNote" data-en="The case is kept in this browser under carousel.v1 so the countdown survives a reload. Clear the case removes it. Nothing is uploaded." data-ko="사건은 새로고침해도 남도록 이 브라우저의 carousel.v1에 저장됩니다. ‘사건 비우기’를 누르면 지워집니다. 업로드하지 않습니다.">The case is kept in this browser under carousel.v1 so the countdown survives a reload. Clear the case removes it. Nothing is uploaded.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="rules">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The rule books, side by side." data-ko="규정집을 나란히.">The rule books, side by side.</h2>
+        <p data-en="Which rule covers your flight depends on where it started and ended, not on which airline flew it. Figures were checked in December 2026 against the treaty text and the regulators' pages; limits are reviewed periodically." data-ko="어떤 규칙이 적용되는지는 어느 항공사가 날았는지가 아니라 출발지와 도착지로 정해집니다. 수치는 2026년 12월에 협약 원문과 규제기관 페이지에서 확인했습니다. 한도는 주기적으로 조정됩니다.">Which rule covers your flight depends on where it started and ended, not on which airline flew it. Figures were checked in December 2026 against the treaty text and the regulators' pages; limits are reviewed periodically.</p>
+      </div>
+      <div class="tableWrap">
+        <table class="specTable">
+          <thead>
+            <tr>
+              <th data-en="Journey" data-ko="여정">Journey</th>
+              <th data-en="Cap per passenger" data-ko="승객 1인당 한도">Cap per passenger</th>
+              <th data-en="Damage: in writing" data-ko="파손: 서면 이의">Damage: in writing</th>
+              <th data-en="Delay: in writing" data-ko="지연: 서면 청구">Delay: in writing</th>
+              <th data-en="Bag missing 21 days" data-ko="21일 안 온 가방">Bag missing 21 days</th>
+              <th data-en="Court limit" data-ko="소송 기한">Court limit</th>
+              <th data-en="Bag fee" data-ko="수하물 요금">Bag fee</th>
+            </tr>
+          </thead>
+          <tbody id="ruleRows">
+            <tr data-regime="montreal">
+              <td><b data-en="International (Montreal Convention)" data-ko="국제선 (몬트리올 협약)">International (Montreal Convention)</b><span data-en="131 states; departure and destination in different states" data-ko="131개국, 출발지와 도착지가 다른 나라">131 states; departure and destination in different states</span></td>
+              <td data-en="1,519 SDR" data-ko="1,519 SDR">1,519 SDR</td>
+              <td data-en="7 days from receipt (Art. 31)" data-ko="인도일부터 7일 (제31조)">7 days from receipt (Art. 31)</td>
+              <td data-en="21 days from delivery (Art. 31)" data-ko="인도일부터 21일 (제31조)">21 days from delivery (Art. 31)</td>
+              <td data-en="Treated as lost (Art. 17)" data-ko="분실로 봄 (제17조)">Treated as lost (Art. 17)</td>
+              <td data-en="2 years from arrival (Art. 35)" data-ko="도착일부터 2년 (제35조)">2 years from arrival (Art. 35)</td>
+              <td data-en="Include in the claim" data-ko="청구에 포함">Include in the claim</td>
+            </tr>
+            <tr data-regime="eu-uk">
+              <td><b data-en="Domestic EU or UK" data-ko="EU·영국 국내선">Domestic EU or UK</b><span data-en="Regulation (EC) 889/2002, kept in the UK" data-ko="규정 (EC) 889/2002, 영국도 유지">Regulation (EC) 889/2002, kept in the UK</span></td>
+              <td data-en="1,519 SDR" data-ko="1,519 SDR">1,519 SDR</td>
+              <td data-en="7 days from receipt" data-ko="인도일부터 7일">7 days from receipt</td>
+              <td data-en="21 days from delivery; acknowledge in 14 days" data-ko="인도일부터 21일, 접수 통지 14일">21 days from delivery; acknowledge in 14 days</td>
+              <td data-en="Treated as lost" data-ko="분실로 봄">Treated as lost</td>
+              <td data-en="2 years from arrival" data-ko="도착일부터 2년">2 years from arrival</td>
+              <td data-en="Include in the claim" data-ko="청구에 포함">Include in the claim</td>
+            </tr>
+            <tr data-regime="canada">
+              <td><b data-en="Domestic Canada" data-ko="캐나다 국내선">Domestic Canada</b><span data-en="APPR SOR/2019-150 s.23; CTA guidance" data-ko="APPR SOR/2019-150 제23조, CTA 안내">APPR SOR/2019-150 s.23; CTA guidance</span></td>
+              <td data-en="1,519 SDR" data-ko="1,519 SDR">1,519 SDR</td>
+              <td data-en="7 days from receipt" data-ko="인도일부터 7일">7 days from receipt</td>
+              <td data-en="Per the airline's tariff: claim now" data-ko="항공사 약관: 바로 청구">Per the airline's tariff: claim now</td>
+              <td data-en="Treated as lost" data-ko="분실로 봄">Treated as lost</td>
+              <td data-en="2 years from arrival" data-ko="도착일부터 2년">2 years from arrival</td>
+              <td data-en="Refunded when lost or damaged" data-ko="분실·손상 시 환급">Refunded when lost or damaged</td>
+            </tr>
+            <tr data-regime="us">
+              <td><b data-en="Domestic United States" data-ko="미국 국내선">Domestic United States</b><span data-en="14 CFR 254.4, 259.5, 260.5" data-ko="14 CFR 254.4, 259.5, 260.5">14 CFR 254.4, 259.5, 260.5</span></td>
+              <td data-en="US$4,700" data-ko="US$4,700">US$4,700</td>
+              <td data-en="No federal day: the airline's contract of carriage" data-ko="연방 기한 없음: 항공사 운송약관">No federal day: the airline's contract of carriage</td>
+              <td data-en="No federal day: file at the airport and in writing" data-ko="연방 기한 없음: 공항 신고와 서면 청구">No federal day: file at the airport and in writing</td>
+              <td data-en="No fixed day: file a report" data-ko="정해진 날 없음: 신고부터">No fixed day: file a report</td>
+              <td data-en="State and federal limits" data-ko="주법·연방법의 제한">State and federal limits</td>
+              <td data-en="Automatic refund when significantly delayed or lost: 12 h domestic, 15 or 30 h international" data-ko="크게 지연·분실되면 자동 환급: 국내 12시간, 국제 15·30시간">Automatic refund when significantly delayed or lost: 12 h domestic, 15 or 30 h international</td>
+            </tr>
+            <tr data-regime="other">
+              <td><b data-en="Domestic elsewhere" data-ko="그 밖의 국내선">Domestic elsewhere</b><span data-en="The airline's conditions of carriage and national law" data-ko="항공사 운송약관과 해당 국가법">The airline's conditions of carriage and national law</span></td>
+              <td data-en="Set by the airline" data-ko="항공사가 정함">Set by the airline</td>
+              <td data-en="Check the conditions of carriage" data-ko="운송약관 확인">Check the conditions of carriage</td>
+              <td data-en="Check the conditions of carriage" data-ko="운송약관 확인">Check the conditions of carriage</td>
+              <td data-en="Often 21 days by contract" data-ko="대개 약관상 21일">Often 21 days by contract</td>
+              <td data-en="Check the ticket" data-ko="항공권 약관 확인">Check the ticket</td>
+              <td data-en="Claim it with the rest" data-ko="나머지와 함께 청구">Claim it with the rest</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tableNote" data-en="SDR is the IMF's unit of account; 1,519 SDR has applied since 28 December 2024 (ICAO review). Convert it at the IMF rate for the date of payment. US$4,700 has applied to US domestic transport since 22 January 2025 (89 FR 84819). The 'bag missing 21 days' rule is applied by airlines and by the EU and Canadian regulators; the US regulation sets no such day." data-ko="SDR은 IMF의 계산 단위이고, 1,519 SDR은 2024년 12월 28일부터 적용되었습니다(ICAO 검토). 지급일의 IMF 환율로 환산합니다. US$4,700은 2025년 1월 22일부터 미국 국내 운송에 적용됩니다(89 FR 84819). ‘21일 안 온 가방을 분실로 봄’은 항공사와 EU·캐나다 규제기관이 쓰는 기준이고, 미국 규정에는 그런 날이 따로 없습니다.">SDR is the IMF's unit of account; 1,519 SDR has applied since 28 December 2024 (ICAO review). Convert it at the IMF rate for the date of payment. US$4,700 has applied to US domestic transport since 22 January 2025 (89 FR 84819). The 'bag missing 21 days' rule is applied by airlines and by the EU and Canadian regulators; the US regulation sets no such day.</p>
+    </div>
+  </section>
+
+  <section class="band" id="steps">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Three steps, in order." data-ko="순서대로 세 단계.">Three steps, in order.</h2>
+      </div>
+      <div class="steps">
+        <div class="card step" data-sx-reveal>
+          <span class="no">01</span>
+          <h3 data-en="Report it at the airport" data-ko="공항에서 신고하기">Report it at the airport</h3>
+          <p data-en="Fill the Property Irregularity Report at the baggage desk before you leave the arrivals hall, and photograph any damage there and then. Keep the bag tag, the boarding pass, the PIR slip and the receipt for the bag fee. A report later is still possible, but the slip is the evidence." data-ko="도착층을 나서기 전에 수하물 데스크에서 수하물 이상 신고서(PIR)를 쓰고, 파손은 그 자리에서 사진으로 남기세요. 수하물 태그, 탑승권, PIR 사본, 수하물 요금 영수증을 챙기세요. 나중에 신고하는 것도 가능하지만, 이 종이가 증거입니다.">Fill the Property Irregularity Report at the baggage desk before you leave the arrivals hall, and photograph any damage there and then. Keep the bag tag, the boarding pass, the PIR slip and the receipt for the bag fee. A report later is still possible, but the slip is the evidence.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:1">
+          <span class="no">02</span>
+          <h3 data-en="Collect the receipts" data-ko="증빙을 모으기">Collect the receipts</h3>
+          <p data-en="Keep every receipt for what you had to buy while the bag was late, and old invoices or card statements for what was in the bag. Photograph the damage. Keep originals, send copies. The airline pays reasonable, proven amounts, not a round figure." data-ko="가방이 늦는 동안 산 것의 영수증을 모두 남기고, 가방 안에 있던 물건은 예전 영수증이나 카드 명세서로 증빙을 챙기세요. 파손은 사진으로 남기세요. 원본은 두고 사본을 보냅니다. 항공사는 적당히 뭉뚱그린 금액이 아니라 입증된 합리적 금액을 냅니다.">Keep every receipt for what you had to buy while the bag was late, and old invoices or card statements for what was in the bag. Photograph the damage. Keep originals, send copies. The airline pays reasonable, proven amounts, not a round figure.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:2">
+          <span class="no">03</span>
+          <h3 data-en="Put the claim in writing in time" data-ko="제때 서면으로 청구하기">Put the claim in writing in time</h3>
+          <p data-en="7 days for damage, 21 days for delay, 2 years for court. One letter: the flight, the PIR, the rule, the itemised amount, the attachments, and a 14-day deadline for the reply. Send it by email or the airline's claim form and keep the confirmation." data-ko="파손은 7일, 지연은 21일, 소송은 2년입니다. 편지 한 장에 항공편, PIR, 적용 규칙, 항목별 금액, 첨부 목록, 14일 안에 회신해 달라는 요청을 담습니다. 이메일이나 항공사 청구 양식으로 보내고 접수 확인을 남기세요.">7 days for damage, 21 days for delay, 2 years for court. One letter: the flight, the PIR, the rule, the itemised amount, the attachments, and a 14-day deadline for the reply. Send it by email or the airline's claim form and keep the confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="before">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="What the desk checks, and what only the airline can." data-ko="데스크가 계산하는 것, 항공사만 정할 수 있는 것.">What the desk checks, and what only the airline can.</h2>
+      </div>
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="Before you send the letter" data-ko="청구서를 보내기 전에">Before you send the letter</h3>
+            <span data-en="Tick these yourself" data-ko="직접 확인하세요">Tick these yourself</span>
+          </div>
+          <ul class="before">
+            <li data-en="The PIR slip is filed and its number is on the letter." data-ko="PIR을 접수했고 그 번호가 청구서에 적혀 있습니다.">The PIR slip is filed and its number is on the letter.</li>
+            <li data-en="Every date matches the ticket, the bag tag or the PIR slip." data-ko="모든 날짜가 항공권, 수하물 태그, PIR 종이와 맞습니다.">Every date matches the ticket, the bag tag or the PIR slip.</li>
+            <li data-en="The receipts exist for the amounts marked with a receipt; the rest are marked honestly." data-ko="영수증이 있다고 표시한 금액은 영수증이 있고, 나머지는 솔직하게 표시했습니다.">The receipts exist for the amounts marked with a receipt; the rest are marked honestly.</li>
+            <li data-en="The contents list is yours: the airline may ask for proof of ownership for expensive items." data-ko="내용물 목록은 직접 확인할 수 있어야 합니다. 비싼 물건은 소유 증빙을 요구할 수 있습니다.">The contents list is yours: the airline may ask for proof of ownership for expensive items.</li>
+            <li data-en="Cash, jewellery, electronics and important papers belong in the cabin bag; many airlines exclude them from checked baggage." data-ko="현금, 귀금속, 전자기기, 중요한 서류는 기내 가방에 넣어야 합니다. 많은 항공사가 위탁 수하물에서 이들을 제외합니다.">Cash, jewellery, electronics and important papers belong in the cabin bag; many airlines exclude them from checked baggage.</li>
+            <li data-en="The letter goes to the airline that operated the last leg, or the one that took the bag, and you keep the proof of sending." data-ko="청구서는 마지막 구간을 운항한 항공사 또는 가방을 맡은 항공사에 보내고, 발송 증빙을 남깁니다.">The letter goes to the airline that operated the last leg, or the one that took the bag, and you keep the proof of sending.</li>
+            <li data-en="For a high-value bag, a special declaration of interest at check-in would have raised the limit; that cannot be done after the fact." data-ko="고가의 가방은 체크인 때 특별 이익 신고를 하면 한도를 올릴 수 있었지만, 사후에는 할 수 없습니다.">For a high-value bag, a special declaration of interest at check-in would have raised the limit; that cannot be done after the fact.</li>
+            <li data-en="Nothing in the letter is invented: the airline will check it against its tracing record." data-ko="청구서에 지어낸 내용은 없습니다. 항공사는 추적 기록과 대조합니다.">Nothing in the letter is invented: the airline will check it against its tracing record.</li>
+          </ul>
+        </div>
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="What this desk cannot do" data-ko="이 데스크가 하지 않는 일">What this desk cannot do</h3>
+            <span data-en="Stated plainly" data-ko="분명히 적어 둡니다">Stated plainly</span>
+          </div>
+          <ul class="before">
+            <li data-en="It does not decide whether the airline is liable or how much it will pay. The airline decides; a court decides if it comes to that." data-ko="항공사의 책임 여부나 지급액을 정하지 않습니다. 항공사가 정하고, 필요하면 법원이 정합니다.">It does not decide whether the airline is liable or how much it will pay. The airline decides; a court decides if it comes to that.</li>
+            <li data-en="It does not know your airline's tariff or its claim form. Where the rules leave the deadline to the airline, it says so." data-ko="항공사 약관이나 청구 양식은 모릅니다. 기한을 항공사에 맡긴 경우에는 그렇다고 적어 둡니다.">It does not know your airline's tariff or its claim form. Where the rules leave the deadline to the airline, it says so.</li>
+            <li data-en="It does not read your ticket, receipts or photos: everything is typed, so nothing is uploaded and nothing is read from your device." data-ko="항공권, 영수증, 사진을 읽지 않습니다. 직접 입력하므로 업로드도, 기기에서 읽어 가는 것도 없습니다.">It does not read your ticket, receipts or photos: everything is typed, so nothing is uploaded and nothing is read from your device.</li>
+            <li data-en="It does not convert SDR for you: the IMF rate changes every day, so you type the rate you want to use." data-ko="SDR 환율을 대신 조회하지 않습니다. IMF 환율은 매일 바뀌므로 쓰려는 환율을 직접 적습니다.">It does not convert SDR for you: the IMF rate changes every day, so you type the rate you want to use.</li>
+            <li data-en="It does not send the letter, contact the airline or any authority, or promise an outcome." data-ko="청구서를 보내거나 항공사·기관에 연락하지 않으며 결과를 약속하지 않습니다.">It does not send the letter, contact the airline or any authority, or promise an outcome.</li>
+            <li data-en="It is not legal advice. Limits and rules are reviewed periodically; the figure here was checked in December 2026." data-ko="법률 자문이 아닙니다. 한도와 규칙은 주기적으로 바뀌며, 여기 숫자는 2026년 12월 기준입니다.">It is not legal advice. Limits and rules are reviewed periodically; the figure here was checked in December 2026.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
+      </div>
+      <details>
+        <summary data-en="Does Carousel upload my ticket, receipts or bag tag?" data-ko="항공권, 영수증, 수하물 태그가 업로드되나요?">Does Carousel upload my ticket, receipts or bag tag?</summary>
+        <p data-en="No. There is no upload box: you type the flight, the dates and the amounts, and everything stays in this browser tab. No account, no analytics and no third-party script. The service worker caches only the page shell so the desk opens offline. The case you type is kept in local storage under carousel.v1, and the Clear the case button removes it." data-ko="아니요. 업로드 칸이 없습니다. 항공편, 날짜, 금액을 직접 입력하고 모든 것은 이 브라우저 탭 안에 남습니다. 계정도, 분석 도구도, 외부 스크립트도 없습니다. 서비스 워커는 오프라인 실행을 위해 페이지 껍데기만 캐시합니다. 입력한 사건은 localStorage의 carousel.v1에 저장되고 ‘사건 비우기’를 누르면 지워집니다.">No. There is no upload box: you type the flight, the dates and the amounts, and everything stays in this browser tab. No account, no analytics and no third-party script. The service worker caches only the page shell so the desk opens offline. The case you type is kept in local storage under carousel.v1, and the Clear the case button removes it.</p>
+      </details>
+      <details>
+        <summary data-en="What is a PIR number, and do I need one?" data-ko="PIR 번호는 무엇이고 꼭 있어야 하나요?">What is a PIR number, and do I need one?</summary>
+        <p data-en="A PIR is the Property Irregularity Report the airline's baggage desk gives you at the airport when a bag is missing or damaged. It is the reference the airline traces the bag by, so file it before you leave the arrivals hall. The desk works without one, and puts a placeholder in the letter for you to fill in." data-ko="PIR은 가방이 없거나 망가졌을 때 공항 수하물 데스크가 주는 수하물 이상 신고서입니다. 항공사가 가방을 추적하는 번호라서 도착층을 나서기 전에 접수해야 합니다. 번호가 없어도 데스크는 동작하고, 청구서에 직접 채울 자리를 비워 둡니다.">A PIR is the Property Irregularity Report the airline's baggage desk gives you at the airport when a bag is missing or damaged. It is the reference the airline traces the bag by, so file it before you leave the arrivals hall. The desk works without one, and puts a placeholder in the letter for you to fill in.</p>
+      </details>
+      <details>
+        <summary data-en="How long do I have to claim?" data-ko="청구 기한은 어떻게 되나요?">How long do I have to claim?</summary>
+        <p data-en="On an international flight under the Montreal Convention: damage must be complained about in writing within 7 days of receiving the bag, delay expenses within 21 days of the bag being delivered, a bag still missing after 21 days is treated as lost, and a court action must be brought within 2 years. Canada domestic follows the same rules for lost and damaged bags. US domestic flights have no fixed federal deadline; the airline's contract of carriage sets it, so file at the airport and in writing at once." data-ko="몬트리올 협약이 적용되는 국제선에서는 가방을 받은 날부터 7일 안에 파손을 서면으로 이의해야 하고, 가방을 돌려받은 날부터 21일 안에 지연 비용을 청구해야 하며, 21일이 지나도 안 온 가방은 분실로 보고, 소송은 도착일부터 2년 안에 해야 합니다. 캐나다 국내선의 분실·손상도 같은 규칙입니다. 미국 국내선은 연방이 정한 기한이 없고 항공사 운송약관이 정하므로, 공항 신고와 서면 청구를 곧바로 하세요.">On an international flight under the Montreal Convention: damage must be complained about in writing within 7 days of receiving the bag, delay expenses within 21 days of the bag being delivered, a bag still missing after 21 days is treated as lost, and a court action must be brought within 2 years. Canada domestic follows the same rules for lost and damaged bags. US domestic flights have no fixed federal deadline; the airline's contract of carriage sets it, so file at the airport and in writing at once.</p>
+      </details>
+      <details>
+        <summary data-en="How much can I claim for a lost bag?" data-ko="분실된 가방은 얼마까지 청구할 수 있나요?">How much can I claim for a lost bag?</summary>
+        <p data-en="The liability limit is 1,519 Special Drawing Rights per passenger under the Montreal Convention, and has been since 28 December 2024. In the United States the domestic limit is US$4,700 per passenger under 14 CFR 254.4, since 22 January 2025. A limit is a maximum, not an automatic payment: you claim the proven value of what was lost, and the airline pays up to the limit." data-ko="몬트리올 협약상 배상 한도는 2024년 12월 28일부터 승객 1인당 1,519 SDR입니다. 미국 국내선은 2025년 1월 22일부터 14 CFR 254.4에 따라 승객 1인당 US$4,700입니다. 한도는 최대치이지 자동 지급액이 아닙니다. 잃어버린 물건의 입증된 가치를 청구하고 항공사가 한도까지 지급합니다.">The liability limit is 1,519 Special Drawing Rights per passenger under the Montreal Convention, and has been since 28 December 2024. In the United States the domestic limit is US$4,700 per passenger under 14 CFR 254.4, since 22 January 2025. A limit is a maximum, not an automatic payment: you claim the proven value of what was lost, and the airline pays up to the limit.</p>
+      </details>
+      <details>
+        <summary data-en="Which expenses are paid while the bag is late?" data-ko="가방이 늦는 동안 어떤 비용을 받을 수 있나요?">Which expenses are paid while the bag is late?</summary>
+        <p data-en="Reasonable and necessary ones, with receipts: toiletries, medicine, a phone charger, basic clothing, transport to collect the bag. European consumer centres report that hygiene items are often paid in full and clothing at about half, and carriers only pay what was reasonable, so keep the spend modest. That is the duty to keep the loss down." data-ko="영수증이 있는 합리적이고 꼭 필요한 비용입니다. 세면용품, 약, 휴대폰 충전기, 최소한의 옷, 가방을 찾으러 가는 교통비입니다. 유럽 소비자센터들은 위생용품은 대개 전액, 의류는 절반 정도가 지급된다고 안내하며, 항공사는 합리적인 범위만 냅니다. 지출을 작게 유지하세요. 손해를 줄일 의무입니다.">Reasonable and necessary ones, with receipts: toiletries, medicine, a phone charger, basic clothing, transport to collect the bag. European consumer centres report that hygiene items are often paid in full and clothing at about half, and carriers only pay what was reasonable, so keep the spend modest. That is the duty to keep the loss down.</p>
+      </details>
+      <details>
+        <summary data-en="How is the value of a lost bag worked out?" data-ko="분실된 가방의 값은 어떻게 매기나요?">How is the value of a lost bag worked out?</summary>
+        <p data-en="At what the suitcase and its contents are worth now, not what you paid. Consumer centres describe 10 to 30 percent off per year of use. The desk uses the rate you pick (20 percent a year by default), never writes an item down below a tenth of its price, and caps the total at the liability limit." data-ko="산 가격이 아니라 가방과 내용물의 지금 가치로 매깁니다. 소비자센터들은 사용 연수에 따라 연 10~30%를 깎는다고 안내합니다. 데스크는 고른 비율(기본 연 20%)을 쓰고, 물건 값을 산 가격의 10분의 1 아래로 내리지 않으며, 합계를 배상 한도에서 자릅니다.">At what the suitcase and its contents are worth now, not what you paid. Consumer centres describe 10 to 30 percent off per year of use. The desk uses the rate you pick (20 percent a year by default), never writes an item down below a tenth of its price, and caps the total at the liability limit.</p>
+      </details>
+      <details>
+        <summary data-en="The airline has not replied. What now?" data-ko="항공사가 답이 없으면 어떻게 하나요?">The airline has not replied. What now?</summary>
+        <p data-en="Send the follow-up letter; it cites your first letter, the amount and the two-year time limit. Then ask the national enforcement body for aviation in the country concerned, or the European Consumer Centre in the EU. Court is the last step. In the EU a carrier must acknowledge a complaint within 14 days." data-ko="독촉장을 보내세요. 첫 청구서, 금액, 2년의 소송 기한을 인용합니다. 그다음에는 해당 국가의 항공 소비자기관, EU에서는 국가집행기관(NEB)이나 유럽소비자센터에 도움을 요청하세요. 소송은 마지막 단계입니다. EU 항공사는 청구를 받은 날부터 14일 안에 접수를 알려야 합니다.">Send the follow-up letter; it cites your first letter, the amount and the two-year time limit. Then ask the national enforcement body for aviation in the country concerned, or the European Consumer Centre in the EU. Court is the last step. In the EU a carrier must acknowledge a complaint within 14 days.</p>
+      </details>
+      <details>
+        <summary data-en="Is this legal advice?" data-ko="법률 자문인가요?">Is this legal advice?</summary>
+        <p data-en="No. It is arithmetic on the dates and amounts you type, plus the published treaty and regulation text checked in December 2026. The airline decides. The limits are reviewed periodically, by ICAO every five years and by the US DOT every two, so confirm the current figure. Carousel is not affiliated with any airline or authority and does not contact anyone for you." data-ko="아니요. 입력한 날짜와 금액으로 하는 산수에 2026년 12월에 확인한 협약·규정 문구를 붙인 것입니다. 결정은 항공사가 합니다. 한도는 ICAO가 5년마다, 미국 교통부가 2년마다 검토하므로 현재 수치를 확인하세요. Carousel은 어떤 항공사·기관과도 무관하며 누구에게도 연락하지 않습니다.">No. It is arithmetic on the dates and amounts you type, plus the published treaty and regulation text checked in December 2026. The airline decides. The limits are reviewed periodically, by ICAO every five years and by the US DOT every two, so confirm the current figure. Carousel is not affiliated with any airline or authority and does not contact anyone for you.</p>
+      </details>
+      <p class="disclaimer" data-en="Carousel is a counting, valuing and drafting desk on the flight, dates and amounts you type. It is not legal advice, it is not affiliated with any airline, airport or authority, and it does not promise that a claim will be paid. Rules checked in December 2026: Montreal Convention Arts. 17, 19, 22(2), 31, 35 (1,519 SDR from 28 December 2024); Regulation (EC) 889/2002; Air Passenger Protection Regulations SOR/2019-150 s.23; 14 CFR 254.4, 259.5, 260.5; airline conditions of carriage. Limits are reviewed periodically and can change." data-ko="Carousel은 직접 넣은 항공편, 날짜, 금액으로 기한을 세고 값을 매기고 청구서를 쓰는 데스크입니다. 법률 자문이 아니고, 어떤 항공사·공항·기관과도 무관하며, 청구가 지급된다고 약속하지 않습니다. 규칙은 2026년 12월에 확인했습니다. 몬트리올 협약 제17·19·22(2)·31·35조(2024년 12월 28일부터 1,519 SDR), 규정 (EC) 889/2002, 항공여객보호규정 SOR/2019-150 제23조, 14 CFR 254.4·259.5·260.5, 항공사 운송약관. 한도는 주기적으로 검토되며 바뀔 수 있습니다.">Carousel is a counting, valuing and drafting desk on the flight, dates and amounts you type. It is not legal advice, it is not affiliated with any airline, airport or authority, and it does not promise that a claim will be paid. Rules checked in December 2026: Montreal Convention Arts. 17, 19, 22(2), 31, 35 (1,519 SDR from 28 December 2024); Regulation (EC) 889/2002; Air Passenger Protection Regulations SOR/2019-150 s.23; 14 CFR 254.4, 259.5, 260.5; airline conditions of carriage. Limits are reviewed periodically and can change.</p>
+    </div>
+  </section>
+</main>
+
+<section id="printSheet" aria-hidden="true">
+  <h1>Carousel: baggage claim sheet</h1>
+  <p class="ps-sub">carousel baggage claim desk · made in the browser · kmisuk9999-stack.github.io/kKk/apps/carousel/</p>
+  <h2>The case</h2>
+  <ul id="printLines"></ul>
+  <h2>The letter</h2>
+  <pre id="printLetter"></pre>
+</section>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Carousel · the baggage claim desk" data-ko="Carousel · 수하물 청구 데스크">Carousel · the baggage claim desk</p>
+        <h2 class="sx-mega__head" data-en="The bag is on day 9 of 21. The claim is already on the clock." data-ko="가방은 21일 중 9일째. 청구 시계는 이미 돌고 있습니다.">The bag is on day 9 of 21. The claim is already on the clock.</h2>
+        <p class="sx-mega__pitch" data-en="One flight in, the rule, the deadline, the value and the letter out: 7 days for damage, 21 for delay, 21 before lost, 1,519 SDR per passenger, and a written claim you can send today. Free, in the tab, with nothing uploaded." data-ko="항공편 하나를 넣으면 적용 규칙, 기한, 금액, 청구서가 나옵니다. 파손 7일, 지연 21일, 분실까지 21일, 승객 1인당 1,519 SDR, 그리고 오늘 보낼 수 있는 서면 청구서. 탭 안에서 무료로, 업로드 없이 씁니다.">One flight in, the rule, the deadline, the value and the letter out: 7 days for damage, 21 for delay, 21 before lost, 1,519 SDR per passenger, and a written claim you can send today. Free, in the tab, with nothing uploaded.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open the baggage desk" data-ko="수하물 데스크 열기">Open the baggage desk</span></a>
+          <a class="sx-btn sx-btn--ghost" href="https://kismet43.gumroad.com/l/halftone-all-access" target="_blank" rel="noopener"><span data-en="All-Access Bundle, $49" data-ko="All-Access Bundle, $49">All-Access Bundle, $49</span></a>
+        </div>
+        <p class="sx-micro" data-en="No account · no upload · works with the network off · letters in English and Korean, .ics deadlines, a printable claim sheet." data-ko="계정 없음 · 업로드 없음 · 네트워크 없이도 동작 · 영문·국문 청구서, .ics 기한, 인쇄용 청구 시트.">No account · no upload · works with the network off · letters in English and Korean, .ics deadlines, a printable claim sheet.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Open the baggage desk" data-ko="수하물 데스크 열기">Open the baggage desk</a><span data-en="Flight, dates, receipts, contents" data-ko="항공편, 날짜, 영수증, 내용물">Flight, dates, receipts, contents</span></li>
+            <li><a href="#rules" data-en="The rule books" data-ko="규정집">The rule books</a><span data-en="Montreal, EU, Canada, US, elsewhere" data-ko="몬트리올, EU, 캐나다, 미국, 그 밖">Montreal, EU, Canada, US, elsewhere</span></li>
+            <li><a href="#before" data-en="Before you send it" data-ko="보내기 전에">Before you send it</a><span data-en="What the desk cannot see" data-ko="데스크가 볼 수 없는 것">What the desk cannot see</span></li>
+            <li><a href="#faq" data-en="Questions" data-ko="자주 묻는 질문">Questions</a><span data-en="What Carousel is and is not" data-ko="Carousel이 하는 일과 하지 않는 일">What Carousel is and is not</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/gate/">Gate</a><span data-en="A flight that lands three hours late" data-ko="세 시간 늦게 내린 비행기, EU261·APPR">A flight that lands three hours late</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/">Chargeback</a><span data-en="When the airline refuses and you paid by card" data-ko="항공사가 거절했고 카드로 냈다면">When the airline refuses and you paid by card</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/headroom/">CrownRule</a><span data-en="The photo for the emergency travel document" data-ko="긴급 여행 증명서용 사진">The photo for the emergency travel document</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/notice/">Notice</a><span data-en="The last day you can still cancel" data-ko="해지 통보를 보낼 수 있는 마지막 날">The last day you can still cancel</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Thirty-five small browser tools" data-ko="작은 브라우저 도구 35개">Thirty-five small browser tools</span></li>
+            <li><a href="https://kismet43.gumroad.com/l/halftone-all-access" target="_blank" rel="noopener" data-en="All-Access Bundle" data-ko="All-Access Bundle">All-Access Bundle</a><span data-en="All 17 working kits, $49" data-ko="17종 작업 키트 전체, $49">All 17 working kits, $49</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/store/" data-en="The store" data-ko="스토어">The store</a><span data-en="Workbooks and kits" data-ko="워크북과 키트">Workbooks and kits</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/" data-en="Offprint Studio" data-ko="Offprint Studio">Offprint Studio</a><span data-en="Tools and guides" data-ko="도구와 글">Tools and guides</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word sx-mega__word--long" aria-hidden="true">Carousel</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Carousel · a tool from Offprint Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

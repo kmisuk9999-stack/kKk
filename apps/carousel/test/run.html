@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Carousel: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 980px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Carousel: engine tests</h1>
+<p class="note">The baggage claim engine: dates, the five rule books, the countdown to every deadline, the 1,519 SDR and US$4,700 caps, depreciation of a lost bag, the letters in English and Korean, the calendar file and the one-page sheet.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.CarouselCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function near(a, b, eps, msg) { if (Math.abs(a - b) > (eps || 0.005)) throw new Error((msg || "expected near") + " " + b + ", got " + a); }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 240)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+  function hasDash(s, label) {
+    if (/[\u2012-\u2015\u2212]/.test(String(s))) throw new Error("dash found in " + (label || "text") + ": " + String(s).slice(0, 120));
+  }
+
+  var TODAY = "2026-12-31";
+
+  function base(over) {
+    var b = C.emptyInput();
+    b.airline = "Northwind Air";
+    b.flight = "NW 218";
+    b.from = "London (LHR)";
+    b.to = "New York (JFK)";
+    b.passenger = "Alex Morgan";
+    b.contact = "alex@example.com";
+    b.currency = "USD";
+    b.sdrRate = 1.33;
+    if (over) for (var k in over) b[k] = over[k];
+    return C.sanitizeInput(b);
+  }
+
+  /* ---------- date arithmetic ---------- */
+
+  t("validDate accepts real dates and rejects nonsense", function () {
+    ok(C.validDate("2026-12-31"));
+    ok(C.validDate("2028-02-29"));
+    ok(!C.validDate("2027-02-29"));
+    ok(!C.validDate("2026-13-01"));
+    ok(!C.validDate("2026-00-10"));
+    ok(!C.validDate("2026-1-1"));
+    ok(!C.validDate(""));
+    ok(!C.validDate("yesterday"));
+  });
+
+  t("addDays crosses month ends and a leap day", function () {
+    eq(C.addDays("2026-12-31", 1), "2027-01-01");
+    eq(C.addDays("2026-12-18", 7), "2026-12-25");
+    eq(C.addDays("2026-12-18", 21), "2027-01-08");
+    eq(C.addDays("2028-02-28", 1), "2028-02-29");
+    eq(C.addDays("2026-12-01", 30), "2026-12-31");
+    eq(C.addDays("not-a-date", 7), "");
+  });
+
+  t("addYears clamps 29 February to the 28th", function () {
+    eq(C.addYears("2028-02-29", 1), "2029-02-28");
+    eq(C.addYears("2026-12-18", 2), "2028-12-18");
+    eq(C.addYears("2024-02-29", 4), "2028-02-29");
+  });
+
+  t("daysBetween counts calendar days both ways", function () {
+    eq(C.daysBetween("2026-12-18", "2027-01-11"), 24);
+    eq(C.daysBetween("2026-12-31", "2027-01-11"), 11);
+    eq(C.daysBetween("2026-12-31", "2026-12-30"), -1);
+    eq(C.daysBetween("2026-12-31", "2026-12-31"), 0);
+    eq(C.daysBetween("", "2026-12-31"), null);
+  });
+
+  /* ---------- the rule books ---------- */
+
+  t("five rule books with unique ids and both languages", function () {
+    eq(C.REGIMES.length, 5);
+    var seen = {};
+    C.REGIMES.forEach(function (r) {
+      ok(!seen[r.id], "duplicate " + r.id); seen[r.id] = true;
+      ok(r.short.en && r.short.ko && r.name.en && r.name.ko, r.id + " labels");
+      ok(r.note && r.note.en && r.note.ko, r.id + " note");
+      ok(r.table && r.table.en && r.table.ko, r.id + " table cell");
+      ok(typeof r.source === "string" && r.source.length > 15, r.id + " source");
+    });
+    eq(Object.keys(seen).length, 5);
+  });
+
+  t("Montreal and the EU rule carry 1,519 SDR and the 7, 21, 21 day clocks", function () {
+    ["montreal", "eu-uk", "canada"].forEach(function (id) {
+      var r = C.regimeById(id);
+      eq(r.cap.kind, "sdr", id); eq(r.cap.sdr, 1519, id);
+      eq(r.damageDays, 7, id); eq(r.delayDays, 21, id); eq(r.lostAfterDays, 21, id); eq(r.sueYears, 2, id);
+    });
+    eq(C.regimeById("eu-uk").ackDays, 14);
+    eq(C.regimeById("montreal").ackDays, null);
+    eq(C.regimeById("canada").feeRefund, "always");
+  });
+
+  t("US domestic is US$4,700 and has no fixed federal damage or delay deadline", function () {
+    var us = C.regimeById("us");
+    eq(us.cap.kind, "fixed"); eq(us.cap.amount, 4700); eq(us.cap.currency, "USD");
+    eq(us.damageDays, null); eq(us.delayDays, null); eq(us.lostAfterDays, null); eq(us.sueYears, null);
+    eq(us.feeRefund, "us-auto");
+  });
+
+  t("the elsewhere rule book sets no cap of its own", function () {
+    var o = C.regimeById("other");
+    eq(o.cap.kind, "none");
+    eq(o.damageDays, null); eq(o.delayDays, null); eq(o.sueYears, null);
+  });
+
+  t("four events with complete bilingual labels", function () {
+    eq(C.EVENTS.length, 4);
+    C.EVENTS.forEach(function (e) { ok(e.en && e.ko && e.longEn && e.longKo, e.id); });
+    eq(C.eventById("nope").id, "delayed");
+    eq(C.regimeById("nope").id, "montreal");
+  });
+
+  t("six expense categories incl. the fallback", function () {
+    eq(C.EXPENSE_CATS.length, 6);
+    eq(C.catById("zzz").id, "other");
+    C.EXPENSE_CATS.forEach(function (c) { ok(c.en && c.ko, c.id); });
+  });
+
+  /* ---------- input shape ---------- */
+
+  t("emptyInput has the documented defaults", function () {
+    var e = C.emptyInput();
+    eq(e.regime, "montreal"); eq(e.event, "delayed"); eq(e.currency, "USD"); eq(e.depRate, 20);
+    eq(e.expenses, []); eq(e.contents, []); eq(e.lang, "en");
+  });
+
+  t("sanitizeInput cleans text, ids, dates, numbers and arrays", function () {
+    var s = C.sanitizeInput({
+      lang: "ko", regime: "nope", event: "weird",
+      airline: "  Northwind\tAir  ", flight: "NW 218", from: "A", to: "B",
+      flightDate: "2026-12-18", arrivalDate: "2026-02-30", returnDate: "2027-01-01",
+      bagFee: "70.555", currency: "usd", sdrRate: "1.33456", depRate: 30,
+      passenger: "Alex Morgan", contact: "alex@example.com",
+      expenses: [{ label: "  Shirt ", cat: "clothing", amount: "48.129", receipt: false }, { amount: -5 }],
+      contents: [{ label: "Coat", price: "240", age: "1.5", proof: true }, { label: "x", price: 0, age: -2 }]
+    });
+    eq(s.lang, "ko"); eq(s.regime, "montreal"); eq(s.event, "delayed");
+    eq(s.airline, "Northwind Air");
+    eq(s.arrivalDate, ""); eq(s.returnDate, "2027-01-01");
+    eq(s.bagFee, 70.56); eq(s.currency, "USD"); eq(s.sdrRate, 1.3346); eq(s.depRate, 30);
+    eq(s.expenses[0], { label: "Shirt", cat: "clothing", amount: 48.13, receipt: false });
+    eq(s.expenses[1], { label: "", cat: "other", amount: 0, receipt: true });
+    eq(s.contents[0], { label: "Coat", price: 240, age: 1.5, proof: true });
+    eq(s.contents[1], { label: "x", price: 0, age: 0, proof: true });
+  });
+
+  t("sanitizeInput falls back on bad currency and depRate and caps arrays", function () {
+    var s = C.sanitizeInput({ currency: "DOLLARS", depRate: 50, sdrRate: -2, bagFee: 999999999, expenses: new Array(60).fill({ label: "a", amount: 1 }), contents: new Array(120).fill({ label: "b", price: 2 }) });
+    eq(s.currency, "USD"); eq(s.depRate, 20); eq(s.sdrRate, ""); eq(s.bagFee, 100000);
+    eq(s.expenses.length, C.MAX_EXPENSES); eq(s.contents.length, C.MAX_CONTENTS);
+  });
+
+  t("sanitizeInput on garbage returns an empty case", function () {
+    eq(C.sanitizeInput(null), C.emptyInput());
+    eq(C.sanitizeInput("nope"), C.emptyInput());
+  });
+
+  t("sample case: a three-day delay on an international flight", function () {
+    var s = C.sampleInput();
+    eq(s.event, "delayed"); eq(s.regime, "montreal");
+    eq(s.flightDate, "2026-12-18"); eq(s.returnDate, "2026-12-21");
+    eq(s.expenses.length, 3); eq(s.depRate, 20);
+    eq(C.sanitizeInput(s), s);
+  });
+
+  t("sample lost case: four things in a bag that never came", function () {
+    var s = C.sampleLostInput();
+    eq(s.event, "lost"); eq(s.contents.length, 4);
+    eq(s.arrivalDate, "2026-11-28");
+    eq(C.sanitizeInput(s), s);
+  });
+
+  /* ---------- evaluation: the clocks ---------- */
+
+  t("no arrival date: the desk says empty", function () {
+    var e = C.evaluate(base(), TODAY);
+    eq(e.code, "empty"); eq(e.primary, null); eq(e.deadlines.length, 0);
+    eq(e.hasArrival, false);
+  });
+
+  t("sample delayed bag back after 3 days: claim due in 11 days", function () {
+    var e = C.evaluate(C.sampleInput(), TODAY);
+    eq(e.phase, "returned"); eq(e.effectiveEvent, "delayed");
+    eq(e.daysDelayed, 3);
+    eq(e.primary.id, "delay-claim"); eq(e.primary.dateISO, "2027-01-11");
+    eq(e.primary.daysLeft, 11); eq(e.primary.state, "ok"); eq(e.code, "onclock");
+    eq(e.delayClaimBy, "2027-01-11"); eq(e.sueBy, "2028-12-18");
+    eq(e.deadlines.length, 2);
+    eq(e.ackDays, null);
+  });
+
+  t("a bag still missing on day 6: waiting, treated as lost in 15 days", function () {
+    var e = C.evaluate(base({ arrivalDate: "2026-12-25" }), TODAY);
+    eq(e.phase, "waiting"); eq(e.effectiveEvent, "delayed");
+    eq(e.daysSinceArrival, 6);
+    eq(e.primary.id, "lost-on"); eq(e.primary.dateISO, "2027-01-15");
+    eq(e.primary.daysLeft, 15); eq(e.code, "waiting");
+    eq(e.sueBy, "2028-12-25");
+  });
+
+  t("day 20 is still waiting; day 21 flips to lost and the 21st day is today", function () {
+    var d20 = C.evaluate(base({ arrivalDate: "2026-12-11" }), TODAY);
+    eq(d20.daysSinceArrival, 20); eq(d20.phase, "waiting"); eq(d20.primary.daysLeft, 1);
+    var d21 = C.evaluate(base({ arrivalDate: "2026-12-10" }), TODAY);
+    eq(d21.daysSinceArrival, 21); eq(d21.phase, "deemed-lost"); eq(d21.effectiveEvent, "lost");
+    eq(d21.code, "lost");
+    eq(d21.deadlines[0].id, "lost-on"); eq(d21.deadlines[0].state, "today"); eq(d21.deadlines[0].dateISO, "2026-12-31");
+    eq(d21.primary.id, "sue"); eq(d21.primary.dateISO, "2028-12-10");
+    var d22 = C.evaluate(base({ arrivalDate: "2026-12-09" }), TODAY);
+    eq(d22.daysSinceArrival, 22); eq(d22.phase, "deemed-lost");
+    eq(d22.deadlines[0].id, "lost-on"); eq(d22.deadlines[0].state, "passed");
+  });
+
+  t("a bag returned on day 24 is delayed, not lost", function () {
+    var e = C.evaluate(base({ arrivalDate: "2026-12-01", returnDate: "2026-12-25" }), TODAY);
+    eq(e.phase, "returned"); eq(e.daysDelayed, 24);
+    eq(e.primary.id, "delay-claim"); eq(e.primary.dateISO, "2027-01-15"); eq(e.primary.daysLeft, 15);
+  });
+
+  t("a return date before the arrival date is ignored", function () {
+    var e = C.evaluate(base({ arrivalDate: "2026-12-20", returnDate: "2026-12-19" }), TODAY);
+    eq(e.hasReturn, false); eq(e.phase, "waiting");
+  });
+
+  t("reported lost: the bag is lost now, the court limit is the date left", function () {
+    var e = C.evaluate(base({ event: "lost", arrivalDate: "2026-12-20" }), TODAY);
+    eq(e.phase, "reported-lost"); eq(e.effectiveEvent, "lost"); eq(e.code, "lost");
+    eq(e.primary.id, "sue"); eq(e.primary.dateISO, "2028-12-20");
+    var lostOn = e.deadlines.filter(function (d) { return d.id === "lost-on"; })[0];
+    eq(lostOn.dateISO, "2027-01-10"); eq(lostOn.state, "ok"); eq(lostOn.daysLeft, 10);
+  });
+
+  t("damage: 7 days from receipt, soon inside a week, today on the day, passed after", function () {
+    var soon = C.evaluate(base({ event: "damaged", arrivalDate: "2026-12-20" }), "2026-12-24");
+    eq(soon.primary.id, "damage"); eq(soon.primary.dateISO, "2026-12-27");
+    eq(soon.primary.daysLeft, 3); eq(soon.primary.state, "soon"); eq(soon.code, "soon");
+    var today = C.evaluate(base({ event: "damaged", arrivalDate: "2026-12-20" }), "2026-12-27");
+    eq(today.primary.state, "today"); eq(today.code, "today");
+    var passed = C.evaluate(base({ event: "damaged", arrivalDate: "2026-12-20" }), "2026-12-28");
+    eq(passed.primary.state, "passed"); eq(passed.primary.daysLeft, -1); eq(passed.code, "passed");
+    var week = C.evaluate(base({ event: "damaged", arrivalDate: "2026-12-20" }), "2026-12-20");
+    eq(week.primary.daysLeft, 7); eq(week.primary.state, "soon");
+    var eight = C.evaluate(base({ event: "damaged", arrivalDate: "2026-12-20" }), "2026-12-19");
+    eq(eight.primary.daysLeft, 8); eq(eight.primary.state, "ok"); eq(eight.code, "onclock");
+  });
+
+  t("items taken from the bag follow the 7-day damage complaint", function () {
+    var e = C.evaluate(base({ event: "pilfered", arrivalDate: "2026-12-20" }), "2026-12-24");
+    eq(e.primary.id, "damage"); eq(e.primary.daysLeft, 3);
+    eq(e.effectiveEvent, "pilfered");
+  });
+
+  t("damage also carries the 2-year court limit", function () {
+    var e = C.evaluate(base({ event: "damaged", arrivalDate: "2026-12-20" }), "2026-12-24");
+    var sue = e.deadlines.filter(function (d) { return d.id === "sue"; })[0];
+    eq(sue.dateISO, "2028-12-20"); eq(e.sueBy, "2028-12-20");
+  });
+
+  t("EU domestic adds the 14-day acknowledgement and keeps the Montreal clocks", function () {
+    var e = C.evaluate(base({ regime: "eu-uk", arrivalDate: "2026-12-20" }), TODAY);
+    eq(e.ackDays, 14); eq(e.phase, "waiting"); eq(e.primary.id, "lost-on");
+    eq(e.regime.cap.sdr, 1519);
+  });
+
+  t("Canada domestic keeps the Montreal clocks and always refunds the fee", function () {
+    var e = C.evaluate(base({ regime: "canada", event: "damaged", arrivalDate: "2026-12-20" }), "2026-12-24");
+    eq(e.primary.id, "damage"); eq(e.feeRefund, true); eq(e.ackDays, null);
+    var lost = C.evaluate(base({ regime: "canada", event: "lost", arrivalDate: "2026-12-20" }), TODAY);
+    eq(lost.primary.id, "sue"); eq(lost.code, "lost");
+  });
+
+  t("US domestic: US$4,700 when the currency is USD, no treaty deadlines, bag fee back", function () {
+    var e = C.evaluate(base({ regime: "us", event: "damaged", arrivalDate: "2026-12-20", bagFee: 40 }), "2026-12-24");
+    eq(e.cap.kind, "fixed"); eq(e.cap.capLocal, 4700); eq(e.cap.amount, 4700);
+    eq(e.deadlines.length, 0); eq(e.primary, null); eq(e.code, "open");
+    eq(e.feeRefund, false);
+    var lost = C.evaluate(base({ regime: "us", event: "delayed", arrivalDate: "2026-12-01", bagFee: 40 }), TODAY);
+    eq(lost.phase, "deemed-lost"); eq(lost.feeRefund, true); eq(lost.code, "open");
+    eq(lost.deadlines.length, 0);
+    var reported = C.evaluate(base({ regime: "us", event: "lost", arrivalDate: "2026-12-01", bagFee: 40 }), TODAY);
+    eq(reported.phase, "reported-lost"); eq(reported.code, "open"); eq(reported.deadlines.length, 0);
+    var late = C.evaluate(base({ regime: "us", event: "delayed", arrivalDate: "2026-12-28", bagFee: 40 }), TODAY);
+    eq(late.feeRefund, true); eq(late.phase, "waiting"); eq(late.primary, null); eq(late.code, "open");
+  });
+
+  t("US domestic in another currency leaves the cap in dollars", function () {
+    var e = C.evaluate(base({ regime: "us", currency: "CAD", arrivalDate: "2026-12-20" }), TODAY);
+    eq(e.cap.capLocal, null); eq(e.cap.amount, 4700);
+  });
+
+  t("elsewhere domestic: no dates from the treaty, claim in writing now", function () {
+    var e = C.evaluate(base({ regime: "other", event: "damaged", arrivalDate: "2026-12-20" }), "2026-12-24");
+    eq(e.deadlines.length, 0); eq(e.primary, null); eq(e.code, "open");
+    eq(e.deadlines.filter(function (d) { return d.id === "lost-on"; }).length, 0);
+  });
+
+  t("the SDR cap converts only when a rate is typed", function () {
+    var e = C.evaluate(C.sampleInput(), TODAY);
+    near(e.cap.capLocal, 2020.27, 0.01); eq(e.cap.rate, 1.33);
+    var noRate = C.evaluate(base({ sdrRate: "", arrivalDate: "2026-12-18" }), TODAY);
+    eq(noRate.cap.capLocal, null); eq(noRate.cap.sdr, 1519);
+  });
+
+  t("the desk runs on a given day, and todayISO is a date", function () {
+    ok(C.validDate(C.todayISO()));
+    var a = C.evaluate(C.sampleInput(), "2027-01-11");
+    eq(a.primary.daysLeft, 0); eq(a.primary.state, "today"); eq(a.code, "today");
+    var b = C.evaluate(C.sampleInput(), "2027-01-12");
+    eq(b.primary.state, "passed"); eq(b.code, "passed");
+  });
+
+  /* ---------- the claim ---------- */
+
+  t("sample claim: expenses 94.50, bag fee 70, total 164.50, inside the cap", function () {
+    var inp = C.sampleInput();
+    var e = C.evaluate(inp, TODAY);
+    var c = C.computeClaim(inp, e);
+    eq(c.expenseTotal, 94.5); eq(c.withoutReceipt, 1); eq(c.feeLine, 70);
+    eq(c.expensesLine, 94.5); eq(c.contentsLine, 0);
+    eq(c.total, 164.5); eq(c.capped, 164.5); eq(c.overCap, false);
+    near(c.capLocal, 2020.27, 0.01);
+  });
+
+  t("a bag still on its way back: no loss value yet, only the expenses", function () {
+    var inp = base({ arrivalDate: "2026-12-25", expenses: [{ label: "Shirt", cat: "clothing", amount: 30, receipt: true }], contents: [{ label: "Coat", price: 200, age: 1 }], bagFee: 50 });
+    var e = C.evaluate(inp, TODAY);
+    var c = C.computeClaim(inp, e);
+    eq(c.expensesLine, 30); eq(c.contentsLine, 0); eq(c.feeLine, 50); eq(c.total, 80);
+    eq(c.lostNow, false);
+  });
+
+  t("lost sample: straight-line wear at 20 percent, 520 worth today plus the 90 fee", function () {
+    var inp = C.sampleLostInput();
+    var e = C.evaluate(inp, TODAY);
+    var c = C.computeClaim(inp, e);
+    eq(c.contentRows.map(function (r) { return r.worth; }), [108, 168, 168, 76]);
+    eq(c.contentsPaid, 935); eq(c.contentsWorth, 520); eq(c.contentNoProof, 1);
+    eq(c.contentsLine, 520); eq(c.feeLine, 90); eq(c.total, 610);
+    eq(c.overCap, false);
+  });
+
+  t("wear at 30 percent a year, with the 10 percent floor on an old camera", function () {
+    var inp = C.sampleLostInput(); inp.depRate = 30;
+    var c = C.computeClaim(inp, C.evaluate(inp, TODAY));
+    eq(c.contentRows.map(function (r) { return r.worth; }), [72, 132, 42, 66.5]);
+    eq(c.contentsWorth, 312.5); eq(c.total, 402.5);
+  });
+
+  t("wear at 10 percent a year and a very old thing floor at a tenth of its price", function () {
+    var inp = base({ event: "lost", arrivalDate: "2026-12-20", currency: "USD", contents: [{ label: "Old watch", price: 100, age: 20 }], sdrRate: "" });
+    inp.depRate = 10;
+    var c = C.computeClaim(inp, C.evaluate(inp, TODAY));
+    eq(c.contentRows[0].worth, 10);
+    var fresh = base({ event: "lost", arrivalDate: "2026-12-20", contents: [{ label: "New coat", price: 100, age: 0.5 }], sdrRate: "" });
+    fresh.depRate = 10;
+    eq(C.computeClaim(fresh, C.evaluate(fresh, TODAY)).contentRows[0].worth, 95);
+  });
+
+  t("a lost bag worth more than 1,519 SDR is capped", function () {
+    var inp = base({ event: "lost", arrivalDate: "2026-12-20", contents: [{ label: "Camera kit", price: 4000, age: 0, proof: true }], sdrRate: 1.33 });
+    var c = C.computeClaim(inp, C.evaluate(inp, TODAY));
+    eq(c.total, 4000); eq(c.overCap, true); eq(c.capped, 2020.27);
+    var noRate = base({ event: "lost", arrivalDate: "2026-12-20", contents: [{ label: "Camera kit", price: 4000, age: 0 }], sdrRate: "" });
+    var c2 = C.computeClaim(noRate, C.evaluate(noRate, TODAY));
+    eq(c2.overCap, false); eq(c2.capped, 4000);
+  });
+
+  t("damaged bag: contents value plus the fee, expenses not counted", function () {
+    var inp = base({ event: "damaged", arrivalDate: "2026-12-20", bagFee: 30, expenses: [{ label: "Taxi", cat: "transport", amount: 20, receipt: true }], contents: [{ label: "Suitcase wheel", price: 60, age: 0 }] });
+    var c = C.computeClaim(inp, C.evaluate(inp, TODAY));
+    eq(c.expensesLine, 0); eq(c.contentsLine, 60); eq(c.feeLine, 30); eq(c.total, 90);
+  });
+
+  t("US domestic damage: the fee is not part of the federal refund rule", function () {
+    var inp = base({ regime: "us", event: "damaged", arrivalDate: "2026-12-20", bagFee: 30, contents: [{ label: "Wheel", price: 60, age: 0 }] });
+    var e = C.evaluate(inp, TODAY);
+    var c = C.computeClaim(inp, e);
+    eq(e.feeRefund, false); eq(c.feeLine, 0); eq(c.total, 60);
+  });
+
+  t("US domestic lost: the fee comes back and the $4,700 cap applies in USD", function () {
+    var inp = base({ regime: "us", event: "lost", arrivalDate: "2026-12-20", bagFee: 40, contents: [{ label: "Laptop", price: 6000, age: 0 }] });
+    var e = C.evaluate(inp, TODAY);
+    var c = C.computeClaim(inp, e);
+    eq(c.feeLine, 40); eq(c.total, 6040); eq(c.overCap, true); eq(c.capped, 4700);
+  });
+
+  t("money formatting: two decimals, zero decimals for won and yen, thin rows ignored", function () {
+    eq(C.fmtMoney(1234.5, "USD"), "1,234.50 USD");
+    eq(C.fmtMoney(164.5, "usd"), "164.50 USD");
+    eq(C.fmtMoney(150000, "KRW"), "150,000 KRW");
+    eq(C.fmtMoney(999.6, "JPY"), "1,000 JPY");
+    eq(C.fmtNumber(2.5), "2.50");
+    eq(C.num("1,234.5 USD"), 1234.5);
+    eq(C.num("abc"), 0);
+  });
+
+  /* ---------- the letters ---------- */
+
+  t("delayed claim letter, EN: flight, PIR, rules, receipts and total", function () {
+    var L = C.buildClaimLetter(C.sampleInput(), TODAY, "en");
+    has(L, "Subject: Written claim for expenses caused by delayed checked baggage");
+    has(L, "flight NW 218"); has(L, "London (LHR) to New York (JFK)");
+    has(L, "18 December 2026"); has(L, "handed back to me on 21 December 2026");
+    has(L, "The Property Irregularity Report (PIR) number is JFK44127.");
+    has(L, "Montreal Convention"); has(L, "1,519 Special Drawing Rights per passenger");
+    has(L, "Article 31(2)");
+    has(L, "Total claimed: 164.50 USD");
+    has(L, "receipt attached"); has(L, "no receipt");
+    has(L, "within 14 days of this letter");
+    has(L, "this letter is sent within that period");
+    hasDash(L, "EN delayed letter");
+    lacks(L, "undefined"); lacks(L, "NaN");
+  });
+
+  t("delayed claim letter, KO: same claim in Korean", function () {
+    var L = C.buildClaimLetter(C.sampleInput(), TODAY, "ko");
+    has(L, "제목: 위탁 수하물 인도 지연으로 생긴 비용 청구");
+    has(L, "NW 218"); has(L, "JFK44127"); has(L, "2026년 12월 21일");
+    has(L, "몬트리올 협약"); has(L, "합계 청구액: 164.50 USD");
+    has(L, "영수증 첨부"); has(L, "영수증 없음");
+    has(L, "14일 안에");
+    hasDash(L, "KO delayed letter");
+  });
+
+  t("lost bag letter, EN: contents with age and worth, the 21-day line", function () {
+    var L = C.buildClaimLetter(C.sampleLostInput(), TODAY, "en");
+    has(L, "Subject: Written claim for lost checked baggage");
+    has(L, "21 days and is treated as lost");
+    has(L, "Hard shell suitcase, 61 cm (2 years old)");
+    has(L, "108.00 USD"); has(L, "paid 180.00 USD");
+    has(L, "Camera, compact (3 years old)"); has(L, "168.00 USD");
+    has(L, "Baggage fee paid, refund"); has(L, "90.00 USD");
+    has(L, "Total claimed: 610.00 USD");
+    hasDash(L, "EN lost letter");
+  });
+
+  t("lost bag over the cap uses the limit sentence", function () {
+    var inp = base({ event: "lost", arrivalDate: "2026-12-20", contents: [{ label: "Camera kit", price: 4000, age: 0 }], sdrRate: 1.33 });
+    var L = C.buildClaimLetter(inp, TODAY, "en");
+    has(L, "The value claimed is above the liability limit");
+    has(L, "Total claimed: 4,000.00 USD");
+    var K = C.buildClaimLetter(inp, TODAY, "ko");
+    has(K, "배상 한도(1,519 SDR)를 넘는");
+  });
+
+  t("damaged letter cites the 7-day rule only while it still applies", function () {
+    var inp = base({ event: "damaged", arrivalDate: "2026-12-20", contents: [{ label: "Broken wheel", price: 45, age: 0 }] });
+    var inTime = C.buildClaimLetter(inp, "2026-12-24", "en");
+    has(inTime, "Written claim for damaged checked baggage");
+    has(inTime, "within 7 days of receipt; this letter is sent within that period");
+    var late = C.buildClaimLetter(inp, "2026-12-29", "en");
+    lacks(late, "this letter is sent within that period");
+  });
+
+  t("pilfered letter names the missing items and photographs", function () {
+    var inp = base({ event: "pilfered", arrivalDate: "2026-12-20", contents: [{ label: "Headphones", price: 120, age: 1 }] });
+    var L = C.buildClaimLetter(inp, "2026-12-24", "en");
+    has(L, "items missing from checked baggage");
+    has(L, "Headphones (1 year old)");
+    has(L, "photographs of the damage or of the item");
+  });
+
+  t("EU letter cites 889/2002 and the 14-day acknowledgement", function () {
+    var inp = base({ regime: "eu-uk", arrivalDate: "2026-12-20", expenses: [{ label: "Toothpaste", cat: "hygiene", amount: 8, receipt: true }] });
+    var L = C.buildClaimLetter(inp, TODAY, "en");
+    has(L, "Regulation (EC) 889/2002"); has(L, "Article 3a(3)");
+    var K = C.buildClaimLetter(inp, TODAY, "ko");
+    has(K, "889/2002"); has(K, "14일");
+  });
+
+  t("Canada letter cites APPR section 23", function () {
+    var inp = base({ regime: "canada", event: "lost", arrivalDate: "2026-11-28" });
+    var L = C.buildClaimLetter(inp, TODAY, "en");
+    has(L, "Air Passenger Protection Regulations (SOR/2019-150)");
+    has(L, "Section 23");
+  });
+
+  t("US letter cites 14 CFR 254.4 and 260.5", function () {
+    var inp = base({ regime: "us", event: "lost", arrivalDate: "2026-12-01", bagFee: 40, currency: "USD" });
+    var L = C.buildClaimLetter(inp, TODAY, "en");
+    has(L, "14 CFR 254.4"); has(L, "US$4,700 per passenger"); has(L, "14 CFR 260.5");
+    var K = C.buildClaimLetter(inp, TODAY, "ko");
+    has(K, "14 CFR 254.4"); has(K, "US$4,700");
+  });
+
+  t("elsewhere domestic letter asks for the clause they apply", function () {
+    var L = C.buildClaimLetter(base({ regime: "other", event: "damaged", arrivalDate: "2026-12-20" }), TODAY, "en");
+    has(L, "conditions of carriage");
+    has(L, "Please tell me in writing which liability limit and claim window you apply.");
+  });
+
+  t("empty fields become bracketed placeholders, not blanks", function () {
+    var L = C.buildClaimLetter(C.emptyInput(), TODAY, "en");
+    has(L, "[airline]"); has(L, "[flight number]"); has(L, "[your name]"); has(L, "[flight date]");
+    var K = C.buildClaimLetter(C.emptyInput(), TODAY, "ko");
+    has(K, "[항공사]"); has(K, "[편명]"); has(K, "[이름]");
+    hasDash(L + K, "placeholder letters");
+  });
+
+  t("every regime and event makes a letter with no dash and no blank number", function () {
+    C.REGIMES.forEach(function (r) {
+      C.EVENTS.forEach(function (ev) {
+        var inp = base({ regime: r.id, event: ev.id, arrivalDate: ev.id === "lost" ? "2026-11-28" : "2026-12-18", returnDate: ev.id === "delayed" ? "2026-12-21" : "", contents: [{ label: "Coat", price: 200, age: 1 }], expenses: [{ label: "Shirt", cat: "clothing", amount: 20, receipt: true }], bagFee: 40 });
+        ["en", "ko"].forEach(function (lang) {
+          var L = C.buildClaimLetter(inp, TODAY, lang);
+          ok(L.length > 400, r.id + "/" + ev.id + "/" + lang + " too short");
+          hasDash(L, r.id + "/" + ev.id + "/" + lang);
+          lacks(L, "undefined"); lacks(L, "NaN"); lacks(L, "null");
+          if (!(r.id === "us" && (ev.id === "damaged" || ev.id === "pilfered"))) has(L, "40.00 USD", r.id + "/" + ev.id + "/" + lang + " fee line");
+        });
+      });
+    });
+  });
+
+  t("follow-up letter, EN and KO, carries the amount and the two-year limit", function () {
+    var E = C.buildFollowupLetter(C.sampleInput(), "2027-01-20", "en");
+    has(E, "Subject: Follow-up: written baggage claim of 20 January 2027, flight NW 218");
+    has(E, "164.50 USD"); has(E, "within 14 days of this letter"); has(E, "two years");
+    hasDash(E, "EN follow-up");
+    var K = C.buildFollowupLetter(C.sampleInput(), "2027-01-20", "ko");
+    has(K, "제목: 독촉"); has(K, "164.50 USD"); has(K, "2년");
+    hasDash(K, "KO follow-up");
+  });
+
+  /* ---------- the calendar file ---------- */
+
+  t("ics: the sample case gives two all-day events with a one-day alarm", function () {
+    var ics = C.buildIcs(C.sampleInput(), TODAY, "en");
+    eq((ics.match(/BEGIN:VEVENT/g) || []).length, 2);
+    has(ics, "DTSTART;VALUE=DATE:20270111");
+    has(ics, "DTEND;VALUE=DATE:20270112");
+    has(ics, "DTSTART;VALUE=DATE:20281218");
+    has(ics, "TRIGGER:-P1D");
+    has(ics, "UID:carousel-delay-claim-20270111@carousel.local");
+    has(ics, "SUMMARY:Baggage: Written claim for delay expenses (21 days from delivery)");
+    has(ics, "PRODID:-//Carousel//Baggage claim desk//EN");
+    ok(ics.endsWith("END:VCALENDAR\r\n"));
+    eq(ics.replace(/\r\n/g, "").indexOf("\n"), -1, "lone LF found");
+    hasDash(ics, "ics");
+  });
+
+  t("ics: Korean titles survive UTF-8 folding at 75 bytes", function () {
+    var ics = C.buildIcs(C.sampleInput(), TODAY, "ko");
+    has(ics.replace(/\r\n[ \t]/g, ""), "SUMMARY:수하물: 지연 비용 서면 청구");
+    eq(ics.replace(/\r\n/g, "").indexOf("\n"), -1, "lone LF");
+    var long = C.foldLine("DESCRIPTION:" + new Array(30).join("수하물 청구 "));
+    ok(long.indexOf("\r\n ") !== -1, "long line did not fold");
+    long.split("\r\n").forEach(function (l) { ok(new TextEncoder().encode(l.replace(/^ /, "")).length <= 75, "folded chunk over 75 bytes"); });
+  });
+
+  t("ics: a case with no dates still makes a valid empty calendar", function () {
+    var ics = C.buildIcs(C.emptyInput(), TODAY, "en");
+    eq((ics.match(/BEGIN:VEVENT/g) || []).length, 0);
+    ok(ics.indexOf("BEGIN:VCALENDAR") === 0);
+    ok(ics.indexOf("END:VCALENDAR") !== -1);
+  });
+
+  t("ics escape handles commas, semicolons, backslashes and newlines", function () {
+    eq(C.icsEscape("a,b;c\\d\ne"), "a\\,b\\;c\\\\d\\ne");
+  });
+
+  /* ---------- the one-page sheet ---------- */
+
+  t("summary lines, EN and KO, carry the flight, the deadlines and the total", function () {
+    var E = C.summaryLines(C.sampleInput(), TODAY, "en");
+    var txt = E.join("\n");
+    has(txt, "Northwind Air NW 218"); has(txt, "18 December 2026"); has(txt, "PIR JFK44127");
+    has(txt, "Montreal Convention"); has(txt, "11 January 2027 (11 days left)");
+    has(txt, "1,519 SDR = 2,020.27 USD"); has(txt, "Total claimed: 164.50 USD");
+    hasDash(txt, "EN sheet");
+    var K = C.summaryLines(C.sampleInput(), TODAY, "ko").join("\n");
+    has(K, "2027년 1월 11일 (11일 남음)"); has(K, "청구 합계: 164.50 USD");
+    hasDash(K, "KO sheet");
+  });
+
+  t("rules were checked in December 2026 and the constants are the published ones", function () {
+    eq(C.RULES_CHECKED, "December 2026");
+    eq(C.SDR_CAP, 1519); eq(C.US_CAP, 4700);
+    eq(C.DAMAGE_DAYS, 7); eq(C.DELAY_DAYS, 21); eq(C.LOST_AFTER_DAYS, 21);
+    eq(C.SUE_YEARS, 2); eq(C.EU_ACK_DAYS, 14);
+  });
+
+  /* ---------- report ---------- */
+
+  var passed = results.filter(function (r) { return r.ok; }).length;
+  var failed = results.length - passed;
+  var tbody = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td"); td1.textContent = String(i + 1);
+    var td2 = document.createElement("td"); td2.textContent = r.name;
+    var td3 = document.createElement("td"); td3.className = r.ok ? "pass" : "fail"; td3.textContent = r.ok ? "PASS" : ("FAIL: " + r.detail);
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tbody.appendChild(tr);
+  });
+  document.getElementById("summary").textContent = passed + "/" + results.length + " passed" + (failed ? " (" + failed + " failed)" : "");
+  window.__TEST_RESULTS__ = { passed: passed, total: results.length, results: results };
+})();
+</script>
+</body>
+</html>

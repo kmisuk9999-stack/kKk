@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Carousel">
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="#1c4f82"/>
+  <g fill="none" stroke="#f5f4ef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 19v-4a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v4"/>
+    <rect x="11" y="19" width="42" height="32" rx="6"/>
+    <path d="M11 31h42M24 31v7h16v-7"/>
+  </g>
+</svg>
