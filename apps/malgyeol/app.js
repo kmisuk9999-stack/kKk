@@ -1234,6 +1234,13 @@
 
     refreshNotesCount();
 
+    // 서비스 워커: 앱 껍데기를 캐시해 오프라인에서도 열리게 한다
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () { /* 등록 실패해도 앱은 그대로 동작 */ });
+      });
+    }
+
     // ?autostart=1 → 즉시 녹음
     var q = new URLSearchParams(location.search);
     if (q.get('autostart') === '1') {
