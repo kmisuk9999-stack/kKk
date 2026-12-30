@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Headroom: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 980px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Headroom: engine tests</h1>
+<p class="note">The spec engine on millimetres: unit conversion, the ten specs, custom sizes, date arithmetic, the freshness window, fit and pan, guide defaults, the verdict (head, eye, margins, pixels, background, age), sheet packing, the JPEG dpi stamp and the calendar file.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.HeadroomCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function near(a, b, eps, msg) { if (Math.abs(a - b) > (eps || 0.05)) throw new Error((msg || "expected near") + " " + b + ", got " + a); }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 200)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+  function hasDash(s, label) {
+    if (/[\u2012-\u2015\u2212]/.test(String(s))) throw new Error("dash found in " + (label || "text") + ": " + String(s).slice(0, 120));
+  }
+
+  var TODAY = "2026-12-30";
+
+  /* a ready-made geometry: 413 × 531 frame, 1 css px per source px, 900 × 1200 photo */
+  function geoFor(preset, headMM, extra) {
+    var pxPerMM = 531 / 45; /* only true for 45 mm tall frames; caller adjusts */
+    pxPerMM = 531 / preset.heightMM;
+    var g = {
+      loaded: true, fw: 413, fh: 531, scale: 1, tx: 0, ty: 0,
+      crownY: 80,
+      chinY: 80 + headMM * pxPerMM,
+      eyeY: null,
+      bg: { level: "pass", L: 0.94, sat: 0.02, hex: "#f2f1ec" }
+    };
+    if (preset.eye) g.eyeY = (531 - ((preset.eye[0] + preset.eye[1]) / 2) * (531 / preset.heightMM) - g.ty) / g.scale;
+    if (extra) { for (var k in extra) if (k !== "eyeY") g[k] = extra[k]; }
+    if (extra && extra.eyeY !== undefined) g.eyeY = extra.eyeY;
+    return g;
+  }
+
+  function baseInput(over) {
+    var b = C.emptyInput();
+    b.takenDate = "2026-12-01";
+    if (over) for (var k in over) b[k] = over[k];
+    return b;
+  }
+
+  /* ---------- units ---------- */
+
+  t("mmToPx at 300 dpi for the common print boxes", function () {
+    eq(C.mmToPx(35), 413); eq(C.mmToPx(45), 531); eq(C.mmToPx(50.8), 600);
+    eq(C.mmToPx(50), 591); eq(C.mmToPx(70), 827); eq(C.mmToPx(33), 390); eq(C.mmToPx(48), 567);
+    eq(C.mmToPx(101.6), 1200); eq(C.mmToPx(152.4), 1800);
+  });
+
+  t("pxToMm and formatMM", function () {
+    near(C.pxToMm(413), 34.97, 0.01);
+    near(C.pxToMm(600), 50.8, 0.01);
+    eq(C.formatMM(33.44), "33.4"); eq(C.formatMM(34.96), "35.0"); eq(C.formatMM(null), "");
+    eq(C.round1(0.48 * 30.15), 14.5);
+  });
+
+  /* ---------- presets ---------- */
+
+  t("ten official presets plus custom, unique ids, complete fields", function () {
+    eq(C.PRESETS.length, 10);
+    var seen = {};
+    C.PRESETS.forEach(function (p) {
+      ok(!seen[p.id], "duplicate " + p.id); seen[p.id] = true;
+      ok(p.name && p.name.en && p.name.ko, p.id + " name");
+      ok(p.short && p.short.en && p.short.ko, p.id + " short");
+      ok(p.size && p.size.en && p.size.ko, p.id + " size");
+      ok(p.bg && p.bg.en && p.bg.ko, p.id + " bg");
+      ok(p.notice && p.notice.en && p.notice.ko, p.id + " notice");
+      ok(typeof p.source === "string" && p.source.length > 10, p.id + " source");
+      ok(Array.isArray(p.head) && p.head[0] < p.head[1] && p.head[1] <= p.heightMM, p.id + " head range");
+      ok(p.freshnessMonths >= 1 && p.freshnessMonths <= 12, p.id + " freshness");
+      eq(p.outW, C.mmToPx(p.widthMM), p.id + " outW"); eq(p.outH, C.mmToPx(p.heightMM), p.id + " outH");
+    });
+    eq(Object.keys(seen).length, 10);
+  });
+
+  t("preset numbers match the official pages checked in December 2026", function () {
+    var us = C.presetById("us-passport");
+    eq([us.widthMM, us.heightMM, us.outW, us.outH], [50.8, 50.8, 600, 600]);
+    eq(us.head, [25.4, 34.9]); eq(us.eye, null); eq(us.freshnessMonths, 6);
+    var visa = C.presetById("us-visa");
+    eq(visa.eye, [28.6, 34.9]); eq(visa.digital.maxKB, 240); eq(visa.digital.w, 600);
+    var uk = C.presetById("uk");
+    eq([uk.widthMM, uk.heightMM, uk.head, uk.freshnessMonths], [35, 45, [29, 34], 1]);
+    var sc = C.presetById("schengen"); eq(sc.head, [32, 36]); eq(sc.freshnessMonths, 6);
+    var kr = C.presetById("korea"); eq(kr.head, [32, 36]); eq([kr.digital.w, kr.digital.h, kr.digital.maxKB], [413, 531, 500]);
+    var jp = C.presetById("japan"); eq(jp.margins.top, [2, 6]); eq(jp.margins.bottom, [5, 9]);
+    var cn = C.presetById("china-visa"); eq([cn.widthMM, cn.heightMM, cn.head], [33, 48, [28, 33]]);
+    var ca = C.presetById("canada"); eq([ca.widthMM, ca.heightMM, ca.head], [50, 70, [31, 36]]);
+    var au = C.presetById("australia"); eq(au.head, [32, 36]);
+    var ind = C.presetById("india"); eq([ind.widthMM, ind.heightMM, ind.head, ind.eye], [50.8, 50.8, [25, 35], [28.6, 34.9]]);
+    eq([ind.digital.minKB, ind.digital.maxKB], [20, 100]);
+  });
+
+  t("every preset text avoids dash punctuation", function () {
+    C.PRESETS.forEach(function (p) {
+      ["en", "ko"].forEach(function (l) {
+        hasDash(p.name[l], p.id + " name"); hasDash(p.short[l], p.id + " short"); hasDash(p.size[l], p.id + " size");
+        hasDash(p.bg[l], p.id + " bg"); hasDash(p.notice[l], p.id + " notice");
+        if (p.digital) hasDash(p.digital.note[l], p.id + " digital");
+      });
+    });
+  });
+
+  /* ---------- custom + input ---------- */
+
+  t("custom size resolves, computes out pixels and swaps bad ranges", function () {
+    var p = C.resolvePreset({ presetId: "custom", custom: { widthMM: "40", heightMM: "60", headMin: "36", headMax: "30" } });
+    eq(p.id, "custom"); eq([p.widthMM, p.heightMM], [40, 60]); eq(p.head, [30, 36]);
+    eq([p.outW, p.outH], [C.mmToPx(40), C.mmToPx(60)]);
+    var q = C.resolvePreset({ presetId: "custom", custom: { widthMM: "999", heightMM: "abc", headMin: "", headMax: "999" } });
+    ok(q.widthMM >= 15 && q.widthMM <= 200, "clamp width"); ok(q.heightMM >= 15 && q.heightMM <= 200, "clamp height");
+    ok(q.head[1] <= q.heightMM, "head max within height");
+  });
+
+  t("resolvePreset falls back to the named preset and ignores junk", function () {
+    eq(C.resolvePreset({ presetId: "korea" }).id, "korea");
+    eq(C.resolvePreset({ presetId: "nope" }).id, "custom");
+    eq(C.resolvePreset(null).id, "custom");
+  });
+
+  t("sanitizeInput keeps good values and drops bad ones", function () {
+    var s = C.sanitizeInput({ lang: "ko", presetId: "japan", takenDate: "2026-12-01", sheetId: "a4", custom: { widthMM: "45" } });
+    eq(s.lang, "ko"); eq(s.presetId, "japan"); eq(s.takenDate, "2026-12-01"); eq(s.sheetId, "a4"); eq(s.custom.widthMM, "45");
+    var b = C.sanitizeInput({ lang: "fr", presetId: "x", takenDate: "2026-02-30", sheetId: "a3" });
+    eq(b.lang, "en"); eq(b.presetId, "us-passport"); eq(b.takenDate, ""); eq(b.sheetId, "4x6");
+    eq(C.sanitizeInput(null).presetId, "us-passport");
+    ok(C.validDate("2026-12-30")); ok(!C.validDate("2026-12-32")); ok(!C.validDate("30-12-2026"));
+  });
+
+  /* ---------- dates ---------- */
+
+  t("addMonths clamps to the end of shorter months", function () {
+    eq(C.addMonths("2026-08-31", 6), "2027-02-28");
+    eq(C.addMonths("2026-12-30", 1), "2027-01-30");
+    eq(C.addMonths("2026-12-30", 6), "2027-06-30");
+    eq(C.addMonths("2024-02-29", 12), "2025-02-28");
+    eq(C.addMonths("2026-01-31", 1), "2026-02-28");
+    eq(C.addMonths("nope", 6), "");
+  });
+
+  t("daysBetween counts calendar days across a year end", function () {
+    eq(C.daysBetween("2026-12-30", "2027-01-15"), 16);
+    eq(C.daysBetween("2026-12-30", "2026-12-30"), 0);
+    eq(C.daysBetween("2026-12-30", "2026-12-29"), -1);
+    eq(C.daysBetween("bad", "2026-12-30"), null);
+    ok(C.parseISO("2026-02-30") === null);
+  });
+
+  t("freshness: UK is one month, others six", function () {
+    var uk = C.presetById("uk");
+    var a = C.freshness(uk, "2026-12-15", TODAY);
+    eq(a.validUntil, "2027-01-15"); eq(a.daysLeft, 16);
+    var b = C.freshness(uk, "2026-11-29", TODAY);
+    eq(b.validUntil, "2026-12-29"); eq(b.daysLeft, -1);
+    var us = C.presetById("us-passport");
+    var c = C.freshness(us, "2026-07-01", TODAY);
+    eq(c.validUntil, "2027-01-01"); eq(c.daysLeft, 2);
+    eq(C.freshness(us, "", TODAY).known, false);
+  });
+
+  /* ---------- placement ---------- */
+
+  t("fitScale covers the frame and clampPan centres small images", function () {
+    near(C.fitScale(360, 360, 900, 1200), 0.4, 1e-9);
+    near(C.fitScale(360, 450, 900, 1200), 0.4, 1e-9);
+    var p = C.clampPan(-500, -900, 300, 300, 100, 100, 0.5);   /* 50 px image in a 300 px frame */
+    eq(p.tx, 125); eq(p.ty, 125);
+    var q = C.clampPan(50, 50, 300, 450, 900, 1200, 0.4);       /* 360 × 480 image: cannot leave a gap */
+    ok(q.tx <= 0 && q.tx >= 300 - 360, "tx in bounds " + q.tx);
+    ok(q.ty <= 0 && q.ty >= 450 - 480, "ty in bounds " + q.ty);
+  });
+
+  t("defaultGuides round-trips through measure for a head-only form", function () {
+    var us = C.presetById("us-passport");
+    var fw = 360, fh = 360, scale = 0.4, tx = 0, ty = -60;
+    var g = C.defaultGuides(us, fw, fh, scale, tx, ty);
+    var m = C.measure(us, { loaded: true, fw: fw, fh: fh, scale: scale, tx: tx, ty: ty, crownY: g.crownY, chinY: g.chinY, eyeY: g.eyeY });
+    near(m.headMM, 30.15, 0.01); near(m.topMM, 10.32, 0.02); near(m.bottomMM, 10.32, 0.02);
+    ok(m.headIn); ok(m.insideFrame); eq(m.eyeMM, null);
+  });
+
+  t("defaultGuides hits both margins exactly on the Japan form", function () {
+    var jp = C.presetById("japan");
+    var fw = 350, fh = 450, scale = 0.5, tx = -10, ty = -40;
+    var g = C.defaultGuides(jp, fw, fh, scale, tx, ty);
+    var m = C.measure(jp, { loaded: true, fw: fw, fh: fh, scale: scale, tx: tx, ty: ty, crownY: g.crownY, chinY: g.chinY, eyeY: g.eyeY });
+    near(m.topMM, 4, 0.01); near(m.bottomMM, 7, 0.01); near(m.headMM, 34, 0.01);
+    ok(m.headIn); ok(m.topIn); ok(m.bottomIn);
+  });
+
+  t("defaultGuides puts the eyes mid-band on the US visa form", function () {
+    var v = C.presetById("us-visa");
+    var fw = 360, fh = 360, scale = 0.45, tx = -12, ty = -30;
+    var g = C.defaultGuides(v, fw, fh, scale, tx, ty);
+    ok(g.eyeY !== null, "eye guide set");
+    var m = C.measure(v, { loaded: true, fw: fw, fh: fh, scale: scale, tx: tx, ty: ty, crownY: g.crownY, chinY: g.chinY, eyeY: g.eyeY });
+    near(m.eyeMM, 31.75, 0.02); near(m.headMM, 30.15, 0.02); ok(m.eyeIn); ok(m.headIn);
+    ok(m.topMM > 0 && m.topMM < 7, "crown sits high in the frame: " + m.topMM);
+  });
+
+  t("measure reads the head on the printed frame, not the screen", function () {
+    var kr = C.presetById("korea"); /* 35 × 45 mm */
+    /* same source pixels, frame twice as large: millimetres must not change */
+    var m1 = C.measure(kr, { loaded: true, fw: 200, fh: 257.14, scale: 0.3, tx: 0, ty: 0, crownY: 100, chinY: 100 + 34 / 45 * 257.14 / 0.3, eyeY: null });
+    var m2 = C.measure(kr, { loaded: true, fw: 400, fh: 514.29, scale: 0.6, tx: 0, ty: 0, crownY: 100, chinY: 100 + 34 / 45 * 257.14 / 0.3, eyeY: null });
+    near(m1.headMM, 34, 0.02); near(m2.headMM, 34, 0.02);
+  });
+
+  t("measure flags a crown pushed above the frame", function () {
+    var us = C.presetById("us-passport");
+    var m = C.measure(us, { loaded: true, fw: 360, fh: 360, scale: 1, tx: 0, ty: 0, crownY: -20, chinY: 300, eyeY: null });
+    eq(m.insideFrame, false);
+    ok(m.topMM < 0);
+  });
+
+  /* ---------- background ---------- */
+
+  t("classifyBackground: white passes, dark fails, tinted warns", function () {
+    var a = C.classifyBackground(242, 241, 236, 0.80);
+    eq(a.level, "pass"); eq(a.hex, "#f2f1ec"); near(a.L, 0.94, 0.01);
+    var b = C.classifyBackground(40, 42, 46, 0.80);
+    eq(b.level, "fail");
+    var c = C.classifyBackground(230, 190, 150, 0.80);
+    eq(c.level, "warn");
+    var d = C.classifyBackground(225, 224, 220, 0.68);
+    eq(d.level, "pass");
+    var e = C.classifyBackground(150, 150, 152, 0.68);
+    eq(e.level, "warn");
+    var f = C.classifyBackground(90, 90, 92, 0.68);
+    eq(f.level, "fail");
+  });
+
+  /* ---------- the verdict ---------- */
+
+  t("evaluate is empty with no photo", function () {
+    var v = C.evaluate(C.presetById("us-passport"), baseInput(), { loaded: false }, TODAY);
+    eq(v.status, "empty"); eq(v.checks.length, 0);
+  });
+
+  t("evaluate: ready when every check passes (US passport)", function () {
+    var p = C.presetById("us-passport");
+    var g = geoFor(p, 30, { scale: 1, fw: 600, fh: 600, crownY: 100, chinY: 100 + 30 * 600 / 50.8 });
+    var v = C.evaluate(p, baseInput({ takenDate: "2026-12-01" }), g, TODAY);
+    eq(v.status, "ready");
+    ok(v.checks.every(function (c) { return c.level === "pass"; }), JSON.stringify(v.checks.map(function (c) { return c.id + ":" + c.level; })));
+    has(v.checks.filter(function (c) { return c.id === "head"; })[0].value.en, "30.0 mm");
+    has(v.checks.filter(function (c) { return c.id === "head"; })[0].value.ko, "30.0 mm");
+  });
+
+  t("evaluate: head too small fails with a sized hint", function () {
+    var p = C.presetById("us-passport");
+    var g = geoFor(p, 22, { scale: 1, fw: 600, fh: 600, crownY: 100, chinY: 100 + 22 * 600 / 50.8 });
+    var v = C.evaluate(p, baseInput(), g, TODAY);
+    eq(v.status, "adjust");
+    var head = v.checks.filter(function (c) { return c.id === "head"; })[0];
+    eq(head.level, "fail");
+    has(head.hint.en, "Too small by 3.4 mm"); has(head.hint.ko, "3.4 mm 작습니다");
+  });
+
+  t("evaluate: head too large fails the other way", function () {
+    var p = C.presetById("korea");
+    var g = geoFor(p, 38, { scale: 1, fw: 413, fh: 531, crownY: 20, chinY: 20 + 38 * 531 / 45 });
+    var v = C.evaluate(p, baseInput(), g, TODAY);
+    var head = v.checks.filter(function (c) { return c.id === "head"; })[0];
+    eq(head.level, "fail"); has(head.hint.en, "Too large by 2.0 mm");
+  });
+
+  t("evaluate: head range boundaries are inclusive", function () {
+    var p = C.presetById("korea");
+    var mk = function (mm) { return C.evaluate(p, baseInput(), geoFor(p, mm, { fw: 413, fh: 531 }), TODAY).checks.filter(function (c) { return c.id === "head"; })[0].level; };
+    eq(mk(32), "pass"); eq(mk(36), "pass"); eq(mk(31.99), "fail"); eq(mk(36.01), "fail");
+  });
+
+  t("evaluate: eye line checked only where the form publishes one", function () {
+    var v = C.presetById("us-visa");
+    var g = geoFor(v, 30, { fw: 413, fh: 531 });
+    var ok1 = C.evaluate(v, baseInput(), g, TODAY);
+    eq(ok1.checks.filter(function (c) { return c.id === "eye"; })[0].level, "pass");
+    var g2 = geoFor(v, 30, { fw: 413, fh: 531, eyeY: 10 });  /* eyes almost at the top edge */
+    var bad = C.evaluate(v, baseInput(), g2, TODAY);
+    eq(bad.checks.filter(function (c) { return c.id === "eye"; })[0].level, "fail");
+    eq(bad.status, "adjust");
+    var p2 = C.presetById("us-passport");
+    var v2 = C.evaluate(p2, baseInput(), geoFor(p2, 30, { fw: 413, fh: 531 }), TODAY);
+    eq(v2.checks.filter(function (c) { return c.id === "eye"; }).length, 0);
+  });
+
+  t("evaluate: Japan margins pass and fail", function () {
+    var jp = C.presetById("japan");
+    var g = geoFor(jp, 34, { fw: 413, fh: 531, crownY: 4 * 531 / 45 - 0, chinY: 531 - 7 * 531 / 45 });
+    var v = C.evaluate(jp, baseInput(), g, TODAY);
+    eq(v.checks.filter(function (c) { return c.id === "top"; })[0].level, "pass");
+    eq(v.checks.filter(function (c) { return c.id === "bottom"; })[0].level, "pass");
+    var g2 = geoFor(jp, 34, { fw: 413, fh: 531, crownY: 20, chinY: 20 + 34 * 531 / 45 });
+    var v2 = C.evaluate(jp, baseInput(), g2, TODAY);
+    eq(v2.checks.filter(function (c) { return c.id === "top"; })[0].level, "fail");
+  });
+
+  t("evaluate: source pixels below the 300 dpi grid fail", function () {
+    var p = C.presetById("korea");
+    /* frame 413 × 531 css, zoomed 2x: only ~206 × 265 source px in the crop */
+    var g = geoFor(p, 34, { fw: 413, fh: 531, scale: 2, crownY: 100, chinY: 100 + 34 * 531 / 45 / 2 });
+    var v = C.evaluate(p, baseInput(), g, TODAY);
+    var r = v.checks.filter(function (c) { return c.id === "resolution"; })[0];
+    eq(r.level, "fail"); has(r.value.en, "needs 413 × 531 px");
+    eq(v.status, "adjust");
+  });
+
+  t("evaluate: background warn and fail flow into the status", function () {
+    var p = C.presetById("us-passport");
+    var g = geoFor(p, 30, { fw: 600, fh: 600, bg: { level: "warn", L: 0.82, sat: 0.35, hex: "#e8c9a8" } });
+    var v = C.evaluate(p, baseInput(), g, TODAY);
+    eq(v.status, "check");
+    eq(v.checks.filter(function (c) { return c.id === "background"; })[0].level, "warn");
+    var g2 = geoFor(p, 30, { fw: 600, fh: 600, bg: { level: "fail", L: 0.2, sat: 0.1, hex: "#333333" } });
+    eq(C.evaluate(p, baseInput(), g2, TODAY).status, "adjust");
+  });
+
+  t("evaluate: freshness info, pass, warn within 14 days and fail when past", function () {
+    var p = C.presetById("us-passport");
+    var g = geoFor(p, 30, { fw: 600, fh: 600 });
+    var none = C.evaluate(p, baseInput({ takenDate: "" }), g, TODAY);
+    eq(none.checks.filter(function (c) { return c.id === "fresh"; })[0].level, "info");
+    var pass = C.evaluate(p, baseInput({ takenDate: "2026-12-01" }), g, TODAY);
+    eq(pass.checks.filter(function (c) { return c.id === "fresh"; })[0].level, "pass");
+    var warn = C.evaluate(p, baseInput({ takenDate: "2026-07-10" }), g, TODAY); /* 2027-01-10: 11 days left */
+    eq(warn.checks.filter(function (c) { return c.id === "fresh"; })[0].level, "warn");
+    eq(warn.status, "check");
+    var fail = C.evaluate(p, baseInput({ takenDate: "2026-06-01" }), g, TODAY);
+    eq(fail.checks.filter(function (c) { return c.id === "fresh"; })[0].level, "fail");
+    eq(fail.status, "adjust");
+  });
+
+  t("evaluate: every check has both languages and no dash punctuation", function () {
+    var p = C.presetById("japan");
+    var g = geoFor(p, 30, { fw: 413, fh: 531, bg: { level: "warn", L: 0.8, sat: 0.3, hex: "#d8c0a0" } });
+    var v = C.evaluate(p, baseInput({ takenDate: "2026-01-01" }), g, TODAY);
+    ok(v.checks.length >= 6, "checks " + v.checks.length);
+    v.checks.forEach(function (c) {
+      ok(c.label.en && c.label.ko, c.id + " label"); ok(c.value.en && c.value.ko, c.id + " value");
+      hasDash(c.label.en, c.id); hasDash(c.label.ko, c.id + " ko"); hasDash(c.value.en, c.id); hasDash(c.value.ko, c.id + " ko");
+      if (c.hint) { hasDash(c.hint.en, c.id); hasDash(c.hint.ko, c.id + " ko"); }
+      ok(["pass", "warn", "fail", "info"].indexOf(c.level) !== -1, c.id + " level " + c.level);
+    });
+  });
+
+  /* ---------- sheet packing ---------- */
+
+  t("4 × 6 sheet packs the expected number of prints", function () {
+    var s = C.sheetById("4x6");
+    eq(C.packSheet(s, 600, 600).count, 6);
+    eq(C.packSheet(s, 413, 531).count, 6);
+    eq(C.packSheet(s, 591, 827).count, 4);
+    eq(C.packSheet(s, 390, 567).count, 9);
+    eq(C.packSheet(s, 600, 600).cols, 2);
+    eq(C.packSheet(s, 600, 600).rows, 3);
+  });
+
+  t("A4 sheet packs more and every tile stays inside the sheet", function () {
+    var s = C.sheetById("a4");
+    eq(C.packSheet(s, 600, 600).count, 20);
+    eq(C.packSheet(s, 413, 531).count, 30);
+    eq(C.packSheet(s, 591, 827).count, 16);
+    eq(C.packSheet(s, 390, 567).count, 36);
+    [["4x6", 600, 600], ["4x6", 413, 531], ["a4", 413, 531], ["a4", 591, 827]].forEach(function (row) {
+      var sh = C.sheetById(row[0]);
+      var pk = C.packSheet(sh, row[1], row[2]);
+      pk.positions.forEach(function (p) {
+        ok(p.x >= 0 && p.y >= 0 && p.x + row[1] <= sh.wPx && p.y + row[2] <= sh.hPx, "tile outside " + JSON.stringify(p));
+      });
+      if (sh.gap) {
+        ok(pk.positions[1].x - pk.positions[0].x >= row[1] + sh.gap, "gap kept");
+      }
+    });
+  });
+
+  t("a photo larger than the sheet gets zero tiles, not a crash", function () {
+    var s = C.sheetById("4x6");
+    eq(C.packSheet(s, 1300, 600).count, 0);
+    eq(C.packSheet(s, 600, 1900).count, 0);
+  });
+
+  /* ---------- JPEG dpi stamp ---------- */
+
+  t("setJpegDpi rewrites an existing JFIF APP0 segment", function () {
+    var jpg = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0xFF, 0xD9]);
+    var out = C.setJpegDpi(jpg, 300);
+    eq(out.length, jpg.length);
+    eq(Array.prototype.slice.call(out, 0, 11), [0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00]);
+    eq(out[13], 1); eq([out[14], out[15], out[16], out[17]], [1, 44, 1, 44]);
+    eq(out[20], 0xFF); eq(out[21], 0xD9);
+    eq(jpg[13], 0, "input untouched");
+  });
+
+  t("setJpegDpi inserts an APP0 when the file has none", function () {
+    var jpg = new Uint8Array([0xFF, 0xD8, 0xFF, 0xDB, 0x00, 0x43, 0x00, 0xFF, 0xD9]);
+    var out = C.setJpegDpi(jpg, 300);
+    eq(out.length, jpg.length + 18);
+    eq(Array.prototype.slice.call(out, 0, 6), [0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10]);
+    eq(Array.prototype.slice.call(out, 6, 11), [0x4A, 0x46, 0x49, 0x46, 0x00]);
+    eq(out[13], 1); eq([out[14], out[15], out[16], out[17]], [1, 44, 1, 44]);
+    eq(Array.prototype.slice.call(out, 20), [0xFF, 0xDB, 0x00, 0x43, 0x00, 0xFF, 0xD9]);
+  });
+
+  t("setJpegDpi leaves non-JPEG bytes alone", function () {
+    var png = new Uint8Array([0x89, 0x50, 0x4E, 0x47, 1, 2, 3]);
+    eq(C.setJpegDpi(png, 300).length, png.length);
+    eq(C.setJpegDpi(new Uint8Array(0), 300).length, 0);
+  });
+
+  /* ---------- calendar ---------- */
+
+  t("buildIcs writes an all-day event with a 7 day alarm, CRLF and folding", function () {
+    var ics = C.buildIcs({
+      dateISO: "2027-06-30", lang: "en",
+      titleEn: "ID photo expires: retake it before you apply, then upload the new one",
+      descEn: "Taken 2026-12-30; a six month rule ends today.",
+      uid: "headroom-test"
+    });
+    has(ics, "BEGIN:VCALENDAR\r\n"); has(ics, "VERSION:2.0\r\n");
+    has(ics, "DTSTART;VALUE=DATE:20270630\r\n"); has(ics, "DTEND;VALUE=DATE:20270630\r\n");
+    has(ics, "TRIGGER:-P7D\r\n"); has(ics, "UID:headroom-test@headroom.local\r\n");
+    var unfolded0 = ics.replace(/\r\n /g, "");
+    has(unfolded0, "SUMMARY:ID photo expires: retake it before you apply\\, then upload the new one");
+    lacks(ics.replace(/\r\n/g, ""), "\n");
+    var lines = ics.split("\r\n");
+    ok(lines.length > 12, "lines " + lines.length);
+    /* no physical line carries more than 75 bytes */
+    var enc = new TextEncoder();
+    lines.forEach(function (ln) { ok(enc.encode(ln).length <= 75, "line too long (" + enc.encode(ln).length + "): " + ln); });
+    ok(lines[lines.length - 1] === "", "ends with CRLF");
+  });
+
+  t("buildIcs folds Korean text without splitting a UTF-8 character", function () {
+    var title = "신분증 사진 사용 기한: 신청 전에 다시 찍으세요 그리고 새 사진을 올리세요 아주 긴 제목";
+    var ics = C.buildIcs({ dateISO: "2027-01-15", lang: "ko", titleKo: title, titleEn: "x", descKo: "메모", descEn: "y", uid: "ko-test" });
+    has(ics, "BEGIN:VEVENT\r\n");
+    ok(ics.indexOf("SUMMARY:") !== -1, "summary");
+    var enc = new TextEncoder();
+    ics.split("\r\n").forEach(function (ln) { ok(enc.encode(ln).length <= 75, "line too long: " + enc.encode(ln).length); });
+    /* unfold and compare */
+    var unfolded = ics.replace(/\r\n /g, "");
+    has(unfolded, "SUMMARY:" + title);
+    lacks(unfolded, "\uFFFD");
+  });
+
+  t("icsEscape covers backslash, comma, semicolon and newlines", function () {
+    eq(C.icsEscape("a,b;c\\d\ne"), "a\\,b\\;c\\\\d\\ne");
+  });
+
+  t("sheet list and ids are stable", function () {
+    eq(C.SHEETS.map(function (s) { return s.id; }), ["4x6", "a4"]);
+    eq(C.sheetById("nope").id, "4x6");
+    eq([C.sheetById("4x6").wPx, C.sheetById("4x6").hPx], [1200, 1800]);
+    eq([C.sheetById("a4").wPx, C.sheetById("a4").hPx], [2480, 3508]);
+  });
+
+  /* ---------- render ---------- */
+
+  var passed = results.filter(function (r) { return r.ok; }).length;
+  var failed = results.length - passed;
+
+  if (typeof document !== "undefined" && document.getElementById) {
+    var sum = document.getElementById("summary");
+    if (sum) {
+      sum.textContent = passed + " / " + results.length + " passed" + (failed ? " · " + failed + " failed" : "");
+      sum.className = failed ? "fail" : "pass";
+    }
+    var tb = document.querySelector("#out tbody");
+    if (tb) {
+      tb.innerHTML = results.map(function (r, i) {
+        return "<tr><td>" + (i + 1) + "</td><td><code>" + r.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</code></td><td class=\"" +
+          (r.ok ? "pass" : "fail") + "\">" + (r.ok ? "pass" : "FAIL: " + String(r.detail).replace(/&/g, "&amp;").replace(/</g, "&lt;")) + "</td></tr>";
+      }).join("");
+    }
+    document.title = "Headroom: engine tests (" + passed + "/" + results.length + ")";
+  }
+  if (typeof window !== "undefined") window.__headroomTests = results;
+})();
+</script>
+</body>
+</html>

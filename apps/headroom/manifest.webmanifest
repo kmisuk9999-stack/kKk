@@ -1,0 +1,17 @@
+{
+  "name": "Headroom: the ID photo desk",
+  "short_name": "Headroom",
+  "description": "Measures the head from crown to chin in millimetres against ten official passport and visa photo specs, checks the crop against 300 dpi, and exports the photo, a print sheet and a portal JPEG. Nothing uploaded.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#0e6a5f",
+  "lang": "en",
+  "categories": ["utilities", "productivity", "photo"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

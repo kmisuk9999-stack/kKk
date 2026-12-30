@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Headroom: your passport photo is a measurement, not a picture.</title>
+<meta name="description" content="Every passport and visa photo is a print box with two lines inside it: the head from crown to chin, and on some forms the eye line. Headroom takes one photo, reads the head height in millimetres against ten official specs (US, Schengen, UK, Korea, Japan, China, India, Canada, Australia), checks the source pixels against the 300 dpi grid, samples the background, and exports the exact photo, a 4 × 6 print sheet and a portal JPEG under the size cap. Free in the browser, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/headroom/" />
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Headroom" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Headroom: your passport photo is a measurement, not a picture." />
+<meta property="og:description" content="Crown and chin lines in millimetres, ten official ID photo specs, a 300 dpi photo, a 4 × 6 sheet of six, and a portal JPEG under the cap. Free, in the browser, nothing uploaded." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/headroom/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/headroom/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Headroom: the ID photo desk" />
+<meta name="twitter:description" content="Drag the crown and chin lines. Read the head in millimetres. Export a 300 dpi photo, a 4 × 6 sheet and a portal file. No upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/headroom/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20261230a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Headroom: the ID photo desk",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/headroom/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko"],
+  "isAccessibleForFree": true,
+  "offers": [
+    { "@type": "Offer", "name": "Headroom photo desk", "price": "0", "priceCurrency": "USD", "description": "Measures the head from crown to chin in millimetres against ten official passport and visa photo specs, checks the crop against 300 dpi, samples the background colour, and exports the exact photo, a 4 × 6 or A4 print sheet and a portal JPEG under the size cap." }
+  ],
+  "description": "An ID photo desk on millimetres: crown and chin guide lines, ten official print specs plus a custom size, 300 dpi exports, print sheet packing and a JPEG size-cap search. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Headroom upload my face?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The photo is read on a canvas inside this browser tab. There is no account, no analytics and no third-party script. The service worker caches only the page shell so the desk opens offline; it never caches your photo or your measurements. Only the form you picked and the date you typed are kept in local storage under headroom.v1." }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the passport office accept my photo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Headroom checks the numbers an office publishes: print size, head height, eye line where one exists, margins where they are fixed, source resolution, a background sample and the age rule. It does not judge posture, tilt, shadows, expression, headwear or retouching, and the office makes the final call. Canada and Australia require a commercial photographer and a lab print, so a home print is refused whatever the numbers say." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does crown mean on a passport photo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The crown is the top of the head itself, not the top of the hair. The UK guidance says this in as many words. Put the crown line at the skin line of the skull rather than on a tall hairstyle." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Headroom say my photo is too small?",
+      "acceptedAnswer": { "@type": "Answer", "text": "At 300 dpi a 35 × 45 mm photo is 413 × 531 px and a 2 × 2 in photo is 600 × 600 px. The desk counts the original pixels inside the crop. A crop that is zoomed in too far holds fewer pixels than the print grid needs. Use the original camera file, not a screenshot or a copy sent through a messaging app." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Headroom replace the background or retouch my photo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It never changes a pixel of your photo; it only reads and crops. Several offices refuse any edited photo, and US, Korean and Australian rules name background removal and AI retouching specifically. If the wall is wrong, retake the photo." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the UK online photo different from the printed one?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The paper form wants a 35 × 45 mm print with the head 29 to 34 mm high. The online form wants the uncropped original: at least 600 × 750 px, 50 KB to 10 MB, taken in the last month. The form crops the photo itself." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the print sheet work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A 4 × 6 in sheet is 1200 × 1800 px at 300 dpi and holds six 2 × 2 in photos, or six 35 × 45 mm photos. An A4 sheet holds more. Print on photo paper at scale 100 percent with fit to page turned off, then cut on the hairlines. Your printer's own margin still applies." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which specs does Headroom use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ten forms: US passport, US visa and DV, Schengen visa, UK, Korea, Japan, China visa, India, Canada and Australia, plus a custom size. The numbers were checked against official pages in December 2026 and each preset names its source. Rules change, so confirm with the office that will take your photo." }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the desk" data-ko="데스크로">Skip to the desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Headroom">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="4" width="20" height="24" rx="2.6" />
+        <path d="M6 11.5h20M6 21.5h20" />
+        <circle cx="16" cy="16.5" r="3.4" />
+      </svg>
+      <span>Headroom</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#0e6a5f" data-paper="#f7f5ef" data-ink-dark="#5ecfc0" data-paper-dark="#0f1413" data-alpha="0.22" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The ID photo desk · millimetres, not filters" data-ko="신분증 사진 데스크 · 필터 말고 밀리미터">The ID photo desk · millimetres, not filters</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="Your passport photo is a measurement, not a picture." data-ko="여권 사진은 사진이 아니라 길이입니다.">Your passport photo is a measurement, not a picture.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="Every country draws a box and two lines inside it: the size of the print, and how tall the head must be from crown to chin. Headroom takes one photo, puts the crown and chin lines on it, reads the head in millimetres against the official range, checks the crop against the 300 dpi grid, and exports the exact file: a single photo, a 4 × 6 sheet of six, or a portal JPEG under the size cap. The photo is read in this tab and never uploaded." data-ko="나라마다 정해 둔 것은 상자 하나와 그 안의 두 선입니다. 인화 크기, 그리고 정수리부터 턱까지의 머리 길이. Headroom은 사진 한 장을 받아 정수리선과 턱선을 올리고, 머리 길이를 공식 범위에 비춰 밀리미터로 읽으며, 크롭 영역을 300 dpi 격자에 대 보고, 규격 파일을 그대로 내보냅니다. 한 장, 4 × 6 시트 여섯 장, 또는 용량 상한에 맞춘 포털용 JPEG. 사진은 이 탭 안에서만 읽고 업로드하지 않습니다.">Every country draws a box and two lines inside it: the size of the print, and how tall the head must be from crown to chin. Headroom takes one photo, puts the crown and chin lines on it, reads the head in millimetres against the official range, checks the crop against the 300 dpi grid, and exports the exact file: a single photo, a 4 × 6 sheet of six, or a portal JPEG under the size cap. The photo is read in this tab and never uploaded.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open the photo desk" data-ko="사진 데스크 열기">Open the photo desk</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#steps" data-en="See the three steps" data-ko="세 단계 보기">See the three steps</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no upload · works offline · the sample face is a drawing, not a person." data-ko="무료 · 계정 없음 · 업로드 없음 · 오프라인 동작 · 표본 얼굴은 사람이 아닌 그림입니다.">Free · no account · no upload · works offline · the sample face is a drawing, not a person.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="hero__facts" data-sx-reveal>
+      <div>
+        <b>35 × 45 mm</b>
+        <span data-en="the same print box for the UK, the Schengen area, Korea, Japan and Australia. The head inside it is not the same: the UK asks 29-34 mm, the Schengen area 32-36 mm." data-ko="영국·솅겐·한국·일본·호주가 함께 쓰는 인화 상자. 그 안의 머리 길이는 다릅니다. 영국은 29~34 mm, 솅겐은 32~36 mm입니다.">the same print box for the UK, the Schengen area, Korea, Japan and Australia. The head inside it is not the same: the UK asks 29-34 mm, the Schengen area 32-36 mm.</span>
+      </div>
+      <div>
+        <b>25.4-34.9 mm</b>
+        <span data-en="the US head height inside a 2 × 2 in square (1 to 1 3/8 in). The visa template also fixes the eyes at 28.6-34.9 mm from the bottom edge." data-ko="2 × 2 in 정사각형 안의 미국 머리 길이(1~1 3/8 in). 비자 규격은 눈높이도 아래에서 28.6~34.9 mm로 정해 둡니다.">the US head height inside a 2 × 2 in square (1 to 1 3/8 in). The visa template also fixes the eyes at 28.6-34.9 mm from the bottom edge.</span>
+      </div>
+      <div>
+        <b>300 dpi</b>
+        <span data-en="the pixel grid behind every spec: 413 × 531 px for 35 × 45 mm, 600 × 600 px for 2 × 2 in. The desk exports at that grid and stamps the dpi into the file." data-ko="모든 규격의 바탕이 되는 픽셀 격자. 35 × 45 mm는 413 × 531 px, 2 × 2 in는 600 × 600 px입니다. 이 격자로 내보내고 파일에 dpi를 박아 넣습니다.">the pixel grid behind every spec: 413 × 531 px for 35 × 45 mm, 600 × 600 px for 2 × 2 in. The desk exports at that grid and stamps the dpi into the file.</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Headroom works">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Headroom works" data-ko="Headroom이 하는 일">How Headroom works</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="Pick the form. The numbers come with it." data-ko="신청서를 고르면 숫자가 따라옵니다.">Pick the form. The numbers come with it.</h3>
+                <p data-en="Ten specs and a custom size: US passport and visa, Schengen, UK, Korea, Japan, China, India, Canada, Australia. Each one carries its print size, head range, eye line where the form publishes one, fixed margins, background rule and age limit, and names the official page it came from." data-ko="규격 열 가지와 직접 입력. 미국 여권과 비자, 솅겐, 영국, 한국, 일본, 중국, 인도, 캐나다, 호주입니다. 각 규격에는 인화 크기, 머리 범위, 규정이 있는 경우 눈높이, 고정 여백, 배경 조건, 촬영 후 경과 기한이 붙고, 출처가 된 공식 페이지를 밝혀 둡니다.">Ten specs and a custom size: US passport and visa, Schengen, UK, Korea, Japan, China, India, Canada, Australia. Each one carries its print size, head range, eye line where the form publishes one, fixed margins, background rule and age limit, and names the official page it came from.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="Two lines decide it: crown and chin." data-ko="결정하는 선은 두 개입니다. 정수리와 턱.">Two lines decide it: crown and chin.</h3>
+                <p data-en="Drag the crown line to the top of the head, not the top of the hair, and the chin line to the bottom of the chin. The desk reads the distance in millimetres on the frame, says whether it sits inside the range, counts the source pixels in the crop, and samples the top corners for background colour." data-ko="정수리선을 머리카락 끝이 아닌 머리 최상부에, 턱선을 턱 끝에 맞춥니다. 데스크가 프레임 위의 거리를 밀리미터로 읽어 범위 안인지 알려 주고, 크롭 안 원본 픽셀을 세고, 위쪽 두 모서리로 배경색을 표본으로 뜹니다.">Drag the crown line to the top of the head, not the top of the hair, and the chin line to the bottom of the chin. The desk reads the distance in millimetres on the frame, says whether it sits inside the range, counts the source pixels in the crop, and samples the top corners for background colour.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="A 4 × 6 sheet is six 2 × 2 prints. Print at 100%." data-ko="4 × 6 시트는 2 × 2 인화 여섯 장. 100%로 인쇄합니다.">A 4 × 6 sheet is six 2 × 2 prints. Print at 100%.</h3>
+                <p data-en="Download the single photo at 413 × 531 or 600 × 600 px, a 4 × 6 in sheet of six (or an A4 sheet), and a portal JPEG squeezed under the size cap: 240 KB for the US visa, 500 KB for Korea's online renewal. Every file carries 300 dpi and the sheet has cut lines." data-ko="413 × 531 또는 600 × 600 px 한 장, 여섯 장이 붙은 4 × 6 in 시트(또는 A4 시트), 그리고 용량 상한에 맞춘 포털용 JPEG을 내려받습니다. 미국 비자는 240 KB, 한국 온라인 재발급은 500 KB입니다. 모든 파일에 300 dpi가 박히고 시트에는 자를 선이 있습니다.">Download the single photo at 413 × 531 or 600 × 600 px, a 4 × 6 in sheet of six (or an A4 sheet), and a portal JPEG squeezed under the size cap: 240 KB for the US visa, 500 KB for Korea's online renewal. Every file carries 300 dpi and the sheet has cut lines.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="30" y="28" width="232" height="312" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="52" y="56" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.3" fill="var(--ink-3)">SPEC · SCHENGEN VISA</text>
+                <text x="52" y="106" font-family="Georgia, serif" font-size="40" font-weight="700" fill="var(--ink)">35 × 45</text>
+                <text x="232" y="106" font-family="ui-monospace, monospace" font-size="11" fill="var(--ink-3)">MM</text>
+                <rect x="52" y="140" width="86" height="110" rx="3" fill="var(--paper-2)" stroke="var(--rule-strong)" />
+                <line x1="52" y1="156" x2="138" y2="156" stroke="var(--accent)" stroke-width="1.6" />
+                <line x1="52" y1="237" x2="138" y2="237" stroke="var(--accent)" stroke-width="1.6" />
+                <line x1="150" y1="156" x2="150" y2="237" stroke="var(--accent)" stroke-width="1.2" />
+                <path d="M150 156l-3 7h6zM150 237l-3-7h6z" fill="var(--accent)" />
+                <text x="160" y="193" font-family="Georgia, serif" font-size="17" fill="var(--accent)">32-36</text>
+                <text x="160" y="210" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--ink-3)">HEAD, MM</text>
+                <text x="52" y="278" font-family="system-ui, sans-serif" font-size="10.4" fill="var(--ink-2)">White or light grey background</text>
+                <text x="52" y="298" font-family="system-ui, sans-serif" font-size="10.4" fill="var(--ink-2)">Photo no older than 6 months</text>
+                <text x="52" y="322" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.1" fill="var(--ink-3)">413 × 531 PX · 300 DPI</text>
+                <rect x="282" y="28" width="208" height="312" rx="12" fill="var(--card)" stroke="var(--rule)" />
+                <text x="302" y="56" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.3" fill="var(--ink-3)">SAME BOX, DIFFERENT HEAD</text>
+                <g font-family="system-ui, sans-serif" font-size="10.6" fill="var(--ink)">
+                  <rect x="302" y="72" width="168" height="30" rx="15" fill="var(--accent-wash)" stroke="var(--accent)" /><text x="316" y="91">UK · 35 × 45 · head 29-34</text>
+                  <rect x="302" y="110" width="168" height="30" rx="15" fill="var(--paper-2)" /><text x="316" y="129">Schengen · head 32-36</text>
+                  <rect x="302" y="148" width="168" height="30" rx="15" fill="var(--paper-2)" /><text x="316" y="167">Korea · head 32-36</text>
+                  <rect x="302" y="186" width="168" height="30" rx="15" fill="var(--paper-2)" /><text x="316" y="205">Japan · 34 ± 2 + margins</text>
+                  <rect x="302" y="224" width="168" height="30" rx="15" fill="var(--paper-2)" /><text x="316" y="243">Australia · head 32-36</text>
+                  <rect x="302" y="262" width="168" height="30" rx="15" fill="var(--paper-2)" /><text x="316" y="281">US · 2 × 2 in · head 25.4-34.9</text>
+                  <rect x="302" y="300" width="168" height="30" rx="15" fill="var(--paper-2)" /><text x="316" y="319">Canada · 50 × 70 · 31-36</text>
+                </g>
+                <line x1="30" y1="366" x2="490" y2="366" stroke="var(--rule)" />
+                <text x="30" y="392" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.2" fill="var(--ink-3)">EACH PRESET NAMES ITS OFFICIAL SOURCE</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="40" y="44" width="264" height="264" rx="6" fill="var(--paper-2)" stroke="var(--rule-strong)" />
+                <path d="M104 308c6-40 34-58 68-58s62 18 68 58z" fill="var(--card)" stroke="var(--rule-strong)" />
+                <rect x="148" y="222" width="48" height="46" rx="10" fill="var(--card)" stroke="var(--rule-strong)" />
+                <ellipse cx="172" cy="168" rx="62" ry="78" fill="var(--card)" stroke="var(--rule-strong)" />
+                <path d="M112 140c8-34 34-46 60-46s52 12 60 46c-24-14-40-16-60-16s-36 2-60 16z" fill="var(--ink-3)" opacity=".35" />
+                <line x1="40" y1="86" x2="304" y2="86" stroke="var(--accent)" stroke-width="1.8" />
+                <circle cx="172" cy="86" r="5.5" fill="var(--accent)" />
+                <rect x="46" y="70" width="58" height="18" rx="9" fill="var(--accent)" />
+                <text x="75" y="83" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" letter-spacing=".8" fill="#fff">CROWN</text>
+                <line x1="40" y1="154" x2="304" y2="154" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7" />
+                <line x1="40" y1="246" x2="304" y2="246" stroke="var(--accent)" stroke-width="1.8" />
+                <circle cx="172" cy="246" r="5.5" fill="var(--accent)" />
+                <rect x="46" y="252" width="44" height="18" rx="9" fill="var(--accent)" />
+                <text x="68" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" letter-spacing=".8" fill="#fff">CHIN</text>
+                <line x1="330" y1="86" x2="330" y2="246" stroke="var(--accent)" stroke-width="1.3" />
+                <path d="M330 86l-4 9h8zM330 246l-4-9h8z" fill="var(--accent)" />
+                <rect x="344" y="140" width="104" height="52" rx="10" fill="var(--accent)" />
+                <text x="396" y="163" text-anchor="middle" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#fff">33.4 mm</text>
+                <text x="396" y="181" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" fill="#fff">32-36 · IN RANGE</text>
+                <rect x="344" y="212" width="150" height="118" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <g font-family="ui-monospace, monospace" font-size="8.8" fill="var(--ink-2)">
+                  <text x="358" y="236">HEAD ................ PASS</text>
+                  <text x="358" y="258">PIXELS .............. PASS</text>
+                  <text x="358" y="280">BG #f2f1ec ........... PASS</text>
+                  <text x="358" y="302">AGE .................. PASS</text>
+                  <text x="358" y="318" fill="var(--ink-3)">SAMPLED IN THE TAB</text>
+                </g>
+                <text x="40" y="342" font-family="system-ui, sans-serif" font-size="11" fill="var(--ink-3)">Drag the lines; pan and zoom keep them on the face.</text>
+                <line x1="40" y1="366" x2="490" y2="366" stroke="var(--rule)" />
+                <text x="40" y="392" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.2" fill="var(--ink-3)">MILLIMETRES ON THE PRINTED FRAME, NOT ON YOUR SCREEN</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 520 420" role="presentation">
+                <rect x="44" y="28" width="236" height="340" rx="8" fill="var(--card)" stroke="var(--rule-strong)" />
+                <g fill="var(--paper-2)" stroke="var(--rule)">
+                  <rect x="56" y="40" width="100" height="100" /><rect x="168" y="40" width="100" height="100" />
+                  <rect x="56" y="148" width="100" height="100" /><rect x="168" y="148" width="100" height="100" />
+                  <rect x="56" y="256" width="100" height="100" /><rect x="168" y="256" width="100" height="100" />
+                </g>
+                <g fill="var(--ink-3)" opacity=".45">
+                  <circle cx="106" cy="78" r="18" /><rect x="88" y="98" width="36" height="26" rx="6" />
+                  <circle cx="218" cy="78" r="18" /><rect x="200" y="98" width="36" height="26" rx="6" />
+                  <circle cx="106" cy="186" r="18" /><rect x="88" y="206" width="36" height="26" rx="6" />
+                  <circle cx="218" cy="186" r="18" /><rect x="200" y="206" width="36" height="26" rx="6" />
+                  <circle cx="106" cy="294" r="18" /><rect x="88" y="314" width="36" height="26" rx="6" />
+                  <circle cx="218" cy="294" r="18" /><rect x="200" y="314" width="36" height="26" rx="6" />
+                </g>
+                <g stroke="var(--accent)" stroke-width="1" stroke-dasharray="5 4">
+                  <line x1="162" y1="32" x2="162" y2="364" /><line x1="48" y1="144" x2="276" y2="144" /><line x1="48" y1="252" x2="276" y2="252" />
+                </g>
+                <text x="44" y="392" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.1" fill="var(--ink-3)">4 × 6 IN · 1200 × 1800 PX · 300 DPI · 6 PRINTS</text>
+                <rect x="306" y="28" width="184" height="104" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="322" y="52" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.1" fill="var(--ink-3)">PRINT FILE</text>
+                <text x="322" y="78" font-family="Georgia, serif" font-size="20" fill="var(--ink)">600 × 600 px</text>
+                <text x="322" y="100" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--ink-3)">JPEG · 300 DPI STAMPED</text>
+                <text x="322" y="117" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--ink-3)">headroom_us-passport.jpg</text>
+                <rect x="306" y="146" width="184" height="104" rx="10" fill="var(--card)" stroke="var(--rule)" />
+                <text x="322" y="170" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.1" fill="var(--ink-3)">PORTAL FILE · US VISA</text>
+                <text x="322" y="196" font-family="Georgia, serif" font-size="20" fill="var(--accent)">≤ 240 KB</text>
+                <text x="322" y="218" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--ink-3)">QUALITY SEARCHED TO FIT</text>
+                <text x="322" y="235" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--ink-3)">600 × 600 · JPEG</text>
+                <rect x="306" y="264" width="184" height="104" rx="10" fill="var(--accent)" />
+                <text x="322" y="290" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.1" fill="#fff">FOUR FILES, ONE DESK</text>
+                <text x="322" y="318" font-family="system-ui, sans-serif" font-size="12" fill="#fff">Photo · sheet · portal file</text>
+                <text x="322" y="338" font-family="system-ui, sans-serif" font-size="12" fill="#fff">Calendar reminder (.ics)</text>
+                <text x="322" y="356" font-family="ui-monospace, monospace" font-size="8.4" fill="#fff">NOTHING UPLOADED</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Put in one photo. Get the millimetres, the sheet and the file." data-ko="사진 한 장을 넣으면 밀리미터, 시트, 파일이 나옵니다.">Put in one photo. Get the millimetres, the sheet and the file.</h2>
+        <p data-en="Choose the form, add a photo (or the drawn sample), then drag the crown and chin lines. The panel reads the head height in millimetres, checks the source pixels in the crop, samples the background colour and counts the days left on the age rule. Nothing leaves this tab." data-ko="신청서를 고르고 사진(또는 그려 둔 표본)을 넣은 뒤 정수리선과 턱선을 끌어 맞추세요. 패널이 머리 길이를 밀리미터로 읽고, 크롭 안 원본 픽셀을 확인하고, 배경색을 표본으로 뜨고, 촬영 후 남은 기한을 셉니다. 아무것도 이 탭 밖으로 나가지 않습니다.">Choose the form, add a photo (or the drawn sample), then drag the crown and chin lines. The panel reads the head height in millimetres, checks the source pixels in the crop, samples the background colour and counts the days left on the age rule. Nothing leaves this tab.</p>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="The photo" data-ko="사진">The photo</h3>
+            <span data-en="Read in this tab only" data-ko="이 탭 안에서만 읽습니다">Read in this tab only</span>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label class="field__label" for="presetSelect" data-en="Form / country" data-ko="신청서 / 국가">Form / country</label>
+              <select id="presetSelect"></select>
+              <span class="field__hint" id="presetHint"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="takenDate" data-en="Photo taken on" data-ko="사진 촬영일">Photo taken on</label>
+              <input type="date" id="takenDate" />
+              <span class="field__hint" id="freshHint" data-en="Used only to count the age rule." data-ko="촬영 후 경과 기한을 세는 데만 씁니다.">Used only to count the age rule.</span>
+            </div>
+          </div>
+
+          <div class="grid" id="customFields" hidden>
+            <div class="field">
+              <label class="field__label" for="customW" data-en="Print width (mm)" data-ko="인화 너비 (mm)">Print width (mm)</label>
+              <input type="number" id="customW" min="15" max="200" step="0.5" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="customH" data-en="Print height (mm)" data-ko="인화 높이 (mm)">Print height (mm)</label>
+              <input type="number" id="customH" min="15" max="200" step="0.5" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="customMin" data-en="Head minimum (mm)" data-ko="머리 최소 (mm)">Head minimum (mm)</label>
+              <input type="number" id="customMin" min="5" max="200" step="0.5" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="customMax" data-en="Head maximum (mm)" data-ko="머리 최대 (mm)">Head maximum (mm)</label>
+              <input type="number" id="customMax" min="5" max="200" step="0.5" inputmode="decimal" />
+            </div>
+          </div>
+
+          <div class="stage" style="margin-top: 14px;">
+            <div class="dropzone" id="dropzone">
+              <div class="frameWrap" id="frameWrap" hidden>
+                <canvas class="frameCanvas" id="frame" tabindex="0" role="img" aria-label="Photo frame with crown and chin guide lines"></canvas>
+              </div>
+              <div class="dropHint" id="dropHint">
+                <b data-en="Drop a photo here" data-ko="사진을 여기에 끌어다 놓으세요">Drop a photo here</b>
+                <span data-en="or use the button below. A phone photo on a plain light wall works best. The file is read in this tab and never uploaded." data-ko="또는 아래 버튼을 쓰세요. 밝은 단색 벽 앞에서 찍은 휴대폰 사진이 가장 좋습니다. 파일은 이 탭 안에서만 읽고 업로드하지 않습니다.">or use the button below. A phone photo on a plain light wall works best. The file is read in this tab and never uploaded.</span>
+              </div>
+            </div>
+            <div class="zoomRow">
+              <label for="zoom" data-en="Zoom" data-ko="확대">Zoom</label>
+              <input type="range" id="zoom" min="100" max="500" step="1" value="100" />
+              <output id="zoomOut" for="zoom">100%</output>
+            </div>
+            <div class="stageBar">
+              <label class="btn btn--accent fileBtn" for="photoFile"><span data-en="Choose a photo" data-ko="사진 고르기">Choose a photo</span><input type="file" id="photoFile" accept="image/*" /></label>
+              <button type="button" class="btn" id="sampleBtn" data-en="Use the drawn sample" data-ko="그림 표본 쓰기">Use the drawn sample</button>
+              <button type="button" class="btn" id="resetBtn" data-en="Reset the frame" data-ko="프레임 초기화">Reset the frame</button>
+            </div>
+            <p class="legend" data-en="Drag the crown line to the top of the head (not the top of the hair) and the chin line to the bottom of the chin. Drag anywhere else to pan the photo. Use the zoom slider to scale, and the arrow keys to nudge the line you touched last." data-ko="정수리선을 머리카락 끝이 아닌 머리 최상부에, 턱선을 턱 끝에 맞춥니다. 그 밖의 곳을 끌면 사진이 움직입니다. 확대 슬라이더로 크기를 바꾸고, 방향키로 마지막에 만진 선을 한 픽셀씩 옮깁니다.">Drag the crown line to the top of the head (not the top of the hair) and the chin line to the bottom of the chin. Drag anywhere else to pan the photo. Use the zoom slider to scale, and the arrow keys to nudge the line you touched last.</p>
+            <noscript><p class="legend">This desk needs JavaScript to read the photo inside your browser.</p></noscript>
+          </div>
+        </div>
+
+        <aside class="card result" id="result" aria-live="polite">
+          <div class="result__status" id="resStatus" data-status="empty">…</div>
+          <div class="result__amount" id="resAmount">…</div>
+          <p class="result__sub" id="resSub"></p>
+          <ul class="checks" id="resChecks"></ul>
+
+          <div class="noteBox" id="presetNotice" hidden>
+            <b data-en="For this form" data-ko="이 신청서의 조건">For this form</b>
+            <p id="presetNoticeText"></p>
+          </div>
+
+          <div class="export">
+            <h3 data-en="Take the files" data-ko="파일 내려받기">Take the files</h3>
+            <div class="export__row">
+              <button type="button" class="btn btn--accent" id="photoBtn" data-en="Photo · JPEG at 300 dpi" data-ko="사진 · 300 dpi JPEG">Photo · JPEG at 300 dpi</button>
+              <button type="button" class="btn" id="portalBtn" hidden></button>
+            </div>
+            <div class="export__row">
+              <select id="sheetSelect" aria-label="Sheet size"></select>
+              <button type="button" class="btn" id="sheetBtn" data-en="Print sheet · JPEG at 300 dpi" data-ko="인쇄 시트 · 300 dpi JPEG">Print sheet · JPEG at 300 dpi</button>
+              <button type="button" class="btn" id="icsBtn" hidden data-en="Photo expiry · .ics" data-ko="사진 기한 · .ics">Photo expiry · .ics</button>
+            </div>
+            <p class="export__hint" id="exportHint" data-en="Print at 100% on photo paper with fit to page turned off. Every export is stamped 300 dpi." data-ko="인화지에 100% 크기로, 페이지에 맞춤을 끄고 인쇄하세요. 내보내는 모든 파일에 300 dpi가 박힙니다.">Print at 100% on photo paper with fit to page turned off. Every export is stamped 300 dpi.</p>
+            <p class="save-note" id="exportNote" aria-live="polite"></p>
+          </div>
+          <p class="save-note" id="saveNote" data-en="Only the form, the sheet size and the date are saved in this browser under headroom.v1. The photo is never stored." data-ko="신청서, 시트 크기, 촬영일만 이 브라우저의 headroom.v1에 저장됩니다. 사진은 저장하지 않습니다.">Only the form, the sheet size and the date are saved in this browser under headroom.v1. The photo is never stored.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="specs">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="The ten specs, side by side." data-ko="규격 열 가지를 나란히.">The ten specs, side by side.</h2>
+        <p data-en="Print size, head range, eye line, fixed margins, background and how old the photo may be. Rules were checked against official pages in December 2026. Offices change them, so confirm with the one that will take your photo." data-ko="인화 크기, 머리 범위, 눈높이, 고정 여백, 배경, 촬영 후 경과 기한. 2026년 12월에 공식 페이지에서 확인했습니다. 규정은 바뀌므로 사진을 받는 기관에 한 번 더 확인하세요.">Print size, head range, eye line, fixed margins, background and how old the photo may be. Rules were checked against official pages in December 2026. Offices change them, so confirm with the one that will take your photo.</p>
+      </div>
+      <div class="tableWrap">
+        <table class="specTable">
+          <thead>
+            <tr>
+              <th data-en="Form" data-ko="신청서">Form</th>
+              <th data-en="Print" data-ko="인화">Print</th>
+              <th data-en="Head, crown to chin" data-ko="머리 (정수리~턱)">Head, crown to chin</th>
+              <th data-en="Eye line" data-ko="눈높이">Eye line</th>
+              <th data-en="Background" data-ko="배경">Background</th>
+              <th data-en="Age" data-ko="촬영 기한">Age</th>
+              <th data-en="Portal file" data-ko="포털 파일">Portal file</th>
+            </tr>
+          </thead>
+          <tbody id="specRows"></tbody>
+        </table>
+      </div>
+      <p class="tableNote" data-en="Eye line is measured from the bottom edge of the print. Age is counted from the day the photo was taken to the day it is filed." data-ko="눈높이는 인화 아래 가장자리에서 잽니다. 촬영 기한은 사진을 찍은 날부터 제출하는 날까지 셉니다.">Eye line is measured from the bottom edge of the print. Age is counted from the day the photo was taken to the day it is filed.</p>
+    </div>
+  </section>
+
+  <section class="band" id="steps">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Three steps, in order." data-ko="순서대로 세 단계.">Three steps, in order.</h2>
+      </div>
+      <div class="steps">
+        <div class="card step" data-sx-reveal>
+          <span class="no">01</span>
+          <h3 data-en="Take it straight" data-ko="정면으로 찍기">Take it straight</h3>
+          <p data-en="Stand about a metre from a plain light wall, light your face from the front, and have someone hold the phone at eye level. No glasses, neutral face, mouth closed. Do not use a filter or a background remover: several offices reject edited photos." data-ko="밝은 단색 벽 앞에 약 1미터 떨어져 서고, 얼굴 정면에 빛이 오게 하고, 다른 사람이 눈높이로 휴대폰을 들게 하세요. 안경은 벗고 무표정, 입은 다물고 찍습니다. 필터나 배경 제거는 쓰지 마세요. 많은 기관이 보정 사진을 반려합니다.">Stand about a metre from a plain light wall, light your face from the front, and have someone hold the phone at eye level. No glasses, neutral face, mouth closed. Do not use a filter or a background remover: several offices reject edited photos.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:1">
+          <span class="no">02</span>
+          <h3 data-en="Place the two lines" data-ko="두 선을 맞추기">Place the two lines</h3>
+          <p data-en="Crown line at the top of the head, chin line at the bottom of the chin. Zoom until the millimetres land inside the range and the source pixels clear the 300 dpi grid. Check the background sample and the date." data-ko="정수리선은 머리 최상부에, 턱선은 턱 끝에. 밀리미터가 범위 안에 들고 원본 픽셀이 300 dpi 격자를 넘을 때까지 확대하세요. 배경 표본과 촬영일도 확인합니다.">Crown line at the top of the head, chin line at the bottom of the chin. Zoom until the millimetres land inside the range and the source pixels clear the 300 dpi grid. Check the background sample and the date.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:2">
+          <span class="no">03</span>
+          <h3 data-en="Print at 100%" data-ko="100%로 인쇄하기">Print at 100%</h3>
+          <p data-en="Photo paper, colour, scale 100 percent, fit to page off, then cut on the hairlines. Canada and Australia accept only lab prints from a commercial photographer, so take the file to a studio there." data-ko="인화지, 컬러, 100% 크기, 페이지에 맞춤 끄기로 인쇄한 뒤 안내선을 따라 자릅니다. 캐나다와 호주는 사진관 인화만 받으므로, 그 나라에서는 파일을 사진관에 가져가세요.">Photo paper, colour, scale 100 percent, fit to page off, then cut on the hairlines. Canada and Australia accept only lab prints from a commercial photographer, so take the file to a studio there.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="before">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="What the desk checks, and what only your eyes can." data-ko="데스크가 확인하는 것, 눈으로만 볼 수 있는 것.">What the desk checks, and what only your eyes can.</h2>
+      </div>
+      <div class="desk">
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="Before you print" data-ko="인쇄하기 전에">Before you print</h3>
+            <span data-en="Tick these yourself" data-ko="직접 확인하세요">Tick these yourself</span>
+          </div>
+          <ul class="before">
+            <li data-en="Facing the camera square on, head not tilted or turned." data-ko="카메라를 정면으로 향하고, 고개를 기울이거나 돌리지 않았습니다.">Facing the camera square on, head not tilted or turned.</li>
+            <li data-en="Eyes open, mouth closed, neutral expression. No teeth." data-ko="눈을 뜨고 입을 다물었으며 무표정입니다. 치아가 보이지 않습니다.">Eyes open, mouth closed, neutral expression. No teeth.</li>
+            <li data-en="No glasses, no headphones or earbuds, no hat. Head coverings only for religious reasons." data-ko="안경, 이어폰·헤드폰, 모자 없음. 머리 덮개는 종교적 이유일 때만.">No glasses, no headphones or earbuds, no hat. Head coverings only for religious reasons.</li>
+            <li data-en="Hair off the eyebrows and eyes; ears visible on the China form. Both edges of the face clear." data-ko="눈썹과 눈을 가리는 머리카락 없음. 중국 신청서는 귀가 보여야 합니다. 얼굴 양옆 윤곽이 보입니다.">Hair off the eyebrows and eyes; ears visible on the China form. Both edges of the face clear.</li>
+            <li data-en="Plain light background, evenly lit, no shadow behind the head or across the face." data-ko="밝은 단색 배경, 고른 조명, 머리 뒤나 얼굴에 그림자 없음.">Plain light background, evenly lit, no shadow behind the head or across the face.</li>
+            <li data-en="Only you in the frame. No chair back, toy, hand or other person." data-ko="프레임 안에는 본인만. 의자 등받이, 장난감, 손, 다른 사람 없음.">Only you in the frame. No chair back, toy, hand or other person.</li>
+            <li data-en="Taken within the form's age limit. Nothing edited, filtered, mirrored or AI retouched." data-ko="촬영 기한 안의 사진. 보정, 필터, 좌우 반전, AI 합성 없음.">Taken within the form's age limit. Nothing edited, filtered, mirrored or AI retouched.</li>
+            <li data-en="Clothing in a colour that contrasts with the background." data-ko="배경과 구분되는 색의 옷.">Clothing in a colour that contrasts with the background.</li>
+          </ul>
+        </div>
+        <div class="card card--pad-lg">
+          <div class="form__head">
+            <h3 data-en="What this desk cannot do" data-ko="이 데스크가 하지 않는 일">What this desk cannot do</h3>
+            <span data-en="Stated plainly" data-ko="분명히 적어 둡니다">Stated plainly</span>
+          </div>
+          <ul class="before">
+            <li data-en="It does not judge posture, tilt, shadows, expression or blur. Those need your eyes or the office's." data-ko="자세, 기울기, 그림자, 표정, 흐림은 판단하지 않습니다. 직접 보거나 기관이 판단할 몫입니다.">It does not judge posture, tilt, shadows, expression or blur. Those need your eyes or the office's.</li>
+            <li data-en="It does not change a single pixel: no background removal, no retouching, no AI." data-ko="픽셀 하나도 바꾸지 않습니다. 배경 제거, 보정, AI 없음.">It does not change a single pixel: no background removal, no retouching, no AI.</li>
+            <li data-en="It does not guarantee acceptance. The office that takes your photo decides." data-ko="합격을 보장하지 않습니다. 사진을 받는 기관이 결정합니다.">It does not guarantee acceptance. The office that takes your photo decides.</li>
+            <li data-en="It measures head height only. China's head width, hand placement on a child and hair volume are yours to check." data-ko="세로 머리 길이만 잽니다. 중국의 머리 너비, 아이 사진의 손 위치, 머리카락 부피는 직접 확인하세요.">It measures head height only. China's head width, hand placement on a child and hair volume are yours to check.</li>
+            <li data-en="It does not upload, save or send your photo anywhere." data-ko="사진을 업로드, 저장, 전송하지 않습니다.">It does not upload, save or send your photo anywhere.</li>
+            <li data-en="For Canada and Australia it is a framing check only: both require a commercial photographer's lab print." data-ko="캐나다와 호주에서는 구도 확인용입니다. 두 나라 모두 사진관 인화만 받습니다.">For Canada and Australia it is a framing check only: both require a commercial photographer's lab print.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
+      </div>
+      <details>
+        <summary data-en="Does Headroom upload my face?" data-ko="얼굴 사진이 업로드되나요?">Does Headroom upload my face?</summary>
+        <p data-en="No. The photo is read on a canvas inside this browser tab. There is no account, no analytics and no third-party script. The service worker caches only the page shell so the desk opens offline; it never caches your photo or your measurements. Only the form you picked and the date you typed are kept in local storage under headroom.v1." data-ko="아니요. 사진은 이 브라우저 탭 안의 캔버스에서 읽습니다. 계정도, 분석 도구도, 외부 스크립트도 없습니다. 서비스 워커는 오프라인에서도 데스크가 열리도록 페이지 껍데기만 캐시하며, 사진과 측정값은 캐시하지 않습니다. 고른 신청서와 입력한 촬영일만 localStorage의 headroom.v1에 남습니다.">No. The photo is read on a canvas inside this browser tab. There is no account, no analytics and no third-party script. The service worker caches only the page shell so the desk opens offline; it never caches your photo or your measurements. Only the form you picked and the date you typed are kept in local storage under headroom.v1.</p>
+      </details>
+      <details>
+        <summary data-en="Will the passport office accept my photo?" data-ko="여권 사진으로 통과할까요?">Will the passport office accept my photo?</summary>
+        <p data-en="Headroom checks the numbers an office publishes: print size, head height, eye line where one exists, margins where they are fixed, source resolution, a background sample and the age rule. It does not judge posture, tilt, shadows, expression, headwear or retouching, and the office makes the final call. Canada and Australia require a commercial photographer and a lab print, so a home print is refused whatever the numbers say." data-ko="Headroom은 기관이 공개한 숫자를 확인합니다. 인화 크기, 머리 길이, 있는 경우 눈높이, 정해진 여백, 원본 해상도, 배경 표본, 촬영 기한입니다. 자세, 기울기, 그림자, 표정, 머리 덮개, 보정은 판단하지 않으며 최종 결정은 기관이 합니다. 캐나다는 사진관 촬영과 인화만, 호주는 사진관 인화만 받으므로 숫자가 맞아도 집 인화는 반려됩니다.">Headroom checks the numbers an office publishes: print size, head height, eye line where one exists, margins where they are fixed, source resolution, a background sample and the age rule. It does not judge posture, tilt, shadows, expression, headwear or retouching, and the office makes the final call. Canada and Australia require a commercial photographer and a lab print, so a home print is refused whatever the numbers say.</p>
+      </details>
+      <details>
+        <summary data-en="What does crown mean?" data-ko="정수리(crown)는 어디인가요?">What does crown mean?</summary>
+        <p data-en="The top of the head itself, not the top of the hair. The UK guidance says this in as many words. Put the crown line at the skin line of the skull rather than on a tall hairstyle." data-ko="머리카락 끝이 아니라 머리 자체의 최상부입니다. 영국 안내서는 이 점을 분명히 적어 둡니다. 높게 부풀린 머리카락 끝이 아니라 두개골 윗선에 정수리선을 맞추세요.">The top of the head itself, not the top of the hair. The UK guidance says this in as many words. Put the crown line at the skin line of the skull rather than on a tall hairstyle.</p>
+      </details>
+      <details>
+        <summary data-en="Why does it say my photo is too small?" data-ko="사진이 작다고 나오는 이유는요?">Why does it say my photo is too small?</summary>
+        <p data-en="At 300 dpi a 35 × 45 mm photo is 413 × 531 px and a 2 × 2 in photo is 600 × 600 px. The desk counts the original pixels inside the crop. A crop that is zoomed in too far holds fewer pixels than the print grid needs. Use the original camera file, not a screenshot or a copy sent through a messaging app." data-ko="300 dpi에서 35 × 45 mm는 413 × 531 px, 2 × 2 in는 600 × 600 px입니다. 데스크는 크롭 안 원본 픽셀을 셉니다. 너무 당겨 키운 크롭은 인화 픽셀보다 원본이 적습니다. 스크린샷이나 메신저로 보낸 사본이 아닌 카메라 원본 파일을 쓰세요.">At 300 dpi a 35 × 45 mm photo is 413 × 531 px and a 2 × 2 in photo is 600 × 600 px. The desk counts the original pixels inside the crop. A crop that is zoomed in too far holds fewer pixels than the print grid needs. Use the original camera file, not a screenshot or a copy sent through a messaging app.</p>
+      </details>
+      <details>
+        <summary data-en="Can it replace the background or retouch the photo?" data-ko="배경을 바꾸거나 보정할 수 있나요?">Can it replace the background or retouch the photo?</summary>
+        <p data-en="No. It never changes a pixel of your photo; it only reads and crops. Several offices refuse any edited photo, and US, Korean and Australian rules name background removal and AI retouching specifically. If the wall is wrong, retake the photo." data-ko="아니요. 사진의 픽셀을 바꾸지 않고 읽고 자르기만 합니다. 많은 기관이 보정 사진을 반려하며, 미국·한국·호주 규정은 배경 제거와 AI 보정을 특히 금지합니다. 벽이 마음에 들지 않으면 다시 찍으세요.">No. It never changes a pixel of your photo; it only reads and crops. Several offices refuse any edited photo, and US, Korean and Australian rules name background removal and AI retouching specifically. If the wall is wrong, retake the photo.</p>
+      </details>
+      <details>
+        <summary data-en="Why is the UK online photo different from the printed one?" data-ko="영국 온라인 사진은 왜 인화와 다른가요?">Why is the UK online photo different from the printed one?</summary>
+        <p data-en="The paper form wants a 35 × 45 mm print with the head 29 to 34 mm high. The online form wants the uncropped original: at least 600 × 750 px, 50 KB to 10 MB, taken in the last month. The form crops the photo itself." data-ko="종이 신청서는 머리 29~34 mm의 35 × 45 mm 인화를 받습니다. 온라인 신청은 자르지 않은 원본을 받습니다. 600 × 750 px 이상, 50 KB~10 MB, 촬영 1개월 이내. 신청서가 사진을 직접 자릅니다.">The paper form wants a 35 × 45 mm print with the head 29 to 34 mm high. The online form wants the uncropped original: at least 600 × 750 px, 50 KB to 10 MB, taken in the last month. The form crops the photo itself.</p>
+      </details>
+      <details>
+        <summary data-en="How does the print sheet work?" data-ko="인쇄 시트는 어떻게 쓰나요?">How does the print sheet work?</summary>
+        <p data-en="A 4 × 6 in sheet is 1200 × 1800 px at 300 dpi and holds six 2 × 2 in photos, or six 35 × 45 mm photos. An A4 sheet holds more. Print on photo paper at scale 100 percent with fit to page turned off, then cut on the hairlines. Your printer's own margin still applies." data-ko="4 × 6 in 시트는 300 dpi에서 1200 × 1800 px이고, 2 × 2 in 사진 여섯 장 또는 35 × 45 mm 사진 여섯 장이 들어갑니다. A4 시트에는 더 많이 들어갑니다. 인화지에 100% 크기로, 페이지에 맞춤을 끄고 인쇄한 뒤 안내선을 따라 자르세요. 프린터 자체의 여백은 남습니다.">A 4 × 6 in sheet is 1200 × 1800 px at 300 dpi and holds six 2 × 2 in photos, or six 35 × 45 mm photos. An A4 sheet holds more. Print on photo paper at scale 100 percent with fit to page turned off, then cut on the hairlines. Your printer's own margin still applies.</p>
+      </details>
+      <details>
+        <summary data-en="Which specs and numbers does it use?" data-ko="어떤 규격과 숫자를 쓰나요?">Which specs and numbers does it use?</summary>
+        <p data-en="Ten forms: US passport, US visa and DV, Schengen visa, UK, Korea, Japan, China visa, India, Canada and Australia, plus a custom size. Numbers were checked against the official pages in December 2026 and every preset names its source. Rules change: confirm with the office that will take your photo." data-ko="규격 열 가지입니다. 미국 여권, 미국 비자·DV, 솅겐 비자, 영국, 한국, 일본, 중국 비자, 인도, 캐나다, 호주, 그리고 직접 입력. 2026년 12월에 공식 페이지에서 확인했고 각 규격에 출처를 적어 두었습니다. 규정은 바뀌므로 사진을 받는 기관에 확인하세요.">Ten forms: US passport, US visa and DV, Schengen visa, UK, Korea, Japan, China visa, India, Canada and Australia, plus a custom size. Numbers were checked against the official pages in December 2026 and every preset names its source. Rules change: confirm with the office that will take your photo.</p>
+      </details>
+      <p class="disclaimer" data-en="Headroom is a measuring and export desk on the photo you supply. It is not affiliated with any government or passport office, does not give legal advice and does not promise that a photo will be accepted. Specs were checked in December 2026 and can change without notice." data-ko="Headroom은 직접 넣은 사진으로 길이를 재고 파일을 내보내는 데스크입니다. 어떤 정부 기관·여권 발급 기관과도 무관하며, 법률 자문이 아니고, 사진이 접수된다고 약속하지 않습니다. 규격은 2026년 12월에 확인했고 예고 없이 바뀔 수 있습니다.">Headroom is a measuring and export desk on the photo you supply. It is not affiliated with any government or passport office, does not give legal advice and does not promise that a photo will be accepted. Specs were checked in December 2026 and can change without notice.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Headroom · the ID photo desk" data-ko="Headroom · 신분증 사진 데스크">Headroom · the ID photo desk</p>
+        <h2 class="sx-mega__head" data-en="The photo is 35 by 45. The head is 34. Your printer decides the rest." data-ko="사진은 35 곱하기 45, 머리는 34. 나머지는 프린터가 정합니다.">The photo is 35 by 45. The head is 34. Your printer decides the rest.</h2>
+        <p class="sx-mega__pitch" data-en="One photo in, the measured head out: crown and chin in millimetres, ten official specs, a 300 dpi photo, a 4 × 6 sheet of six and a portal JPEG under the cap. Free, in the tab, with nothing uploaded." data-ko="사진 한 장을 넣으면 잰 머리 길이가 나옵니다. 정수리와 턱까지 밀리미터, 규격 열 가지, 300 dpi 사진 한 장, 여섯 장이 붙은 4 × 6 시트, 상한에 맞춘 포털용 JPEG. 탭 안에서 무료로, 업로드 없이 씁니다.">One photo in, the measured head out: crown and chin in millimetres, ten official specs, a 300 dpi photo, a 4 × 6 sheet of six and a portal JPEG under the cap. Free, in the tab, with nothing uploaded.</p>
+        <div class="sx-cta-row">
+          <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open the photo desk" data-ko="사진 데스크 열기">Open the photo desk</span></a>
+          <a class="sx-btn sx-btn--ghost" href="https://kismet43.gumroad.com/l/halftone-all-access" target="_blank" rel="noopener"><span data-en="All-Access Bundle, $49" data-ko="All-Access Bundle, $49">All-Access Bundle, $49</span></a>
+        </div>
+        <p class="sx-micro" data-en="No account · no upload · works with the network off · JPEG at 300 dpi, 4 × 6 and A4 sheets, .ics." data-ko="계정 없음 · 업로드 없음 · 네트워크 없이도 동작 · 300 dpi JPEG, 4 × 6·A4 시트, .ics.">No account · no upload · works with the network off · JPEG at 300 dpi, 4 × 6 and A4 sheets, .ics.</p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Open the photo desk" data-ko="사진 데스크 열기">Open the photo desk</a><span data-en="Form, photo, crown and chin lines" data-ko="신청서, 사진, 정수리선과 턱선">Form, photo, crown and chin lines</span></li>
+            <li><a href="#specs" data-en="The ten specs" data-ko="규격 열 가지">The ten specs</a><span data-en="Print size, head, eye line, age" data-ko="인화 크기, 머리, 눈높이, 기한">Print size, head, eye line, age</span></li>
+            <li><a href="#before" data-en="Before you print" data-ko="인쇄하기 전에">Before you print</a><span data-en="What the desk cannot see" data-ko="데스크가 볼 수 없는 것">What the desk cannot see</span></li>
+            <li><a href="#faq" data-en="Questions" data-ko="자주 묻는 질문">Questions</a><span data-en="What Headroom is and is not" data-ko="Headroom이 하는 일과 하지 않는 일">What Headroom is and is not</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/scrub/">Scrub</a><span data-en="Strip the location from the original photo" data-ko="원본 사진에서 위치 정보 지우기">Strip the location from the original photo</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/pdf/">Quire</a><span data-en="Merge the scanned copies into one PDF" data-ko="스캔한 사본을 PDF 한 장으로">Merge the scanned copies into one PDF</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/care/">Care</a><span data-en="The family care desk and the ER page" data-ko="가족 돌봄 데스크, 응급실 한 장">The family care desk and the ER page</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/notice/">Notice</a><span data-en="The last day you can still cancel" data-ko="해지 통보를 보낼 수 있는 마지막 날">The last day you can still cancel</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="모든 도구">All tools</a><span data-en="Thirty-three small browser tools" data-ko="작은 브라우저 도구 33개">Thirty-three small browser tools</span></li>
+            <li><a href="https://kismet43.gumroad.com/l/halftone-all-access" target="_blank" rel="noopener" data-en="All-Access Bundle" data-ko="All-Access Bundle">All-Access Bundle</a><span data-en="All 17 working kits, $49" data-ko="17종 작업 키트 전체, $49">All 17 working kits, $49</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Read" data-ko="읽을거리">Read</h3>
+          <ul>
+            <li><a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a><span data-en="Nothing leaves the tab" data-ko="탭 밖으로 나가지 않음">Nothing leaves the tab</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/chargeback/" data-en="Chargeback" data-ko="Chargeback">Chargeback</a><span data-en="Card disputes, reason codes and deadlines" data-ko="카드 결제 이의, 사유 코드와 기한">Card disputes, reason codes and deadlines</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/store/" data-en="The store" data-ko="스토어">The store</a><span data-en="Workbooks and kits" data-ko="워크북과 키트">Workbooks and kits</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/" data-en="Offprint Studio" data-ko="Offprint Studio">Offprint Studio</a><span data-en="Tools and guides" data-ko="도구와 글">Tools and guides</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="sx-mega__word sx-mega__word--long" aria-hidden="true">Headroom</div>
+    <div class="sx-mega__base">
+      <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
+      <p>© 2026 Headroom · a tool from Offprint Studio</p>
+      <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-motion.js" defer></script>
+<script src="../../shared/studio-shader.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>
