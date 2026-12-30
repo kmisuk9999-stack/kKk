@@ -151,10 +151,11 @@
         tx = i / ticks * cw;
         ctx.fillRect(Math.min(cw - 1, Math.max(0, tx)), chh - padB - 1, 1, 3);
         var label = MG.fmtTime(dur * i / ticks);
+        var lx = i === 0 ? tx + 2 : (i === ticks ? tx - 2 : tx);
         if (i === 0) ctx.textAlign = 'left';
         else if (i === ticks) ctx.textAlign = 'right';
         else ctx.textAlign = 'center';
-        ctx.fillText(label, Math.min(cw - 1, Math.max(0, tx)), chh - 4);
+        ctx.fillText(label, Math.min(cw - 1, Math.max(0, lx)), chh - 4);
       }
     }
     if (d.progress != null) {
@@ -789,6 +790,7 @@
       onEnd: function () { if (!stt.active) finishSttDictation(); }
     });
     stt.active = true; stt.blocked = false;
+    stt.finishing = false;
     stt.dict.start();
     $('#stt-rec').textContent = '■ 받아쓰기 멈춤';
     $('#stt-interim').textContent = '듣는 중…';
@@ -810,7 +812,8 @@
     setTimeout(finishSttDictation, 750);
   }
   function finishSttDictation() {
-    if (stt.active) return;
+    if (stt.active || !stt.dict || stt.finishing) return;
+    stt.finishing = true;
     stt.active = false;
     clearInterval(stt.timer);
     var text = sttJoinedText();
@@ -820,6 +823,7 @@
     if (!stt.segments.length) {
       $('#stt-state').textContent = '멈춤 · 인식된 말이 없습니다';
       sttResult.hidden = true;
+      stt.finishing = false;
       return;
     }
     var segs = MG.normalizeSegments(stt.segments, dur);
@@ -828,7 +832,8 @@
     MG.Store.add({ kind: 'dictation', title: title, text: text, segments: segs, lang: $('#stt-lang').value, duration: dur, stats: null, audio: null }).then(function (id) {
       renderSttResult({ title: title, sub: MG.fmtTime(dur) + ' · 브라우저 내장 음성 인식 · ' + segs.length + '구간', text: text, segments: segs, duration: dur, recordId: id });
       refreshNotesCount();
-    });
+      stt.finishing = false;
+    }, function () { stt.finishing = false; });
   }
 
   function updateSttFileLabel() {
