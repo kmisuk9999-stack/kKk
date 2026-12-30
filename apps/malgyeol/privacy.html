@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>말결 — 개인정보 안내</title>
+<meta name="description" content="말결은 녹음과 받아쓰기 데이터를 서버로 보내지 않습니다. 어떤 데이터가 어디에서 처리되고 어디로 가는지 정리했습니다." />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./app.css" />
+<style>
+  .legal { max-width: 760px; margin: 0 auto; padding: 30px 20px 80px; }
+  .legal .back { display: inline-block; margin-bottom: 16px; font-size: 13px; font-weight: 700; color: var(--brand); }
+  .legal h1 { font-size: 26px; letter-spacing: -0.03em; }
+  .legal .lead { color: var(--ink-2); margin: 6px 0 18px; }
+  .legal h2 { font-size: 16px; margin-bottom: 8px; }
+  .legal ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="legal">
+  <a class="back" href="./">← 말결로 돌아가기</a>
+  <h1>개인정보 안내</h1>
+  <p class="lead">말결은 계정도, 가입도, 서버도 없습니다. 아래는 어떤 데이터가 어디에서 처리되고 어디로 가는지 적은 것입니다.</p>
+
+  <div class="card">
+    <h2>기기 안에서만 처리하는 것</h2>
+    <ul>
+      <li>녹음한 오디오와 불러온 오디오 파일의 잡음 정리, 음성 명료화, WAV 변환은 모두 이 브라우저 안에서 실행됩니다.</li>
+      <li>기록(텍스트, 구간 시간, 정리된 WAV, 처리 수치)은 이 브라우저의 IndexedDB에만 저장됩니다. 서버로 보내지 않습니다.</li>
+      <li>브라우저 데이터를 지우면 저장된 기록도 함께 지워집니다. 중요한 기록은 .txt·.srt·WAV로 내보내 두세요.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>외부로 요청이 나가는 경우</h2>
+    <ul>
+      <li><b>로컬 Whisper 받아쓰기</b>: 처음 한 번 모델 파일(약 40~270MB)을 <code>huggingface.co</code>와 <code>cdn.jsdelivr.net</code>에서 내려받아 브라우저 캐시에 저장합니다. 오디오는 전송되지 않고 기기에서 변환됩니다.</li>
+      <li><b>마이크 실시간 받아쓰기</b>: 브라우저에 내장된 음성 인식(Web Speech API)을 씁니다. 크롬·엣지·사파리는 이 기능에서 오디오를 브라우저 회사(구글·애플·마이크로소프트)의 음성 인식 서비스로 보낼 수 있습니다. 이 서비스의 처리는 각 브라우저 회사의 방침을 따릅니다. 전송 없는 받아쓰기를 원하면 로컬 Whisper나 PC 스크립트를 쓰세요.</li>
+      <li><b>PC 스크립트(auto-watch-transcribe.py, local-transcribe.py)</b>: 첫 실행 때 pip 패키지와 Whisper 모델을 내려받는 것 말고는 모든 처리가 그 컴퓨터에서 실행됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>하지 않는 것</h2>
+    <ul>
+      <li>광고, 추적, 분석 도구를 넣지 않았습니다.</li>
+      <li>연락처·위치·계정 정보를 요청하지 않습니다.</li>
+      <li>사용자의 녹음이나 텍스트를 어디에도 올리거나 판매하지 않습니다.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

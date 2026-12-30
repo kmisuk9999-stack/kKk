@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>말결 — 녹음하면 잡음 정리·WAV·받아쓰기까지 자동, 토큰 0원</title>
+<meta name="description" content="녹음을 멈추면 잡음 제거와 음성 명료화, WAV 저장, 받아쓰기, 기록 저장이 바로 이어집니다. 오디오는 기기 브라우저 안에서 처리하고 API 토큰이나 결제가 없습니다. 파일 받아쓰기는 기기에서 도는 Whisper로, 어디서든 원터치 실행은 iOS 단축어·PC 폴더 감시로." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/malgyeol/" />
+<meta name="theme-color" content="#0c2f27" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="말결" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="말결 — 녹음 정지, 그다음은 자동으로" />
+<meta property="og:description" content="녹음을 멈추면 잡음 정리 → WAV → 받아쓰기 → 기록 저장까지 0초 뒤 자동. 서버 전송 없이 기기에서, 토큰 0원." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/malgyeol/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/malgyeol/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="말결 — 녹음 정지, 그다음은 자동으로" />
+<meta name="twitter:description" content="잡음 정리 → WAV → 받아쓰기 → 저장까지 자동. 기기 안에서, 토큰 0원." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/malgyeol/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./app.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "말결",
+  "alternateName": "Malgyeol",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/malgyeol/",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Voice recorder, noise reduction and transcription",
+  "operatingSystem": "Any modern browser",
+  "inLanguage": ["ko", "en"],
+  "isAccessibleForFree": true,
+  "description": "녹음을 멈추는 순간 잡음 제거·음성 명료화, WAV 만들기, 받아쓰기, 기록 저장이 자동으로 이어지는 로컬 음성 도구. 오디오 처리는 브라우저 안에서 하며 API 토큰이나 결제가 없습니다.",
+  "featureList": [
+    "원터치 녹음: 정지하면 잡음 제거 → WAV → 텍스트 → 저장까지 자동",
+    "스펙트럼 잡음 억제, 저역·고역 컷, 명료도 EQ, 다이내믹 압축, 피크 보정",
+    "원본과 정리본 A/B 비교 재생, 파형 표시, 정제된 WAV 다운로드",
+    "마이크 실시간 받아쓰기(브라우저 내장 음성 인식)",
+    "오디오 파일 로컬 Whisper 받아쓰기(브라우저)와 PC용 faster-whisper 스크립트",
+    "iOS 단축어·PWA 바로 녹음(?autostart=1), PC 폴더 감시 스크립트",
+    "기록 기기 내 저장(IndexedDB), TXT·SRT 내보내기, 오프라인 동작"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "정말 무료이고 토큰이 필요 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 계정도, API 키도, 결제도 없습니다. 잡음 정리와 WAV 생성은 브라우저의 오디오 엔진에서, 파일 받아쓰기는 브라우저로 내려받은 Whisper 모델로 기기에서 실행합니다. 단 마이크 실시간 받아쓰기는 브라우저에 내장된 음성 인식을 쓰기 때문에 오디오가 브라우저 회사의 음성 인식 서비스로 전송될 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "잡음이 100% 사라지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 에어컨·선풍기·전원 웅웅거림·히스 같은 꾸준한 소음은 크게 줄어들지만, 말소리와 겹치는 다른 사람의 말, 음악, 갑작스러운 굉음은 말소리와 주파수가 겹쳐 분리되지 않습니다. 처리 전후 소음 구간 레벨을 숫자로 보여 주니 얼마나 줄었는지 직접 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "어디서든 공유 버튼 없이 녹음할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "iPhone은 단축어의 URL 열기 동작으로 말결 주소에 ?autostart=1을 붙여 액션 버튼·뒷면 탭·잠금 화면 위젯에 연결하면 한 번 누르는 것으로 녹음이 시작되고, 정지하면 자동 정리까지 끝납니다. PC는 폴더 감시 스크립트에 파일이 떨어지면 자동으로 정리와 받아쓰기가 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "녹음 파일이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 잡음 정리, WAV, 기록 저장, 로컬 Whisper 받아쓰기는 모두 이 브라우저 안에서 실행됩니다. 파일 변환을 처음 할 때 Whisper 모델을 허깅페이스에서 내려받기만 하고, 오디오는 어디로도 보내지 않습니다. 마이크 실시간 받아쓰기만 브라우저 내장 인식 서비스를 거칩니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="shell">
+  <aside class="side" aria-label="주 메뉴">
+    <a class="brand" href="#/home" aria-label="말결 처음 화면">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="#e2efe9"/>
+          <path d="M11 20v0M15.5 15v10M20 11.5v17M24.5 15v10M29 20v0" stroke="#17614f" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="29.5" cy="27.5" r="2.4" fill="#b0631a"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <b>말결</b>
+        <small>MALGYEOL · LOCAL VOICE DESK</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="화면 이동">
+      <p class="nav-h">작업</p>
+      <a class="nav-item" href="#/home" data-route="home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg><span>녹음·자동 정리</span></a>
+      <a class="nav-item" href="#/clean" data-route="clean"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h2l2-6 3 12 3-9 2 5 2-2h2"/></svg><span>파일 잡음 정리</span></a>
+      <a class="nav-item" href="#/stt" data-route="stt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 11h9M5 16h12M5 21h7"/><path d="M18.5 14.5l2 2-4.5 4.5H14v-2z"/></svg><span>받아쓰기</span></a>
+      <p class="nav-h">자동화</p>
+      <a class="nav-item" href="#/auto" data-route="auto"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg><span>어디서든 자동 실행</span></a>
+      <p class="nav-h">보관</p>
+      <a class="nav-item" href="#/notes" data-route="notes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>기록</span><em class="nav-count" id="nav-notes-count" hidden></em></a>
+      <p class="nav-h">도움말</p>
+      <a class="nav-item" href="#/guide" data-route="guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2 1-1.2 1.8M12 17h.01"/></svg><span>작동 방식·한계</span></a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="local-note">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.2-2.8 7.6-7 9.5-4.2-1.9-7-5.3-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+        <p><b>서버 전송 0 · 토큰 0원</b><br>음성은 이 기기의 브라우저 안에서 처리됩니다.</p>
+      </div>
+      <a class="side-link" href="./privacy.html">개인정보 안내</a>
+    </div>
+  </aside>
+
+  <div class="body">
+    <header class="topbar">
+      <a class="topbar-brand" href="#/home">
+        <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="11" fill="#e2efe9"/><path d="M11 20v0M15.5 15v10M20 11.5v17M24.5 15v10M29 20v0" stroke="#17614f" stroke-width="2.6" stroke-linecap="round"/><circle cx="29.5" cy="27.5" r="2.4" fill="#b0631a"/></svg>
+        <b>말결</b>
+      </a>
+      <span class="topbar-chip">기기 안 처리 · 토큰 0원</span>
+    </header>
+    <nav class="tabs" aria-label="화면 이동(모바일)">
+      <a href="#/home" data-route="home">녹음</a>
+      <a href="#/clean" data-route="clean">잡음 정리</a>
+      <a href="#/stt" data-route="stt">받아쓰기</a>
+      <a href="#/auto" data-route="auto">어디서든</a>
+      <a href="#/notes" data-route="notes">기록</a>
+      <a href="#/guide" data-route="guide">안내</a>
+    </nav>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ============================ HOME ============================ -->
+      <section class="view" id="view-home" data-view="home" hidden>
+        <header class="view-head">
+          <h1>눌러서 녹음, 멈추면 끝</h1>
+          <p>녹음을 멈추는 순간 잡음 제거와 명료화, 정제된 WAV, 받아쓰기 텍스트, 기기 저장과 복사 준비까지 차례로 자동으로 끝납니다.</p>
+        </header>
+
+        <div class="rec-card card" id="rec-card">
+          <div class="rec-top">
+            <label class="sel-label" for="home-lang">받아쓰기 언어</label>
+            <select id="home-lang" class="sel">
+              <option value="ko" selected>한국어</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+              <option value="zh">中文</option>
+            </select>
+            <span class="hint" id="speech-support"></span>
+          </div>
+
+          <div class="rec-stage">
+            <button id="rec-btn" class="rec-btn" type="button" aria-label="녹음 시작">
+              <span class="rec-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"/></svg>
+              </span>
+              <span class="rec-stop-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg></span>
+            </button>
+            <div class="rec-timer" id="rec-timer">00:00</div>
+            <div class="rec-state" id="rec-state">버튼을 누르면 바로 녹음을 시작합니다</div>
+            <div class="rec-actions">
+              <button id="rec-pause" class="btn ghost sm" type="button" hidden>일시정지</button>
+            </div>
+          </div>
+
+          <canvas id="rec-meter" class="rec-meter" height="44" aria-hidden="true"></canvas>
+
+          <div class="live-lines" aria-live="polite">
+            <div class="live-label">실시간 받아쓰기 미리보기</div>
+            <div class="live-text" id="live-text">녹음을 시작하면 말한 내용이 여기에 바로 나타납니다.</div>
+          </div>
+
+          <div class="rec-sub">
+            <div class="rec-toggles" role="group" aria-label="마이크 입력 옵션">
+              <label class="tog"><input type="checkbox" id="rec-echo" checked> 에코 제거</label>
+              <label class="tog"><input type="checkbox" id="rec-ns"> 브라우저 잡음 억제</label>
+              <label class="tog"><input type="checkbox" id="rec-agc"> 자동 볼륨</label>
+            </div>
+            <div class="rec-preset">
+              <span class="sel-label">정리 강도</span>
+              <div class="seg" id="home-preset" role="group" aria-label="정리 강도">
+                <button type="button" data-preset="gentle">약하게</button>
+                <button type="button" data-preset="balanced" class="on">보통</button>
+                <button type="button" data-preset="strong">강하게</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rec-alt">
+            <a class="link-btn" href="#/clean">파일로 정리하기</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a class="link-btn" href="#/auto">어디서든 자동 실행 설정</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a class="link-btn" href="#/notes">기록</a>
+          </div>
+        </div>
+
+        <!-- pipeline -->
+        <div class="card pipe-card" id="pipe-card" hidden>
+          <div class="pipe-head">
+            <h2 id="pipe-title">정리하는 중…</h2>
+            <span class="pipe-time" id="pipe-elapsed"></span>
+          </div>
+          <ol class="steps" id="pipe-steps">
+            <li data-step="clean"><i class="st" aria-hidden="true"></i><div><b>잡음 제거·명료화</b><small id="st-clean">대기</small></div></li>
+            <li data-step="wav"><i class="st" aria-hidden="true"></i><div><b>정제된 WAV 만들기</b><small id="st-wav">대기</small></div></li>
+            <li data-step="text"><i class="st" aria-hidden="true"></i><div><b>텍스트 변환</b><small id="st-text">대기</small></div></li>
+            <li data-step="save"><i class="st" aria-hidden="true"></i><div><b>저장·복사 준비</b><small id="st-save">대기</small></div></li>
+          </ol>
+          <div class="bar"><i id="pipe-bar"></i></div>
+          <div class="pipe-err" id="pipe-err" hidden></div>
+          <div class="pipe-actions" id="pipe-actions" hidden>
+            <button class="btn primary sm" id="pipe-retry" type="button">다시 정리</button>
+          </div>
+        </div>
+
+        <!-- result -->
+        <div class="card result-card" id="home-result" hidden>
+          <div class="result-head">
+            <div class="result-title">
+              <h2 id="res-title">녹음 결과</h2>
+              <p class="muted" id="res-sub"></p>
+            </div>
+            <div class="result-actions">
+              <button id="res-copy" class="btn primary sm" type="button">텍스트 복사</button>
+              <button id="res-txt" class="btn ghost sm" type="button">.txt</button>
+              <button id="res-srt" class="btn ghost sm" type="button">.srt</button>
+              <button id="res-wav" class="btn ghost sm" type="button">WAV</button>
+            </div>
+          </div>
+          <div class="stat-row" id="res-stats"></div>
+          <div class="ab-row">
+            <button id="res-play" class="btn primary" type="button">▶ 재생</button>
+            <div class="seg" id="res-ab" role="group" aria-label="원본과 정리본 전환">
+              <button type="button" data-src="clean" class="on">정리본</button>
+              <button type="button" data-src="orig">원본</button>
+            </div>
+            <span class="ab-time" id="res-time">0:00 / 0:00</span>
+          </div>
+          <canvas id="res-wave" class="wave" height="120" aria-label="원본과 정리본 파형"></canvas>
+          <div class="transcript-box">
+            <label class="sr-only" for="res-text">받아쓴 텍스트</label>
+            <textarea id="res-text" rows="6" placeholder="받아쓴 텍스트가 여기에 표시됩니다. 직접 고칠 수 있습니다."></textarea>
+            <div class="tr-foot">
+              <span class="muted tiny" id="res-lang-note"></span>
+              <button class="btn ghost sm" id="res-whisper" type="button" hidden>이 녹음을 로컬 Whisper로 받아쓰기</button>
+            </div>
+          </div>
+          <div class="res-foot">
+            <a class="link-btn" href="#/notes">기록에서 보기</a>
+            <button class="link-btn" id="res-again" type="button">새로 녹음</button>
+            <span class="muted tiny" id="res-note"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ CLEAN ============================ -->
+      <section class="view" id="view-clean" data-view="clean" hidden>
+        <header class="view-head">
+          <h1>파일 잡음 정리</h1>
+          <p>m4a, mp3, wav, webm, ogg 파일을 끌어다 놓으면 브라우저 안에서 잡음 억제와 음성 명료화, 피크 보정을 거쳐 WAV로 다시 만듭니다.</p>
+        </header>
+
+        <div class="grid-clean">
+          <div class="card">
+            <h2>오디오 가져오기</h2>
+            <div class="drop" id="drop">
+              <input type="file" id="file-input" accept="audio/*,.m4a,.mp3,.wav,.webm,.ogg,.flac,.aac,.opus" hidden />
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5"/><path d="M4 16.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></svg>
+              <p><b>파일을 여기로 끌어다 놓거나</b></p>
+              <button class="btn primary" id="pick-file" type="button">오디오 파일 고르기</button>
+              <p class="muted tiny">m4a · mp3 · wav · webm · ogg · flac — 아주 긴 파일은 30분 이내를 권합니다</p>
+            </div>
+            <div class="audio-info" id="clean-info" hidden>
+              <div><span>파일</span><b id="ci-name"></b></div>
+              <div><span>길이</span><b id="ci-len"></b></div>
+              <div><span>형식</span><b id="ci-fmt"></b></div>
+            </div>
+            <div class="pipe-err" id="clean-err" hidden></div>
+          </div>
+
+          <div class="card">
+            <h2>정리 설정</h2>
+            <div class="seg wide" id="clean-preset" role="group" aria-label="정리 강도">
+              <button type="button" data-preset="gentle">약하게</button>
+              <button type="button" data-preset="balanced" class="on">보통</button>
+              <button type="button" data-preset="strong">강하게</button>
+            </div>
+            <div class="slider-row">
+              <label for="clean-strength">억제 강도</label>
+              <input type="range" id="clean-strength" min="0" max="100" step="5" value="55" />
+              <output id="out-strength">55</output>
+            </div>
+            <div class="slider-row">
+              <label for="clean-hp">저역 컷 (웅웅거림)</label>
+              <input type="range" id="clean-hp" min="40" max="200" step="5" value="90" />
+              <output id="out-hp">90 Hz</output>
+            </div>
+            <div class="slider-row">
+              <label for="clean-lp">고역 컷 (히스)</label>
+              <input type="range" id="clean-lp" min="4000" max="12000" step="250" value="8000" />
+              <output id="out-lp">8 kHz</output>
+            </div>
+            <div class="checks">
+              <label class="tog"><input type="checkbox" id="clean-presence" checked /> 명료도 EQ</label>
+              <label class="tog"><input type="checkbox" id="clean-compress" checked /> 다이내믹 압축</label>
+              <label class="tog"><input type="checkbox" id="clean-hum" checked /> 전원 웅웅거림(60·120 Hz) 제거</label>
+            </div>
+            <div class="row">
+              <button id="clean-run" class="btn primary" type="button" disabled>잡음 정리 실행</button>
+              <span class="muted tiny" id="clean-status">파일을 먼저 넣어 주세요.</span>
+            </div>
+            <div class="bar" id="clean-bar-wrap" hidden><i id="clean-bar"></i></div>
+          </div>
+        </div>
+
+        <div class="card" id="clean-result" hidden>
+          <div class="result-head">
+            <div class="result-title">
+              <h2>원본과 정리본 비교</h2>
+              <p class="muted" id="clean-res-sub"></p>
+            </div>
+            <div class="result-actions">
+              <button id="clean-wav" class="btn primary sm" type="button">WAV 다운로드</button>
+              <button id="clean-save" class="btn ghost sm" type="button">기록에 저장</button>
+              <a class="btn ghost sm" href="#/stt" id="clean-to-stt">이 오디오로 받아쓰기 →</a>
+            </div>
+          </div>
+          <div class="stat-row" id="clean-stats"></div>
+          <div class="ab-row">
+            <button id="clean-play" class="btn primary" type="button">▶ 재생</button>
+            <div class="seg" id="clean-ab" role="group" aria-label="원본과 정리본 전환">
+              <button type="button" data-src="clean" class="on">정리본</button>
+              <button type="button" data-src="orig">원본</button>
+            </div>
+            <span class="ab-time" id="clean-time">0:00 / 0:00</span>
+          </div>
+          <canvas id="clean-wave" class="wave" height="140" aria-label="원본과 정리본 파형"></canvas>
+          <p class="muted tiny">위 칸이 원본, 아래 칸이 정리본 파형입니다. 파형을 누르면 그 위치로 옮겨 갑니다.</p>
+        </div>
+      </section>
+
+      <!-- ============================ STT ============================ -->
+      <section class="view" id="view-stt" data-view="stt" hidden>
+        <header class="view-head">
+          <h1>받아쓰기</h1>
+          <p>마이크로 말하면 바로 글자가 되고, 가진 오디오 파일은 기기에서 도는 Whisper로 글자로 바꿉니다. 둘 다 토큰과 결제가 없습니다.</p>
+        </header>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>① 마이크 실시간 받아쓰기</h2>
+            <p class="card-note">크롬·엣지·사파리에 내장된 음성 인식을 씁니다. 이 방식은 오디오가 브라우저 회사(구글·애플·마이크로소프트)의 음성 인식 서비스로 전송될 수 있습니다. 기기 밖으로 전송하지 않고 파일을 받아쓰려면 오른쪽의 로컬 Whisper를 쓰세요.</p>
+            <div class="row wrap">
+              <span class="field"><label class="sel-label" for="stt-lang">언어</label>
+              <select id="stt-lang" class="sel">
+                <option value="ko" selected>한국어</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+                <option value="zh">中文</option>
+              </select></span>
+              <button id="stt-rec" class="btn primary" type="button">● 받아쓰기 시작</button>
+              <span id="stt-state" class="muted tiny"></span>
+            </div>
+            <div class="live-line" id="stt-interim" aria-live="polite">아직 받아쓴 말이 없습니다.</div>
+            <p class="tiny note-warn" id="stt-unsupported" hidden>이 브라우저는 내장 음성 인식을 지원하지 않습니다. 오른쪽의 파일 받아쓰기(로컬 Whisper)를 쓰거나 크롬·엣지·사파리에서 열어 주세요.</p>
+          </div>
+
+          <div class="card">
+            <h2>② 오디오 파일 로컬 받아쓰기 (Whisper)</h2>
+            <p class="card-note">처음 한 번만 모델(약 40~270MB)을 브라우저 캐시에 내려받고, 그 뒤에는 오프라인에서도 기기 안에서만 변환합니다. 오디오는 어디로도 보내지 않습니다.</p>
+            <div class="row wrap">
+              <span class="field"><label class="sel-label" for="stt-model">모델</label>
+              <select id="stt-model" class="sel">
+                <option value="tiny">빠름 · whisper-tiny (약 40MB)</option>
+                <option value="base" selected>기본 · whisper-base (약 80MB)</option>
+                <option value="small">정확 · whisper-small (약 270MB)</option>
+              </select></span>
+              <span class="field"><label class="sel-label" for="stt-file-lang">언어</label>
+              <select id="stt-file-lang" class="sel">
+                <option value="auto">자동 감지</option>
+                <option value="ko" selected>한국어</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+                <option value="zh">中文</option>
+              </select></span>
+            </div>
+            <div class="row wrap">
+              <button id="stt-file-pick" class="btn ghost" type="button">오디오 파일 고르기</button>
+              <input type="file" id="stt-file-input" accept="audio/*,.m4a,.mp3,.wav,.webm,.ogg,.flac,.aac,.opus" hidden />
+              <span id="stt-file-name" class="muted tiny">불러온 오디오가 없습니다.</span>
+            </div>
+            <label class="tog block"><input type="checkbox" id="stt-use-clean" checked /> 잡음 정리한 오디오가 있으면 그걸로 변환</label>
+            <div class="row wrap">
+              <button id="stt-run" class="btn primary" type="button" disabled>브라우저에서 받아쓰기 시작</button>
+              <button id="stt-unload" class="btn ghost sm" type="button" hidden>모델 메모리에서 내리기</button>
+            </div>
+            <div class="bar" id="stt-bar-wrap" hidden><i id="stt-bar"></i></div>
+            <p class="muted tiny" id="stt-progress">대기 중</p>
+            <p class="tiny note-err" id="stt-error" hidden></p>
+            <p class="tiny muted">긴 회의 녹음(30분 이상)은 브라우저보다 PC 스크립트가 빠릅니다. <a href="#/auto">어디서든 자동 실행</a>에서 내려받으세요.</p>
+          </div>
+        </div>
+
+        <div class="card result-card" id="stt-result" hidden>
+          <div class="result-head">
+            <div class="result-title">
+              <h2 id="stt-res-title">받아쓴 텍스트</h2>
+              <p class="muted" id="stt-res-sub"></p>
+            </div>
+            <div class="result-actions">
+              <button id="stt-copy" class="btn primary sm" type="button">텍스트 복사</button>
+              <button id="stt-txt" class="btn ghost sm" type="button">.txt</button>
+              <button id="stt-srt" class="btn ghost sm" type="button">.srt</button>
+            </div>
+          </div>
+          <div class="seg-list" id="stt-segs"></div>
+          <label class="sr-only" for="stt-text">받아쓴 전체 텍스트</label>
+          <textarea id="stt-text" rows="8" placeholder="여기에 받아쓴 글이 쌓입니다. 직접 고쳐도 됩니다."></textarea>
+          <p class="muted tiny" id="stt-saved-note"></p>
+        </div>
+      </section>
+
+      <!-- ============================ AUTO ============================ -->
+      <section class="view" id="view-auto" data-view="auto" hidden>
+        <header class="view-head">
+          <h1>어디서든, 공유 버튼 없이</h1>
+          <p>동작 버튼, 뒷면 탭, 잠금 화면 위젯, 폴더 감시까지. 어디서 녹음하든 공유 시트를 거치지 않고 바로 말결로 들어오게 만드는 실제 경로입니다.</p>
+        </header>
+
+        <div class="callout warn">
+          <b>먼저 알아 둘 iOS 제한</b>
+          <p>일반 웹앱은 다른 앱(음성 메모 등)의 녹음이 끝나는 순간을 백그라운드에서 감지할 수 없습니다. iOS는 웹앱이 화면을 끈 채 마이크를 계속 쓰는 것도 허용하지 않습니다. 그래서 아래 두 방법이 공유 시트 없이 실제로 되는 가장 짧은 길입니다.</p>
+        </div>
+
+        <div class="auto-grid">
+          <article class="card">
+            <span class="num-pill">iPhone · 방법 A — 가장 빠름</span>
+            <h2>단축어로 말결을 열고 바로 녹음</h2>
+            <ol class="steps-list">
+              <li>Safari에서 말결을 열고 <b>공유 → 홈 화면에 추가</b>로 앱을 설치합니다.</li>
+              <li>앱을 한 번 열어 마이크 권한을 <b>허용</b>합니다. (한 번만)</li>
+              <li><b>단축어</b> 앱 → <b>+</b> → 이름을 “말결 녹음”으로 정합니다.</li>
+              <li><b>동작 추가</b> → “<b>URL 열기</b>”를 골라 아래 주소를 붙여 넣습니다.
+                <div class="copy-row"><code id="auto-url">https://kmisuk9999-stack.github.io/kKk/apps/malgyeol/?autostart=1</code><button class="btn ghost sm" id="copy-auto-url" type="button">복사</button></div>
+              </li>
+              <li>이 단축어를 다음 중 원하는 곳에 붙입니다.
+                <ul>
+                  <li><b>동작 버튼</b>(iPhone 15 Pro 이상): 설정 → 동작 버튼 → 단축어 → “말결 녹음”</li>
+                  <li><b>뒷면 탭</b>: 설정 → 손쉬운 사용 → 터치 → 뒷면 탭 → 이중 탭 또는 삼중 탭 → “말결 녹음”</li>
+                  <li><b>잠금 화면·제어 센터</b>: 화면을 길게 눌러 편집 → 제어 추가 → 단축어 → “말결 녹음”</li>
+                  <li><b>홈 화면</b>: 단축어 앱에서 … → 홈 화면에 추가</li>
+                </ul>
+              </li>
+              <li>어디서든 한 번 누르면 말결이 열리며 <b>녹음이 바로 시작</b>됩니다. 정지를 누르면 추가 클릭 없이 잡음 정리 → WAV → 받아쓰기 → 저장까지 자동으로 끝납니다.</li>
+            </ol>
+            <div class="callout">
+              <b>알아 둘 점</b>
+              <p>녹음 중에는 화면이 켜져 있어야 합니다. 마이크 권한을 아직 허용하지 않았거나 브라우저가 확인을 한 번 요구하면 그때 한 번 “허용”을 누르면 녹음이 시작됩니다. 앱 아이콘을 길게 눌러도 “바로 녹음 시작”이 나옵니다.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="num-pill">iPhone · 방법 B — 음성 메모를 계속 쓸 때</span>
+            <h2>음성 메모 앱이 닫히면 자동으로 글로 저장</h2>
+            <ol class="steps-list">
+              <li><b>단축어</b> 앱 → <b>자동화</b> 탭 → <b>+</b> → <b>앱</b> → <b>음성 메모</b> 선택 → <b>“닫힐 때”</b>를 고르고 <b>“실행 전에 묻기”를 끈 뒤</b> <b>즉시 실행</b>을 고릅니다.</li>
+              <li>동작에 <b>“최근 음성 메모 가져오기”</b>가 보이면 고릅니다. 이 동작은 iOS 버전과 기기에 따라 없을 수 있습니다. 없다면 방법 A를 쓰세요.</li>
+              <li>이어서 <b>“받아쓰기”</b>(텍스트 변환) 동작을 붙입니다. iPhone의 온디바이스 받아쓰기를 쓰므로 토큰과 결제가 없습니다. iOS 버전에 따라 이름이 “텍스트 받아쓰기”나 “오디오 파일 받아쓰기”로 보일 수 있습니다. 보이지 않으면 Apple Intelligence 지원 기기·언어 설정을 확인하세요.</li>
+              <li>마지막에 <b>“메모에 추가”</b>나 <b>“파일에 저장”</b>을 붙이면 공유 시트 없이 메모나 파일에 글이 쌓입니다.</li>
+            </ol>
+            <div class="callout">
+              <b>알아 둘 점</b>
+              <p>이 방법은 iOS가 만든 전사를 쓰기 때문에 말결의 잡음 정리는 거치지 않습니다. 잡음 정리까지 필요하면 방법 A로 말결에서 녹음하세요. 이미 녹음한 음성 메모는 음성 메모 → 더보기(…) → <b>전사 복사</b>가 가장 빠를 때도 있습니다.</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="card pc-card">
+          <span class="num-pill">PC · Windows / macOS</span>
+          <h2>폴더에 파일이 떨어지면 알아서 정리·받아쓰기</h2>
+          <p>감시 폴더에 새 오디오 파일이 생기면 2초 안에 알아채 잡음 정리(WAV)와 Whisper 받아쓰기(.txt, .srt)까지 자동으로 마칩니다. <b>토큰 0원, 서버 전송 없음.</b></p>
+          <div class="dl-row">
+            <a class="btn primary" href="./auto-watch-transcribe.py" download="auto-watch-transcribe.py">auto-watch-transcribe.py 내려받기</a>
+            <a class="btn ghost" href="./local-transcribe.py" download="local-transcribe.py">local-transcribe.py (한 파일만) 내려받기</a>
+          </div>
+          <pre class="code"><code># 1) 한 번만 설치 (Python 3.10 이상)
+pip install faster-whisper numpy
+
+# 2) 폴더 감시 시작 — 폴더를 안 적으면 내려받기 폴더를 봅니다
+python auto-watch-transcribe.py --lang ko --model small
+
+#    특정 폴더를 감시하고 결과를 다른 폴더에 모으려면
+python auto-watch-transcribe.py "C:\Users\내이름\Downloads" --lang ko --out "C:\Users\내이름\말결기록"
+
+# 한 파일만 바로 변환
+python local-transcribe.py 녹음.m4a --lang ko --model small</code></pre>
+          <ul class="facts">
+            <li>결과물: <code>이름_clean.wav</code>, <code>이름.txt</code>, <code>이름.srt</code> — 원본 파일은 건드리지 않습니다.</li>
+            <li>모델은 처음 한 번만 내려받아 기기에 저장됩니다: tiny 약 75MB · base 약 145MB · small 약 480MB · medium 약 1.5GB.</li>
+            <li>iPhone 음성 메모를 쓰면: 음성 메모 → 공유 → “파일에 저장”으로 감시 폴더에 넣거나, iCloud Drive로 동기화되는 폴더를 감시하게 하세요. 그러면 공유는 한 번이지만 그 뒤 정리·받아쓰기·저장은 전부 자동입니다.</li>
+            <li>처음에는 감시 폴더에 있는 기존 파일은 건너뛰고, 스크립트를 켠 뒤 새로 생긴 파일만 처리합니다. 파일 크기가 2초 동안 변하지 않을 때 다 쓴 파일로 봅니다.</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ============================ NOTES ============================ -->
+      <section class="view" id="view-notes" data-view="notes" hidden>
+        <header class="view-head">
+          <h1>기록</h1>
+          <p>이 기기 브라우저 안에만 저장된 녹음과 받아쓰기 기록입니다. 서버로 보내지 않습니다.</p>
+        </header>
+        <div class="notes-layout">
+          <div class="card notes-list" id="notes-list"></div>
+          <div class="card note-detail" id="note-detail" hidden></div>
+        </div>
+      </section>
+
+      <!-- ============================ GUIDE ============================ -->
+      <section class="view" id="view-guide" data-view="guide" hidden>
+        <header class="view-head">
+          <h1>작동 방식과 한계</h1>
+          <p>무엇을 어떻게 처리하고, 무엇은 못 하는지 솔직하게 적었습니다.</p>
+        </header>
+
+        <div class="guide-grid">
+          <article class="card">
+            <h2>녹음이 글자가 되기까지</h2>
+            <ol class="steps-list">
+              <li><b>잡음 재기</b> — 가장 조용한 구간(하위 15%)의 주파수 성분을 잡음 프로파일로 정합니다.</li>
+              <li><b>스펙트럼 잡음 억제</b> — 1024포인트 STFT로 주파수마다 게인을 계산합니다(의사결정 기반 위너 필터, 바닥 −12~−34 dB).</li>
+              <li><b>음성 명료화</b> — 저역 컷(기본 90Hz), 고역 컷(기본 8kHz), 60·120Hz 노치, 3kHz 강조 EQ, 다이내믹 압축을 OfflineAudioContext에서 겁니다.</li>
+              <li><b>마무리</b> — 피크를 −1 dBFS로 맞춰 16비트 모노 WAV로 인코딩하고, 처리 전후 소음·말소리 레벨을 숫자로 보여 줍니다.</li>
+              <li><b>받아쓰기</b> — 녹음 중에는 브라우저 내장 음성 인식으로 실시간 텍스트를 받고, 파일은 로컬 Whisper로 변환합니다.</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <h2>이런 소음은 줄지만, 이런 건 못 합니다</h2>
+            <ul class="facts">
+              <li><b>잘 줄어듦</b>: 에어컨·선풍기·환풍기 소리, 전원 웅웅거림(60Hz 험), 일정한 히스, 멀리서 들리는 꾸준한 소음.</li>
+              <li><b>못 분리함</b>: 말소리와 겹쳐 들리는 다른 사람의 말, 음악, 텔레비전 소리, 갑작스러운 박수·문 닫는 소리. 소리의 주파수가 말소리와 겹쳐서 “말만 남기기”가 불가능합니다.</li>
+              <li><b>울림·깨짐은 못 고침</b>: 방 울림(잔향), 마이크가 찢어진 클리핑은 되돌릴 수 없습니다.</li>
+              <li><b>가장 큰 차이는 마이크</b>: 입에서 10~20cm 거리에서 말하고 주변을 조용히 하는 것이 어떤 설정보다 큽니다.</li>
+              <li>극심하게 겹친 소음은 전용 AI 음성 분리 모델이 필요합니다. 말결은 토큰·결제 없이 어디서나 도는 대신, 고전적인 신호 처리와 로컬 Whisper를 씁니다.</li>
+            </ul>
+            <p class="muted tiny" id="guide-evidence">실측 예: 12초 한국어 클립에 60·120 Hz 웅웅거림과 히스, 저역 잡음을 섞어(SNR 약 19 dB) 보통 강도로 정리했을 때 소음 구간이 −34.0 dB에서 −56.6 dB로 내려가고(Δ −22.6 dB) 말소리 대비 소음은 18.6 → 43.7 dB가 됐습니다. 처리에 걸린 시간은 PC 브라우저 기준 0.3초였습니다. 잡음의 종류와 크기에 따라 결과는 달라집니다.</p>
+          </article>
+
+          <article class="card">
+            <h2>어디로 데이터가 가나</h2>
+            <ul class="facts">
+              <li><b>잡음 정리·WAV·기록 저장</b>: 이 브라우저 안에서만. 네트워크 요청이 없습니다.</li>
+              <li><b>로컬 Whisper 받아쓰기</b>: 오디오는 기기에서 처리합니다. 처음 한 번 모델 파일만 <code>huggingface.co</code>와 <code>cdn.jsdelivr.net</code>에서 내려받아 브라우저 캐시에 저장합니다.</li>
+              <li><b>마이크 실시간 받아쓰기</b>: 브라우저에 내장된 음성 인식을 씁니다. 크롬·엣지·사파리에서는 오디오가 브라우저 회사의 음성 인식 서비스로 전송될 수 있습니다. 전송 없는 받아쓰기는 로컬 Whisper나 PC 스크립트를 쓰세요.</li>
+              <li><b>PC 스크립트</b>: 처음에 모델과 필요한 패키지를 내려받는 것 말고는 전부 그 컴퓨터에서 실행합니다.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2>홈 화면에 추가해 앱처럼 쓰기</h2>
+            <ul class="facts">
+              <li><b>iPhone·iPad (Safari)</b>: 공유 버튼 → “홈 화면에 추가” → “추가”. 아이콘을 누르면 주소창 없는 앱처럼 열립니다.</li>
+              <li><b>Android (Chrome)</b>: 오른쪽 위 ⋮ 메뉴 → “앱 설치” 또는 “홈 화면에 추가”.</li>
+              <li><b>PC (Chrome·Edge)</b>: 주소창 오른쪽의 설치 아이콘 → “설치”.</li>
+              <li>첫 방문 뒤에는 앱 껍데기를 오프라인 캐시에 둡니다. 녹음·잡음 정리·WAV는 인터넷 없이도 됩니다. 로컬 Whisper는 모델을 한 번 내려받은 뒤 오프라인에서도 됩니다.</li>
+              <li>기록은 브라우저에 저장되므로 브라우저 데이터를 지우면 함께 지워집니다. 중요한 기록은 .txt로 내보내 두세요.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2>자주 묻는 질문</h2>
+            <dl class="faq">
+              <dt>정말 토큰이 필요 없나요?</dt>
+              <dd>네. 계정, API 키, 결제가 없습니다. 모든 처리를 이 기기에서 하거나 브라우저 무료 내장 기능을 씁니다.</dd>
+              <dt>한국어 인식 품질은 어느 모델이 좋나요?</dt>
+              <dd>로컬 Whisper는 <b>small</b> 이상이 한국어에서 훨씬 정확합니다. 브라우저에서는 느리니 긴 녹음은 PC 스크립트의 <code>--model small</code>이나 <code>medium</code>을 권합니다.</dd>
+              <dt>녹음 품질은 어떻게 높이나요?</dt>
+              <dd>마이크를 입에 가깝게(10~20cm) 대고, 정리 강도는 보통에서 시작해 필요할 때만 강하게 올리세요. 강하게 올리면 소리는 더 깨끗해지지만 목소리가 얇아질 수 있습니다.</dd>
+              <dt>문장별 시간이 정확한가요?</dt>
+              <dd>로컬 Whisper의 시간은 모델이 추정한 값이고, 마이크 실시간 받아쓰기의 시간은 결과가 도착한 순간을 기준으로 한 근사치입니다. 자막용으로는 대체로 충분하지만 프레임 단위 정렬은 아닙니다.</dd>
+              <dt>다른 앱에서 녹음한 파일도 되나요?</dt>
+              <dd>브라우저가 읽을 수 있는 m4a, mp3, wav, webm, ogg, flac 파일이면 됩니다. 카카오톡·텔레그램에서 받은 음성 파일도 대부분 됩니다.</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./core.js"></script>
+<script src="./stt.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
