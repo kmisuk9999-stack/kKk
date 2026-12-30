@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Headroom: your passport photo is a measurement, not a picture.</title>
-<meta name="description" content="Every passport and visa photo is a print box with two lines inside it: the head from crown to chin, and on some forms the eye line. Headroom takes one photo, reads the head height in millimetres against ten official specs (US, Schengen, UK, Korea, Japan, China, India, Canada, Australia), checks the source pixels against the 300 dpi grid, samples the background, and exports the exact photo, a 4 × 6 print sheet and a portal JPEG under the size cap. Free in the browser, nothing uploaded." />
+<title>CrownRule: your passport photo is a measurement, not a picture.</title>
+<meta name="description" content="Every passport and visa photo is a print box with two lines inside it: the head from crown to chin, and on some forms the eye line. CrownRule takes one photo, reads the head height in millimetres against ten official specs (US, Schengen, UK, Korea, Japan, China, India, Canada, Australia), checks the source pixels against the 300 dpi grid, samples the background, and exports the exact photo, a 4 × 6 print sheet and a portal JPEG under the size cap. Free in the browser, nothing uploaded." />
 <link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/headroom/" />
 <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)" />
@@ -12,16 +12,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Headroom" />
+<meta property="og:site_name" content="CrownRule" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:title" content="Headroom: your passport photo is a measurement, not a picture." />
+<meta property="og:title" content="CrownRule: your passport photo is a measurement, not a picture." />
 <meta property="og:description" content="Crown and chin lines in millimetres, ten official ID photo specs, a 300 dpi photo, a 4 × 6 sheet of six, and a portal JPEG under the cap. Free, in the browser, nothing uploaded." />
 <meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/headroom/" />
 <meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/headroom/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Headroom: the ID photo desk" />
+<meta name="twitter:title" content="CrownRule: the ID photo desk" />
 <meta name="twitter:description" content="Drag the crown and chin lines. Read the head in millimetres. Export a 300 dpi photo, a 4 × 6 sheet and a portal file. No upload." />
 <meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/headroom/assets/og.png" />
 
@@ -36,14 +36,14 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Headroom: the ID photo desk",
+  "name": "CrownRule: the ID photo desk",
   "url": "https://kmisuk9999-stack.github.io/kKk/apps/headroom/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "inLanguage": ["en", "ko"],
   "isAccessibleForFree": true,
   "offers": [
-    { "@type": "Offer", "name": "Headroom photo desk", "price": "0", "priceCurrency": "USD", "description": "Measures the head from crown to chin in millimetres against ten official passport and visa photo specs, checks the crop against 300 dpi, samples the background colour, and exports the exact photo, a 4 × 6 or A4 print sheet and a portal JPEG under the size cap." }
+    { "@type": "Offer", "name": "CrownRule photo desk", "price": "0", "priceCurrency": "USD", "description": "Measures the head from crown to chin in millimetres against ten official passport and visa photo specs, checks the crop against 300 dpi, samples the background colour, and exports the exact photo, a 4 × 6 or A4 print sheet and a portal JPEG under the size cap." }
   ],
   "description": "An ID photo desk on millimetres: crown and chin guide lines, ten official print specs plus a custom size, 300 dpi exports, print sheet packing and a JPEG size-cap search. Runs entirely in the browser."
 }
@@ -55,13 +55,13 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does Headroom upload my face?",
+      "name": "Does CrownRule upload my face?",
       "acceptedAnswer": { "@type": "Answer", "text": "No. The photo is read on a canvas inside this browser tab. There is no account, no analytics and no third-party script. The service worker caches only the page shell so the desk opens offline; it never caches your photo or your measurements. Only the form you picked and the date you typed are kept in local storage under headroom.v1." }
     },
     {
       "@type": "Question",
       "name": "Will the passport office accept my photo?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Headroom checks the numbers an office publishes: print size, head height, eye line where one exists, margins where they are fixed, source resolution, a background sample and the age rule. It does not judge posture, tilt, shadows, expression, headwear or retouching, and the office makes the final call. Canada and Australia require a commercial photographer and a lab print, so a home print is refused whatever the numbers say." }
+      "acceptedAnswer": { "@type": "Answer", "text": "CrownRule checks the numbers an office publishes: print size, head height, eye line where one exists, margins where they are fixed, source resolution, a background sample and the age rule. It does not judge posture, tilt, shadows, expression, headwear or retouching, and the office makes the final call. Canada and Australia require a commercial photographer and a lab print, so a home print is refused whatever the numbers say." }
     },
     {
       "@type": "Question",
@@ -70,12 +70,12 @@
     },
     {
       "@type": "Question",
-      "name": "Why does Headroom say my photo is too small?",
+      "name": "Why does CrownRule say my photo is too small?",
       "acceptedAnswer": { "@type": "Answer", "text": "At 300 dpi a 35 × 45 mm photo is 413 × 531 px and a 2 × 2 in photo is 600 × 600 px. The desk counts the original pixels inside the crop. A crop that is zoomed in too far holds fewer pixels than the print grid needs. Use the original camera file, not a screenshot or a copy sent through a messaging app." }
     },
     {
       "@type": "Question",
-      "name": "Can Headroom replace the background or retouch my photo?",
+      "name": "Can CrownRule replace the background or retouch my photo?",
       "acceptedAnswer": { "@type": "Answer", "text": "No. It never changes a pixel of your photo; it only reads and crops. Several offices refuse any edited photo, and US, Korean and Australian rules name background removal and AI retouching specifically. If the wall is wrong, retake the photo." }
     },
     {
@@ -90,7 +90,7 @@
     },
     {
       "@type": "Question",
-      "name": "Which specs does Headroom use?",
+      "name": "Which specs does CrownRule use?",
       "acceptedAnswer": { "@type": "Answer", "text": "Ten forms: US passport, US visa and DV, Schengen visa, UK, Korea, Japan, China visa, India, Canada and Australia, plus a custom size. The numbers were checked against official pages in December 2026 and each preset names its source. Rules change, so confirm with the office that will take your photo." }
     }
   ]
@@ -103,13 +103,13 @@
 
 <header class="top">
   <div class="wrap top__row">
-    <a class="mark" href="#top" aria-label="Headroom">
+    <a class="mark" href="#top" aria-label="CrownRule">
       <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <rect x="6" y="4" width="20" height="24" rx="2.6" />
         <path d="M6 11.5h20M6 21.5h20" />
         <circle cx="16" cy="16.5" r="3.4" />
       </svg>
-      <span>Headroom</span>
+      <span>CrownRule</span>
     </a>
     <span class="top__spacer"></span>
     <span class="top__note" data-en="Free · no account · nothing uploaded" data-ko="무료 · 계정 없음 · 업로드 없음">Free · no account · nothing uploaded</span>
@@ -126,7 +126,7 @@
     <div class="wrap hero__inner">
       <p class="kicker sx-rise" data-en="The ID photo desk · millimetres, not filters" data-ko="신분증 사진 데스크 · 필터 말고 밀리미터">The ID photo desk · millimetres, not filters</p>
       <h1 class="sx-rise" style="--sx-d:1" data-en="Your passport photo is a measurement, not a picture." data-ko="여권 사진은 사진이 아니라 길이입니다.">Your passport photo is a measurement, not a picture.</h1>
-      <p class="lede sx-rise" style="--sx-d:2" data-en="Every country draws a box and two lines inside it: the size of the print, and how tall the head must be from crown to chin. Headroom takes one photo, puts the crown and chin lines on it, reads the head in millimetres against the official range, checks the crop against the 300 dpi grid, and exports the exact file: a single photo, a 4 × 6 sheet of six, or a portal JPEG under the size cap. The photo is read in this tab and never uploaded." data-ko="나라마다 정해 둔 것은 상자 하나와 그 안의 두 선입니다. 인화 크기, 그리고 정수리부터 턱까지의 머리 길이. Headroom은 사진 한 장을 받아 정수리선과 턱선을 올리고, 머리 길이를 공식 범위에 비춰 밀리미터로 읽으며, 크롭 영역을 300 dpi 격자에 대 보고, 규격 파일을 그대로 내보냅니다. 한 장, 4 × 6 시트 여섯 장, 또는 용량 상한에 맞춘 포털용 JPEG. 사진은 이 탭 안에서만 읽고 업로드하지 않습니다.">Every country draws a box and two lines inside it: the size of the print, and how tall the head must be from crown to chin. Headroom takes one photo, puts the crown and chin lines on it, reads the head in millimetres against the official range, checks the crop against the 300 dpi grid, and exports the exact file: a single photo, a 4 × 6 sheet of six, or a portal JPEG under the size cap. The photo is read in this tab and never uploaded.</p>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="Every country draws a box and two lines inside it: the size of the print, and how tall the head must be from crown to chin. CrownRule takes one photo, puts the crown and chin lines on it, reads the head in millimetres against the official range, checks the crop against the 300 dpi grid, and exports the exact file: a single photo, a 4 × 6 sheet of six, or a portal JPEG under the size cap. The photo is read in this tab and never uploaded." data-ko="나라마다 정해 둔 것은 상자 하나와 그 안의 두 선입니다. 인화 크기, 그리고 정수리부터 턱까지의 머리 길이. CrownRule은 사진 한 장을 받아 정수리선과 턱선을 올리고, 머리 길이를 공식 범위에 비춰 밀리미터로 읽으며, 크롭 영역을 300 dpi 격자에 대 보고, 규격 파일을 그대로 내보냅니다. 한 장, 4 × 6 시트 여섯 장, 또는 용량 상한에 맞춘 포털용 JPEG. 사진은 이 탭 안에서만 읽고 업로드하지 않습니다.">Every country draws a box and two lines inside it: the size of the print, and how tall the head must be from crown to chin. CrownRule takes one photo, puts the crown and chin lines on it, reads the head in millimetres against the official range, checks the crop against the 300 dpi grid, and exports the exact file: a single photo, a 4 × 6 sheet of six, or a portal JPEG under the size cap. The photo is read in this tab and never uploaded.</p>
       <div class="sx-cta-row sx-rise" style="--sx-d:3">
         <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open the photo desk" data-ko="사진 데스크 열기">Open the photo desk</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
         <a class="sx-btn sx-btn--ghost" href="#steps" data-en="See the three steps" data-ko="세 단계 보기">See the three steps</a>
@@ -154,10 +154,10 @@
 
   <section class="band">
     <div class="wrap">
-      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Headroom works">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How CrownRule works">
         <div class="sx-film__pin">
           <div class="sx-film__copy">
-            <p class="sx-film__kicker" data-en="How Headroom works" data-ko="Headroom이 하는 일">How Headroom works</p>
+            <p class="sx-film__kicker" data-en="How CrownRule works" data-ko="CrownRule이 하는 일">How CrownRule works</p>
             <ol class="sx-film__list">
               <li data-slide="0">
                 <span class="sx-film__no">01</span>
@@ -267,7 +267,7 @@
                 <text x="322" y="52" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.1" fill="var(--ink-3)">PRINT FILE</text>
                 <text x="322" y="78" font-family="Georgia, serif" font-size="20" fill="var(--ink)">600 × 600 px</text>
                 <text x="322" y="100" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--ink-3)">JPEG · 300 DPI STAMPED</text>
-                <text x="322" y="117" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--ink-3)">headroom_us-passport.jpg</text>
+                <text x="322" y="117" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--ink-3)">crownrule_us-passport.jpg</text>
                 <rect x="306" y="146" width="184" height="104" rx="10" fill="var(--card)" stroke="var(--rule)" />
                 <text x="322" y="170" font-family="ui-monospace, monospace" font-size="8.6" letter-spacing="1.1" fill="var(--ink-3)">PORTAL FILE · US VISA</text>
                 <text x="322" y="196" font-family="Georgia, serif" font-size="20" fill="var(--accent)">≤ 240 KB</text>
@@ -485,12 +485,12 @@
         <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
       </div>
       <details>
-        <summary data-en="Does Headroom upload my face?" data-ko="얼굴 사진이 업로드되나요?">Does Headroom upload my face?</summary>
+        <summary data-en="Does CrownRule upload my face?" data-ko="얼굴 사진이 업로드되나요?">Does CrownRule upload my face?</summary>
         <p data-en="No. The photo is read on a canvas inside this browser tab. There is no account, no analytics and no third-party script. The service worker caches only the page shell so the desk opens offline; it never caches your photo or your measurements. Only the form you picked and the date you typed are kept in local storage under headroom.v1." data-ko="아니요. 사진은 이 브라우저 탭 안의 캔버스에서 읽습니다. 계정도, 분석 도구도, 외부 스크립트도 없습니다. 서비스 워커는 오프라인에서도 데스크가 열리도록 페이지 껍데기만 캐시하며, 사진과 측정값은 캐시하지 않습니다. 고른 신청서와 입력한 촬영일만 localStorage의 headroom.v1에 남습니다.">No. The photo is read on a canvas inside this browser tab. There is no account, no analytics and no third-party script. The service worker caches only the page shell so the desk opens offline; it never caches your photo or your measurements. Only the form you picked and the date you typed are kept in local storage under headroom.v1.</p>
       </details>
       <details>
         <summary data-en="Will the passport office accept my photo?" data-ko="여권 사진으로 통과할까요?">Will the passport office accept my photo?</summary>
-        <p data-en="Headroom checks the numbers an office publishes: print size, head height, eye line where one exists, margins where they are fixed, source resolution, a background sample and the age rule. It does not judge posture, tilt, shadows, expression, headwear or retouching, and the office makes the final call. Canada and Australia require a commercial photographer and a lab print, so a home print is refused whatever the numbers say." data-ko="Headroom은 기관이 공개한 숫자를 확인합니다. 인화 크기, 머리 길이, 있는 경우 눈높이, 정해진 여백, 원본 해상도, 배경 표본, 촬영 기한입니다. 자세, 기울기, 그림자, 표정, 머리 덮개, 보정은 판단하지 않으며 최종 결정은 기관이 합니다. 캐나다는 사진관 촬영과 인화만, 호주는 사진관 인화만 받으므로 숫자가 맞아도 집 인화는 반려됩니다.">Headroom checks the numbers an office publishes: print size, head height, eye line where one exists, margins where they are fixed, source resolution, a background sample and the age rule. It does not judge posture, tilt, shadows, expression, headwear or retouching, and the office makes the final call. Canada and Australia require a commercial photographer and a lab print, so a home print is refused whatever the numbers say.</p>
+        <p data-en="CrownRule checks the numbers an office publishes: print size, head height, eye line where one exists, margins where they are fixed, source resolution, a background sample and the age rule. It does not judge posture, tilt, shadows, expression, headwear or retouching, and the office makes the final call. Canada and Australia require a commercial photographer and a lab print, so a home print is refused whatever the numbers say." data-ko="CrownRule은 기관이 공개한 숫자를 확인합니다. 인화 크기, 머리 길이, 있는 경우 눈높이, 정해진 여백, 원본 해상도, 배경 표본, 촬영 기한입니다. 자세, 기울기, 그림자, 표정, 머리 덮개, 보정은 판단하지 않으며 최종 결정은 기관이 합니다. 캐나다는 사진관 촬영과 인화만, 호주는 사진관 인화만 받으므로 숫자가 맞아도 집 인화는 반려됩니다.">CrownRule checks the numbers an office publishes: print size, head height, eye line where one exists, margins where they are fixed, source resolution, a background sample and the age rule. It does not judge posture, tilt, shadows, expression, headwear or retouching, and the office makes the final call. Canada and Australia require a commercial photographer and a lab print, so a home print is refused whatever the numbers say.</p>
       </details>
       <details>
         <summary data-en="What does crown mean?" data-ko="정수리(crown)는 어디인가요?">What does crown mean?</summary>
@@ -516,7 +516,7 @@
         <summary data-en="Which specs and numbers does it use?" data-ko="어떤 규격과 숫자를 쓰나요?">Which specs and numbers does it use?</summary>
         <p data-en="Ten forms: US passport, US visa and DV, Schengen visa, UK, Korea, Japan, China visa, India, Canada and Australia, plus a custom size. Numbers were checked against the official pages in December 2026 and every preset names its source. Rules change: confirm with the office that will take your photo." data-ko="규격 열 가지입니다. 미국 여권, 미국 비자·DV, 솅겐 비자, 영국, 한국, 일본, 중국 비자, 인도, 캐나다, 호주, 그리고 직접 입력. 2026년 12월에 공식 페이지에서 확인했고 각 규격에 출처를 적어 두었습니다. 규정은 바뀌므로 사진을 받는 기관에 확인하세요.">Ten forms: US passport, US visa and DV, Schengen visa, UK, Korea, Japan, China visa, India, Canada and Australia, plus a custom size. Numbers were checked against the official pages in December 2026 and every preset names its source. Rules change: confirm with the office that will take your photo.</p>
       </details>
-      <p class="disclaimer" data-en="Headroom is a measuring and export desk on the photo you supply. It is not affiliated with any government or passport office, does not give legal advice and does not promise that a photo will be accepted. Specs were checked in December 2026 and can change without notice." data-ko="Headroom은 직접 넣은 사진으로 길이를 재고 파일을 내보내는 데스크입니다. 어떤 정부 기관·여권 발급 기관과도 무관하며, 법률 자문이 아니고, 사진이 접수된다고 약속하지 않습니다. 규격은 2026년 12월에 확인했고 예고 없이 바뀔 수 있습니다.">Headroom is a measuring and export desk on the photo you supply. It is not affiliated with any government or passport office, does not give legal advice and does not promise that a photo will be accepted. Specs were checked in December 2026 and can change without notice.</p>
+      <p class="disclaimer" data-en="CrownRule is a measuring and export desk on the photo you supply. It is not affiliated with any government or passport office, does not give legal advice and does not promise that a photo will be accepted. Specs were checked in December 2026 and can change without notice." data-ko="CrownRule은 직접 넣은 사진으로 길이를 재고 파일을 내보내는 데스크입니다. 어떤 정부 기관·여권 발급 기관과도 무관하며, 법률 자문이 아니고, 사진이 접수된다고 약속하지 않습니다. 규격은 2026년 12월에 확인했고 예고 없이 바뀔 수 있습니다.">CrownRule is a measuring and export desk on the photo you supply. It is not affiliated with any government or passport office, does not give legal advice and does not promise that a photo will be accepted. Specs were checked in December 2026 and can change without notice.</p>
     </div>
   </section>
 </main>
@@ -525,7 +525,7 @@
   <div class="sx-mega__inner">
     <div class="sx-mega__top">
       <div>
-        <p class="sx-mega__kicker" data-en="Headroom · the ID photo desk" data-ko="Headroom · 신분증 사진 데스크">Headroom · the ID photo desk</p>
+        <p class="sx-mega__kicker" data-en="CrownRule · the ID photo desk" data-ko="CrownRule · 신분증 사진 데스크">CrownRule · the ID photo desk</p>
         <h2 class="sx-mega__head" data-en="The photo is 35 by 45. The head is 34. Your printer decides the rest." data-ko="사진은 35 곱하기 45, 머리는 34. 나머지는 프린터가 정합니다.">The photo is 35 by 45. The head is 34. Your printer decides the rest.</h2>
         <p class="sx-mega__pitch" data-en="One photo in, the measured head out: crown and chin in millimetres, ten official specs, a 300 dpi photo, a 4 × 6 sheet of six and a portal JPEG under the cap. Free, in the tab, with nothing uploaded." data-ko="사진 한 장을 넣으면 잰 머리 길이가 나옵니다. 정수리와 턱까지 밀리미터, 규격 열 가지, 300 dpi 사진 한 장, 여섯 장이 붙은 4 × 6 시트, 상한에 맞춘 포털용 JPEG. 탭 안에서 무료로, 업로드 없이 씁니다.">One photo in, the measured head out: crown and chin in millimetres, ten official specs, a 300 dpi photo, a 4 × 6 sheet of six and a portal JPEG under the cap. Free, in the tab, with nothing uploaded.</p>
         <div class="sx-cta-row">
@@ -541,7 +541,7 @@
             <li><a href="#desk" data-en="Open the photo desk" data-ko="사진 데스크 열기">Open the photo desk</a><span data-en="Form, photo, crown and chin lines" data-ko="신청서, 사진, 정수리선과 턱선">Form, photo, crown and chin lines</span></li>
             <li><a href="#specs" data-en="The ten specs" data-ko="규격 열 가지">The ten specs</a><span data-en="Print size, head, eye line, age" data-ko="인화 크기, 머리, 눈높이, 기한">Print size, head, eye line, age</span></li>
             <li><a href="#before" data-en="Before you print" data-ko="인쇄하기 전에">Before you print</a><span data-en="What the desk cannot see" data-ko="데스크가 볼 수 없는 것">What the desk cannot see</span></li>
-            <li><a href="#faq" data-en="Questions" data-ko="자주 묻는 질문">Questions</a><span data-en="What Headroom is and is not" data-ko="Headroom이 하는 일과 하지 않는 일">What Headroom is and is not</span></li>
+            <li><a href="#faq" data-en="Questions" data-ko="자주 묻는 질문">Questions</a><span data-en="What CrownRule is and is not" data-ko="CrownRule이 하는 일과 하지 않는 일">What CrownRule is and is not</span></li>
           </ul>
         </div>
         <div>
@@ -566,10 +566,10 @@
         </div>
       </nav>
     </div>
-    <div class="sx-mega__word sx-mega__word--long" aria-hidden="true">Headroom</div>
+    <div class="sx-mega__word sx-mega__word--long" aria-hidden="true">CrownRule</div>
     <div class="sx-mega__base">
       <p data-en="No cookies, no analytics, no third-party scripts." data-ko="쿠키·분석·외부 스크립트 없음.">No cookies, no analytics, no third-party scripts.</p>
-      <p>© 2026 Headroom · a tool from Offprint Studio</p>
+      <p>© 2026 CrownRule · a tool from Offprint Studio</p>
       <a class="sx-mega__totop" href="#top">BACK TO TOP ↑</a>
     </div>
   </div>

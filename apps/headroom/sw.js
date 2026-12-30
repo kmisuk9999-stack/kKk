@@ -1,5 +1,5 @@
-/* Headroom: offline copy of the page itself. No photo, measurement or input is ever cached or sent. */
-var CACHE = "headroom-v1";
+/* CrownRule: offline copy of the page itself. No photo, measurement or input is ever cached or sent. */
+var CACHE = "crownrule-v1";
 var SHELL = [
   "./", "./index.html", "./app.css", "./app.js", "./core.js",
   "./privacy.html", "./manifest.webmanifest", "./assets/icon.svg",

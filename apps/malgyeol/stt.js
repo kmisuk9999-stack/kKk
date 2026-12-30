@@ -1,5 +1,5 @@
 /*
-  말결 stt — 받아쓰기 두 갈래.
+  고요STT stt — 받아쓰기 두 갈래.
   1) 브라우저 내장 음성 인식(Web Speech API)으로 마이크 실시간 받아쓰기.
      → 오디오가 브라우저 회사의 음성 인식 서비스로 전송될 수 있다. UI에 명시한다.
   2) 로컬 Whisper(Transformers.js + ONNX Runtime Web)로 오디오 파일을 기기 안에서 변환.

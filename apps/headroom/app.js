@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Headroom: page controller. Reads and writes localStorage only;
+   CrownRule: page controller. Reads and writes localStorage only;
    no network requests, no analytics, no third-party code.
    The photo lives in this tab as an Image object and is never stored.
    ------------------------------------------------------------------ */
@@ -12,8 +12,8 @@
 
   var KEY = "headroom.v1";
   var TITLES = {
-    en: "Headroom: your passport photo is a measurement, not a picture.",
-    ko: "Headroom: 여권 사진은 사진이 아니라 길이입니다."
+    en: "CrownRule: your passport photo is a measurement, not a picture.",
+    ko: "CrownRule: 여권 사진은 사진이 아니라 길이입니다."
   };
 
   /* the drawn sample: 900 × 1200, original flat shapes, not a person */
@@ -693,7 +693,7 @@
     jpegBlob(c, 0.95).then(function (blob) {
       return blob.arrayBuffer().then(function (buf) {
         var out = C.setJpegDpi(new Uint8Array(buf), 300);
-        var name = "headroom_" + p.id + "_" + p.outW + "x" + p.outH + ".jpg";
+        var name = "crownrule_" + p.id + "_" + p.outW + "x" + p.outH + ".jpg";
         var size = download(name, new Blob([out], { type: "image/jpeg" }));
         note(L("Saved " + name + " · " + p.outW + " × " + p.outH + " px · " + kb(size) + " · 300 dpi stamped.",
           name + " 저장됨 · " + p.outW + " × " + p.outH + " px · " + kb(size) + " · 300 dpi 박힘."));
@@ -724,7 +724,7 @@
     jpegBlob(sc, 0.95).then(function (blob) {
       return blob.arrayBuffer().then(function (buf) {
         var out = C.setJpegDpi(new Uint8Array(buf), 300);
-        var name = "headroom_" + p.id + "_" + sheet.id + "_" + pack.count + "prints.jpg";
+        var name = "crownrule_" + p.id + "_" + sheet.id + "_" + pack.count + "prints.jpg";
         var size = download(name, new Blob([out], { type: "image/jpeg" }));
         note(L("Saved " + name + " · " + sheet.wPx + " × " + sheet.hPx + " px · " + pack.count + " prints · " + kb(size) + " · print at 100%.",
           name + " 저장됨 · " + sheet.wPx + " × " + sheet.hPx + " px · " + pack.count + "장 · " + kb(size) + " · 100%로 인쇄하세요."));
@@ -767,7 +767,7 @@
       var b = res.blob;
       return b.arrayBuffer().then(function (buf) {
         var out = C.setJpegDpi(new Uint8Array(buf), 300);
-        var name = "headroom_" + p.id + "_" + d.w + "x" + d.h + "_" + Math.round(out.length / 1024) + "kb.jpg";
+        var name = "crownrule_" + p.id + "_" + d.w + "x" + d.h + "_" + Math.round(out.length / 1024) + "kb.jpg";
         download(name, new Blob([out], { type: "image/jpeg" }));
         if (out.length > maxB) {
           note(L("This photo stays above " + d.maxKB + " KB at " + d.w + " × " + d.h + " px (" + kb(out.length) + "). Try a different photo or a smaller crop.", "이 사진은 " + d.w + " × " + d.h + " px에서 " + d.maxKB + " KB 아래로 줄지 않습니다 (" + kb(out.length) + "). 다른 사진으로 시도하세요."));
@@ -790,11 +790,11 @@
       lang: state.lang,
       titleEn: "ID photo expires: retake it before you apply",
       titleKo: "신분증 사진 사용 기한: 신청 전에 다시 찍으세요",
-      descEn: "The photo taken on " + state.input.takenDate + " passes the " + fresh.months + "-month rule on this date (" + p.name.en + "). Headroom.",
-      descKo: state.input.takenDate + "에 찍은 사진의 " + fresh.months + "개월 기한이 끝나는 날입니다 (" + p.name.ko + "). Headroom.",
-      uid: "headroom-" + p.id + "-" + fresh.validUntil
+      descEn: "The photo taken on " + state.input.takenDate + " passes the " + fresh.months + "-month rule on this date (" + p.name.en + "). CrownRule.",
+      descKo: state.input.takenDate + "에 찍은 사진의 " + fresh.months + "개월 기한이 끝나는 날입니다 (" + p.name.ko + "). CrownRule.",
+      uid: "crownrule-" + p.id + "-" + fresh.validUntil
     });
-    var size = download("headroom_photo_expiry_" + fresh.validUntil + ".ics", ics, "text/calendar");
+    var size = download("crownrule_photo_expiry_" + fresh.validUntil + ".ics", ics, "text/calendar");
     note(L("Saved the calendar file · " + size + " bytes · reminder 7 days before " + fresh.validUntil + ".", "캘린더 파일 저장됨 · " + size + " 바이트 · " + fresh.validUntil + " 7일 전에 알림."));
   }
 

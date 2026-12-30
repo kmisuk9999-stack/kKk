@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Headroom: engine tests</title>
+<title>CrownRule: engine tests</title>
 <link rel="icon" href="data:," />
 <style>
   body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
@@ -17,7 +17,7 @@
 </style>
 </head>
 <body>
-<h1>Headroom: engine tests</h1>
+<h1>CrownRule: engine tests</h1>
 <p class="note">The spec engine on millimetres: unit conversion, the ten specs, custom sizes, date arithmetic, the freshness window, fit and pan, guide defaults, the verdict (head, eye, margins, pixels, background, age), sheet packing, the JPEG dpi stamp and the calendar file.</p>
 <p id="summary">running…</p>
 <table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
@@ -454,11 +454,11 @@
       dateISO: "2027-06-30", lang: "en",
       titleEn: "ID photo expires: retake it before you apply, then upload the new one",
       descEn: "Taken 2026-12-30; a six month rule ends today.",
-      uid: "headroom-test"
+      uid: "crownrule-test"
     });
     has(ics, "BEGIN:VCALENDAR\r\n"); has(ics, "VERSION:2.0\r\n");
     has(ics, "DTSTART;VALUE=DATE:20270630\r\n"); has(ics, "DTEND;VALUE=DATE:20270630\r\n");
-    has(ics, "TRIGGER:-P7D\r\n"); has(ics, "UID:headroom-test@headroom.local\r\n");
+    has(ics, "TRIGGER:-P7D\r\n"); has(ics, "UID:crownrule-test@crownrule.local\r\n");
     var unfolded0 = ics.replace(/\r\n /g, "");
     has(unfolded0, "SUMMARY:ID photo expires: retake it before you apply\\, then upload the new one");
     lacks(ics.replace(/\r\n/g, ""), "\n");
@@ -512,7 +512,7 @@
           (r.ok ? "pass" : "fail") + "\">" + (r.ok ? "pass" : "FAIL: " + String(r.detail).replace(/&/g, "&amp;").replace(/</g, "&lt;")) + "</td></tr>";
       }).join("");
     }
-    document.title = "Headroom: engine tests (" + passed + "/" + results.length + ")";
+    document.title = "CrownRule: engine tests (" + passed + "/" + results.length + ")";
   }
   if (typeof window !== "undefined") window.__headroomTests = results;
 })();

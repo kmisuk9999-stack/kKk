@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-말결 · local-transcribe.py
+고요STT · local-transcribe.py
 로컬에서 오디오 파일의 잡음을 줄이고 Whisper로 받아쓰기까지 하는 단일 파일 스크립트.
 API 키·토큰·서버 전송 없음. 모델은 처음 한 번만 내려받아 이 컴퓨터에 저장됩니다.
 
@@ -331,7 +331,7 @@ def transcribe_file(path, args):
 
 def build_parser():
     p = argparse.ArgumentParser(
-        description="말결 로컬 스크립트 — 잡음 정리 + Whisper 받아쓰기 (토큰 0원, 서버 전송 없음)",
+        description="고요STT 로컬 스크립트 — 잡음 정리 + Whisper 받아쓰기 (토큰 0원, 서버 전송 없음)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="예:\n  python local-transcribe.py 녹음.m4a --lang ko --model small\n  python local-transcribe.py *.wav --lang ko --out 결과폴더",
     )

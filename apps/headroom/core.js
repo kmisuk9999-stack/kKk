@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Headroom: core engine (original, dependency-free, no network).
+   CrownRule: core engine (original, dependency-free, no network).
 
    An ID photo desk on millimetres. Every form draws a print box and
    two lines inside it: the head from crown to chin, and on some forms
@@ -678,11 +678,11 @@
     var lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Headroom//ID photo desk//EN",
+      "PRODID:-//CrownRule//ID photo desk//EN",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH",
       "BEGIN:VEVENT",
-      "UID:" + (o.uid || "headroom-expiry-" + date) + "@headroom.local",
+      "UID:" + (o.uid || "crownrule-expiry-" + date) + "@crownrule.local",
       "DTSTAMP:" + stamp,
       "DTSTART;VALUE=DATE:" + date,
       "DTEND;VALUE=DATE:" + date,

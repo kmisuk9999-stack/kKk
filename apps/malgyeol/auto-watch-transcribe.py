@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-말결 · auto-watch-transcribe.py
+고요STT · auto-watch-transcribe.py
 감시 폴더에 새 오디오 파일이 떨어지면 공유·드래그 없이 자동으로
   ① 잡음 정리(_clean.wav) → ② Whisper 받아쓰기(.txt, .srt)
 까지 해 주는 로컬 감시 스크립트. API 키·토큰·서버 전송 없음.
@@ -13,7 +13,7 @@
 사용:
     python auto-watch-transcribe.py                      # 내려받기 폴더를 감시 (기본)
     python auto-watch-transcribe.py "C:\\Users\\me\\VoiceInbox" --lang ko --model small
-    python auto-watch-transcribe.py ~/Downloads --out ~/말결기록 --interval 2
+    python auto-watch-transcribe.py ~/Downloads --out ~/고요STT기록 --interval 2
     python auto-watch-transcribe.py ~/Downloads --once    # 지금 있는 파일을 한 번만 처리하고 끝
 
 동작:
@@ -472,7 +472,7 @@ def run(args):
 
 def build_parser():
     p = argparse.ArgumentParser(
-        description="말결 폴더 감시 — 새 오디오 파일을 자동으로 잡음 정리 + Whisper 받아쓰기 (토큰 0원)",
+        description="고요STT 폴더 감시 — 새 오디오 파일을 자동으로 잡음 정리 + Whisper 받아쓰기 (토큰 0원)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="예:\n  python auto-watch-transcribe.py\n  python auto-watch-transcribe.py \"C:\\Users\\me\\Downloads\" --lang ko --model small\n  python auto-watch-transcribe.py ~/Downloads --once",
     )

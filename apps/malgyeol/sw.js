@@ -1,6 +1,6 @@
-/* 말결 서비스 워커 — 앱 껍데기만 캐시한다. 기록은 브라우저 저장소(IndexedDB)에만 있다.
+/* 고요STT 서비스 워커 — 앱 껍데기만 캐시한다. 기록은 브라우저 저장소(IndexedDB)에만 있다.
    네트워크 우선(배포 즉시 반영) + 캐시 대체(오프라인 동작). 외부 출처(모델 CDN)는 건드리지 않는다. */
-var CACHE = 'malgyeol-v1';
+var CACHE = 'goyostt-v1';
 var ASSETS = [
   './',
   './index.html',

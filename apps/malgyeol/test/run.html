@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>말결 자체 점검</title>
+<title>고요STT 자체 점검</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; margin: 0; background: #f3f1ea; color: #17231f; }
@@ -22,7 +22,7 @@
 </head>
 <body>
 <main>
-  <h1>말결 자체 점검</h1>
+  <h1>고요STT 자체 점검</h1>
   <p class="lead">브라우저 안에서 DSP·WAV·자막·저장소가 실제로 도는지 확인합니다. 합성 신호(말소리 모양 톤 + 꾸준한 잡음)를 씁니다.</p>
   <div id="summary">점검 중…</div>
   <table>
@@ -129,7 +129,7 @@
   var sum = document.getElementById('summary');
   sum.textContent = failed ? ('실패 ' + failed + '건 / 전체 ' + results.length + '건') : ('전체 ' + results.length + '건 통과');
   sum.className = failed ? 'fail' : '';
-  document.title = (failed ? 'FAIL ' : 'PASS ') + results.length + ' 말결 자체 점검';
+  document.title = (failed ? 'FAIL ' : 'PASS ') + results.length + ' 고요STT 자체 점검';
   window.__MG_TEST__ = { failed: failed, total: results.length, results: results };
 })();
 </script>

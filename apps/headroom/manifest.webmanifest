@@ -1,6 +1,6 @@
 {
-  "name": "Headroom: the ID photo desk",
-  "short_name": "Headroom",
+  "name": "CrownRule: the ID photo desk",
+  "short_name": "CrownRule",
   "description": "Measures the head from crown to chin in millimetres against ten official passport and visa photo specs, checks the crop against 300 dpi, and exports the photo, a print sheet and a portal JPEG. Nothing uploaded.",
   "start_url": "./index.html",
   "scope": "./",
