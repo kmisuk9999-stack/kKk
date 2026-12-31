@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The meter is the receipt: 13 readings, 4,464 kWh, and the $15.87 an estimated bill added</title>
+<meta name="description" content="A meter bill is five steps of arithmetic on one dial reading: usage, two tariff blocks, a daily standing charge, tax and the total. A constructed year of 13 readings and 4,464 kWh, gas m³ converted to kWh, two bills that match to two cents and one estimated bill $15.87 over.">
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/blog/posts/meter-ledger-bill-audit/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#130f0f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offprint">
+<meta property="og:title" content="The meter is the receipt: 13 readings, 4,464 kWh, and the $15.87 an estimated bill added">
+<meta property="og:description" content="Worked arithmetic for a year of household meter bills: dial rollover, a replaced meter, 72 m³ to 807.89 kWh, a two-block tariff, the tolerance rule and the correction letter.">
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/blog/posts/meter-ledger-bill-audit/">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/rollover/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The meter is the receipt: 13 readings, 4,464 kWh, and the $15.87 an estimated bill added">
+<meta name="twitter:description" content="Published 1 January 2027">
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/rollover/assets/og.png">
+<link rel="icon" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Offprint" href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">
+<link rel="stylesheet" href="https://kmisuk9999-stack.github.io/kKk/blog/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The meter is the receipt: 13 readings, 4,464 kWh, and the $15.87 an estimated bill added",
+      "description": "A meter bill is five steps of arithmetic on one dial reading: usage, two tariff blocks, a daily standing charge, tax and the total. A constructed year of 13 readings and 4,464 kWh, gas m³ converted to kWh, two bills that match to two cents and one estimated bill $15.87 over.",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "inLanguage": "en",
+      "articleSection": "Money",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Offprint",
+        "url": "https://kmisuk9999-stack.github.io/kKk/blog/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kmisuk9999-stack.github.io/kKk/blog/posts/meter-ledger-bill-audit/"
+      },
+      "url": "https://kmisuk9999-stack.github.io/kKk/blog/posts/meter-ledger-bill-audit/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Offprint",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Money",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The meter is the receipt",
+          "item": "https://kmisuk9999-stack.github.io/kKk/blog/posts/meter-ledger-bill-audit/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What do I need before I can check a meter bill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three things: two dial readings with their dates, the tariff printed on the bill (first block, threshold, second block, daily standing charge and tax rate), and the first and last day of the bill period. Reading 08084 on 1 December and 08566 on 1 January gives 482 kWh in 31 days; the tariff then prices that 482 kWh to $180.12."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when the dial rolls over?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When a reading is lower than the one before on the same meter, the dial passed 99999 and turned to 00000. Add one full turn of the dial, 100,000 on a five-digit meter, to the newer reading: 00,263 plus 100,000 minus 99,820 is 443 kWh in 31 days. Set the number of digits to match your meter; a six-digit dial turns at 1,000,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My meter was replaced. Why does the ledger show no usage for that row?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the new meter starts again at a small number and the old meter's last reading is not part of its count. Tick new meter on the first row of the new meter. Without that mark, 08566 followed by 00012 reads as a rollover of 91,446 kWh in 4 days; the desk flags any single step above 90% of the dial as implausible rather than hiding it, and the new-meter mark settles it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My gas meter reads m³ but the bill is in kWh. How is that converted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the cubic metres by the volume correction factor and the calorific value printed on your bill, then divide by 3.6. On 72 m³ at 1.02264 and 39.5 MJ per m³ that is 807.89 kWh, or 11.22 kWh per cubic metre. Cubic feet become cubic metres first (multiply by 0.0283168), and a US therm is 29.3071 kWh. Type the two constants your own bill shows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I did not read the meter on the first and last day of the bill.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The desk takes the closest reading on or before the start and the closest on or after the end, spreads the usage between them by days, and marks the result as interpolated. Readings of 07648 on 1 November and 08566 on 1 January span 61 days and 918 kWh, so a 30-day bill from 10 November to 10 December gets 451.4754 kWh and $168.14. The letter states that the figure is interpolated. If no reading sits outside the period, the check returns no data instead of guessing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How close must a bill be to count as matching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The desk treats a difference inside the larger of 0.50 in your currency or 1% of the expected amount as a match, because rounding on the printed units and each tax line can move a cent or two. On the $162.29 electric bill the tolerance is $1.62; on the $180.12 bill it is $1.80; on the $68.49 gas bill it is $0.68. Anything above the tolerance is flagged as over or under. This is the desk's rule, not a legal standard: your supplier may round differently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The bill was issued on an estimated reading. What does the check show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It compares the estimated usage with your own readings and says how far ahead the estimate is. On this December bill the estimate is 524 kWh against 482 kWh on the dial, 42 kWh ahead and $15.87 over; the estimate was priced correctly at the same tariff, so the whole gap is the 42 kWh. Suppliers usually true that up on the next actual reading, and the correction letter asks for a corrected bill or the difference credited."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a single rate, or a currency other than dollars?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Leave the threshold at zero and the whole usage is priced at the first rate. The standing charge is still added for each day and the tax percentage still applies to the subtotal. The desk takes 30 currencies including the Korean won, with no decimal places for won, yen and similar, and stores everything on the device. It does not read the meter photo, connect to a smart meter, or contact any supplier."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="https://kmisuk9999-stack.github.io/kKk/blog/">Offprint</a>
+    <nav aria-label="Site">
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">Blog</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">Hub</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">Store</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="article-head wrap">
+  <p class="kicker"><a href="https://kmisuk9999-stack.github.io/kKk/blog/" style="color:inherit;text-decoration:none">Money</a></p>
+  <h1>The meter is the receipt: 13 readings, 4,464 kWh, and the $15.87 an estimated bill added</h1>
+  <p class="standfirst">A household bill is a claim about one number on a dial, turned into money through five steps. Checking it needs inputs pinned to dates, a ledger that carries from month to month, and arithmetic that runs again to the same cent. Worked on a constructed house with thirteen electric readings, twelve months, 4,464 kWh, a gas meter read in m³ and three bills: two match to two cents, and one estimated bill is $15.87 over.</p>
+  <div class="article-meta">
+    <span>Published 1 January 2027</span>
+    <span>12 min read</span>
+    <span>meter ledger &middot; bill audit &middot; rollover &middot; m³ to kWh</span>
+  </div>
+</header>
+<div class="wrap"><div class="article">
+<h2>A bill is a claim about one number on a dial</h2>
+
+<p class="lede">Every meter bill runs the same five steps: the difference between two dial readings, a block tariff on the units, a standing charge for each day of the period, tax on the subtotal, and a total. The bill shows you the total. Checking it means running those five steps yourself from readings you made on a known date, with the rates printed on your own bill.</p>
+
+<p>That takes three things. The inputs have to be pinned: a date and a dial value for every reading, the tariff block and its threshold, the daily standing charge, the tax rate, and the number of days. The readings have to live in a ledger that survives month after month, because the usage on any bill is the gap between two rows and the row before it decides whether the dial rolled over. And the arithmetic has to be deterministic: the same numbers give the same cent every time you run it, so when a supplier asks how you got your figure you can show the seven lines that produced it.</p>
+
+<p>A chat reply has the method. It does not have the ledger, and it does not keep one. Ask again the next month and the earlier readings are gone from the thread. Change one dial value and the new answer is written fresh, with no tie to the one before it. A check you cannot re-run on the same rows is an opinion about a bill.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>What it uses</th><th>On the 1 December 2026 to 1 January 2027 electric bill</th></tr></thead>
+<tbody>
+<tr><td>1. Usage</td><td>Two dial readings and their dates</td><td>08566 on 1 January minus 08084 on 1 December = 482 kWh in 31 days</td></tr>
+<tr><td>2. Units price</td><td>First block, threshold, second block</td><td>300 kWh at $0.31 = $93.00, then 182 kWh at $0.36 = $65.52, total $158.52</td></tr>
+<tr><td>3. Standing charge</td><td>Days in the period</td><td>31 days at $0.42 = $13.02; subtotal $171.54</td></tr>
+<tr><td>4. Tax</td><td>Percentage on the subtotal</td><td>5% of $171.54 = $8.58</td></tr>
+<tr><td>5. Total</td><td>Subtotal plus tax</td><td>$180.12 expected</td></tr>
+</tbody>
+</table></div>
+
+<p>The example house in this guide is constructed, not a real customer: two meters, thirteen readings each, a two-block electricity tariff and a gas tariff priced per kWh after conversion from cubic metres. Every number below comes from the same engine that runs the free Rollover desk (one JavaScript file, its own 56 engine checks), so you can open the sample home in the page and watch each figure below come out of the same arithmetic.</p>
+
+<h2>Thirteen readings, 364 days, 4,464 kWh</h2>
+
+<p class="lede">The electric meter is a five-digit dial. The ledger starts on move-in day, 2 January 2026, at 04102, and ends on 1 January 2027 at 08566. Twelve monthly gaps add to 4,464 kWh over 364 days, an average of 12.264 kWh a day.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Reading date</th><th>Dial</th><th>Days since last</th><th>kWh used</th><th>kWh per day</th></tr></thead>
+<tbody>
+<tr><td>2 January 2026</td><td>04102</td><td>Move-in day</td><td>baseline</td><td>baseline</td></tr>
+<tr><td>1 February 2026</td><td>04508</td><td>30</td><td>406</td><td>13.533</td></tr>
+<tr><td>2 March 2026</td><td>04902</td><td>29</td><td>394</td><td>13.586</td></tr>
+<tr><td>1 April 2026</td><td>05240</td><td>30</td><td>338</td><td>11.267</td></tr>
+<tr><td>1 May 2026</td><td>05516</td><td>30</td><td>276</td><td>9.2</td></tr>
+<tr><td>1 June 2026</td><td>05790</td><td>31</td><td>274</td><td>8.839</td></tr>
+<tr><td>1 July 2026</td><td>06208</td><td>30</td><td>418</td><td>13.933</td></tr>
+<tr><td>1 August 2026</td><td>06695</td><td>31</td><td>487</td><td>15.71</td></tr>
+<tr><td>1 September 2026</td><td>07074</td><td>31</td><td>379</td><td>12.226</td></tr>
+<tr><td>1 October 2026</td><td>07380</td><td>30</td><td>306</td><td>10.2</td></tr>
+<tr><td>1 November 2026</td><td>07648</td><td>31</td><td>268</td><td>8.645</td></tr>
+<tr><td>1 December 2026</td><td>08084</td><td>30</td><td>436</td><td>14.533</td></tr>
+<tr><td>1 January 2027</td><td>08566</td><td>31</td><td>482</td><td>15.548</td></tr>
+</tbody>
+</table></div>
+
+<p>Each row is a subtraction: 04508 minus 04102 is 406, 04902 minus 04508 is 394, and so on to 08566 minus 08084 is 482. The days column counts the actual distance between the two dates, which runs from 29 to 31. The per-day figure is the column that shows the shape of the year: 8.645 kWh a day in November, 15.548 in December. The same average also prices the next month before the bill arrives: 12.264 kWh a day for 30 days is 367.92 kWh, which at the same tariff comes to $136.55 (300 kWh at $0.31 is $93.00, 67.92 kWh at $0.36 is $24.45, the standing charge is 30 days at $0.42 or $12.60, the subtotal is $130.05 and 5% tax adds $6.50).</p>
+
+<p>Keep a photo of the dial with each row, taken the day you write the reading down. The desk shrinks the photo and stores it in the browser's own database on the device; it does not read the digits from the photo and nothing is uploaded. The digits are the ones you type. A photo dated by the camera roll is still the cheapest answer to the first reply a supplier sends, which is to ask where your reading came from.</p>
+
+<h2>When the dial passes 99999, and when the meter is replaced</h2>
+
+<p class="lede">A lower reading than the one before has two possible causes, with different rules: the dial rolled past the top, or the meter was replaced and starts again at a small number.</p>
+
+<p>On a five-digit meter the dial runs from 00000 to 99999 and then turns to 00000. Read 99820 on 15 December 2026 and 00263 on 15 January 2027, and plain subtraction gives a negative number. Add one full turn of the dial, 100,000: 263 + 100,000 minus 99,820 is 443 kWh in 31 days. Priced on the same tariff that is 300 kWh at $0.31 ($93.00) and 143 kWh at $0.36 ($51.48), a units total of $144.48, a standing charge of 31 days at $0.42 ($13.02), a subtotal of $157.50, 5% tax of $7.88 and a total of $165.38. The row is marked as a rollover so nobody reads the 443 as a quiet month.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Dial rollover</th><th>Replaced meter</th></tr></thead>
+<tbody>
+<tr><td>What you see</td><td>Reading falls from near 99999 to a small number</td><td>Old meter ends, a new meter begins at a small number</td></tr>
+<tr><td>What the ledger does</td><td>Adds one full turn: 100,000 on a five-digit dial</td><td>That row is marked as a new meter; the chain starts again from it</td></tr>
+<tr><td>Worked example</td><td>99,820 on 15 Dec, 00,263 on 15 Jan = 443 kWh in 31 days</td><td>Old meter ends at 08566; new meter 00012 on 5 Jan, then 00390 on 5 Feb = 378 kWh in 31 days</td></tr>
+<tr><td>If it is handled wrong</td><td>Negative usage, or a bill that cannot be checked</td><td>Without the new-meter mark the gap 08566 to 00012 reads as 91,446 kWh in 4 days</td></tr>
+</tbody>
+</table></div>
+
+<p>The second failure is worth seeing. Without the new-meter mark, the engine treats 08566 to 00012 as a rollover: 12 plus 100,000 minus 8,566 is 91,446 kWh in 4 days, or 22,861.5 kWh a day. It flags the row as implausible (any single step above 90% of the dial, here 90,000) rather than hiding it, because the same figure could come from a mistyped digit. Treat the flag as a prompt to check the photo, then mark the row as a new meter if the meter really changed. With the mark in place, that row has no usage of its own, and 00012 to 00390 is the 378 kWh the new meter actually counted.</p>
+
+<h2>Gas: 72 m³ is not 72 kWh</h2>
+
+<p class="lede">A gas meter counts volume. The bill prices energy. On this house's December gas bill the meter moved 72 m³, and 72 m³ became 807.89 kWh before any money was worked out.</p>
+
+<p>The formula printed on a metric gas bill is m³ times a volume correction factor times the calorific value, divided by 3.6. In the United Kingdom the steps are prescribed in the Gas (Calculation of Thermal Energy) Regulations 1996: subtract the readings for the volume, multiply by the calorific value of the gas (a common example on bills is 39.5 MJ per m³, with transporters keeping it within 38 to 41 MJ per m³), multiply by 1.02264 to correct for temperature and pressure, and divide by 3.6 to reach kWh. On this bill's numbers: 72 m³ times 1.02264 times 39.5 MJ per m³, divided by 3.6, is 807.89 kWh. One cubic metre at those two constants is 11.2206 kWh.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Meter reading</th><th>Raw units</th><th>Converted</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Metric gas meter, 1 m³</td><td>1 m³</td><td>11.22 kWh</td><td>1 &times; 1.02264 &times; 39.5 &divide; 3.6</td></tr>
+<tr><td>December gas</td><td>72 m³</td><td>807.89 kWh</td><td>72 &times; 1.02264 &times; 39.5 &divide; 3.6, rounded to two decimals</td></tr>
+<tr><td>August gas</td><td>11 m³</td><td>123.43 kWh</td><td>the same two constants</td></tr>
+<tr><td>Imperial gas meter</td><td>80 ft³</td><td>25.42 kWh</td><td>80 &times; 0.0283168 = 2.265 m³, then the same formula</td></tr>
+<tr><td>US gas bill in therms</td><td>1 therm</td><td>29.3071 kWh</td><td>1 therm = 100,000 Btu; 1 Btu = 1,055.056 J (EIA, NIST)</td></tr>
+</tbody>
+</table></div>
+
+<p>What happens when the conversion is skipped is not subtle. Pricing 72 m³ as if it were 72 kWh at $0.07 gives $5.04 for the units, the 31-day standing charge of $8.68, a subtotal of $13.72, 5% tax of $0.69 and a total of $14.41. The converted bill is 807.89 kWh at $0.07 ($56.55), the same $8.68 standing charge, a $65.23 subtotal, $3.26 tax and $68.49. Skipping the conversion understates the bill by $54.08, almost five times too low. Read your own bill for the two constants it prints; they change by region and by period, and the desk takes the volume correction factor and calorific value you type.</p>
+
+<p>Across the year the gas meter moved 772 m³, which converts to 8,662.32 kWh over 364 days, an average of 23.798 kWh a day. A 30-day projection at the same tariff is 713.94 kWh and $61.30 (713.94 kWh at $0.07 is $49.98, 30 days at $0.28 is $8.40, subtotal $58.38, 5% tax $2.92). The August row shows the seasonal swing best: 11 m³, or 123.43 kWh, against December's 807.89 kWh.</p>
+
+<h2>Checking one bill, line by line: the $15.87 estimate</h2>
+
+<p class="lede">The sample home has three bills. The first is an actual-reading electric bill that matches to two cents. The second is an estimated electric bill that is 42 kWh and $15.87 over the dial. Follow the second one through every line.</p>
+
+<p>The bill covers 1 December 2026 to 1 January 2027, 31 days. The readings on those exact dates are 08084 and 08566, so the usage the meter shows is 482 kWh. The tariff has a first block of 300 kWh at $0.31, a second block at $0.36 above 300, a standing charge of $0.42 a day and 5% tax.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Line</th><th>Arithmetic</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>First block</td><td>300 kWh &times; $0.31</td><td>$93.00</td></tr>
+<tr><td>Second block</td><td>182 kWh &times; $0.36</td><td>$65.52</td></tr>
+<tr><td>Units total</td><td>482 kWh across two blocks</td><td>$158.52</td></tr>
+<tr><td>Standing charge</td><td>31 days &times; $0.42</td><td>$13.02</td></tr>
+<tr><td>Subtotal</td><td>$158.52 + $13.02</td><td>$171.54</td></tr>
+<tr><td>Tax</td><td>5% of $171.54</td><td>$8.58</td></tr>
+<tr><td>Expected total</td><td>$171.54 + $8.58</td><td>$180.12</td></tr>
+<tr><td>The bill says</td><td>524 kWh, marked estimated</td><td>$195.99</td></tr>
+<tr><td>Difference</td><td>524 minus 482 kWh; $195.99 minus $180.12</td><td>+42 kWh, +$15.87</td></tr>
+</tbody>
+</table></div>
+
+<p>Price the bill's own 524 kWh at the same tariff and the total comes out at exactly $195.99 (300 at $0.31 is $93.00, 224 at $0.36 is $80.64, units $173.64, standing $13.02, subtotal $186.66, tax $9.33). The supplier's arithmetic on its own numbers is right. The 42 kWh is the whole gap: it sits in the second block, so 42 times $0.36 is $15.12 before tax and $15.876 after 5%, which is the $15.87 difference once each line is rounded to the cent. An estimated bill gets the usage wrong while the tariff arithmetic stays right, and that is what the correction letter should say.</p>
+
+<p>The desk compares the difference with a tolerance: the larger of $0.50 or 1% of the expected amount. One percent of $180.12 is $1.80, so the tolerance is $1.80. A gap of $15.87 is far above it and the bill is marked as over. Because the bill was flagged as estimated, the check also records that the estimate is 42 kWh ahead of the reading, which is the number a supplier normally trues up on the next bill. If the gap had come out below the tolerance the bill would count as a match, since rounding on the printed units, the tariff lines and the tax line can each move a cent or two.</p>
+
+<h2>Two bills that match, and what a match allows</h2>
+
+<p class="lede">The same house, three bills: one estimated bill is over, and the other two match to two cents each. Side by side, the difference between a match and an overcharge is a single column.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Bill</th><th>Period and days</th><th>Your readings</th><th>Usage</th><th>Expected</th><th>Bill says</th><th>Gap</th><th>Tolerance</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Electric 1</td><td>1 Nov to 1 Dec 2026, 30 days</td><td>07648 to 08084</td><td>436 kWh</td><td>$162.29</td><td>436 kWh, $162.31</td><td>+$0.02</td><td>$1.62</td><td>Match</td></tr>
+<tr><td>Electric 2</td><td>1 Dec 2026 to 1 Jan 2027, 31 days</td><td>08084 to 08566</td><td>482 kWh</td><td>$180.12</td><td>524 kWh, $195.99 (estimated)</td><td>+42 kWh, +$15.87</td><td>$1.80</td><td>Over</td></tr>
+<tr><td>Gas</td><td>1 Dec 2026 to 1 Jan 2027, 31 days</td><td>01904 to 01976</td><td>72 m³ = 807.89 kWh</td><td>$68.49</td><td>808 kWh, $68.51</td><td>+0.11 kWh, +$0.02</td><td>$0.68</td><td>Match</td></tr>
+</tbody>
+</table></div>
+
+<p>The first electric bill is the plain case: 08084 minus 07648 is 436 kWh, which prices to $93.00 in the first block, $48.96 in the second (136 kWh at $0.36), $141.96 units, $12.60 standing for 30 days, a $154.56 subtotal, $7.73 tax and $162.29. The bill prints $162.31. The two cents can come from rounding the tax line differently; one percent of $162.29 is $1.62, which is larger than $0.50, so the tolerance is $1.62 and the bill matches.</p>
+
+<p>The gas bill shows the tolerance doing real work. The meter moved 72 m³, which converts to 807.89 kWh, and the bill prints 808 kWh, rounded to the nearest whole unit. Priced at $0.07 per kWh the expected total is $68.49 ($56.55 units, $8.68 standing, $65.23 subtotal, $3.26 tax) and the bill says $68.51. The unit gap is 0.11 kWh and the money gap is two cents, both inside the tolerance of $0.68 (1% of $68.49). A check that demanded an exact match would flag this bill over a rounding convention. One that ignored small differences would miss a real 10% overcharge.</p>
+
+<p>Two smaller checks sit inside the same comparison. With a flat rate instead of two blocks, the 482 kWh bill would come to $170.56 (482 at $0.31 is $149.42, standing $13.02, subtotal $162.44, tax $8.12), so the second block adds $9.56 to that month. And if a bill's money matches but the units printed beside it are more than half a unit away from what the reading shows, the desk adds a separate note: the total agrees while the printed usage does not, which usually means the supplier applied a credit or a different block threshold. Across the three bills the household summary reads three bills, two match, one over by $15.87, nothing under.</p>
+
+<h2>Readings that do not land on the bill dates</h2>
+
+<p class="lede">Suppliers do not always read the meter on the first and last day they print on the bill. When the nearest readings sit outside the period, the desk spreads the usage between them by days and marks the result as interpolated.</p>
+
+<p>Take a bill for 10 November to 10 December 2026, 30 days, on the electric meter whose readings are 07648 on 1 November and 08566 on 1 January. The closest reading on or before the start is 1 November; the closest on or after the end is 1 January. That spans 61 days and 918 kWh, so the share for a 30-day bill is 918 times 30 divided by 61, or 451.4754 kWh. Priced at the same tariff: 300 kWh at $0.31 is $93.00, 151.4754 kWh at $0.36 is $54.53, units $147.53, standing 30 days at $0.42 is $12.60, subtotal $160.13, 5% tax $8.01, total $168.14. A bill showing 451 kWh and $168.14 matches: the unit gap is 0.4754 kWh, the money gap is nothing, and the tolerance is $1.68.</p>
+
+<p>The label matters more than the total. The check marks the bill as interpolated and records both boundary readings with the note that neither date is exact. A letter built on an interpolated figure says so, because a supplier can rightly answer that nobody read the meter on 10 November. Where the ledger has no reading on or before the start, no reading on or after the end, or a meter reset between the two, the check returns no data instead of guessing. One reading and a photo fix it; a more creative estimate does not.</p>
+
+<h2>The letter carries the arithmetic, and you send it</h2>
+
+<p class="lede">When a bill is over, the desk drafts the correction letter in English or Korean from the same rows. It does not send anything to anyone.</p>
+
+<p>The letter for the December electric bill opens with the two readings and their dates: 1 December 2026, 08084 kWh; 1 January 2027, 08566 kWh. It states the usage and the days (482 kWh over 31 days), then repeats the arithmetic line by line: 300 kWh at 0.31 is 93.00, the further 182 kWh at 0.36 is 65.52, the standing charge for 31 days at 0.42 is 13.02, tax at 5% is 8.58, the total is 180.12. Next comes what the bill says, 524 kWh and $195.99, the difference, +42 kWh and +$15.87, and the fact that the bill was issued on an estimated reading. It asks for a corrected bill or the difference put on the next bill, offers the dated meter photos if the supplier wants them, and sets a reply date of 15 January 2027.</p>
+
+<p>That structure is the whole point of the ledger. A supplier's billing team can check seven numbers against the bill in under a minute. A message that says the bill seems too high gives them nothing to check. The desk can also print the audit sheet, export the readings as CSV, save a JSON backup of every meter and reading, and build a monthly calendar file so a reminder to read the dial arrives on the first of each month. The letter and its figures are only as good as the rows behind them, which is why the readings come first and the photo sits with each row.</p>
+
+<h2>Why re-runnable arithmetic is what a chat cannot hold</h2>
+
+<p class="lede">A bill check belongs in a desk because it has to survive twelve months and a disagreement with a supplier, and both need state that lasts and arithmetic that repeats. Multiplication is the easy part.</p>
+
+<p>Three tests separate a check from a paragraph of advice. First, pinned inputs: every reading is a date and a dial value, and the tariff is a block threshold, two rates, a daily standing charge and a tax percentage copied from the bill. Second, a ledger that persists: thirteen rows on the electric meter and thirteen on the gas meter, with the gap for each month being the difference between two of them. Third, a deterministic result: run the same rows again and the same cent comes out, and every line can be pointed at. The Rollover desk is one JavaScript file that runs in the tab, with 56 engine checks on its own test page; every figure in this guide was produced by running that file on the sample home rather than typed by hand.</p>
+
+<p>A chat reply gets the method right and fails the three tests. Close the thread and the ledger is gone. Ask next month and the model starts from the new numbers with no memory of the earlier rows. Change one digit and the reply is written again, with no way to show which line moved. That works for explaining what a standing charge is. For the letter you send when $15.87 is sitting in someone else's column, it fails: the value of that letter is that its numbers can be re-run by the person reading it.</p>
+
+<p>The second half is the habit. Write the dial down on the day you look at it, with a photo. Keep the reading even when the bill is right, because next month's gap starts from it. Type the rates from your own bill instead of trusting a remembered average. Then when a bill arrives, the check is a subtraction and five lines, and the reply, if there is one, is already written.</p>
+
+<h2>Questions</h2>
+
+<p class="lede">The eight questions that decide whether a check holds: what goes in, how the odd rows are handled, and what the result is allowed to claim.</p>
+
+<h3>What do I need before I can check a meter bill?</h3>
+<p>Three things: two dial readings with their dates, the tariff printed on the bill (first block, threshold, second block, daily standing charge and tax rate), and the first and last day of the bill period. Reading 08084 on 1 December and 08566 on 1 January gives 482 kWh in 31 days; the tariff then prices that 482 kWh to $180.12.</p>
+
+<h3>What happens when the dial rolls over?</h3>
+<p>When a reading is lower than the one before on the same meter, the dial passed 99999 and turned to 00000. Add one full turn of the dial, 100,000 on a five-digit meter, to the newer reading: 00,263 plus 100,000 minus 99,820 is 443 kWh in 31 days. Set the number of digits to match your meter; a six-digit dial turns at 1,000,000.</p>
+
+<h3>My meter was replaced. Why does the ledger show no usage for that row?</h3>
+<p>Because the new meter starts again at a small number and the old meter's last reading is not part of its count. Tick new meter on the first row of the new meter. Without that mark, 08566 followed by 00012 reads as a rollover of 91,446 kWh in 4 days; the desk flags any single step above 90% of the dial as implausible rather than hiding it, and the new-meter mark settles it.</p>
+
+<h3>My gas meter reads m³ but the bill is in kWh. How is that converted?</h3>
+<p>Multiply the cubic metres by the volume correction factor and the calorific value printed on your bill, then divide by 3.6. On 72 m³ at 1.02264 and 39.5 MJ per m³ that is 807.89 kWh, or 11.22 kWh per cubic metre. Cubic feet become cubic metres first (multiply by 0.0283168), and a US therm is 29.3071 kWh. Type the two constants your own bill shows.</p>
+
+<h3>I did not read the meter on the first and last day of the bill.</h3>
+<p>The desk takes the closest reading on or before the start and the closest on or after the end, spreads the usage between them by days, and marks the result as interpolated. Readings of 07648 on 1 November and 08566 on 1 January span 61 days and 918 kWh, so a 30-day bill from 10 November to 10 December gets 451.4754 kWh and $168.14. The letter states that the figure is interpolated. If no reading sits outside the period, the check returns no data instead of guessing.</p>
+
+<h3>How close must a bill be to count as matching?</h3>
+<p>The desk treats a difference inside the larger of 0.50 in your currency or 1% of the expected amount as a match, because rounding on the printed units and each tax line can move a cent or two. On the $162.29 electric bill the tolerance is $1.62; on the $180.12 bill it is $1.80; on the $68.49 gas bill it is $0.68. Anything above the tolerance is flagged as over or under. This is the desk's rule, not a legal standard: your supplier may round differently.</p>
+
+<h3>The bill was issued on an estimated reading. What does the check show?</h3>
+<p>It compares the estimated usage with your own readings and says how far ahead the estimate is. On this December bill the estimate is 524 kWh against 482 kWh on the dial, 42 kWh ahead and $15.87 over; the estimate was priced correctly at the same tariff, so the whole gap is the 42 kWh. Suppliers usually true that up on the next actual reading, and the correction letter asks for a corrected bill or the difference credited.</p>
+
+<h3>Can I use a single rate, or a currency other than dollars?</h3>
+<p>Leave the threshold at zero and the whole usage is priced at the first rate. The standing charge is still added for each day and the tax percentage still applies to the subtotal. The desk takes 30 currencies including the Korean won, with no decimal places for won, yen and similar, and stores everything on the device. It does not read the meter photo, connect to a smart meter, or contact any supplier.</p>
+
+
+<p>The Rollover desk is free and runs in the browser tab with no account. Load the sample home to see the thirteen readings and three bills in this guide, then add your own meter, type the rates from your own bill and check the next one that arrives. If the bill is a hospital or clinic bill rather than a meter bill, the <a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">line-by-line bill audit</a> follows the same habit on a different document.</p>
+
+<p class="note"><b>Sources and how the numbers were checked</b></p>
+<p class="note">Gas conversion: the Gas (Calculation of Thermal Energy) Regulations 1996 (SI 1996/439), as summarised in the Office for Product Safety and Standards and Ofgem guidance "Gas meter readings and bill calculation" (gov.uk, 10 June 2014): subtract the readings, convert cubic feet to cubic metres (0.0283), multiply by the calorific value on the bill (39.5 MJ per m³ in the guidance, transporters keeping it within 38 to 41 MJ per m³), multiply by 1.02264, then divide by 3.6 to reach kWh. The formula and its constants are UK billing rules; readers elsewhere should use the constants their own bill prints.</p>
+<p class="note">Units: the U.S. Energy Information Administration defines 1 therm as 100,000 Btu and gives 1 kWh as 3,412 Btu; NIST Special Publication 811 gives 1 Btu (International Table) as 1,055.056 J; so 1 therm = 29.3071 kWh. One cubic foot is 0.0283168466 cubic metres.</p>
+<p class="note">Arithmetic: every figure in this guide comes from work/daily-0101-revenue/calc_guide85.py, which runs the shipped Rollover engine (apps/rollover/core.js) in a headless browser against the sample home and asserts each printed value; output guide85-calc-0101.json. The engine's self-test page passes 56 of 56 checks. The house, its meters, readings, tariff, bills, supplier name and account number are a constructed example, not a real customer or a real bill. The tolerance rule (the larger of 0.50 in your currency or 1% of the expected amount) is this desk's rule for separating rounding from an overcharge, not a legal standard. This guide is general information: copy the rates, factor and calorific value from your own bill, and take a dispute to your supplier or regulator.</p>
+</div></div>
+
+
+<aside class="toolbox wrap" aria-label="Try the tool">
+  <p class="kicker">Free in the tab, no account</p>
+  <h2>Rollover: the meter ledger and bill audit</h2>
+  <p>Keep every dial reading with a dated photo on the device, count a dial rollover and a replaced meter, turn gas m³ into kWh with your own correction factor and calorific value, price the period with two blocks, a daily standing charge and tax, then check each bill line by line against your readings. When a bill is out, Rollover drafts the correction letter in English or Korean and prints the audit sheet. Open the sample home to see the thirteen readings and three bills in this guide.</p>
+  <a class="go" href="https://kmisuk9999-stack.github.io/kKk/apps/rollover/">Open the Rollover desk</a>
+  <p>The free desk needs no account and uploads nothing. If a bill is the other kind, the $19 <a href="https://kismet43.gumroad.com/l/itemize-kit">Itemize Kit</a> carries the same line-by-line habit to hospital bills: the eight kinds of error, EOB reconciliation, eight worked bills, seven letters and the proof pack. The <a href="https://kismet43.gumroad.com/l/halftone-all-access">$49 All-Access Bundle</a> collects all 17 working kits on the store. A 30-day refund on both, no questions.</p>
+</aside>
+
+<nav class="related wrap" aria-label="More guides">
+  <h2>Keep reading</h2>
+  <ul>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/hospital-bill-audit-dispute-letter/">Hospital bill errors: how to audit an itemized bill against your EOB, the federal clocks, and the six letters that get a correction<span>31 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/explanation-of-benefits-codes/">How to read an Explanation of Benefits: the allowed amount, the CO, PR and OA codes, and the errors that cost you money<span>47 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/unpaid-overtime-payslip-check/">Unpaid overtime: how to check your payslip, the four numbers that decide it, and the letter that gets it paid<span>27 min</span></a></li>
+    <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/posts/security-deposit-deductions-dispute/">The deduction, line by line: how to rebut a landlord's deposit statement, what each charge is worth after depreciation, and what small claims can order<span>14 min</span></a></li>
+  </ul>
+</nav>
+
+</article>
+</main>
+
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Offprint</b>
+      <p>Practical guides to the files people send and the money around them: documents, deadlines, pay, health costs and the letters that follow.</p>
+    </div>
+    <div>
+      <b>Tools</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/rollover/">Rollover: the meter ledger and bill audit.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/itemize/">Itemize: the hospital bill audit.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/apps/extra/">Extra: price the request before you do it.</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/hub/">All tools in one page</a>
+    </div>
+    <div>
+      <b>Elsewhere</b>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/">All guides</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/blog/feed.xml">RSS feed</a>
+      <a href="https://kmisuk9999-stack.github.io/kKk/store/">The store</a>
+    </div>
+    <p class="colophon">Written and built by hand. Static HTML and CSS: no cookies, no analytics, no third-party scripts. Not legal, medical or financial advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>
