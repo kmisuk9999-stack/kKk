@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy · Rollover</title>
+<meta name="description" content="What Rollover stores, where it stores it, and what it never does: no account, no upload, no analytics, no third-party scripts. Meter readings and photos stay on your device." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/rollover/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121014" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20270101a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Rollover · privacy</p>
+  <h1>Your meter ledger never leaves this device.</h1>
+  <p class="sub">Last updated 1 January 2027 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>Two things, both on your own device. First, the ledger: your meters, their tariffs and gas values, your readings with dates and notes, the bills you checked, your currency, language and the name and account number you type for the letter. It sits in this browser's local storage under the key <code>rollover.v1</code>. Second, the photos you choose to attach to readings: each one is shrunk to at most 900 pixels and kept in this browser's own IndexedDB database <code>rollover-photos</code>. Nothing else is stored: no cookie, no account, no analytics identifier.</p>
+
+  <h2>Where your ledger goes</h2>
+  <p>Nowhere. Rollover has no upload box and no server. Every number, letter, CSV, calendar file and printed sheet is made inside this browser tab. There is no database, no cloud backup and no endpoint that accepts anything from this page.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. After the page loads it makes no network requests; the letter, the audit sheet, the CSV and the .ics file are written by your own browser to your own device.</li>
+    <li>No analytics, no cookies, no advertising, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+    <li>No reading of your photo or your meter. The digits are typed by you; the photo is kept as evidence with the date you gave the reading. No OCR and no smart meter connection.</li>
+    <li>No fetching of tariffs, gas calorific values, prices or exchange rates. The numbers you enter are the numbers used.</li>
+    <li>No contact with any supplier, landlord, utility, ombudsman or authority. Nothing is filed or sent for you.</li>
+    <li>No sale or sharing of data. We cannot sell what we never receive.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>Clear all empties the ledger, the bills, the saved language and the photos kept in this browser.</li>
+    <li>Backup JSON saves the ledger (meters, readings, bills, settings) to a file you choose. Photos stay on the device and are not included in the backup.</li>
+    <li>Restore reads a Rollover backup file you pick and replaces the ledger in this browser with it.</li>
+    <li>Deleting a reading or a meter removes its photo from this device too. Clearing this site's data in your browser settings removes everything.</li>
+    <li>The service worker caches the page shell so the desk opens offline. It caches only code and styles, never your ledger or photos.</li>
+  </ul>
+
+  <h2>Outside the app</h2>
+  <p>Rollover is a ledger and a calculator on the readings, tariff, gas values and bill amounts you type. It does not verify your supplier's tariff and does not decide whether a bill is lawful; it shows the arithmetic your own numbers give. A difference within the larger of 0.50 in your currency or one percent of the expected amount is treated as matching, because suppliers round and count days differently. The desk is not legal or financial advice, is not affiliated with any utility, supplier or landlord, and does not promise that a supplier will correct a bill. Check the figures against your own bill before you send the letter.</p>
+
+  <div class="ko" lang="ko">
+    <h2>한국어</h2>
+    <p><strong>저장하는 것.</strong> 두 가지이며 모두 이 기기에만 있습니다. 첫째, 계량기·요금표·가스 값, 날짜와 메모가 붙은 검침, 점검한 청구서, 통화·언어, 요청서에 적을 이름과 고객 번호로 이루어진 원장이 브라우저 로컬 저장소의 <code>rollover.v1</code>에 들어갑니다. 둘째, 검침에 붙이기로 고른 사진은 긴 변 900픽셀 이하로 줄여 이 브라우저의 IndexedDB <code>rollover-photos</code>에 보관합니다. 쿠키, 계정, 분석 식별자는 없습니다.</p>
+    <p><strong>보내는 곳.</strong> 없습니다. Rollover에는 업로드 칸도 서버도 없습니다. 모든 숫자, 요청서, CSV, 달력 파일, 인쇄용 감사표는 이 브라우저 탭 안에서 만들어집니다.</p>
+    <p><strong>하지 않는 일.</strong> 페이지를 연 뒤에는 네트워크 요청을 하지 않습니다. 분석, 쿠키, 광고, 외부 스크립트, 외부 글꼴이 없습니다. 사진이나 계량기를 읽지 않고(숫자는 직접 입력, 사진은 증빙), 스마트 계량기에 연결하지 않습니다. 요금표나 가스 발열량을 조회하지 않으며, 어떤 공급자·집주인·기관에도 연락하거나 제출하지 않습니다.</p>
+    <p><strong>직접 정하는 것.</strong> 모두 지우기를 누르면 이 브라우저에 있는 원장, 청구서, 사진이 지워집니다. 백업 JSON은 원장을 파일로 저장하며 사진은 들어가지 않습니다. 백업 복원은 고른 파일로 이 브라우저의 원장을 바꿉니다. 검침·계량기를 지우면 그 사진도 지워지며, 브라우저의 사이트 데이터 삭제로 전부 지울 수 있습니다. 서비스 워커는 페이지 껍데기만 캐시하고 원장과 사진은 캐시하지 않습니다.</p>
+    <p><strong>앱 밖의 한계.</strong> Rollover는 직접 넣은 검침, 요금표, 가스 값, 청구 금액으로 계산하는 원장이자 계산기입니다. 공급자의 요금표를 확인하지 않으며 청구서의 적법성을 판단하지 않습니다. 통화 기준 0.50 또는 나와야 하는 금액의 1퍼센트 중 큰 값 안의 차이는 반올림과 날수 계산 차이를 감안해 맞는 것으로 봅니다. 법률·재무 자문이 아니고 어떤 공급자·집주인과도 무관하며, 공급자가 청구서를 정정할 것을 약속하지 않습니다. 요청서를 보내기 전에 본인 청구서와 숫자를 확인하세요.</p>
+  </div>
+
+  <a class="back" href="./index.html">← Rollover</a>
+</main>
+</body>
+</html>

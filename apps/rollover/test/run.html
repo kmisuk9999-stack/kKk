@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rollover: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 980px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Rollover: engine tests</h1>
+<p class="note">The meter ledger engine: dates, rollover of the dial, a replaced meter, gas m&#179; to kWh, two-block tariffs with standing charge and tax, the bill audit against your own readings, the letters in English and Korean, the CSV, the calendar file and backup validation.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.RolloverCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function near(a, b, eps, msg) { if (Math.abs(a - b) > (eps || 0.005)) throw new Error((msg || "expected near") + " " + b + ", got " + a); }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 240)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+  function hasDash(s, label) {
+    if (/[\u2012-\u2015\u2212]/.test(String(s))) throw new Error("dash found in " + (label || "text") + ": " + String(s).slice(0, 120));
+  }
+
+  var TODAY = "2027-01-01";
+
+  function meter(over) {
+    var m = C.newMeter("m1");
+    m.name = "Test meter";
+    m.kind = "electric"; m.unit = "kwh"; m.digits = 5;
+    m.rate = 0.31; m.rate2 = 0.36; m.threshold = 300; m.standing = 0.42; m.tax = 5;
+    m.readings = [];
+    if (over) Object.keys(over).forEach(function (k) { m[k] = over[k]; });
+    return m;
+  }
+  function rd(date, value, extra) {
+    var r = { id: "r" + date, date: date, value: value, note: "", photoId: null, reset: false };
+    if (extra) Object.keys(extra).forEach(function (k) { r[k] = extra[k]; });
+    return r;
+  }
+  function bill(over) {
+    var b = { id: "b1", meterId: "m1", supplier: "Northwind Energy", start: "2026-12-01", end: "2027-01-01", billed: "482", amount: "180.12", estimated: false, note: "" };
+    if (over) Object.keys(over).forEach(function (k) { b[k] = over[k]; });
+    return b;
+  }
+
+  /* ---------- dates ---------- */
+
+  t("validDate accepts a real date and rejects the rest", function () {
+    ok(C.validDate("2028-02-29")); ok(C.validDate("2027-01-01"));
+    ok(!C.validDate("2027-02-29")); ok(!C.validDate("2026-13-01")); ok(!C.validDate("2026-04-31"));
+    ok(!C.validDate("01-01-2027")); ok(!C.validDate("")); ok(!C.validDate(null));
+  });
+
+  t("addDays and daysBetween cross year ends and leap days", function () {
+    eq(C.addDays("2026-12-31", 1), "2027-01-01");
+    eq(C.addDays("2028-02-28", 1), "2028-02-29");
+    eq(C.addDays("2027-01-01", -14), "2026-12-18");
+    eq(C.daysBetween("2026-12-01", "2027-01-01"), 31);
+    eq(C.daysBetween("2026-11-01", "2026-12-01"), 30);
+    eq(C.daysBetween("2026-01-02", "2027-01-01"), 364);
+  });
+
+  t("fmtDate and fmtDateShort read the same in English and Korean", function () {
+    eq(C.fmtDate("2027-01-01", "en"), "1 January 2027");
+    eq(C.fmtDate("2027-01-01", "ko"), "2027년 1월 1일");
+    eq(C.fmtDate("bad", "en"), "-");
+    eq(C.fmtDateShort("2026-12-01"), "2026.12.01");
+  });
+
+  /* ---------- numbers and money ---------- */
+
+  t("parseReading keeps leading zeros, commas and up to four decimals", function () {
+    eq(C.parseReading("00123"), 123);
+    eq(C.parseReading("08084"), 8084);
+    eq(C.parseReading("123.45"), 123.45);
+    eq(C.parseReading("12,345"), 12345);
+    eq(C.parseReading(" 0.5 "), 0.5);
+    ok(isNaN(C.parseReading("-5"))); ok(isNaN(C.parseReading("12.12345"))); ok(isNaN(C.parseReading("abc"))); ok(isNaN(C.parseReading("")));
+  });
+
+  t("num reads tariffs with symbols and comma grouping", function () {
+    eq(C.num("$1,234.50"), 1234.5);
+    eq(C.num("0.31"), 0.31);
+    eq(C.num(5), 5);
+    ok(isNaN(C.num("abc")));
+  });
+
+  t("fmtNumber groups thousands and trims trailing zeros", function () {
+    eq(C.fmtNumber(1234567.891, 2), "1,234,567.89");
+    eq(C.fmtNumber(12.264, 2), "12.26");
+    eq(C.fmtNumber(482, 2), "482");
+    eq(C.fmtNumber(0, 1), "0");
+    eq(C.fmtNumber(-3.5, 1), "-3.5");
+  });
+
+  t("fmtMoney uses the currency symbol and zero decimals for KRW and JPY", function () {
+    eq(C.fmtMoney(180.12, "USD"), "$180.12");
+    eq(C.fmtMoney(1234.5, "EUR"), "€1,234.50");
+    eq(C.fmtMoney(12345, "KRW"), "₩12,345");
+    eq(C.fmtMoney(1234.6, "JPY"), "¥1,235");
+    eq(C.fmtMoney(-15.87, "USD"), "-$15.87");
+  });
+
+  /* ---------- meter units and gas conversion ---------- */
+
+  t("billUnit: a convertible gas meter is priced in kWh, everything else in its own unit", function () {
+    var g = meter({ kind: "gas", unit: "m3", convertGas: true });
+    eq(C.billUnit(g), "kwh");
+    g.convertGas = false; eq(C.billUnit(g), "m3");
+    var e = meter(); eq(C.billUnit(e), "kwh");
+    var w = meter({ kind: "water", unit: "m3" }); eq(C.billUnit(w), "m3");
+    var o = meter({ kind: "other", unit: "unit" }); eq(C.billUnit(o), "unit");
+  });
+
+  t("gas m³ to kWh uses factor × calorific value ÷ 3.6", function () {
+    var g = meter({ kind: "gas", unit: "m3", convertGas: true });
+    var b = C.toBill(g, 10);
+    ok(b.converted); eq(b.units, 112.21); eq(b.raw, 10);
+    eq(C.toBill(g, 72).units, 807.89);
+    eq(C.toBill(g, 0).units, 0);
+  });
+
+  t("gas ft³ becomes m³ first, and a non-converted meter is left alone", function () {
+    var g = meter({ kind: "gas", unit: "ft3", convertGas: true });
+    eq(C.toBill(g, 100).units, 31.77);
+    var g2 = meter({ kind: "gas", unit: "m3", convertGas: false });
+    var b = C.toBill(g2, 10);
+    eq(b.units, 10); ok(!b.converted);
+  });
+
+  t("the default gas constants are the published metric ones", function () {
+    eq(C.GAS_FACTOR, 1.02264); eq(C.GAS_CV, 39.5);
+    eq(C.TOL_ABS, 0.5); eq(C.TOL_PCT, 0.01); eq(C.UNIT_TOL, 0.5);
+  });
+
+  /* ---------- the ledger ---------- */
+
+  t("buildLedger: ordinary steps in kWh", function () {
+    var m = meter();
+    m.readings = [rd("2026-12-01", "08084"), rd("2027-01-01", "08566")];
+    var led = C.buildLedger(m);
+    eq(led.length, 2);
+    eq(led[0].raw, null); eq(led[0].bill, null);
+    eq(led[1].raw, 482); eq(led[1].bill, 482); eq(led[1].days, 31);
+    eq(led[1].perDay, 15.548);
+    ok(!led[1].rollover);
+  });
+
+  t("buildLedger: rollover at the top of the dial adds one full turn", function () {
+    var m = meter({ digits: 5 });
+    m.readings = [rd("2026-12-01", "99980"), rd("2027-01-01", "00034")];
+    var led = C.buildLedger(m);
+    eq(led[1].raw, 54); eq(led[1].bill, 54); ok(led[1].rollover); ok(!led[1].negative);
+  });
+
+  t("buildLedger: a reading flagged reset starts a new meter and is not a step", function () {
+    var m = meter();
+    m.readings = [rd("2026-10-01", "09000"), rd("2026-11-01", "00010", { reset: true }), rd("2026-12-01", "00410")];
+    var led = C.buildLedger(m);
+    eq(led[1].reset, true); eq(led[1].raw, null); eq(led[1].bill, null);
+    eq(led[2].raw, 400); eq(led[2].bill, 400); eq(led[2].days, 30);
+  });
+
+  t("buildLedger: a jump that is not a rollover is flagged implausible", function () {
+    var m = meter();
+    m.readings = [rd("2026-12-01", "00010"), rd("2027-01-01", "99990")];
+    var led = C.buildLedger(m);
+    eq(led[1].rollover, false); ok(led[1].implausible);
+  });
+
+  t("buildLedger: same day readings are kept with no per-day rate", function () {
+    var m = meter();
+    m.readings = [rd("2026-12-01", "08084"), rd("2026-12-01", "08100"), rd("2027-01-01", "08566")];
+    var led = C.buildLedger(m);
+    eq(led[1].days, 0); ok(led[1].sameDay); eq(led[1].perDay, null);
+    eq(led[2].days, 31); eq(led[2].raw, 466);
+  });
+
+  t("buildLedger sorts readings by date and keeps same-day order", function () {
+    var m = meter();
+    m.readings = [rd("2027-01-01", "08566"), rd("2026-12-01", "08084"), rd("2026-12-01", "08100")];
+    var led = C.buildLedger(m);
+    eq(led.map(function (r) { return r.date + "|" + r.value; }), ["2026-12-01|08084", "2026-12-01|08100", "2027-01-01|08566"]);
+  });
+
+  t("readingIssue names what is wrong with a draft reading", function () {
+    var m = meter();
+    m.readings = [rd("2026-12-01", "08084")];
+    eq(C.readingIssue(m, { date: "", value: "8084" }, m.readings), "date");
+    eq(C.readingIssue(m, { date: "2027-01-01", value: "abc" }, m.readings), "value");
+    eq(C.readingIssue(m, { date: "2027-01-01", value: "123456" }, m.readings), "range");
+    eq(C.readingIssue(m, { date: "2026-12-01", value: "08084" }, m.readings), "duplicate");
+    eq(C.readingIssue(m, { date: "2027-01-01", value: "08566" }, m.readings), "");
+  });
+
+  t("usageBetween handles a rollover and refuses impossible spans", function () {
+    var m = meter();
+    var u = C.usageBetween(m, rd("2026-12-01", "99980"), rd("2027-01-01", "00034"));
+    ok(u.ok); eq(u.raw, 54); eq(u.bill, 54); ok(u.rollover);
+    var bad = C.usageBetween(m, rd("2026-12-01", "00050"), rd("2027-01-01", "123456"));
+    ok(!bad.ok);
+  });
+
+  /* ---------- tariff ---------- */
+
+  t("costFor: flat rate with standing charge and tax", function () {
+    var c = C.costFor(400, 30, { rate: 0.31, rate2: 0.31, threshold: 0, standing: 0.42, tax: 5 });
+    eq(c.unitCost, 124); eq(c.standingCost, 12.6); eq(c.subtotal, 136.6); eq(c.taxCost, 6.83); eq(c.total, 143.43);
+    eq(c.secondUnits, 0);
+  });
+
+  t("costFor: a two-block tariff splits at the threshold", function () {
+    var c = C.costFor(400, 30, { rate: 0.31, rate2: 0.36, threshold: 300, standing: 0.42, tax: 5 });
+    eq(c.firstUnits, 300); eq(c.secondUnits, 100);
+    eq(c.unitCost, 129); eq(c.standingCost, 12.6); eq(c.subtotal, 141.6); eq(c.taxCost, 7.08); eq(c.total, 148.68);
+  });
+
+  t("costFor: below the threshold and with no tax", function () {
+    var c = C.costFor(200, 28, { rate: 0.31, rate2: 0.36, threshold: 300, standing: 0.42, tax: 0 });
+    eq(c.firstUnits, 200); eq(c.secondUnits, 0); eq(c.unitCost, 62); eq(c.standingCost, 11.76); eq(c.taxCost, 0); eq(c.total, 73.76);
+  });
+
+  t("costFor: empty or nonsense input gives zeros, not NaN", function () {
+    var c = C.costFor(NaN, 0, { rate: "x", rate2: "", threshold: "", standing: "", tax: "" });
+    eq(c.total, 0);
+    var c2 = C.costFor(100, 10, { rate: 0.2, rate2: 0.2, threshold: 0, standing: 0.5, tax: 10 });
+    eq(c2.total, 27.5);
+  });
+
+  /* ---------- checking a bill ---------- */
+
+  t("checkBill: sample electricity bill, actual reading, matches", function () {
+    var s = C.sampleState();
+    var m = s.meters[0];
+    var c = C.checkBill(m, s.bills[0]);
+    eq(c.status, "match");
+    eq(c.days, 30);
+    eq(c.expected.billUnits, 436);
+    eq(c.expected.cost, 162.29);
+    eq(c.expected.lines.firstUnits, 300); eq(c.expected.lines.secondUnits, 136);
+    eq(c.tolerance, 1.62);
+    eq(c.gap.units, 0); eq(c.gap.cost, 0.02);
+    eq(c.interpolated, false);
+    ok(c.boundary.start.exact && c.boundary.end.exact);
+    eq(c.messages, []);
+  });
+
+  t("checkBill: the estimated bill is over by 42 kWh and $15.87", function () {
+    var s = C.sampleState();
+    var c = C.checkBill(s.meters[0], s.bills[1]);
+    eq(c.status, "over");
+    eq(c.expected.billUnits, 482); eq(c.expected.cost, 180.12);
+    eq(c.gap.units, 42); eq(c.gap.cost, 15.87);
+    eq(c.estimated, true);
+    has(c.messages.join(","), "estimatedGap");
+  });
+
+  t("checkBill: sample gas bill in kWh matches the converted m³", function () {
+    var s = C.sampleState();
+    var c = C.checkBill(s.meters[1], s.bills[2]);
+    eq(c.status, "match");
+    eq(c.billUnit, "kwh");
+    eq(c.expected.billUnits, 807.89); eq(c.expected.cost, 68.49);
+    eq(c.gap.units, 0.11); eq(c.gap.cost, 0.02);
+    eq(c.boundary.end.value, "01976");
+  });
+
+  t("checkBill: a bill below the expected amount is under", function () {
+    var m = meter(); m.readings = [rd("2026-12-01", "08084"), rd("2027-01-01", "08566")];
+    var c = C.checkBill(m, bill({ amount: "160.00" }));
+    eq(c.status, "under"); eq(c.gap.cost, -20.12);
+  });
+
+  t("checkBill: the tolerance is the larger of 0.5 and one percent", function () {
+    var m = meter(); m.readings = [rd("2026-12-01", "08084"), rd("2027-01-01", "08566")];
+    eq(C.checkBill(m, bill({ amount: "180.12" })).tolerance, 1.8);
+    eq(C.checkBill(m, bill({ amount: "181.92" })).status, "match");
+    eq(C.checkBill(m, bill({ amount: "181.93" })).status, "over");
+    eq(C.checkBill(m, bill({ amount: "178.32" })).status, "match");
+    eq(C.checkBill(m, bill({ amount: "178.31" })).status, "under");
+  });
+
+  t("checkBill: money matches but the printed units differ, the desk says so", function () {
+    var m = meter(); m.readings = [rd("2026-12-01", "08084"), rd("2027-01-01", "08566")];
+    var c = C.checkBill(m, bill({ billed: "400", amount: "180.12" }));
+    eq(c.status, "match"); eq(c.gap.units, -82);
+    has(c.messages.join(","), "unitsDiffer");
+  });
+
+  t("checkBill: an estimated bill that agrees with the readings raises no flag", function () {
+    var m = meter(); m.readings = [rd("2026-12-01", "08084"), rd("2027-01-01", "08566")];
+    var c = C.checkBill(m, bill({ estimated: true }));
+    eq(c.status, "match"); eq(c.estimated, true);
+    lacks(c.messages.join(","), "estimatedGap");
+  });
+
+  t("checkBill: readings farther apart than the bill are spread by the day", function () {
+    var m = meter(); m.readings = [rd("2026-11-01", "07648"), rd("2026-12-01", "08084"), rd("2027-01-01", "08566")];
+    var c = C.checkBill(m, bill({ start: "2026-11-15", end: "2026-12-15", billed: "451.48", amount: "0" }));
+    ok(c.interpolated);
+    eq(c.days, 30);
+    eq(c.expected.billUnits, 451.4754); eq(C.fmtNumber(c.expected.billUnits, 2), "451.48");
+    has(c.messages.join(","), "interpolated");
+    eq(c.boundary.start.date, "2026-11-01"); eq(c.boundary.end.date, "2027-01-01");
+    eq(c.boundary.start.exact, false); eq(c.boundary.end.exact, false);
+  });
+
+  t("checkBill: no reading before the period says no-data noStart", function () {
+    var m = meter(); m.readings = [rd("2027-01-05", "08566")];
+    var c = C.checkBill(m, bill());
+    eq(c.status, "no-data"); eq(c.reason, "no-start"); has(c.messages.join(","), "noStart");
+  });
+
+  t("checkBill: no reading at or after the period end says no-data noEnd", function () {
+    var m = meter(); m.readings = [rd("2026-12-01", "08084"), rd("2026-12-20", "08300")];
+    var c = C.checkBill(m, bill());
+    eq(c.status, "no-data"); eq(c.reason, "no-end");
+  });
+
+  t("checkBill: a replaced meter inside the period cannot be compared", function () {
+    var m = meter(); m.readings = [rd("2026-12-01", "08084"), rd("2026-12-15", "00010", { reset: true }), rd("2027-01-01", "00400")];
+    var c = C.checkBill(m, bill());
+    eq(c.status, "no-data"); eq(c.reason, "reset"); has(c.messages.join(","), "resetBetween");
+  });
+
+  t("checkBill: one reading covering the whole period is not enough", function () {
+    var m = meter(); m.readings = [rd("2026-11-01", "07648")];
+    var c = C.checkBill(m, bill());
+    eq(c.status, "no-data"); eq(c.reason, "no-end");
+  });
+
+  t("checkBill: bad dates, a zero span and an empty bill are invalid", function () {
+    var m = meter(); m.readings = [rd("2026-12-01", "08084"), rd("2027-01-01", "08566")];
+    eq(C.checkBill(m, bill({ start: "2027-01-01", end: "2026-12-01" })).status, "invalid");
+    eq(C.checkBill(m, bill({ start: "2027-01-01", end: "2026-12-01" })).reason, "span");
+    eq(C.checkBill(m, bill({ start: "x" })).reason, "dates");
+    eq(C.checkBill(m, bill({ billed: "", amount: "" })).reason, "empty");
+    eq(C.checkBill(m, null).reason, "dates");
+  });
+
+  t("checkBill: with no unit rate the desk compares units only", function () {
+    var m = meter({ rate: 0 });
+    m.readings = [rd("2026-12-01", "08084"), rd("2027-01-01", "08566")];
+    var c = C.checkBill(m, bill({ billed: "500", amount: "99.00" }));
+    eq(c.status, "over"); eq(c.gap.units, 18); eq(c.gap.cost, null);
+    eq(c.expected.cost, undefined);
+    eq(c.tolerance, 0.5);
+    has(c.messages.join(","), "noTariff");
+  });
+
+  t("checkBill: rollover inside the period is reported", function () {
+    var m = meter(); m.readings = [rd("2026-12-01", "99980"), rd("2027-01-01", "00034")];
+    var c = C.checkBill(m, bill({ billed: "54", amount: "31.25" }));
+    has(c.messages.join(","), "rollover");
+    eq(c.expected.billUnits, 54);
+    eq(c.expected.cost, 31.25);
+    eq(c.gap.cost, 0);
+    eq(c.status, "match");
+  });
+
+  /* ---------- summary and projection ---------- */
+
+  t("meterSummary adds the ledger between readings, ignoring resets", function () {
+    var s = C.sampleState();
+    var sum = C.meterSummary(s.meters[0]);
+    eq(sum.count, 13); eq(sum.stepped, 12);
+    eq(sum.totalBillUnits, 4464); eq(sum.totalDays, 364);
+    eq(sum.averagePerDay, 12.264);
+    eq(sum.lastDate, "2027-01-01"); eq(sum.lastValue, "08566");
+    eq(sum.lastDeltaBill, 482); eq(sum.lastDays, 31); eq(sum.lastPerDay, 15.548);
+  });
+
+  t("projection: the next 30 days at the average daily use and this tariff", function () {
+    var s = C.sampleState();
+    var p = C.projection(s.meters[0]);
+    eq(p.units, 367.92); eq(p.cost, 136.55);
+    eq(p.lines.firstUnits, 300); eq(p.lines.secondUnits, 67.92);
+    eq(C.projection(meter()), null);
+  });
+
+  t("auditSummary counts matches, over and under bills and the money", function () {
+    var s = C.sampleState();
+    var a = C.auditSummary(s, TODAY);
+    eq(a.meters, 2); eq(a.readings, 26); eq(a.bills, 3);
+    eq(a.match, 2); eq(a.over, 1); eq(a.under, 0); eq(a.open, 0);
+    eq(a.overTotal, 15.87); eq(a.underTotal, 0);
+  });
+
+  /* ---------- letters and sheets ---------- */
+
+  t("the English letter carries the readings, the arithmetic and a 14-day reply date", function () {
+    var s = C.sampleState();
+    var res = C.checkBill(s.meters[0], s.bills[1]);
+    var txt = C.buildLetter(s.meters[0], s.bills[1], res, "en", { name: "Sam Rivera", account: "4001-8823-19", date: TODAY, currency: "USD" });
+    has(txt, "Northwind Energy");
+    has(txt, "1 December 2026 to 1 January 2027");
+    has(txt, "300 kWh at 0.31 = $93.00");
+    has(txt, "182 kWh at 0.36 = $65.52");
+    has(txt, "Standing charge 31 days at 0.42 = $13.02");
+    has(txt, "Tax 5% = $8.58");
+    has(txt, "Total $180.12");
+    has(txt, "Your bill shows 524 kWh and $195.99");
+    has(txt, "The difference is +42 kWh (+$15.87)");
+    has(txt, "estimated reading");
+    has(txt, "15 January 2027");
+    has(txt, "Sam Rivera");
+    hasDash(txt, "EN letter");
+  });
+
+  t("the Korean letter says the same things", function () {
+    var s = C.sampleState();
+    var res = C.checkBill(s.meters[0], s.bills[1]);
+    var txt = C.buildLetter(s.meters[0], s.bills[1], res, "ko", { name: "김하늘", account: "4001-8823-19", date: TODAY, currency: "USD" });
+    has(txt, "청구서 정정 요청");
+    has(txt, "300 kWh × 0.31 = $93.00");
+    has(txt, "기본료 31일 × 0.42 = $13.02");
+    has(txt, "세금 5% = $8.58");
+    has(txt, "합계 $180.12");
+    has(txt, "청구서에는 524 kWh, $195.99이 적혀 있습니다");
+    has(txt, "차이는 +42 kWh (+$15.87)입니다");
+    has(txt, "추정 검침");
+    has(txt, "2027년 1월 15일");
+    has(txt, "김하늘");
+    hasDash(txt, "KO letter");
+  });
+
+  t("a letter with no boundary readings asks for the usage to be confirmed, without amounts", function () {
+    var m = meter(); m.readings = [];
+    var b = bill();
+    var res = C.checkBill(m, b);
+    var en = C.buildLetter(m, b, res, "en", { date: TODAY });
+    has(en, "Please confirm the usage you billed");
+    has(en, "[Your name]");
+    lacks(en, "Your bill shows");
+    var ko = C.buildLetter(m, b, res, "ko", { date: TODAY });
+    has(ko, "청구서에 적힌 사용량을 확인해 주시고");
+    has(ko, "[이름]");
+    hasDash(en + ko, "no-data letters");
+  });
+
+  t("an interpolated bill says so in the letter", function () {
+    var m = meter(); m.readings = [rd("2026-11-01", "07648"), rd("2026-12-01", "08084"), rd("2027-01-01", "08566")];
+    var b = bill({ start: "2026-11-15", end: "2026-12-15", billed: "451.48", amount: "148.68" });
+    var res = C.checkBill(m, b);
+    var en = C.buildLetter(m, b, res, "en", { date: TODAY });
+    has(en, "spread between my two readings by the number of days");
+    var ko = C.buildLetter(m, b, res, "ko", { date: TODAY });
+    has(ko, "일수 비율로 나눠 계산했습니다");
+  });
+
+  t("the gas letter quotes the converted kWh, not the cubic metres", function () {
+    var s = C.sampleState();
+    var res = C.checkBill(s.meters[1], s.bills[2]);
+    var txt = C.buildLetter(s.meters[1], s.bills[2], res, "en", { date: TODAY, currency: "USD" });
+    has(txt, "807.89 kWh");
+    has(txt, "808 kWh");
+    lacks(txt, "807.89 m³");
+  });
+
+  t("summaryLines gives a short shareable ledger line per meter", function () {
+    var s = C.sampleState();
+    var en = C.summaryLines(s, "en").join("\n");
+    has(en, "26 readings, 2 meters, 3 bills checked");
+    has(en, "Home electricity: last 1 January 2027 08566 kWh, average 12.26 kWh a day");
+    has(en, "Billed above my readings: $15.87");
+    hasDash(en, "EN summary");
+    var ko = C.summaryLines(s, "ko").join("\n");
+    has(ko, "계량기 기록: 26개, 계량기 2개, 청구서 점검 3건");
+    has(ko, "청구서에서 더 나온 금액 합계: $15.87");
+    hasDash(ko, "KO summary");
+  });
+
+  /* ---------- CSV ---------- */
+
+  t("csvReadings is a BOM-prefixed CSV with one row per reading", function () {
+    var s = C.sampleState();
+    var csv = C.csvReadings(s.meters[0]);
+    eq(csv.slice(0, 1), "\ufeff");
+    var lines = csv.slice(1).trim().split("\r\n");
+    eq(lines.length, 14);
+    has(lines[0], "date,reading,unit,used_raw,raw_unit,used_billed,billed_unit,days,per_day,rollover,reset,note");
+    has(lines[1], "2026-01-02,04102,kWh,,kWh,,kWh,,,,,Move-in day");
+    has(lines[2], "2026-02-01,04508,kWh,406,kWh,406,kWh,30,13.533,,,");
+  });
+
+  t("csvReadings marks rollover and reset rows and escapes commas", function () {
+    var m = meter();
+    m.readings = [rd("2026-12-01", "99980", { note: "before, the swap" }), rd("2027-01-01", "00034"), rd("2027-02-01", "00010", { reset: true })];
+    var lines = C.csvReadings(m).slice(1).trim().split("\r\n");
+    has(lines[1], "\"before, the swap\"");
+    has(lines[2], ",54,kWh,54,kWh,31,");
+    has(lines[2], ",yes,,");
+    has(lines[3], ",,,yes,");
+  });
+
+  /* ---------- calendar ---------- */
+
+  t("buildIcs makes 12 all-day reading reminders per meter with a one-day alarm", function () {
+    var s = C.sampleState();
+    var ics = C.buildIcs(s, TODAY, 12);
+    ok(ics.endsWith("\r\n"));
+    eq((ics.match(/BEGIN:VEVENT/g) || []).length, 24);
+    eq((ics.match(/BEGIN:VCALENDAR/g) || []).length, 1);
+    has(ics, "DTSTART;VALUE=DATE:20270201");
+    has(ics, "DTEND;VALUE=DATE:20270202");
+    has(ics, "DTSTART;VALUE=DATE:20280101");
+    has(ics, "TRIGGER:-P1D");
+    has(ics, "SUMMARY:Read the Home electricity meter");
+    has(ics, "UID:rollover-20270101-m-electric-20270201@kmisuk9999-stack.github.io");
+    ok(ics.indexOf("\n") > 0);
+    eq(ics.replace(/\r\n/g, "").indexOf("\n"), -1, "bare LF found");
+  });
+
+  t("buildIcs clamps the day to the month and folds long UTF-8 lines", function () {
+    var m = meter({ name: "가스 계량기 앞쪽 창고" });
+    m.readings = [rd("2026-12-31", "08084")];
+    var st = C.emptyState(); st.meters = [m];
+    var ics = C.buildIcs(st, TODAY, 3);
+    has(ics, "DTSTART;VALUE=DATE:20270228");
+    ok(ics.indexOf("\r\n ") > 0, "no folded line");
+    ics.split("\r\n").forEach(function (line) {
+      ok(new TextEncoder().encode(line).length <= 75, "line over 75 bytes: " + line.slice(0, 40));
+    });
+    has(ics, "SUMMARY:Read the");
+    eq(C.buildIcs(C.emptyState(), TODAY, 12), "");
+  });
+
+  /* ---------- state ---------- */
+
+  t("summaries and letters never contain en or em dashes", function () {
+    var s = C.sampleState();
+    hasDash(JSON.stringify(C.auditSummary(s, TODAY)), "audit");
+    hasDash(C.csvReadings(s.meters[0]), "csv");
+    s.bills.forEach(function (b) {
+      var m = s.meters.filter(function (x) { return x.id === b.meterId; })[0];
+      var res = C.checkBill(m, b);
+      hasDash(C.buildLetter(m, b, res, "en", { date: TODAY, currency: "USD" }), "letter en");
+      hasDash(C.buildLetter(m, b, res, "ko", { date: TODAY, currency: "USD" }), "letter ko");
+    });
+  });
+
+  t("sanitizeState caps, cleans and drops impossible records", function () {
+    var raw = {
+      lang: "fr", currency: "XXX", profile: { name: " A—B ", account: "1" },
+      meters: [],
+      bills: []
+    };
+    for (var i = 0; i < 20; i++) {
+      raw.meters.push({ id: "m" + i, name: "M" + i, kind: "electric", unit: "kwh", digits: 5, rate: 0.3, readings: [rd("2026-12-01", "00100"), rd("2026-12-01", "00100"), rd("bad", "200"), rd("2027-01-01", "999999")] });
+    }
+    raw.bills.push({ id: "b1", meterId: "m0", start: "2026-12-01", end: "2027-01-01", billed: "1", amount: "1" });
+    raw.bills.push({ id: "b2", meterId: "nope", start: "2026-12-01", end: "2027-01-01", billed: "1", amount: "1" });
+    raw.bills.push({ id: "b3", meterId: "m0", start: "bad", end: "2027-01-01", billed: "1", amount: "1" });
+    var s = C.sanitizeState(raw);
+    eq(s.lang, "en"); eq(s.currency, "USD"); eq(s.profile.name, "A-B");
+    eq(s.meters.length, 12);
+    eq(s.meters[0].readings.length, 1);
+    eq(s.bills.length, 1); eq(s.bills[0].id, "b1");
+    eq(C.sanitizeState(null).meters.length, 0);
+    eq(C.sanitizeState({ meters: [{ id: "a" }, { id: "a" }] }).meters[1].id, "ax");
+  });
+
+  t("the sample survives a sanitise round trip unchanged", function () {
+    var s = C.sampleState();
+    eq(C.sanitizeState(JSON.parse(JSON.stringify(s))), s);
+  });
+
+  t("importState refuses bad JSON and the wrong shape, and accepts a ledger", function () {
+    eq(C.importState("not json").ok, false);
+    eq(C.importState("not json").error, "json");
+    eq(C.importState("{\"hello\":1}").ok, false);
+    eq(C.importState("{\"hello\":1}").error, "shape");
+    var s = C.sampleState();
+    var r = C.importState(JSON.stringify(s));
+    ok(r.ok); eq(r.state.meters.length, 2); eq(r.state.bills.length, 3);
+    eq(r.state.meters[0].readings.length, 13);
+  });
+
+  t("emptyState is schema 1 with the USD default and no meters", function () {
+    var e = C.emptyState();
+    eq(e.v, 1); eq(e.currency, "USD"); eq(e.lang, "en"); eq(e.meters, []); eq(e.bills, []);
+    eq(C.kindLabel("gas", "ko"), "가스"); eq(C.unitLabel("m3", "en"), "m³"); eq(C.unitLabel("l", "ko"), "L");
+  });
+
+  /* ---------- report ---------- */
+
+  var passed = results.filter(function (r) { return r.ok; }).length;
+  var failed = results.length - passed;
+  var tbody = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td"); td1.textContent = String(i + 1);
+    var td2 = document.createElement("td"); td2.textContent = r.name;
+    var td3 = document.createElement("td"); td3.className = r.ok ? "pass" : "fail"; td3.textContent = r.ok ? "PASS" : ("FAIL: " + r.detail);
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tbody.appendChild(tr);
+  });
+  document.getElementById("summary").textContent = passed + "/" + results.length + " passed" + (failed ? " (" + failed + " failed)" : "");
+  window.__TEST_RESULTS__ = { passed: passed, total: results.length, results: results };
+})();
+</script>
+</body>
+</html>

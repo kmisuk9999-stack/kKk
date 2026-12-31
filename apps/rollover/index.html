@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Rollover: your meter is the receipt. Make the bill match it.</title>
+<meta name="description" content="A household meter ledger and bill audit that runs in your browser. Write down the dial, keep a photo of it, set your tariff (two blocks, standing charge, tax), let gas m³ turn into kWh, and check each bill against your own readings. Rollover of the dial and a replaced meter are handled. Drafts the correction letter in English or Korean, exports a PDF audit sheet, CSV, backup and monthly .ics reminders. Free, no account, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/rollover/" />
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121014" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Rollover" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Rollover: your meter is the receipt. Make the bill match it." />
+<meta property="og:description" content="Write down the dial, keep a photo, set your tariff. Rollover turns your readings into the expected bill, checks the bill you were sent line by line, and drafts the letter when it does not add up. Free, in the tab, nothing uploaded." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/rollover/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/rollover/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Rollover: the meter ledger and bill audit" />
+<meta name="twitter:description" content="Gas m³ to kWh, dial rollover, two-block tariffs, standing charge and tax. Your readings against the bill, line by line, with a correction letter. No upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/rollover/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20270101a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rollover",
+  "alternateName": "Rollover: the meter ledger and bill audit",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/rollover/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "description": "A household meter ledger and bill audit in the browser: readings in the meter's own unit with a photo, dial rollover and replaced meters, gas m³ to kWh, a two-block tariff with standing charge and tax, a bill-by-bill check against your readings, a correction letter in English and Korean, CSV, backup and monthly calendar reminders. Nothing is uploaded.",
+  "featureList": [
+    "Meter readings ledger with a photo per reading, stored on the device",
+    "Dial rollover and replaced meters handled explicitly",
+    "Gas m³ or ft³ converted to kWh with volume correction factor and calorific value",
+    "Two-block tariff, standing charge by the day, tax",
+    "Bill audit: expected usage and amount against the bill, tolerance and estimated-reading flag",
+    "Correction letter in English and Korean",
+    "Printable audit sheet, CSV, JSON backup and .ics monthly reminders"
+  ],
+  "offers": { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Halftone Studio", "url": "https://kmisuk9999-stack.github.io/kKk/hub/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Does Rollover send my readings or photos anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every number, letter, CSV and calendar file is made inside this browser tab. Photos of the dial are shrunk and kept in this browser's own database on your device. There is no account, no analytics, no cookie and no upload." } },
+    { "@type": "Question", "name": "What happens when the dial rolls over?", "acceptedAnswer": { "@type": "Answer", "text": "When a reading is lower than the one before, Rollover adds one full turn of the dial: 100,000 for a five-digit meter. Set the number of digits to match your meter. If the meter was replaced, tick replaced meter on the first reading and the ledger starts again from that number." } },
+    { "@type": "Question", "name": "My gas meter reads m³ but the bill is in kWh. How is that converted?", "acceptedAnswer": { "@type": "Answer", "text": "The desk uses the formula printed on most metric gas bills: m³ × volume correction factor × calorific value ÷ 3.6 = kWh. The defaults are 1.02264 and 39.5 MJ per m³. Type the two numbers your own bill shows and the conversion follows them. Cubic feet are turned into cubic metres first." } },
+    { "@type": "Question", "name": "I did not read the meter on the first and last day of the bill.", "acceptedAnswer": { "@type": "Answer", "text": "Rollover takes the closest reading on or before the start and the closest reading on or after the end, and spreads the usage between them by the number of days. The result is marked as interpolated, on screen and in the letter, so nobody mistakes it for an exact read." } },
+    { "@type": "Question", "name": "How close must the bill be to count as matching?", "acceptedAnswer": { "@type": "Answer", "text": "A difference within the larger of 0.50 in your currency or one percent of the expected amount is treated as matching, because rounding and a slightly different tariff can explain that much. Anything above it is flagged as overcharged or undercharged." } },
+    { "@type": "Question", "name": "Can it check a bill issued on an estimated reading?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tick estimated bill and Rollover compares the estimated usage with your own readings and says by how many units and how much the estimate is ahead. That is the amount the supplier usually puts right on the next bill." } },
+    { "@type": "Question", "name": "What tariffs can I enter?", "acceptedAnswer": { "@type": "Answer", "text": "One unit rate, or a first block of units at one rate and the rest at a second rate (type the threshold and the second rate). A standing charge is added for each day of the bill, then tax as a percentage. For a flat rate leave the threshold at zero." } },
+    { "@type": "Question", "name": "Does the desk read my meter photo or contact my supplier?", "acceptedAnswer": { "@type": "Answer", "text": "No. The photo is evidence for you, with the date you gave the reading; the digits are typed by you. Rollover does not read the photo, does not connect to a smart meter, and does not send anything to any supplier, landlord or authority." } }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the meter desk" data-ko="계량기 데스크로">Skip to the meter desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Rollover">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="8" width="24" height="16" rx="3" />
+        <path d="M8.5 12.5h3v7h-3zM14.5 12.5h3v7h-3zM20.5 12.5h3v7h-3z" />
+        <path d="M4 18.5h24" />
+      </svg>
+      <span>Rollover</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · readings and photos stay on this device" data-ko="무료 · 계정 없음 · 기록과 사진은 이 기기에만">Free · no account · readings and photos stay on this device</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#6d2a4a" data-paper="#f6f3ee" data-ink-dark="#d79bb8" data-paper-dark="#121014" data-alpha="0.22" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The meter ledger and bill audit" data-ko="계량기 원장과 청구서 검산">The meter ledger and bill audit</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="Your meter is the receipt. Make the bill match it." data-ko="계량기가 곧 영수증입니다. 청구서가 그 숫자와 맞는지 확인하세요.">Your meter is the receipt. Make the bill match it.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="A supplier reads a number off your meter, turns it into units, splits the units across a tariff block, adds a standing charge for every day, adds tax, and sends you the total. Most of us see only the total. Rollover keeps your readings in a ledger, with a photo of the dial for each one, converts gas m³ into kWh, and checks each bill line by line against what the meter actually did. When the bill does not add up, it writes the correction letter. Nothing leaves this tab." data-ko="공급자는 계량기 숫자를 읽어 사용량으로 바꾸고, 구간 요금으로 나누고, 하루치 기본료를 더하고, 세금을 얹어 총액만 보내옵니다. 대부분은 그 총액만 봅니다. Rollover는 계량기 숫자를 사진과 함께 원장에 쌓고, 가스 m³를 kWh로 바꾸며, 계량기가 실제로 움직인 양과 청구서를 한 줄씩 맞춰 봅니다. 맞지 않으면 정정 요청서를 씁니다. 아무것도 이 탭 밖으로 나가지 않습니다.">A supplier reads a number off your meter, turns it into units, splits the units across a tariff block, adds a standing charge for every day, adds tax, and sends you the total. Most of us see only the total. Rollover keeps your readings in a ledger, with a photo of the dial for each one, converts gas m³ into kWh, and checks each bill line by line against what the meter actually did. When the bill does not add up, it writes the correction letter. Nothing leaves this tab.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open the meter desk" data-ko="계량기 데스크 열기">Open the meter desk</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#how" data-en="See how a bill is checked" data-ko="청구서 검산 방법 보기">See how a bill is checked</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no upload · works offline · the sample home is made up." data-ko="무료 · 계정 없음 · 업로드 없음 · 오프라인 동작 · 표본 가구는 지어낸 것입니다.">Free · no account · no upload · works offline · the sample home is made up.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="hero__facts" data-sx-reveal>
+      <div>
+        <b>× 1.02264 × CV ÷ 3.6</b>
+        <span data-en="A gas meter reads m³ and the bill is priced in kWh. Rollover applies the volume correction factor and the calorific value your own bill prints, so 72 m³ becomes 807.89 kWh instead of 72." data-ko="가스 계량기는 m³로 읽지만 청구서는 kWh로 값을 매깁니다. Rollover는 청구서에 적힌 부피 보정 계수와 발열량을 적용해 72 m³를 그대로 72가 아니라 807.89 kWh로 바꿉니다.">A gas meter reads m³ and the bill is priced in kWh. Rollover applies the volume correction factor and the calorific value your own bill prints, so 72 m³ becomes 807.89 kWh instead of 72.</span>
+      </div>
+      <div>
+        <b>300 + 182</b>
+        <span data-en="A first block of units at one rate, the rest at another, a standing charge for each day of the bill, and tax on top. Rollover writes the whole sum out line by line and puts it beside the amount on the bill." data-ko="처음 구간은 한 요율, 나머지는 다른 요율, 청구 기간의 날수만큼 기본료, 그 위에 세금. Rollover는 이 계산을 한 줄씩 펼쳐 적고 청구서 금액과 나란히 놓습니다.">A first block of units at one rate, the rest at another, a standing charge for each day of the bill, and tax on top. Rollover writes the whole sum out line by line and puts it beside the amount on the bill.</span>
+      </div>
+      <div>
+        <b>99999 → 00000</b>
+        <span data-en="When the dial passes the top it starts again at zero. Rollover counts the full turn, and when the meter is replaced it starts a new baseline without erasing the old readings." data-ko="다이얼이 끝자리를 넘기면 0부터 다시 셉니다. Rollover는 한 바퀴를 더해 계산하고, 계량기를 교체한 날에는 예전 기록을 지우지 않은 채 그 숫자부터 새로 셉니다.">When the dial passes the top it starts again at zero. Rollover counts the full turn, and when the meter is replaced it starts a new baseline without erasing the old readings.</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Rollover works">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Rollover works" data-ko="Rollover가 하는 일">How Rollover works</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="Read the dial. Keep the photo." data-ko="다이얼을 읽고, 사진을 남기세요.">Read the dial. Keep the photo.</h3>
+                <p data-en="Write the number down as the dial shows it, leading zeros and all. Add a photo of the dial, which stays on this device. The ledger turns each pair of readings into the units used, the days between them and the average day. A rollover adds one full turn; a replaced meter starts a new baseline." data-ko="계량기가 보여 주는 숫자를 앞자리 0까지 그대로 적습니다. 다이얼 사진을 함께 붙이면 이 기기에만 보관됩니다. 원장은 두 기록 사이의 사용량, 날수, 하루 평균을 계산합니다. 한 바퀴 넘어가면 한 바퀴를 더하고, 계량기를 바꾼 날은 새 기준으로 다시 셉니다.">Write the number down as the dial shows it, leading zeros and all. Add a photo of the dial, which stays on this device. The ledger turns each pair of readings into the units used, the days between them and the average day. A rollover adds one full turn; a replaced meter starts a new baseline.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="The bill has to show its work." data-ko="청구서는 계산 과정을 보여 줘야 합니다.">The bill has to show its work.</h3>
+                <p data-en="Enter the bill: the period, the units it charges, the amount, and whether it was an actual or estimated reading. Rollover works out what the same period should cost from your readings and your tariff, line by line, and reports the difference in units and in money." data-ko="청구 기간, 청구된 사용량, 금액, 실제 검침인지 추정인지 적습니다. Rollover는 같은 기간에 내 기록과 요금표로 얼마가 나와야 하는지 한 줄씩 계산하고, 사용량과 금액의 차이를 알려 줍니다.">Enter the bill: the period, the units it charges, the amount, and whether it was an actual or estimated reading. Rollover works out what the same period should cost from your readings and your tariff, line by line, and reports the difference in units and in money.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="One page, one letter, one reminder a month." data-ko="한 장의 감사표, 한 통의 요청서, 매달 한 번의 알림.">One page, one letter, one reminder a month.</h3>
+                <p data-en="Every reading, bill and verdict stays in the ledger and grows into a year of evidence. Copy the correction letter in English or Korean, print the audit sheet, save the readings as CSV or the whole ledger as a backup, and put a monthly reading reminder into your calendar." data-ko="모든 검침, 청구서, 판정이 원장에 남아 1년치 증빙이 됩니다. 영문 또는 국문 정정 요청서를 복사하고, 감사표를 인쇄하고, 검침은 CSV로 원장은 백업 파일로 저장하고, 매달 검침 알림을 달력에 넣으세요.">Every reading, bill and verdict stays in the ledger and grows into a year of evidence. Copy the correction letter in English or Korean, print the audit sheet, save the readings as CSV or the whole ledger as a backup, and put a monthly reading reminder into your calendar.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 520 420" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A meter dial with five digits and a photo card">
+                <rect x="60" y="70" width="400" height="210" rx="20" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <rect x="96" y="108" width="52" height="92" rx="8" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+                <rect x="160" y="108" width="52" height="92" rx="8" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+                <rect x="224" y="108" width="52" height="92" rx="8" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+                <rect x="288" y="108" width="52" height="92" rx="8" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+                <rect x="352" y="108" width="72" height="92" rx="8" stroke="var(--accent)" stroke-width="2.4"/>
+                <text x="116" y="168" text-anchor="middle" font-family="ui-monospace,monospace" font-size="34" fill="currentColor">0</text>
+                <text x="186" y="168" text-anchor="middle" font-family="ui-monospace,monospace" font-size="34" fill="currentColor">8</text>
+                <text x="250" y="168" text-anchor="middle" font-family="ui-monospace,monospace" font-size="34" fill="currentColor">5</text>
+                <text x="314" y="168" text-anchor="middle" font-family="ui-monospace,monospace" font-size="34" fill="currentColor">6</text>
+                <text x="388" y="168" text-anchor="middle" font-family="ui-monospace,monospace" font-size="34" fill="var(--accent)">6</text>
+                <path d="M368 222h40a10 10 0 0 1 0 20h-52" stroke="var(--accent)" stroke-width="2.4"/>
+                <path d="M364 234l-10 8 12 6" stroke="var(--accent)" stroke-width="2.4"/>
+                <text x="84" y="240" font-family="ui-monospace,monospace" font-size="13" fill="currentColor" fill-opacity=".6">kWh · 5 digits</text>
+                <rect x="150" y="300" width="220" height="86" rx="14" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <rect x="168" y="316" width="54" height="54" rx="8" fill="var(--accent)" fill-opacity=".14" stroke="var(--accent)" stroke-width="2"/>
+                <circle cx="195" cy="343" r="12" stroke="var(--accent)" stroke-width="2"/>
+                <path d="M238 330h108M238 348h72M238 366h90" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/>
+                <text x="380" y="336" font-family="ui-monospace,monospace" font-size="12" fill="var(--accent)">1 Jan</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 520 420" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A bill working shown line by line against a meter reading">
+                <rect x="54" y="36" width="250" height="348" rx="16" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <text x="78" y="78" font-family="ui-monospace,monospace" font-size="12" fill="var(--accent)">EXPECTED</text>
+                <text x="78" y="122" font-family="ui-serif,Georgia,serif" font-size="30" fill="currentColor">$180.12</text>
+                <path d="M78 146h200M78 176h200M78 206h200M78 236h200M78 266h200" stroke="currentColor" stroke-opacity=".16" stroke-width="1.5"/>
+                <text x="78" y="168" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">300 kWh x 0.31 = 93.00</text>
+                <text x="78" y="198" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">182 kWh x 0.36 = 65.52</text>
+                <text x="78" y="228" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">31 days x 0.42 = 13.02</text>
+                <text x="78" y="258" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">tax 5% = 8.58</text>
+                <text x="78" y="300" font-family="ui-monospace,monospace" font-size="12" fill="currentColor" fill-opacity=".6">482 kWh in 31 days</text>
+                <rect x="326" y="174" width="150" height="128" rx="16" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="2"/>
+                <text x="352" y="210" font-family="ui-monospace,monospace" font-size="11" fill="var(--accent)">THE BILL</text>
+                <text x="352" y="248" font-family="ui-serif,Georgia,serif" font-size="26" fill="currentColor">$195.99</text>
+                <text x="352" y="280" font-family="ui-monospace,monospace" font-size="12" fill="var(--accent)">+ $15.87 over</text>
+                <path d="M300 238h26" stroke="var(--accent)" stroke-width="2.4"/>
+                <path d="M318 230l10 8-10 8" stroke="var(--accent)" stroke-width="2.4"/>
+                <rect x="326" y="330" width="150" height="44" rx="999" fill="var(--accent)"/>
+                <text x="401" y="357" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#fff">OVERCHARGED</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 520 420" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A ledger of twelve months beside a letter and a calendar reminder">
+                <rect x="44" y="60" width="240" height="300" rx="16" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <rect x="68" y="126" width="140" height="10" rx="5" fill="var(--accent)" fill-opacity=".7"/>
+                <rect x="68" y="156" width="176" height="10" rx="5" fill="currentColor" fill-opacity=".18"/>
+                <rect x="68" y="186" width="118" height="10" rx="5" fill="currentColor" fill-opacity=".18"/>
+                <rect x="68" y="216" width="160" height="10" rx="5" fill="currentColor" fill-opacity=".18"/>
+                <rect x="68" y="246" width="96" height="10" rx="5" fill="currentColor" fill-opacity=".18"/>
+                <rect x="68" y="276" width="150" height="10" rx="5" fill="var(--accent)" fill-opacity=".36"/>
+                <rect x="68" y="306" width="128" height="10" rx="5" fill="currentColor" fill-opacity=".18"/>
+                <text x="68" y="96" font-family="ui-monospace,monospace" font-size="11" fill="var(--accent)">12 MONTHS</text>
+                <rect x="310" y="44" width="150" height="196" rx="14" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <path d="M330 82h110M330 104h110M330 126h82M330 148h104M330 170h70M330 192h94" stroke="currentColor" stroke-opacity=".28" stroke-width="3"/>
+                <text x="330" y="224" font-family="ui-monospace,monospace" font-size="10" fill="var(--accent)">LETTER EN / KO</text>
+                <rect x="310" y="268" width="150" height="96" rx="14" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <path d="M310 296h150" stroke="currentColor" stroke-opacity=".2" stroke-width="1.5"/>
+                <path d="M310 324h150M310 342h150M356 268v96M404 268v96" stroke="currentColor" stroke-opacity=".12" stroke-width="1.5"/>
+                <rect x="366" y="302" width="28" height="14" rx="7" fill="var(--accent)"/>
+                <text x="330" y="288" font-family="ui-monospace,monospace" font-size="10" fill="var(--accent)">.ICS MONTHLY</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <p class="kicker" data-en="The desk" data-ko="데스크">The desk</p>
+      <h2 data-en="Put in the meter. Get the bill checked." data-ko="계량기를 넣으면 청구서를 검산합니다.">Put in the meter. Get the bill checked.</h2>
+      <p class="lede" data-en="Start with the sample home, or add your own meter. Every reading adds a row to the ledger and every bill you check is kept beside it. The ledger and photos never leave this device." data-ko="표본 가구로 시작하거나 내 계량기를 추가하세요. 검침을 넣을 때마다 원장에 한 줄이 쌓이고, 점검한 청구서도 옆에 남습니다. 원장과 사진은 이 기기 밖으로 나가지 않습니다.">Start with the sample home, or add your own meter. Every reading adds a row to the ledger and every bill you check is kept beside it. The ledger and photos never leave this device.</p>
+
+      <div class="deskbar">
+        <button type="button" id="sampleBtn" class="btn btn--ghost" data-en="Load the sample home" data-ko="표본 가구 불러오기">Load the sample home</button>
+        <button type="button" id="icsBtn" class="btn" data-en="Monthly reminders (.ics)" data-ko="매달 알림 (.ics)">Monthly reminders (.ics)</button>
+        <button type="button" id="csvBtn" class="btn" data-en="Readings CSV" data-ko="검침 CSV">Readings CSV</button>
+        <button type="button" id="backupBtn" class="btn" data-en="Backup JSON" data-ko="백업 JSON">Backup JSON</button>
+        <label class="filebtn"><span data-en="Restore backup" data-ko="백업 복원">Restore backup</span><input type="file" id="restoreInput" accept="application/json,.json" /></label>
+        <button type="button" id="printBtn" class="btn" data-en="Print audit sheet" data-ko="감사표 인쇄">Print audit sheet</button>
+        <button type="button" id="clearAll" class="btn btn--danger" data-en="Clear all" data-ko="모두 지우기">Clear all</button>
+      </div>
+
+      <div class="kpis" id="kpis" aria-live="polite">
+        <div class="kpi"><b id="kpiMeters">0</b><span data-en="meters" data-ko="계량기">meters</span></div>
+        <div class="kpi"><b id="kpiReads">0</b><span data-en="readings in the ledger" data-ko="원장의 검침">readings in the ledger</span></div>
+        <div class="kpi"><b id="kpiBills">0</b><span data-en="bills checked" data-ko="점검한 청구서">bills checked</span></div>
+        <div class="kpi kpi--accent"><b id="kpiOver">$0.00</b><span data-en="billed above your readings" data-ko="내 기록보다 더 청구된 금액">billed above your readings</span></div>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg desk__main">
+          <div class="meterbar">
+            <div id="meterTabs" class="tabs" role="tablist" aria-label="Meters"></div>
+            <button type="button" id="addMeterBtn" class="btn btn--sm" data-en="+ Add a meter" data-ko="+ 계량기 추가">+ Add a meter</button>
+          </div>
+
+          <details id="meterBox" class="meterbox" open>
+            <summary data-en="Meter and tariff" data-ko="계량기와 요금표">Meter and tariff</summary>
+            <div class="grid2">
+              <label class="fld"><span data-en="Name" data-ko="이름">Name</span><input id="meterName" type="text" maxlength="40" autocomplete="off" placeholder="Home electricity" /></label>
+              <label class="fld"><span data-en="Kind" data-ko="종류">Kind</span><select id="meterKind"></select></label>
+              <label class="fld"><span data-en="Meter unit" data-ko="계량기 단위">Meter unit</span><select id="meterUnit"></select></label>
+              <label class="fld"><span data-en="Digits on the dial" data-ko="다이얼 자릿수">Digits on the dial</span><input id="meterDigits" type="number" min="3" max="8" step="1" inputmode="numeric" /></label>
+              <label class="fld"><span data-en="Currency" data-ko="통화">Currency</span><select id="currencySel"></select></label>
+              <label class="fld"><span data-en="Unit rate" data-ko="단가">Unit rate</span><input id="rate" type="text" inputmode="decimal" placeholder="0.31" /></label>
+              <label class="fld"><span data-en="Second block rate" data-ko="2구간 단가">Second block rate</span><input id="rate2" type="text" inputmode="decimal" placeholder="0.36" /></label>
+              <label class="fld"><span data-en="First block up to (units per bill)" data-ko="1구간 상한 (청구당 단위)">First block up to (units per bill)</span><input id="threshold" type="text" inputmode="decimal" placeholder="300" /></label>
+              <label class="fld"><span data-en="Standing charge per day" data-ko="하루 기본료">Standing charge per day</span><input id="standing" type="text" inputmode="decimal" placeholder="0.42" /></label>
+              <label class="fld"><span data-en="Tax %" data-ko="세금 %">Tax %</span><input id="tax" type="text" inputmode="decimal" placeholder="5" /></label>
+            </div>
+            <div class="grid2 gasrow" id="gasRow">
+              <label class="chk"><input type="checkbox" id="meterConvert" /> <span data-en="Gas: convert m³ (or ft³) to kWh for the tariff" data-ko="가스: 요금 계산용으로 m³(또는 ft³)를 kWh로 바꾸기">Gas: convert m³ (or ft³) to kWh for the tariff</span></label>
+              <label class="fld"><span data-en="Calorific value (MJ per m³)" data-ko="발열량 (m³당 MJ)">Calorific value (MJ per m³)</span><input id="meterCv" type="text" inputmode="decimal" placeholder="39.5" /></label>
+              <label class="fld"><span data-en="Volume correction factor" data-ko="부피 보정 계수">Volume correction factor</span><input id="meterFactor" type="text" inputmode="decimal" placeholder="1.02264" /></label>
+            </div>
+            <p class="hint" id="unitHint"></p>
+            <div class="rowbtns">
+              <button type="button" id="saveMeter" class="btn btn--sm btn--primary" data-en="Save meter and tariff" data-ko="계량기·요금표 저장">Save meter and tariff</button>
+              <button type="button" id="deleteMeter" class="btn btn--sm btn--ghost" data-en="Delete this meter" data-ko="이 계량기 삭제">Delete this meter</button>
+            </div>
+          </details>
+
+          <h3 data-en="Add a reading" data-ko="검침 추가">Add a reading</h3>
+          <div class="addread">
+            <label class="fld fld--d"><span data-en="Date" data-ko="날짜">Date</span><input id="readDate" type="date" /></label>
+            <label class="fld fld--v"><span data-en="Reading on the dial" data-ko="다이얼 숫자">Reading on the dial</span><input id="readValue" type="text" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="08566" /></label>
+            <label class="fld fld--n"><span data-en="Note (optional)" data-ko="메모 (선택)">Note (optional)</span><input id="readNote" type="text" maxlength="160" autocomplete="off" /></label>
+            <label class="filebtn filebtn--photo"><span data-en="Photo of the dial (optional)" data-ko="다이얼 사진 (선택)">Photo of the dial (optional)</span><input type="file" id="readPhoto" accept="image/*" capture="environment" /></label>
+            <label class="chk chk--reset"><input type="checkbox" id="readReset" /> <span data-en="Meter was replaced: this reading starts a new baseline" data-ko="계량기 교체: 이 숫자부터 새 기준">Meter was replaced: this reading starts a new baseline</span></label>
+            <button type="button" id="addReading" class="btn btn--sm btn--primary" data-en="Add to the ledger" data-ko="원장에 추가">Add to the ledger</button>
+          </div>
+          <img id="photoPrev" class="photoprev" alt="" hidden />
+          <p id="readMsg" class="msg" role="status" aria-live="polite"></p>
+
+          <div class="tablewrap">
+            <table class="tbl" id="readTable">
+              <thead>
+                <tr>
+                  <th data-en="Date" data-ko="날짜">Date</th>
+                  <th data-en="Reading" data-ko="숫자">Reading</th>
+                  <th data-en="Used" data-ko="사용량">Used</th>
+                  <th class="opt" data-en="Days · per day" data-ko="날수 · 하루">Days · per day</th>
+                  <th class="opt" data-en="Note" data-ko="메모">Note</th>
+                  <th data-en="Photo" data-ko="사진">Photo</th>
+                  <th><span class="sr" data-en="Remove" data-ko="삭제">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody id="readRows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="readEmpty" data-en="No readings yet. Load the sample home or add the dial number from today." data-ko="아직 검침이 없습니다. 표본 가구를 불러오거나 오늘 다이얼 숫자를 적어 보세요.">No readings yet. Load the sample home or add the dial number from today.</p>
+        </div>
+
+        <aside class="card card--pad-lg desk__side" id="side">
+          <p class="kicker" data-en="This meter" data-ko="이 계량기">This meter</p>
+          <div id="resBig" class="big">…</div>
+          <p id="resSub" class="sub"></p>
+          <ul id="resChecks" class="checks"></ul>
+        </aside>
+      </div>
+
+      <div class="desk2">
+        <div class="card card--pad-lg">
+          <h3 data-en="Check a bill" data-ko="청구서 검산">Check a bill</h3>
+          <div class="billform">
+            <label class="fld"><span data-en="Your name (for the letter)" data-ko="이름 (요청서에 적힘)">Your name (for the letter)</span><input id="profName" type="text" maxlength="60" autocomplete="name" /></label>
+            <label class="fld"><span data-en="Account or meter number (for the letter)" data-ko="고객·계량기 번호 (요청서에 적힘)">Account or meter number (for the letter)</span><input id="profAccount" type="text" maxlength="60" autocomplete="off" /></label>
+            <label class="fld"><span data-en="Supplier" data-ko="공급자">Supplier</span><input id="billSupplier" type="text" maxlength="40" autocomplete="off" placeholder="Northwind Energy" /></label>
+            <label class="fld"><span data-en="Period start" data-ko="청구 시작일">Period start</span><input id="billStart" type="date" /></label>
+            <label class="fld"><span data-en="Period end" data-ko="청구 종료일">Period end</span><input id="billEnd" type="date" /></label>
+            <label class="fld"><span data-en="Units billed (kWh, m³, …)" data-ko="청구 사용량 (kWh, m³ …)">Units billed (kWh, m³, …)</span><input id="billUnits" type="text" inputmode="decimal" maxlength="14" placeholder="524" /></label>
+            <label class="fld"><span data-en="Amount billed" data-ko="청구 금액">Amount billed</span><input id="billAmount" type="text" inputmode="decimal" maxlength="14" placeholder="195.99" /></label>
+            <label class="fld"><span data-en="Note (optional)" data-ko="메모 (선택)">Note (optional)</span><input id="billNote" type="text" maxlength="160" autocomplete="off" /></label>
+            <label class="chk"><input type="checkbox" id="billEst" /> <span data-en="This bill used an estimated reading" data-ko="이 청구서는 추정 검침입니다">This bill used an estimated reading</span></label>
+            <button type="button" id="checkBillBtn" class="btn btn--primary" data-en="Check this bill" data-ko="이 청구서 검산">Check this bill</button>
+          </div>
+          <p id="billMsg" class="msg" role="status" aria-live="polite"></p>
+
+          <div id="verdict" class="verdict" hidden>
+            <span id="vStatus" class="pill" data-status="none">…</span>
+            <div id="vBig" class="big">…</div>
+            <p id="vSub" class="sub"></p>
+            <ul id="vLines" class="lines"></ul>
+            <ul id="vFlags" class="flags"></ul>
+            <div class="verdictbtns">
+              <button type="button" id="copyLetterBtn" class="btn btn--primary" data-en="Copy the letter" data-ko="요청서 복사">Copy the letter</button>
+              <button type="button" id="dlLetterBtn" class="btn btn--ghost" data-en="Download .txt" data-ko=".txt 내려받기">Download .txt</button>
+              <button type="button" id="copySummaryBtn" class="btn btn--ghost" data-en="Copy summary" data-ko="요약 복사">Copy summary</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card--pad-lg">
+          <h3 data-en="Bill history" data-ko="청구서 기록">Bill history</h3>
+          <div class="tablewrap">
+            <table class="tbl tbl--bills">
+              <thead>
+                <tr>
+                  <th data-en="Period" data-ko="기간">Period</th>
+                  <th data-en="Billed" data-ko="청구">Billed</th>
+                  <th data-en="Verdict" data-ko="판정">Verdict</th>
+                  <th><span class="sr" data-en="Remove" data-ko="삭제">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody id="billRows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="billEmpty" data-en="No bills checked yet. The sample home has three." data-ko="아직 점검한 청구서가 없습니다. 표본 가구에는 세 건이 들어 있습니다.">No bills checked yet. The sample home has three.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <p class="kicker" data-en="How the check works" data-ko="검산 방식">How the check works</p>
+      <h2 data-en="Four steps, and the arithmetic is shown." data-ko="네 단계, 계산 과정은 그대로 보입니다.">Four steps, and the arithmetic is shown.</h2>
+      <div class="steps">
+        <div class="card step" data-sx-reveal>
+          <span class="step__no">01</span>
+          <h3 data-en="Readings make the usage" data-ko="검침이 사용량을 만듭니다">Readings make the usage</h3>
+          <p data-en="Two readings and the days between them give the units used. If the later number is smaller the dial rolled over, so one full turn is added. If you tick replaced meter, the ledger starts from that number and keeps everything before it." data-ko="두 검침과 그 사이의 날수가 사용량을 만듭니다. 뒤 숫자가 더 작으면 다이얼이 한 바퀴 돈 것이라 한 바퀴를 더합니다. 계량기 교체를 체크하면 그 숫자부터 새로 세고 이전 기록은 그대로 둡니다.">Two readings and the days between them give the units used. If the later number is smaller the dial rolled over, so one full turn is added. If you tick replaced meter, the ledger starts from that number and keeps everything before it.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:1">
+          <span class="step__no">02</span>
+          <h3 data-en="Gas becomes kWh" data-ko="가스는 kWh가 됩니다">Gas becomes kWh</h3>
+          <p data-en="A metric gas meter in m³ is priced in kWh: m³ × correction factor × calorific value ÷ 3.6. The desk uses the two numbers you type, defaulting to 1.02264 and 39.5. Cubic feet are converted to cubic metres first." data-ko="m³로 읽는 가스 계량기는 kWh로 값을 매깁니다: m³ × 보정 계수 × 발열량 ÷ 3.6. 직접 적은 두 숫자를 쓰며 기본값은 1.02264와 39.5입니다. ft³는 먼저 m³로 바꿉니다.">A metric gas meter in m³ is priced in kWh: m³ × correction factor × calorific value ÷ 3.6. The desk uses the two numbers you type, defaulting to 1.02264 and 39.5. Cubic feet are converted to cubic metres first.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:2">
+          <span class="step__no">03</span>
+          <h3 data-en="Tariff in three moves" data-ko="요금표 세 단계">Tariff in three moves</h3>
+          <p data-en="The first block of units at one rate, the rest at the second rate, then the standing charge for every day of the billing period, then tax. Every one of those lines is written out for you." data-ko="처음 구간을 한 요율로, 나머지를 둘째 요율로 계산하고, 청구 기간의 날수만큼 기본료를 더하고, 세금을 얹습니다. 이 모든 줄을 그대로 적어 보여 줍니다.">The first block of units at one rate, the rest at the second rate, then the standing charge for every day of the billing period, then tax. Every one of those lines is written out for you.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:3">
+          <span class="step__no">04</span>
+          <h3 data-en="Compared with the bill" data-ko="청구서와 맞춰 보기">Compared with the bill</h3>
+          <p data-en="The expected amount goes beside the amount on the bill. A gap under the larger of 0.50 or one percent counts as matching. Above it the desk names the difference in units and in money, flags an estimated reading, and drafts the letter." data-ko="나와야 하는 금액을 청구서 금액 옆에 놓습니다. 0.50 또는 1퍼센트 중 큰 값보다 작은 차이는 맞는 것으로 봅니다. 그보다 크면 사용량과 금액 차이를 적고, 추정 검침이면 표시하고, 요청서를 씁니다.">The expected amount goes beside the amount on the bill. A gap under the larger of 0.50 or one percent counts as matching. Above it the desk names the difference in units and in money, flags an estimated reading, and drafts the letter.</p>
+        </div>
+      </div>
+
+      <div class="card card--pad-lg worked" data-sx-reveal>
+        <h3 data-en="The sample home, worked out" data-ko="표본 가구를 계산하면">The sample home, worked out</h3>
+        <div class="tablewrap">
+          <table class="tbl tbl--worked">
+            <tbody>
+              <tr><th data-en="Bill period" data-ko="청구 기간">Bill period</th><td>1 December 2026 to 1 January 2027 · 31 days</td></tr>
+              <tr><th data-en="Your readings" data-ko="내 검침">Your readings</th><td>1 Dec: 08084 → 1 Jan: 08566 = 482 kWh</td></tr>
+              <tr><th data-en="First block" data-ko="1구간">First block</th><td>300 kWh × 0.31 = $93.00</td></tr>
+              <tr><th data-en="Second block" data-ko="2구간">Second block</th><td>182 kWh × 0.36 = $65.52</td></tr>
+              <tr><th data-en="Standing charge" data-ko="기본료">Standing charge</th><td>31 days × 0.42 = $13.02</td></tr>
+              <tr><th data-en="Tax 5%" data-ko="세금 5%">Tax 5%</th><td>$171.54 × 5% = $8.58</td></tr>
+              <tr class="sum"><th data-en="Expected bill" data-ko="나와야 하는 금액">Expected bill</th><td>$180.12</td></tr>
+              <tr><th data-en="Bill sent" data-ko="받은 청구서">Bill sent</th><td>524 kWh · $195.99 (estimated)</td></tr>
+              <tr class="sum sum--accent"><th data-en="Overcharged" data-ko="더 청구된 금액">Overcharged</th><td>+42 kWh · +$15.87</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="limits">
+    <div class="wrap">
+      <p class="kicker" data-en="The edges" data-ko="한계">The edges</p>
+      <h2 data-en="What the desk checks, and what only your supplier can." data-ko="데스크가 검산하는 것, 공급자만 알 수 있는 것.">What the desk checks, and what only your supplier can.</h2>
+      <div class="two">
+        <div class="card card--pad-lg" data-sx-reveal>
+          <h3 data-en="What Rollover does" data-ko="Rollover가 하는 일">What Rollover does</h3>
+          <ul class="list">
+            <li data-en="Keeps every reading with its date, note and photo on this device, and turns each pair into units, days and a daily average." data-ko="모든 검침을 날짜, 메모, 사진과 함께 이 기기에 보관하고, 두 기록 사이의 사용량, 날수, 하루 평균을 계산합니다.">Keeps every reading with its date, note and photo on this device, and turns each pair into units, days and a daily average.</li>
+            <li data-en="Handles a rollover of the dial and a replaced meter explicitly." data-ko="다이얼 한 바퀴 넘어감과 계량기 교체를 분명하게 처리합니다.">Handles a rollover of the dial and a replaced meter explicitly.</li>
+            <li data-en="Converts gas m³ or ft³ to kWh with your correction factor and calorific value." data-ko="보정 계수와 발열량으로 가스 m³ 또는 ft³를 kWh로 바꿉니다.">Converts gas m³ or ft³ to kWh with your correction factor and calorific value.</li>
+            <li data-en="Prices the period with a two-block tariff, a daily standing charge and tax, and shows every line." data-ko="2구간 요금, 하루 기본료, 세금으로 기간 금액을 계산하고 모든 줄을 보여 줍니다.">Prices the period with a two-block tariff, a daily standing charge and tax, and shows every line.</li>
+            <li data-en="Compares the bill in units and money, flags estimated readings, and drafts the correction letter in English or Korean." data-ko="청구서를 사용량과 금액으로 대조하고 추정 검침을 표시하며 영문·국문 정정 요청서를 씁니다.">Compares the bill in units and money, flags estimated readings, and drafts the correction letter in English or Korean.</li>
+          </ul>
+        </div>
+        <div class="card card--pad-lg" data-sx-reveal style="--sx-d:1">
+          <h3 data-en="What it cannot do" data-ko="하지 않는 일">What it cannot do</h3>
+          <ul class="list">
+            <li data-en="It cannot read your photo or your meter. The digits are typed by you; the photo is dated evidence for you." data-ko="사진이나 계량기를 읽지 않습니다. 숫자는 직접 적고, 사진은 날짜가 붙은 본인용 증빙입니다.">It cannot read your photo or your meter. The digits are typed by you; the photo is dated evidence for you.</li>
+            <li data-en="It does not know your supplier's tariff. The rates, standing charge, tax and gas values are the ones you enter." data-ko="공급자의 요금표를 모릅니다. 단가, 기본료, 세금, 가스 값은 직접 넣은 값을 씁니다.">It does not know your supplier's tariff. The rates, standing charge, tax and gas values are the ones you enter.</li>
+            <li data-en="Matching is a tolerance, not a ruling. A supplier may round differently or bill a day of standing charge differently." data-ko="맞음은 허용 오차 안이라는 뜻이지 판정이 아닙니다. 공급자는 반올림이나 기본료 일수를 다르게 셀 수 있습니다.">Matching is a tolerance, not a ruling. A supplier may round differently or bill a day of standing charge differently.</li>
+            <li data-en="It does not send the letter, contact the supplier, or promise a refund." data-ko="요청서를 보내거나 공급자에게 연락하지 않고, 환급을 약속하지 않습니다.">It does not send the letter, contact the supplier, or promise a refund.</li>
+            <li data-en="This is not legal or financial advice. Check the numbers against your own bill before you send anything." data-ko="법률·재무 자문이 아닙니다. 보내기 전에 본인 청구서와 숫자를 확인하세요.">This is not legal or financial advice. Check the numbers against your own bill before you send anything.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <p class="kicker" data-en="FAQ" data-ko="자주 묻는 질문">FAQ</p>
+      <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
+      <details>
+        <summary data-en="Does Rollover send my readings or photos anywhere?" data-ko="검침이나 사진을 어디로 보내나요?">Does Rollover send my readings or photos anywhere?</summary>
+        <p data-en="No. Every number, letter, CSV and calendar file is made inside this browser tab. Photos of the dial are shrunk and kept in this browser's own database on your device. There is no account, no analytics, no cookie and no upload." data-ko="아니요. 모든 숫자, 요청서, CSV, 달력 파일은 이 브라우저 탭 안에서 만들어집니다. 다이얼 사진은 줄여서 이 브라우저의 기기 내 데이터베이스에 보관됩니다. 계정, 분석, 쿠키, 업로드가 없습니다.">No. Every number, letter, CSV and calendar file is made inside this browser tab. Photos of the dial are shrunk and kept in this browser's own database on your device. There is no account, no analytics, no cookie and no upload.</p>
+      </details>
+      <details>
+        <summary data-en="What happens when the dial rolls over?" data-ko="다이얼이 한 바퀴 넘어가면 어떻게 되나요?">What happens when the dial rolls over?</summary>
+        <p data-en="When a reading is lower than the one before, Rollover adds one full turn of the dial: 100,000 for a five-digit meter. Set the number of digits to match your meter. If the meter was replaced, tick replaced meter on the first reading and the ledger starts again from that number." data-ko="검침 숫자가 앞 기록보다 작으면 Rollover는 다이얼 한 바퀴를 더합니다. 5자리 계량기면 100,000입니다. 자릿수를 계량기에 맞게 넣으세요. 계량기를 교체했다면 그 첫 검침에 교체를 체크하면 그 숫자부터 새로 셉니다.">When a reading is lower than the one before, Rollover adds one full turn of the dial: 100,000 for a five-digit meter. Set the number of digits to match your meter. If the meter was replaced, tick replaced meter on the first reading and the ledger starts again from that number.</p>
+      </details>
+      <details>
+        <summary data-en="My gas meter reads m³ but the bill is in kWh. How is that converted?" data-ko="가스 계량기는 m³인데 청구서는 kWh입니다. 어떻게 바꾸나요?">My gas meter reads m³ but the bill is in kWh. How is that converted?</summary>
+        <p data-en="The desk uses the formula printed on most metric gas bills: m³ × volume correction factor × calorific value ÷ 3.6 = kWh. The defaults are 1.02264 and 39.5 MJ per m³. Type the two numbers your own bill shows and the conversion follows them. Cubic feet are turned into cubic metres first." data-ko="대부분의 m³ 가스 청구서에 적힌 공식을 씁니다. m³ × 부피 보정 계수 × 발열량 ÷ 3.6 = kWh. 기본값은 1.02264와 39.5 MJ/m³입니다. 내 청구서에 적힌 두 숫자를 넣으면 그대로 따라갑니다. ft³는 먼저 m³로 바꿉니다.">The desk uses the formula printed on most metric gas bills: m³ × volume correction factor × calorific value ÷ 3.6 = kWh. The defaults are 1.02264 and 39.5 MJ per m³. Type the two numbers your own bill shows and the conversion follows them. Cubic feet are turned into cubic metres first.</p>
+      </details>
+      <details>
+        <summary data-en="I did not read the meter on the first and last day of the bill." data-ko="청구 기간 첫날과 마지막 날에 검침하지 못했습니다.">I did not read the meter on the first and last day of the bill.</summary>
+        <p data-en="Rollover takes the closest reading on or before the start and the closest reading on or after the end, and spreads the usage between them by the number of days. The result is marked as interpolated, on screen and in the letter, so nobody mistakes it for an exact read." data-ko="Rollover는 시작일과 같거나 그 전의 가장 가까운 검침, 종료일과 같거나 그 뒤의 가장 가까운 검침을 잡고 그 사이 사용량을 날수 비율로 나눕니다. 결과에는 보정 계산이라는 표시가 화면과 요청서 모두에 붙어 정확한 검침으로 오해되지 않습니다.">Rollover takes the closest reading on or before the start and the closest reading on or after the end, and spreads the usage between them by the number of days. The result is marked as interpolated, on screen and in the letter, so nobody mistakes it for an exact read.</p>
+      </details>
+      <details>
+        <summary data-en="How close must the bill be to count as matching?" data-ko="청구서가 얼마나 가까워야 맞는 건가요?">How close must the bill be to count as matching?</summary>
+        <p data-en="A difference within the larger of 0.50 in your currency or one percent of the expected amount is treated as matching, because rounding and a slightly different tariff can explain that much. Anything above it is flagged as overcharged or undercharged." data-ko="내 통화 기준 0.50 또는 나와야 하는 금액의 1퍼센트 중 큰 값 안의 차이는 맞는 것으로 봅니다. 반올림이나 약간 다른 요율로 설명될 수 있는 크기이기 때문입니다. 그보다 크면 더 청구됨 또는 덜 청구됨으로 표시합니다.">A difference within the larger of 0.50 in your currency or one percent of the expected amount is treated as matching, because rounding and a slightly different tariff can explain that much. Anything above it is flagged as overcharged or undercharged.</p>
+      </details>
+      <details>
+        <summary data-en="Can it check a bill issued on an estimated reading?" data-ko="추정 검침으로 나온 청구서도 검산할 수 있나요?">Can it check a bill issued on an estimated reading?</summary>
+        <p data-en="Yes. Tick estimated bill and Rollover compares the estimated usage with your own readings and says by how many units and how much the estimate is ahead. That is the amount the supplier usually puts right on the next bill." data-ko="네. 추정 검침에 체크하면 추정 사용량을 내 검침과 비교해 몇 단위, 얼마나 앞서 있는지 알려 줍니다. 보통 다음 청구서에서 정산되는 금액입니다.">Yes. Tick estimated bill and Rollover compares the estimated usage with your own readings and says by how many units and how much the estimate is ahead. That is the amount the supplier usually puts right on the next bill.</p>
+      </details>
+      <details>
+        <summary data-en="What tariffs can I enter?" data-ko="어떤 요금표를 넣을 수 있나요?">What tariffs can I enter?</summary>
+        <p data-en="One unit rate, or a first block of units at one rate and the rest at a second rate (type the threshold and the second rate). A standing charge is added for each day of the bill, then tax as a percentage. For a flat rate leave the threshold at zero." data-ko="단일 단가, 또는 처음 구간을 한 요율로 나머지를 둘째 요율로 계산할 수 있습니다. 상한과 둘째 요율을 넣으세요. 청구 기간의 날수만큼 기본료를 더하고 세금을 퍼센트로 얹습니다. 단일 요율이면 상한을 0으로 두세요.">One unit rate, or a first block of units at one rate and the rest at a second rate (type the threshold and the second rate). A standing charge is added for each day of the bill, then tax as a percentage. For a flat rate leave the threshold at zero.</p>
+      </details>
+      <details>
+        <summary data-en="Does the desk read my meter photo or contact my supplier?" data-ko="계량기 사진을 읽거나 공급자에게 연락하나요?">Does the desk read my meter photo or contact my supplier?</summary>
+        <p data-en="No. The photo is evidence for you, with the date you gave the reading; the digits are typed by you. Rollover does not read the photo, does not connect to a smart meter, and does not send anything to any supplier, landlord or authority." data-ko="아니요. 사진은 검침 날짜와 함께 본인에게 남는 증빙이고, 숫자는 직접 적습니다. Rollover는 사진을 읽지 않고, 스마트 계량기에 연결하지 않으며, 공급자·집주인·기관에 아무것도 보내지 않습니다.">No. The photo is evidence for you, with the date you gave the reading; the digits are typed by you. Rollover does not read the photo, does not connect to a smart meter, and does not send anything to any supplier, landlord or authority.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="printSheet" aria-hidden="true"></section>
+</main>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Rollover" data-ko="Rollover">Rollover</p>
+        <h2 class="sx-mega__head" data-en="A ledger you keep every month. A bill that has to match it." data-ko="매달 쌓이는 원장. 그 원장과 맞춰야 하는 청구서.">A ledger you keep every month. A bill that has to match it.</h2>
+        <p class="sx-mega__pitch" data-en="One reading a month is enough. The ledger grows into a year of evidence with photos, and every bill you check stays beside it. Free, in the browser, nothing uploaded." data-ko="한 달에 한 번 검침이면 충분합니다. 원장은 사진과 함께 1년치 증빙으로 쌓이고, 점검한 청구서는 옆에 남습니다. 무료, 브라우저 안에서, 업로드 없음.">One reading a month is enough. The ledger grows into a year of evidence with photos, and every bill you check stays beside it. Free, in the browser, nothing uploaded.</p>
+        <p class="sx-micro">© 2026 Halftone Studio · <a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a> · <a href="./test/run.html" data-en="Engine tests" data-ko="엔진 검사">Engine tests</a></p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Meter ledger" data-ko="계량기 원장">Meter ledger</a></li>
+            <li><a href="#desk" data-en="Bill check" data-ko="청구서 검산">Bill check</a></li>
+            <li><a href="#how" data-en="How it works" data-ko="작동 방식">How it works</a></li>
+            <li><a href="#faq" data-en="FAQ" data-ko="자주 묻는 질문">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/hosil/" data-en="Hosil" data-ko="호실지기">Hosil</a><span data-en="Rent ledger for a small landlord" data-ko="소규모 임대인 월세 장부">Rent ledger for a small landlord</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/recur/" data-en="Recur" data-ko="Recur">Recur</a><span data-en="Recurring charges on your card statement" data-ko="카드 명세서의 정기결제 찾기">Recurring charges on your card statement</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/mend/" data-en="Mend" data-ko="Mend">Mend</a><span data-en="Warranty and repair rights for what you own" data-ko="가전 보증·수리 권리">Warranty and repair rights for what you own</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/carousel/" data-en="Carousel" data-ko="Carousel">Carousel</a><span data-en="Baggage claim desk for a delayed bag" data-ko="늦거나 분실된 수하물 청구 데스크">Baggage claim desk for a delayed bag</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Studio" data-ko="스튜디오">Studio</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="전체 도구">All tools</a></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/store/" data-en="Halftone Studio" data-ko="Halftone Studio">Halftone Studio</a><span data-en="Workbooks and kits" data-ko="워크북과 키트">Workbooks and kits</span></li>
+            <li><a href="https://kismet43.gumroad.com/l/all-access-bundle" data-en="$49 All-Access Bundle" data-ko="$49 올액세스 번들">$49 All-Access Bundle</a></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/" data-en="Offprint" data-ko="Offprint">Offprint</a><span data-en="Plain guides" data-ko="쉬운 가이드">Plain guides</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="sx-mega__word" aria-hidden="true">Rollover</p>
+    <div class="sx-mega__base">
+      <p data-en="Household meter ledger and bill audit. Numbers you enter, arithmetic shown. Not affiliated with any utility or landlord." data-ko="가정용 계량기 원장과 청구서 검산. 직접 넣은 숫자로 계산 과정을 보여 줍니다. 어떤 공급자·집주인과도 무관합니다.">Household meter ledger and bill audit. Numbers you enter, arithmetic shown. Not affiliated with any utility or landlord.</p>
+      <a class="sx-mega__totop" href="#top" data-en="Back to top ↑" data-ko="맨 위로 ↑">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-shader.js?v=20261216"></script>
+<script src="../../shared/studio-motion.js?v=20261216"></script>
+<script src="./core.js?v=20270101a"></script>
+<script src="./app.js?v=20270101a"></script>
+</body>
+</html>
