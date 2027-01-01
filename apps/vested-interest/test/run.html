@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vested Interest: engine tests</title>
+<link rel="icon" href="data:," />
+<style>
+  body { font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1b1b1b; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { color: #555; margin: 0 0 12px; }
+  #summary { font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 980px; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  .pass { color: #0a6b35; } .fail { color: #b3261e; font-weight: 600; }
+  code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Vested Interest: engine tests</h1>
+<p class="note">The pension contribution engine: dates, money, pensionable pay bands, employee and employer (percent and match) contributions, payslip checks, statement reconciliation, vesting, fee and projection maths, letters in English and Korean, CSV, calendar events and backup validation.</p>
+<p id="summary">running…</p>
+<table id="out"><thead><tr><th>#</th><th>test</th><th>result</th></tr></thead><tbody></tbody></table>
+
+<script src="../core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.VestedCore;
+  var results = [];
+  var n = 0;
+
+  function t(name, fn) {
+    n += 1;
+    try { fn(); results.push({ name: name, ok: true, detail: "" }); }
+    catch (e) { results.push({ name: name, ok: false, detail: e && e.message ? e.message : String(e) }); }
+  }
+  function eq(a, b, msg) {
+    var A = JSON.stringify(a), B = JSON.stringify(b);
+    if (A !== B) throw new Error((msg || "expected") + " " + B + ", got " + A);
+  }
+  function ok(v, msg) { if (!v) throw new Error(msg || "expected truthy, got " + v); }
+  function near(a, b, eps, msg) { if (Math.abs(a - b) > (eps || 0.005)) throw new Error((msg || "expected near") + " " + b + ", got " + a); }
+  function has(s, sub, msg) {
+    if (String(s).indexOf(sub) === -1) throw new Error((msg || "missing") + " " + JSON.stringify(sub) + " in " + JSON.stringify(String(s).slice(0, 260)));
+  }
+  function lacks(s, sub, msg) {
+    if (String(s).indexOf(sub) !== -1) throw new Error((msg || "unexpected") + " " + JSON.stringify(sub));
+  }
+  function hasDash(s, label) {
+    if (/[\u2012-\u2015\u2212]/.test(String(s))) throw new Error("dash found in " + (label || "text") + ": " + String(s).slice(0, 120));
+  }
+
+  var TODAY = "2027-01-02";
+
+  function scheme(over) {
+    var s = C.newScheme("x1");
+    s.name = "Test Plan";
+    s.employer = "Test Co";
+    s.provider = "Test Provider";
+    s.currency = "GBP";
+    s.basis = "salary";
+    s.empRate = 5;
+    s.erMode = "percent";
+    s.erRate = 3;
+    if (over) Object.keys(over).forEach(function (k) { s[k] = over[k]; });
+    return s;
+  }
+  function ps(date, gross, emp, er, note) {
+    return { id: "p" + date, date: date, gross: gross, emp: emp, er: er === undefined ? null : er, note: note || "" };
+  }
+  function st(from, to, emp, er, bal, fees, note) {
+    return { id: "t" + from, from: from, to: to, empReceived: emp, erReceived: er, closingBalance: bal === undefined ? null : bal, fees: fees === undefined ? null : fees, note: note || "" };
+  }
+
+  /* ---------- dates ---------- */
+
+  t("validDate accepts real dates and rejects impossible ones", function () {
+    ok(C.validDate("2028-02-29"));
+    ok(C.validDate("2027-01-02"));
+    ok(!C.validDate("2027-02-29"));
+    ok(!C.validDate("2026-13-01"));
+    ok(!C.validDate("2026-04-31"));
+    ok(!C.validDate("02-01-2027"));
+    ok(!C.validDate(""));
+    ok(!C.validDate(null));
+  });
+
+  t("addDays crosses year ends and leap days", function () {
+    eq(C.addDays("2026-12-31", 1), "2027-01-01");
+    eq(C.addDays("2028-02-28", 1), "2028-02-29");
+    eq(C.addDays("2027-01-02", -14), "2026-12-19");
+  });
+
+  t("addMonths and addYears clamp to the end of a short month", function () {
+    eq(C.addMonths("2027-01-31", 1), "2027-02-28");
+    eq(C.addMonths("2028-01-31", 1), "2028-02-29");
+    eq(C.addMonths("2026-12-31", 2), "2027-02-28");
+    eq(C.addMonths("2024-02-29", 12), "2025-02-28");
+    eq(C.addYears("2024-02-29", 4), "2028-02-29");
+    eq(C.addMonths("2027-01-15", -2), "2026-11-15");
+  });
+
+  t("daysBetween counts calendar days across a leap year", function () {
+    eq(C.daysBetween("2026-12-31", "2027-01-02"), 2);
+    eq(C.daysBetween("2024-02-28", "2024-03-01"), 2);
+    eq(C.daysBetween("2026-04-06", "2026-12-31"), 269);
+  });
+
+  t("completedYears follows anniversaries, including leap day starts", function () {
+    eq(C.completedYears("2022-03-01", "2027-01-02"), 4);
+    eq(C.completedYears("2022-03-01", "2027-03-01"), 5);
+    eq(C.completedYears("2024-02-29", "2027-02-28"), 3);
+    eq(C.completedYears("2024-02-29", "2027-02-27"), 2);
+    eq(C.completedYears("2028-01-01", "2027-01-02"), 0);
+    eq(C.completedYears("bad", "2027-01-02"), 0);
+  });
+
+  t("fmtDate and fmtDateShort read the same in English and Korean", function () {
+    eq(C.fmtDate("2027-01-02", "en"), "2 January 2027");
+    eq(C.fmtDate("2027-01-02", "ko"), "2027년 1월 2일");
+    eq(C.fmtDate("bad", "en"), "-");
+    eq(C.fmtDateShort("2026-12-25"), "2026.12.25");
+    eq(C.fmtDateShort("x"), "-");
+  });
+
+  /* ---------- numbers and money ---------- */
+
+  t("num reads currency symbols, commas and negatives, and rejects junk", function () {
+    eq(C.num("£1,234.50"), 1234.5);
+    eq(C.num(" -96.9 "), -96.9);
+    eq(C.num("3,750"), 3750);
+    eq(C.num(5), 5);
+    ok(isNaN(C.num("abc")));
+    ok(isNaN(C.num("")));
+    ok(isNaN(C.num("12-3")));
+    ok(isNaN(C.num(null)));
+  });
+
+  t("round2 and fmtNumber group thousands and keep the asked decimals", function () {
+    eq(C.round2(96.9), 96.9);
+    eq(C.round2(1.005), 1.01);
+    eq(C.round2(-0.004), 0);
+    eq(C.round2(-19.385), -19.39);
+    eq(C.fmtNumber(1234567.891, 2), "1,234,567.89");
+    eq(C.fmtNumber(3230, 2), "3,230.00");
+    eq(C.fmtNumber(-19.38, 2), "-19.38");
+    eq(C.fmtNumber(NaN), "-");
+  });
+
+  t("fmtMoney uses the right symbol and decimals per currency", function () {
+    eq(C.fmtMoney(96.9, "GBP"), "£96.90");
+    eq(C.fmtMoney(3750, "USD"), "$3,750.00");
+    eq(C.fmtMoney(9180.4, "EUR"), "€9,180.40");
+    eq(C.fmtMoney(812.4, "AUD"), "A$812.40");
+    eq(C.fmtMoney(812.4, "CAD"), "C$812.40");
+    eq(C.fmtMoney(1234567, "KRW"), "₩1,234,567");
+    eq(C.fmtMoney(1234567, "JPY"), "¥1,234,567");
+    eq(C.fmtMoney(-19.38, "GBP"), "-£19.38");
+    eq(C.fmtMoney(19.38, "GBP", { sign: true }), "+£19.38");
+    eq(C.fmtMoney(-19.38, "GBP", { abs: true }), "£19.38");
+    eq(C.fmtMoney(NaN, "GBP"), "-");
+    eq(C.currencyMeta("XYZ").code, "GBP");
+  });
+
+  t("fmtPct formats two decimals by default", function () {
+    eq(C.fmtPct(0.63), "0.63%");
+    eq(C.fmtPct(6), "6.00%");
+    eq(C.fmtPct(66.666, 1), "66.7%");
+    eq(C.fmtPct(NaN), "-");
+  });
+
+  /* ---------- frequencies and labels ---------- */
+
+  t("periodsPerYear and freqStep cover all four pay frequencies", function () {
+    eq(C.periodsPerYear("monthly"), 12);
+    eq(C.periodsPerYear("fourweekly"), 13);
+    eq(C.periodsPerYear("fortnightly"), 26);
+    eq(C.periodsPerYear("weekly"), 52);
+    eq(C.periodsPerYear("bogus"), 12);
+    eq(C.freqStep("2027-01-25", "monthly"), "2027-02-25");
+    eq(C.freqStep("2027-01-31", "monthly"), "2027-02-28");
+    eq(C.freqStep("2027-01-02", "weekly"), "2027-01-09");
+    eq(C.freqStep("2027-01-02", "fortnightly"), "2027-01-16");
+    eq(C.freqStep("2027-01-02", "fourweekly"), "2027-01-30");
+  });
+
+  t("labels are bilingual", function () {
+    eq(C.freqLabel("monthly", "ko"), "월급");
+    eq(C.basisLabel("band", "en"), "a pay band (lower and upper limit a year)");
+    eq(C.erModeLabel("match", "ko"), "본인 부담금의 일정 비율(상한 있음)");
+    eq(C.vestLabel("graded", "ko"), "단계형: 해마다 일정 비율");
+    eq(C.vestLabel("cliff", "en"), "cliff: all or nothing after some years");
+  });
+
+  /* ---------- contributions ---------- */
+
+  t("pensionablePay applies salary, band and fixed bases", function () {
+    var sal = scheme({ basis: "salary" });
+    var band = scheme({ basis: "band", bandLower: 6240, bandUpper: 50270, freq: "monthly" });
+    var fixed = scheme({ basis: "fixed", empFixed: 50 });
+    eq(C.pensionablePay(3750, sal), 3750);
+    eq(C.pensionablePay(3750, band), 3230);
+    eq(C.pensionablePay(400, band), 0);
+    eq(C.pensionablePay(5000, band), 50270 / 12 - 520);
+    eq(C.pensionablePay(3750, fixed), 3750);
+    eq(C.pensionablePay(0, sal), 0);
+    eq(C.pensionablePay("abc", sal), 0);
+    var bad = scheme({ basis: "band", bandLower: 50000, bandUpper: 10000 });
+    eq(C.pensionablePay(3750, bad), 0);
+  });
+
+  t("expectedEmployee computes percent and fixed contributions to the cent", function () {
+    var sal = scheme({ basis: "salary", empRate: 5 });
+    var band = scheme({ basis: "band", empRate: 3 });
+    var fixed = scheme({ basis: "fixed", empFixed: 50 });
+    eq(C.expectedEmployee(3750, sal), 187.5);
+    eq(C.expectedEmployee(3750, band), 96.9);
+    eq(C.expectedEmployee(3750, fixed), 50);
+    eq(C.expectedEmployee(2400, scheme({ empRate: 5 })), 120);
+    eq(C.expectedEmployee(3333.33, scheme({ empRate: 7.5 })), 250);
+  });
+
+  t("expectedEmployer handles percent, match with a cap and none", function () {
+    var pct = scheme({ erMode: "percent", erRate: 3, basis: "salary" });
+    eq(C.expectedEmployer(2400, pct, 120), 72);
+    var match = scheme({ erMode: "match", basis: "band", empRate: 3, erMatchCap: 4, erMatchRate: 100 });
+    eq(C.expectedEmployer(3750, match, 96.9), 96.9);
+    eq(C.expectedEmployer(3750, match, 77.52), 77.52);
+    eq(C.expectedEmployer(3750, match, 200), 129.2);
+    eq(C.expectedEmployer(3750, match, null), 96.9);
+    var half = scheme({ erMode: "match", basis: "salary", erMatchCap: 6, erMatchRate: 50 });
+    eq(C.expectedEmployer(4000, half, 240), 120);
+    eq(C.expectedEmployer(4000, half, 400), 120);
+    var none = scheme({ erMode: "none", erRate: 5 });
+    eq(C.expectedEmployer(3750, none, 100), 0);
+  });
+
+  t("checkPayslip marks ok, short, over, notshown and nodata with a one-cent tolerance", function () {
+    var s = scheme({ basis: "band", empRate: 3, erMode: "percent", erRate: 3 });
+    var okc = C.checkPayslip(s, ps("2026-04-25", 3750, 96.9, 96.9));
+    eq(okc.empStatus, "ok"); eq(okc.erStatus, "ok");
+    eq(okc.pensionable, 3230); eq(okc.empExpected, 96.9); eq(okc.erExpected, 96.9);
+    var edge = C.checkPayslip(s, ps("2026-04-25", 3750, 96.91, 96.89));
+    eq(edge.empStatus, "ok"); eq(edge.erStatus, "ok");
+    var overC = C.checkPayslip(s, ps("2026-04-25", 3750, 96.92, 96.88));
+    eq(overC.empStatus, "over"); eq(overC.erStatus, "short");
+    eq(overC.empDiff, 0.02); eq(overC.erDiff, -0.02);
+    var shortC = C.checkPayslip(s, ps("2026-04-25", 3750, 77.52, 96.9));
+    eq(shortC.empStatus, "short"); eq(shortC.empDiff, -19.38);
+    eq(shortC.erExpected, 96.9); eq(shortC.erStatus, "ok");
+    var matchS = scheme({ basis: "band", empRate: 3, erMode: "match", erMatchCap: 4, erMatchRate: 100 });
+    var matchShort = C.checkPayslip(matchS, ps("2026-04-25", 3750, 77.52, 77.52));
+    eq(matchShort.empStatus, "short"); eq(matchShort.erExpected, 77.52); eq(matchShort.erStatus, "ok");
+    var missingEr = C.checkPayslip(s, ps("2026-09-25", 3750, 96.9, null));
+    eq(missingEr.erStatus, "notshown"); eq(missingEr.erExpected, 96.9); eq(missingEr.erShown, null);
+    var zeroEr = C.checkPayslip(s, ps("2026-09-25", 3750, 96.9, 0));
+    eq(zeroEr.erStatus, "short"); eq(zeroEr.erDiff, -96.9);
+    var nodata = C.checkPayslip(s, ps("2026-09-25", 3750, null, null));
+    eq(nodata.empStatus, "nodata"); eq(nodata.empDiff, null);
+    var fixed = C.checkPayslip(scheme({ basis: "fixed", empFixed: 50, erMode: "percent", erRate: 3 }), ps("2026-01-25", 2000, 50, 60));
+    eq(fixed.pensionable, null); eq(fixed.empStatus, "ok"); eq(fixed.erStatus, "ok");
+  });
+
+  t("toleranceFor grows by one cent per pay period", function () {
+    eq(C.toleranceFor(0), 0.01);
+    eq(C.toleranceFor(1), 0.02);
+    eq(C.toleranceFor(9), 0.1);
+    eq(C.toleranceFor(12), 0.13);
+  });
+
+  /* ---------- statements ---------- */
+
+  t("reconcileStatement sums the payslips inside the period and applies its tolerance", function () {
+    var s = C.sampleState().schemes[0];
+    var r = C.reconcileStatement(s, s.statements[0]);
+    eq(r.n, 9); eq(r.tolerance, 0.1);
+    eq(r.empToFund, 852.72); eq(r.erToFund, 755.82);
+    eq(r.empReceived, 755.82); eq(r.erReceived, 658.92);
+    eq(r.empDiff, -96.9); eq(r.erDiff, -96.9);
+    eq(r.empStatus, "short"); eq(r.erStatus, "short"); eq(r.status, "short");
+    eq(r.shortTotal, 193.8); eq(r.overTotal, 0);
+  });
+
+  t("reconcileStatement marks ok, over, nodata and nopayslips", function () {
+    var s = scheme({ empRate: 5, erMode: "percent", erRate: 3 });
+    s.payslips = [ps("2026-01-25", 2000, 100, 60), ps("2026-02-25", 2000, 100, 60)];
+    var okr = C.reconcileStatement(s, st("2026-01-01", "2026-02-28", 200, 120));
+    eq(okr.status, "ok"); eq(okr.n, 2); eq(okr.shortTotal, 0); eq(okr.overTotal, 0);
+    var overR = C.reconcileStatement(s, st("2026-01-01", "2026-02-28", 210, 120));
+    eq(overR.empStatus, "over"); eq(overR.status, "over"); eq(overR.overTotal, 10);
+    var empOnly = C.reconcileStatement(s, st("2026-01-01", "2026-02-28", 190, 120));
+    eq(empOnly.status, "short"); eq(empOnly.shortTotal, 10);
+    var nod = C.reconcileStatement(s, st("2026-01-01", "2026-02-28", null, null));
+    eq(nod.status, "nodata"); eq(nod.empStatus, "nodata"); eq(nod.erStatus, "nodata");
+    var none = C.reconcileStatement(s, st("2025-01-01", "2025-12-31", 200, 120));
+    eq(none.status, "nopayslips"); eq(none.n, 0); eq(none.shortTotal, 0);
+    var inc = C.reconcileStatement(s, st("2026-01-25", "2026-01-25", 100, 60));
+    eq(inc.n, 1); eq(inc.status, "ok");
+  });
+
+  /* ---------- summary and vesting ---------- */
+
+  t("sample scheme summary carries every figure the page shows", function () {
+    var sc = C.sampleState().schemes[0];
+    var s = C.schemeSummary(sc, TODAY);
+    eq(s.payslipCount, 9); eq(s.statementCount, 1);
+    eq(s.totalGross, 33750);
+    eq(s.totalEmpExpected, 872.1); eq(s.totalEmpActual, 852.72);
+    eq(s.totalErExpected, 852.72); eq(s.totalErShown, 755.82);
+    eq(s.totalEmpShort, 19.38); eq(s.totalErShort, 96.9);
+    eq(s.statementShort, 193.8); eq(s.statementOver, 0);
+    eq(s.gapToday, 310.08); eq(s.overToday, 0);
+    eq(s.payslipIssues, 2); eq(s.statementIssues, 1);
+    eq(s.latestBalance, 9180.4); eq(s.latestFees, 58.2); eq(s.feePct, 0.63);
+    eq(s.latestStatementFrom, "2026-04-06"); eq(s.latestStatementTo, "2026-12-31");
+    eq(s.unclaimedMatchYear, 387.6);
+    eq(s.minRule, { required: 8, actual: 6, meets: false });
+    eq(s.vesting, { mode: "graded", years: 4, pct: 66.67, employerTotal: 852.72, vestedAmount: 568.48, unvestedAmount: 284.24 });
+    eq(s.annualGross, 45000); eq(s.annualPensionable, 38760);
+  });
+
+  t("the clean old scheme reports no gap and an immediate vesting", function () {
+    var sc = C.sampleState().schemes[1];
+    var s = C.schemeSummary(sc, TODAY);
+    eq(s.payslipCount, 4); eq(s.statementCount, 1);
+    eq(s.gapToday, 0); eq(s.statementShort, 0); eq(s.payslipIssues, 0); eq(s.statementIssues, 0);
+    eq(s.totalEmpExpected, 480); eq(s.totalErExpected, 288);
+    eq(s.feePct, 0.15); eq(s.latestBalance, 812.4);
+    eq(s.vesting.pct, 100); eq(s.vesting.vestedAmount, 288); eq(s.vesting.unvestedAmount, 0);
+    eq(s.unclaimedMatchYear, 0); eq(s.minRule, null);
+  });
+
+  t("an empty scheme is all zeros and no fee", function () {
+    var s = C.schemeSummary(C.newScheme("e"), TODAY);
+    eq(s.payslipCount, 0); eq(s.gapToday, 0); eq(s.feePct, null); eq(s.latestBalance, null);
+    eq(s.minRule, null); eq(s.vesting.pct, 100); eq(s.vesting.vestedAmount, 0);
+  });
+
+  t("vesting covers cliff, graded cap and service start edge cases", function () {
+    var cliff = scheme({ vestMode: "cliff", vestCliffYears: 3, serviceStart: "2024-01-10" });
+    cliff.payslips = [ps("2024-01-25", 1000, 50, 30)];
+    var before = C.schemeSummary(cliff, "2027-01-02");
+    eq(before.vesting.years, 2); eq(before.vesting.pct, 0); eq(before.vesting.vestedAmount, 0); eq(before.vesting.unvestedAmount, 30);
+    var after = C.schemeSummary(cliff, "2027-01-10");
+    eq(after.vesting.years, 3); eq(after.vesting.pct, 100); eq(after.vesting.vestedAmount, 30); eq(after.vesting.unvestedAmount, 0);
+    var graded = scheme({ vestMode: "graded", vestGradedYears: 6, serviceStart: "2020-01-01" });
+    graded.payslips = [ps("2024-01-25", 1000, 50, 30)];
+    var capped = C.schemeSummary(graded, "2027-01-02");
+    eq(capped.vesting.years, 7); eq(capped.vesting.pct, 100); eq(capped.vesting.vestedAmount, 30);
+    var noStart = scheme({ vestMode: "graded", serviceStart: "" });
+    noStart.payslips = [ps("2024-01-25", 1000, 50, 30)];
+    eq(C.schemeSummary(noStart, TODAY).vesting.years, 0);
+    eq(C.schemeSummary(noStart, TODAY).vesting.pct, 0);
+  });
+
+  t("minimum total rule compares the last payslip against the entered minimum", function () {
+    var below = scheme({ basis: "band", empRate: 3, erMode: "match", erMatchCap: 4, erMatchRate: 100, minTotal: 8 });
+    below.payslips = [ps("2026-04-25", 3750, 96.9, 96.9)];
+    eq(C.schemeSummary(below, TODAY).minRule, { required: 8, actual: 6, meets: false });
+    var meets = scheme({ basis: "band", empRate: 4, erMode: "match", erMatchCap: 4, erMatchRate: 100, minTotal: 8 });
+    meets.payslips = [ps("2026-04-25", 3750, 129.2, 129.2)];
+    eq(C.schemeSummary(meets, TODAY).minRule, { required: 8, actual: 8, meets: true });
+    var pct = scheme({ empRate: 5, erMode: "percent", erRate: 3, minTotal: 8 });
+    pct.payslips = [ps("2026-04-25", 2000, 100, 60)];
+    eq(C.schemeSummary(pct, TODAY).minRule, { required: 8, actual: 8, meets: true });
+  });
+
+  t("fee percent comes from the latest statement and is null without a balance", function () {
+    var s = scheme();
+    s.statements = [
+      st("2024-01-01", "2024-12-31", 0, 0, 1000, 10),
+      st("2025-01-01", "2025-12-31", 0, 0, 5000, 25)
+    ];
+    var sum = C.schemeSummary(s, TODAY);
+    eq(sum.latestBalance, 5000); eq(sum.latestFees, 25); eq(sum.feePct, 0.5);
+    var noBal = scheme();
+    noBal.statements = [st("2025-01-01", "2025-12-31", 10, 10, null, 5)];
+    var s2 = C.schemeSummary(noBal, TODAY);
+    eq(s2.latestBalance, null); eq(s2.latestFees, 5); eq(s2.feePct, null);
+    var zeroBal = scheme();
+    zeroBal.statements = [st("2025-01-01", "2025-12-31", 10, 10, 0, 5)];
+    eq(C.schemeSummary(zeroBal, TODAY).feePct, null);
+  });
+
+  /* ---------- projection ---------- */
+
+  t("projection reproduces the sample figures to the cent", function () {
+    var sc = C.sampleState().schemes[0];
+    var sum = C.schemeSummary(sc, TODAY);
+    var p = C.projection(sc, sum);
+    eq(p.years, 36); eq(p.months, 432);
+    eq(p.balance, 9180.4); eq(p.monthlyEmp, 96.9); eq(p.monthlyEr, 96.9); eq(p.monthlyTotal, 193.8);
+    eq(p.projected, 246809.55); eq(p.projectedAtTarget, 268018.1);
+    eq(p.totalPaid, 92902); eq(p.growth, 153907.55); eq(p.real, 101461.86);
+    eq(p.feeActual, 0.63); eq(p.feeTarget, 0.3); eq(p.feeDrag, 21208.55);
+    eq(p.extraMonthly, 32.3); eq(p.extraPot, 33777.91);
+    eq(p.netMonthlyCost, 25.84); eq(p.employerSharePct, 50); eq(p.netReturnPct, 4.37);
+  });
+
+  t("gapGrowth compounds the missing money to retirement", function () {
+    var sc = C.sampleState().schemes[0];
+    var sum = C.schemeSummary(sc, TODAY);
+    var p = C.projection(sc, sum);
+    eq(C.gapGrowth(sc, sum, p), 1446.1);
+    var clean = C.sampleState().schemes[1];
+    var csum = C.schemeSummary(clean, TODAY);
+    eq(C.gapGrowth(clean, csum, C.projection(clean, csum)), 0);
+  });
+
+  t("projection handles a zero age gap, a lower fee and a negative net return", function () {
+    var s = scheme({ age: 68, retireAge: 68, returnPct: 5, feeTargetPct: 0.3 });
+    s.statements = [st("2026-01-01", "2026-12-31", 0, 0, 1000, 1)];
+    var sum = C.schemeSummary(s, TODAY);
+    var p = C.projection(s, sum);
+    eq(p.years, 0); eq(p.months, 0); eq(p.projected, 1000); eq(p.feeDrag, 0); eq(p.extraPot, 0);
+    var lowFee = scheme({ returnPct: 5, feeTargetPct: 0.5 });
+    lowFee.statements = [st("2026-01-01", "2026-12-31", 0, 0, 1000, 2)];
+    var lp = C.projection(lowFee, C.schemeSummary(lowFee, TODAY));
+    ok(lp.feeDrag < 0, "a fee below target shows a negative drag, got " + lp.feeDrag);
+    var neg = scheme({ returnPct: 1, feeTargetPct: 2 });
+    neg.statements = [st("2026-01-01", "2026-12-31", 0, 0, 1000, 20)];
+    var np = C.projection(neg, C.schemeSummary(neg, TODAY));
+    ok(np.netReturnPct < 0);
+    ok(np.projected < np.totalPaid);
+  });
+
+  /* ---------- rule text and letters ---------- */
+
+  t("ruleText describes every basis and employer mode in both languages", function () {
+    eq(C.ruleText(scheme({ basis: "salary", empRate: 5, erMode: "percent", erRate: 3 }), "en"),
+      "the employee pays 5.00% of whole gross pay, the employer adds 3.00% of pay, paid monthly.");
+    has(C.ruleText(scheme({ basis: "band", empRate: 3, erMode: "match", erMatchCap: 4, erMatchRate: 100, minTotal: 8 }), "en"), "matches 100% of the employee contribution up to 4.00% of pay, paid monthly, minimum total 8.00%.");
+    has(C.ruleText(scheme({ basis: "fixed", empFixed: 50, erMode: "none" }), "ko"), "고정 50.00");
+    has(C.ruleText(scheme({ erMode: "none" }), "ko"), "사용자 부담금 없음");
+  });
+
+  t("payroll letter (EN) lists the payslip differences and a reply date", function () {
+    var state = C.sampleState();
+    var sc = state.schemes[0];
+    var sum = C.schemeSummary(sc, TODAY);
+    var letter = C.buildLetter("payroll", state, sc, sum, "en", { today: TODAY });
+    for (var i = 0; i < 1; i++) {
+      has(letter, "Sam Rivera");
+      has(letter, "Member number NW-4417-08");
+      has(letter, "2 January 2027");
+      has(letter, "Northwind Ltd");
+      has(letter, "25 April 2026 to 25 December 2026");
+      has(letter, "25 September 2026: employer contribution expected 96.90, shown 0.00, difference -96.90");
+      has(letter, "25 November 2026: employee contribution expected 96.90, deducted 77.52, difference -19.38");
+      has(letter, "Total short on the payslips: 116.28 GBP");
+      has(letter, "16 January 2027");
+      lacks(letter, "undefined"); lacks(letter, "NaN");
+      hasDash(letter, "payroll EN");
+    }
+  });
+
+  t("payroll letter (KO) is Korean and keeps the same numbers", function () {
+    var state = C.sampleState();
+    var sc = state.schemes[0];
+    var sum = C.schemeSummary(sc, TODAY);
+    var letter = C.buildLetter("payroll", state, sc, sum, "ko", { today: TODAY });
+    has(letter, "제목: 제도 규칙과 맞지 않는 연금 부담금 (Northwind Ltd Retirement Plan)");
+    has(letter, "2026년 9월 25일: 사용자 부담금 96.90이어야 하나 0.00 표시됨, 차이 -96.90");
+    has(letter, "2026년 11월 25일: 근로자 부담금 96.90이어야 하나 77.52 공제됨, 차이 -19.38");
+    has(letter, "급여명세서 부족 합계: 116.28 GBP");
+    has(letter, "2027년 1월 16일");
+    lacks(letter, "undefined"); lacks(letter, "NaN");
+    hasDash(letter, "payroll KO");
+  });
+
+  t("provider letter (EN and KO) lists the statement differences", function () {
+    var state = C.sampleState();
+    var sc = state.schemes[0];
+    var sum = C.schemeSummary(sc, TODAY);
+    var en = C.buildLetter("provider", state, sc, sum, "en", { today: TODAY });
+    has(en, "6 April 2026 to 31 December 2026: employee contributions received 755.82 against 852.72 on payslips, difference -96.90");
+    has(en, "employer contributions received 658.92 against 755.82 on payslips, difference -96.90");
+    has(en, "Short in the statement: 193.80 GBP");
+    has(en, "16 January 2027");
+    hasDash(en, "provider EN");
+    var ko = C.buildLetter("provider", state, sc, sum, "ko", { today: TODAY });
+    has(ko, "2026년 4월 6일부터 2026년 12월 31일까지: 근로자 부담금 입금 755.82, 급여명세서 기준 852.72, 차이 -96.90");
+    has(ko, "부족 합계: 193.80 GBP");
+    has(ko, "2027년 1월 16일");
+    hasDash(ko, "provider KO");
+  });
+
+  t("escalation letter (EN and KO) totals the gap", function () {
+    var state = C.sampleState();
+    var sc = state.schemes[0];
+    var sum = C.schemeSummary(sc, TODAY);
+    var en = C.buildLetter("escalation", state, sc, sum, "en", { today: TODAY });
+    has(en, "Payslip differences: 116.28 GBP");
+    has(en, "Statement differences: 193.80 GBP");
+    has(en, "Total: 310.08 GBP");
+    has(en, "[Regulator name and address]");
+    hasDash(en, "escalation EN");
+    var ko = C.buildLetter("escalation", state, sc, sum, "ko", { today: TODAY });
+    has(ko, "급여명세서 차이: 116.28 GBP");
+    has(ko, "연금 명세서 차이: 193.80 GBP");
+    has(ko, "합계: 310.08 GBP");
+    has(ko, "[연금 감독기관 이름과 주소]");
+    hasDash(ko, "escalation KO");
+  });
+
+  t("letters for a clean scheme become written confirmation requests", function () {
+    var state = C.sampleState();
+    var sc = state.schemes[1];
+    var sum = C.schemeSummary(sc, TODAY);
+    var en = C.buildLetter("payroll", state, sc, sum, "en", { today: TODAY });
+    has(en, "found no differences");
+    has(en, "Please confirm in writing by 16 January 2027");
+    var prov = C.buildLetter("provider", state, sc, sum, "en", { today: TODAY });
+    has(prov, "found no difference against the rules I entered");
+    has(prov, "employee contributions of 480.00 and employer contributions of 288.00");
+    var ko = C.buildLetter("payroll", state, sc, sum, "ko", { today: TODAY });
+    has(ko, "차이를 찾지 못했습니다");
+    hasDash(en + prov + ko, "clean letters");
+  });
+
+  t("letters with empty profile and scheme use bracket placeholders", function () {
+    var state = C.emptyState();
+    var sc = scheme({ name: "", employer: "", provider: "" });
+    sc.payslips = [ps("2026-01-25", 1000, 50, 30)];
+    var sum = C.schemeSummary(sc, TODAY);
+    ["en", "ko"].forEach(function (lang) {
+      ["payroll", "provider", "escalation"].forEach(function (kind) {
+        var letter = C.buildLetter(kind, state, sc, sum, lang, { today: TODAY });
+        has(letter, "[");
+        lacks(letter, "undefined"); lacks(letter, "NaN");
+        hasDash(letter, kind + " " + lang);
+      });
+    });
+  });
+
+  t("summaryLines is bilingual and carries the key totals", function () {
+    var state = C.sampleState();
+    var sc = state.schemes[0];
+    var sum = C.schemeSummary(sc, TODAY);
+    var en = C.summaryLines(state, sc, sum, "en");
+    has(en, "Vested Interest: Northwind Ltd Retirement Plan");
+    has(en, "9 payslips, 1 statements");
+    has(en, "Missing today: £310.08");
+    has(en, "- Employee deductions short: £19.38");
+    has(en, "- Employer contributions short: £96.90");
+    has(en, "- Not received in the statement: £193.80");
+    has(en, "Projected pot at 68: £246,809.55 (£101,461.86 in today's money)");
+    has(en, "Fees: 0.63% (target 0.30%)");
+    has(en, "Unclaimed employer match: £387.60 a year");
+    var ko = C.summaryLines(state, sc, sum, "ko");
+    has(ko, "지금 빠진 금액: £310.08");
+    has(ko, "받지 못한 사용자 매칭: 연 £387.60");
+    hasDash(en + ko, "summary lines");
+  });
+
+  /* ---------- CSV ---------- */
+
+  t("csvPayslips writes a BOM header and one row per payslip", function () {
+    var sc = C.sampleState().schemes[0];
+    var csv = C.csvPayslips(sc);
+    ok(csv.charCodeAt(0) === 0xFEFF);
+    var lines = csv.slice(1).trim().split("\r\n");
+    eq(lines.length, 10);
+    eq(lines[0], "date,gross,pensionable,employee_expected,employee_deducted,employee_diff,employer_expected,employer_shown,employer_diff,note");
+    eq(lines[1], "2026-04-25,3750.00,3230.00,96.90,96.90,0.00,96.90,96.90,0.00,");
+    has(csv, "2026-09-25,3750.00,3230.00,96.90,96.90,0.00,96.90,0.00,-96.90,Employer line shows 0");
+    has(csv, "2026-11-25,3750.00,3230.00,96.90,77.52,-19.38,77.52,77.52,0.00,Deduction was 2.4%");
+  });
+
+  t("csvPayslips quotes notes with commas and quotes, and keeps blanks empty", function () {
+    var sc = scheme({ empRate: 5, erMode: "percent", erRate: 3, basis: "fixed", empFixed: 50 });
+    sc.payslips = [
+      ps("2026-01-25", 1000, 50, null, 'Note, with "quotes"'),
+      ps("2026-02-25", 1000, 50, 30, "")
+    ];
+    var csv = C.csvPayslips(sc);
+    has(csv, '2026-01-25,1000.00,,50.00,50.00,0.00,30.00,,,"Note, with ""quotes"""');
+    has(csv, "2026-02-25,1000.00,,50.00,50.00,0.00,30.00,30.00,0.00,");
+    var empty = C.csvPayslips(scheme());
+    eq(empty.slice(1).trim().split("\r\n").length, 1);
+  });
+
+  /* ---------- calendar ---------- */
+
+  t("schemeIcsEvents schedules 12 paydays and a statement review for the active scheme only", function () {
+    var state = C.sampleState();
+    var ev1 = C.schemeIcsEvents(state.schemes[0], TODAY);
+    eq(ev1.length, 13);
+    eq(ev1[0], { date: "2027-01-25", kind: "pay", id: "pay" });
+    eq(ev1[11], { date: "2027-12-25", kind: "pay", id: "pay" });
+    eq(ev1[12], { date: "2027-12-31", kind: "review", id: "review" });
+    eq(C.schemeIcsEvents(state.schemes[1], TODAY), []);
+    eq(C.schemeIcsEvents(C.newScheme("e"), TODAY), []);
+  });
+
+  t("buildIcsAll gives 13 events, alarms, a folded body and CRLF endings", function () {
+    var state = C.sampleState();
+    var ics = C.buildIcsAll(state, TODAY, "en");
+    eq((ics.match(/BEGIN:VEVENT/g) || []).length, 13);
+    var flat = ics.replace(/\r\n /g, "");
+    has(flat, "DTSTART;VALUE=DATE:20270125");
+    has(flat, "DTEND;VALUE=DATE:20270126");
+    has(flat, "TRIGGER:-P1D");
+    has(flat, "SUMMARY:Check the pension deduction on this payslip: Northwind Ltd Retirement Plan");
+    has(flat, "SUMMARY:Reconcile the annual pension statement: Northwind Ltd Retirement Plan");
+    ok(ics.indexOf("\r\n") !== -1);
+    ok(ics.replace(/\r\n/g, "").indexOf("\n") === -1, "bare LF found");
+    var lines = ics.split("\r\n");
+    // every physical line must be 75 octets or fewer (UTF-8)
+    lines.forEach(function (ln) {
+      var bytes = 0;
+      for (var i = 0; i < ln.length; i++) { bytes += encodeURIComponent(ln.charAt(i)).replace(/%[0-9A-F]{2}/g, "x").length; }
+      if (bytes > 75) throw new Error("line over 75 octets (" + bytes + "): " + ln.slice(0, 60));
+    });
+    ok(ics.indexOf("BEGIN:VCALENDAR") === 0);
+    ok(ics.slice(-15) === "END:VCALENDAR\r\n");
+  });
+
+  t("buildIcs is empty for an empty scheme and Korean summaries stay intact", function () {
+    eq(C.buildIcs(C.newScheme("e"), TODAY, "en"), "");
+    var state = C.sampleState();
+    var ics = C.buildIcsAll(state, TODAY, "ko");
+    var flatKo = ics.replace(/\r\n /g, "");
+    has(flatKo, "SUMMARY:급여명세서 연금 공제 확인: Northwind Ltd Retirement Plan");
+    has(flatKo, "SUMMARY:연금 명세서 대조: Northwind Ltd Retirement Plan");
+    has(flatKo, "X-WR-CALNAME:Vested Interest 연금 확인");
+    ok(ics.indexOf("\uFFFD") === -1);
+  });
+
+  t("weekly pay schedules step by seven days and old reviews roll forward", function () {
+    var s = scheme({ freq: "weekly" });
+    s.payslips = [ps("2026-12-26", 1000, 50, 30)];
+    var ev = C.schemeIcsEvents(s, TODAY);
+    eq(ev.length, 12);
+    eq(ev[0].date, "2027-01-09");
+    eq(ev[1].date, "2027-01-16");
+    eq(ev[11].date, "2027-03-27");
+    var r = scheme();
+    r.statements = [st("2026-05-16", "2027-05-15", 0, 0, 100, 1)];
+    var ev2 = C.schemeIcsEvents(r, "2028-06-01");
+    eq(ev2.length, 1);
+    eq(ev2[0], { date: "2029-05-15", kind: "review", id: "review" });
+  });
+
+  /* ---------- sanitise and import ---------- */
+
+  t("sanitizeState cleans values, drops bad records and caps the lists", function () {
+    var raw = {
+      v: 1, lang: "fr", currency: "XXX", profile: { name: "  A\u2014B  ", memberNo: " 12 " },
+      schemes: []
+    };
+    for (var i = 0; i < 14; i++) {
+      raw.schemes.push({
+        id: "s" + i, name: " Plan " + i, currency: "USD", basis: "weird", empRate: 250, erMode: "match",
+        erMatchCap: -3, freq: "weekly", bandLower: 500, bandUpper: 100, returnPct: 99, age: 5, retireAge: 200,
+        vestMode: "graded", vestGradedYears: 0, payslips: [
+          { id: "a", date: "2026-01-25", gross: "1,000", emp: "50.555", er: "abc", note: " x\u2014y " },
+          { id: "a", date: "2026-02-25", gross: 1000, emp: 50, er: null },
+          { id: "b", date: "bad", gross: 1000 },
+          { id: "c", date: "2026-03-25", gross: -5 }
+        ],
+        statements: [
+          { id: "t", from: "2026-03-01", to: "2026-01-01", empReceived: 1 },
+          { id: "t", from: "2026-01-01", to: "2026-12-31", empReceived: "100", erReceived: "", closingBalance: "1,200.5", fees: 3, note: "" }
+        ]
+      });
+    }
+    raw.schemes.push({ id: "s0", name: "dupe" });
+    var s = C.sanitizeState(raw);
+    eq(s.lang, "en"); eq(s.currency, "GBP"); eq(s.profile.name, "A-B"); eq(s.profile.memberNo, "12");
+    eq(s.schemes.length, 10);
+    var first = s.schemes[0];
+    eq(first.currency, "USD");
+    eq(first.basis, "salary");
+    eq(first.empRate, 100);
+    eq(first.erMatchCap, 0);
+    eq(first.freq, "weekly");
+    eq(first.bandLower, 500); eq(first.bandUpper, 500);
+    eq(first.returnPct, 20);
+    eq(first.age, 16); eq(first.retireAge, 100);
+    eq(first.vestGradedYears, 1);
+    eq(first.payslips.length, 3);
+    eq(first.payslips[0].emp, 50.56);
+    eq(first.payslips[0].er, null);
+    eq(first.payslips[0].note, "x-y");
+    eq(first.payslips[1].id, "ax");
+    eq(first.payslips[2].gross, 0);
+    eq(first.statements.length, 1);
+    eq(first.statements[0].empReceived, 100);
+    eq(first.statements[0].erReceived, null);
+    eq(first.statements[0].closingBalance, 1200.5);
+    eq(C.sanitizeState(null).schemes.length, 0);
+    eq(C.sanitizeState({ schemes: [{ id: "a" }, { id: "a" }] }).schemes[1].id, "ax");
+  });
+
+  t("sanitizeState caps 400 payslips and 40 statements per scheme", function () {
+    var pays = [], stmts = [];
+    for (var i = 0; i < 450; i++) {
+      var d = C.addDays("2020-01-01", i);
+      pays.push({ id: "p" + i, date: d, gross: 1000, emp: 50, er: 30, note: "" });
+    }
+    for (var j = 0; j < 55; j++) {
+      var a = C.addYears("2000-01-01", j);
+      stmts.push({ id: "t" + j, from: a, to: C.addDays(C.addYears(a, 1), -1), empReceived: 1, erReceived: 1 });
+    }
+    var s = C.sanitizeState({ v: 1, lang: "ko", currency: "EUR", profile: {}, schemes: [{ id: "big", payslips: pays, statements: stmts }] });
+    eq(s.schemes[0].payslips.length, 400);
+    eq(s.schemes[0].statements.length, 40);
+    eq(s.schemes[0].payslips[0].date, "2020-01-01");
+    eq(s.schemes[0].payslips[399].date, C.addDays("2020-01-01", 399));
+    eq(s.schemes[0].statements[0].from, "2000-01-01");
+  });
+
+  t("the sample survives a sanitise round trip unchanged", function () {
+    var s = C.sampleState();
+    var again = C.sanitizeState(JSON.parse(JSON.stringify(s)));
+    eq(again, s);
+  });
+
+  t("importState refuses bad JSON and the wrong shape, and accepts a backup", function () {
+    eq(C.importState("not json").ok, false);
+    eq(C.importState("not json").error, "json");
+    eq(C.importState("{\"hello\":1}").ok, false);
+    eq(C.importState("{\"hello\":1}").error, "shape");
+    eq(C.importState("[]").ok, false);
+    var s = C.sampleState();
+    var r = C.importState(JSON.stringify(s));
+    ok(r.ok);
+    eq(r.state.schemes.length, 2);
+    eq(r.state.schemes[0].payslips.length, 9);
+    eq(r.state.schemes[1].statements.length, 1);
+  });
+
+  t("emptyState is schema 1 with GBP, English and no schemes", function () {
+    var e = C.emptyState();
+    eq(e.v, 1); eq(e.lang, "en"); eq(e.currency, "GBP");
+    eq(e.profile, { name: "", memberNo: "" });
+    eq(e.schemes, []);
+    eq(C.newScheme("z").basis, "salary");
+    eq(C.newScheme("z").erMode, "percent");
+    eq(C.newScheme("z").vestMode, "immediate");
+  });
+
+  t("summaries, letters, CSV and calendars never contain en or em dashes", function () {
+    var state = C.sampleState();
+    state.schemes.forEach(function (sc) {
+      var sum = C.schemeSummary(sc, TODAY);
+      hasDash(C.summaryLines(state, sc, sum, "en"), "summary EN");
+      hasDash(C.summaryLines(state, sc, sum, "ko"), "summary KO");
+      hasDash(C.csvPayslips(sc), "csv");
+      hasDash(C.buildIcs(sc, TODAY, "en"), "ics EN");
+      hasDash(C.buildIcs(sc, TODAY, "ko"), "ics KO");
+      ["payroll", "provider", "escalation"].forEach(function (k) {
+        hasDash(C.buildLetter(k, state, sc, sum, "en", { today: TODAY }), k + " EN");
+        hasDash(C.buildLetter(k, state, sc, sum, "ko", { today: TODAY }), k + " KO");
+      });
+    });
+  });
+
+  t("the sample state has the two schemes and thirteen payslips the page reports", function () {
+    var s = C.sampleState();
+    eq(s.v, 1); eq(s.lang, "en"); eq(s.currency, "GBP");
+    eq(s.profile.name, "Sam Rivera");
+    eq(s.schemes.length, 2);
+    eq(s.schemes[0].payslips.length + s.schemes[1].payslips.length, 13);
+    eq(s.schemes[0].statements.length + s.schemes[1].statements.length, 2);
+    eq(s.schemes[0].payslips[5].date, "2026-09-25");
+    eq(s.schemes[0].payslips[5].er, 0);
+  });
+
+  /* ---------- report ---------- */
+
+  var passed = results.filter(function (r) { return r.ok; }).length;
+  var failed = results.length - passed;
+  var tbody = document.querySelector("#out tbody");
+  results.forEach(function (r, i) {
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td"); td1.textContent = String(i + 1);
+    var td2 = document.createElement("td"); td2.textContent = r.name;
+    var td3 = document.createElement("td"); td3.className = r.ok ? "pass" : "fail"; td3.textContent = r.ok ? "PASS" : ("FAIL: " + r.detail);
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tbody.appendChild(tr);
+  });
+  document.getElementById("summary").textContent = passed + "/" + results.length + " passed" + (failed ? " (" + failed + " failed)" : "");
+  window.__TEST_RESULTS__ = { passed: passed, total: results.length, results: results };
+})();
+</script>
+</body>
+</html>

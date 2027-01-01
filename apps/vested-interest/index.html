@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Vested Interest: your pension has to match your payslips.</title>
+<meta name="description" content="A workplace pension contribution desk that runs in your browser. Write down the scheme rules, add each payslip and the annual statement, and see what was deducted, what the employer owes, what arrived in the fund, and what is missing. Handles pay bands, employer matches, vesting, fees and a projection. A payroll letter, a provider letter, an escalation letter in English or Korean, a printable audit sheet, CSV, backup and payday .ics reminders. Free, no account, nothing uploaded." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/vested-interest/" />
+<meta name="theme-color" content="#f4f6f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1310" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vested Interest" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Vested Interest: your pension has to match your payslips." />
+<meta property="og:description" content="Nine payslips said £852.72 was deducted. The statement says £755.82 arrived. Vested Interest reconciles the payslips with the scheme rules and the statement, names the gap, and drafts the letters. Free, in the tab, nothing uploaded." />
+<meta property="og:url" content="https://kmisuk9999-stack.github.io/kKk/apps/vested-interest/" />
+<meta property="og:image" content="https://kmisuk9999-stack.github.io/kKk/apps/vested-interest/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Vested Interest: the pension contribution desk" />
+<meta name="twitter:description" content="Payslips, scheme rules and the annual statement, reconciled line by line. Pay bands, employer match, vesting, fees, missing contributions, letters in EN and KO. No upload." />
+<meta name="twitter:image" content="https://kmisuk9999-stack.github.io/kKk/apps/vested-interest/assets/og.png" />
+
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./assets/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="../../shared/studio.css?v=20261216" />
+<link rel="stylesheet" href="./app.css?v=20270102a" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Vested Interest",
+  "alternateName": "Vested Interest: the pension contribution desk",
+  "url": "https://kmisuk9999-stack.github.io/kKk/apps/vested-interest/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "description": "A workplace pension contribution desk in the browser: scheme rules (pay band, employee percent or fixed amount, employer percent or match), payslip deductions checked period by period, annual statement reconciled against payslips, vesting of employer money, fee percent and projection, letters in English and Korean, CSV, backup and payday calendar reminders. Nothing is uploaded.",
+  "featureList": [
+    "Scheme ledger across jobs, each with its own rules and currency",
+    "Pensionable pay by whole salary, a lower and upper band, or a fixed amount",
+    "Employee contribution check on every payslip",
+    "Employer contribution by percent or by match with a cap",
+    "Statement reconciliation against payslips with a rounding tolerance",
+    "Vesting schedule for employer contributions",
+    "Fee percent against a target and lifetime fee drag",
+    "Projection with return, inflation, contribution increase and tax cost",
+    "Letters to payroll, the provider and a regulator in English and Korean",
+    "Printable audit sheet, CSV, JSON backup and .ics reminders"
+  ],
+  "offers": { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "GBP" },
+  "publisher": { "@type": "Organization", "name": "Halftone Studio", "url": "https://kmisuk9999-stack.github.io/kKk/hub/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Does Vested Interest send my payslips or statement anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every number, letter, CSV and calendar file is made inside this browser tab. The ledger is kept in this browser on your device. There is no account, no analytics, no cookie, no upload and no read of your documents. You type or paste the few numbers you want to check." } },
+    { "@type": "Question", "name": "How is my contribution worked out when my scheme uses a pay band?", "acceptedAnswer": { "@type": "Answer", "text": "A band pension charges a percentage only on the part of your pay between the lower and upper limit. With a monthly salary of 3,750 and a band from 6,240 to 50,270 a year, the monthly band runs from 520 to 4,189.17, so 3,230 of your pay is pensionable. At 3% that is 96.90." } },
+    { "@type": "Question", "name": "What is the difference between a percent employer contribution and a match?", "acceptedAnswer": { "@type": "Answer", "text": "A percent adds a fixed share of your pay, for example 3%. A match adds a share of what you pay, up to a cap. A 100% match up to 4% pays one pound for every pound you pay, but only on the first 4% of your pay, so paying 3% gets you 3% and leaves 1% of free employer money on the table." } },
+    { "@type": "Question", "name": "My statement is once a year but my payslips are monthly. How are they compared?", "acceptedAnswer": { "@type": "Answer", "text": "The desk adds the payslips dated inside the statement period, separately for employee deductions and for the employer contribution, and puts each total beside the amount the statement says was received. The tolerance is one cent per payslip plus one cent, so normal rounding does not raise a false alarm." } },
+    { "@type": "Question", "name": "What does the employer contribution line in a payslip mean?", "acceptedAnswer": { "@type": "Answer", "text": "Some payslips show the employer contribution and some do not. Leave the field blank if it is not shown; the desk then uses the expected amount from the scheme rules. If a payslip shows 0.00 where a match or percent should be, that period is flagged as short." } },
+    { "@type": "Question", "name": "How does the vesting calculation work?", "acceptedAnswer": { "@type": "Answer", "text": "Employer money may be yours only after a service period. Choose immediate, a cliff (all or nothing after the years you enter) or graded (an equal share for each completed year). The desk counts completed years to the day you pin, so a cliff from 1 January 2024 reaches three years on 1 January 2027." } },
+    { "@type": "Question", "name": "What assumptions sit behind the projection and the fee drag?", "acceptedAnswer": { "@type": "Answer", "text": "The projection grows the latest statement balance at your return minus the fee you enter, adds the latest payslip contribution every month until your retirement age, and shows both the nominal pot and the value in today's money after inflation. The fee drag compares your fee percent against your target fee. Real funds and fees move, so treat these as arithmetic, not a forecast." } },
+    { "@type": "Question", "name": "Is this financial, tax or legal advice, and does it contact anyone?", "acceptedAnswer": { "@type": "Answer", "text": "No. The desk is arithmetic on numbers you type from your own payslips, statement and scheme rules. It does not read documents, does not connect to an employer or provider, does not send any letter, and is not affiliated with any employer, pension provider or regulator. Check the figures against your own papers before you send anything." } }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#desk" data-en="Skip to the contribution desk" data-ko="부담금 데스크로">Skip to the contribution desk</a>
+<div class="sx-progress" data-sx-progress aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#top" aria-label="Vested Interest">
+      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="5" width="10" height="22" rx="2.5" />
+        <path d="M8 11h4M8 15h4M8 19h3" />
+        <path d="M15 16h4" />
+        <circle cx="23.5" cy="16" r="4.5" />
+        <path d="M21.6 16.1l1.4 1.4 2.4-2.8" />
+      </svg>
+      <span>Vested Interest</span>
+    </a>
+    <span class="top__spacer"></span>
+    <span class="top__note" data-en="Free · no account · payslips and statements stay on this device" data-ko="무료 · 계정 없음 · 급여명세서와 명세서는 이 기기에만">Free · no account · payslips and statements stay on this device</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero sx-hero">
+    <canvas class="sx-shader" data-sx-shader="wash" data-ink="#2f5d3a" data-paper="#f4f6f0" data-ink-dark="#8fd39b" data-paper-dark="#0f1310" data-alpha="0.22" aria-hidden="true"></canvas>
+    <div class="wrap hero__inner">
+      <p class="kicker sx-rise" data-en="The pension contribution desk" data-ko="연금 부담금 데스크">The pension contribution desk</p>
+      <h1 class="sx-rise" style="--sx-d:1" data-en="Your pension has to match your payslips." data-ko="연금 적립은 급여명세서와 맞아야 합니다.">Your pension has to match your payslips.</h1>
+      <p class="lede sx-rise" style="--sx-d:2" data-en="Every payday your employer takes a share of your pay and promises to add a share of its own. Once a year the pension provider sends a statement with one number for what arrived. Most of us never put the two side by side. Vested Interest keeps the scheme rules, checks every payslip against them, reconciles the statement with the payslips, names the gap in money today and at retirement, and drafts the letter that asks for it. Nothing leaves this tab." data-ko="매 급여일마다 회사는 급여의 일부를 공제하고 자기 몫을 더해 넣겠다고 약속합니다. 1년에 한 번 연금 기관은 들어온 금액 하나를 적은 명세서를 보내옵니다. 대부분은 그 둘을 나란히 놓고 보지 않습니다. Vested Interest는 제도 규칙을 보관하고, 급여명세서를 한 장씩 규칙과 맞춰 보고, 연금 명세서를 급여명세서와 대조해 지금 빠진 돈과 은퇴 때의 크기를 계산하며, 정정을 요청하는 편지를 씁니다. 아무것도 이 탭 밖으로 나가지 않습니다.">Every payday your employer takes a share of your pay and promises to add a share of its own. Once a year the pension provider sends a statement with one number for what arrived. Most of us never put the two side by side. Vested Interest keeps the scheme rules, checks every payslip against them, reconciles the statement with the payslips, names the gap in money today and at retirement, and drafts the letter that asks for it. Nothing leaves this tab.</p>
+      <div class="sx-cta-row sx-rise" style="--sx-d:3">
+        <a class="sx-btn sx-btn--primary" href="#desk"><span data-en="Open the contribution desk" data-ko="부담금 데스크 열기">Open the contribution desk</span><span class="sx-arrow sx-arrow--down" aria-hidden="true">↓</span></a>
+        <a class="sx-btn sx-btn--ghost" href="#how" data-en="See how a statement is checked" data-ko="명세서 대조 방법 보기">See how a statement is checked</a>
+      </div>
+      <p class="sx-micro sx-rise" style="--sx-d:4" data-en="Free · no account · no upload · works offline · the sample member and schemes are made up." data-ko="무료 · 계정 없음 · 업로드 없음 · 오프라인 동작 · 표본 가입자와 제도는 지어낸 것입니다.">Free · no account · no upload · works offline · the sample member and schemes are made up.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="hero__facts" data-sx-reveal>
+      <div>
+        <b>£3,750 → £3,230</b>
+        <span data-en="A workplace pension is often charged on a band of pay, not the whole salary. On £3,750 gross a month, only £3,230 sits inside the band, so 3% is £96.90, not £112.50. The desk uses the band your scheme prints, not a guess." data-ko="직장 연금은 급여 전액이 아니라 구간에 해당하는 급여에 붙는 경우가 많습니다. 월 세전 £3,750 중 구간에 드는 금액은 £3,230뿐이라 3%는 £112.50이 아니라 £96.90입니다. 데스크는 추측이 아니라 제도가 적은 구간을 씁니다.">A workplace pension is often charged on a band of pay, not the whole salary. On £3,750 gross a month, only £3,230 sits inside the band, so 3% is £96.90, not £112.50. The desk uses the band your scheme prints, not a guess.</span>
+      </div>
+      <div>
+        <b>9 payslips · 1 statement</b>
+        <span data-en="Employers deduct every payday and the provider reports what arrived once a year. The desk adds the payslips inside the statement period and puts the total beside the amount the statement says was received, one line for employee money and one for employer money." data-ko="회사는 매 급여일마다 공제하고 연금 기관은 들어온 금액을 1년에 한 번 보고합니다. 데스크는 명세서 기간 안의 급여명세서를 더해 명세서에 적힌 입금액과 나란히 놓습니다. 근로자 돈과 사용자 돈을 한 줄씩 따로 봅니다.">Employers deduct every payday and the provider reports what arrived once a year. The desk adds the payslips inside the statement period and puts the total beside the amount the statement says was received, one line for employee money and one for employer money.</span>
+      </div>
+      <div>
+        <b>£310.08 → £1,446.10</b>
+        <span data-en="Small gaps compound. In the sample, £310.08 is missing today. At a 4.37% net return that becomes £1,446.10 by age 68, which is why the letter is worth sending this month rather than next year." data-ko="작은 차이도 불어납니다. 표본에서 지금 빠진 돈은 £310.08입니다. 순수익률 4.37%로 68세까지 불리면 £1,446.10이 됩니다. 편지를 내년이 아니라 이번 달에 보내야 하는 이유입니다.">Small gaps compound. In the sample, £310.08 is missing today. At a 4.37% net return that becomes £1,446.10 by age 68, which is why the letter is worth sending this month rather than next year.</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sx-film" data-sx-film style="--sx-top:58px" aria-label="How Vested Interest works">
+        <div class="sx-film__pin">
+          <div class="sx-film__copy">
+            <p class="sx-film__kicker" data-en="How Vested Interest works" data-ko="Vested Interest가 하는 일">How Vested Interest works</p>
+            <ol class="sx-film__list">
+              <li data-slide="0">
+                <span class="sx-film__no">01</span>
+                <h3 data-en="The payslip says what was taken. The rule says what should have been." data-ko="급여명세서는 뺀 돈을 적고, 규칙은 빠져야 할 돈을 정합니다.">The payslip says what was taken. The rule says what should have been.</h3>
+                <p data-en="Set the scheme once: the pay band or whole salary, the employee percent or fixed amount, and whether the employer adds a percent or matches what you pay up to a cap. Then add each payslip. Every period is checked against the rule, and the difference is named for employee money and employer money separately." data-ko="제도 규칙은 한 번만 적습니다. 급여 구간인지 전액인지, 근로자 비율인지 고정 금액인지, 사용자 부담이 급여의 비율인지 본인 부담금의 매칭인지 정합니다. 그다음 급여명세서를 한 장씩 넣습니다. 모든 급여기가 규칙과 맞는지 확인하고, 근로자 돈과 사용자 돈의 차이를 따로 적습니다.">Set the scheme once: the pay band or whole salary, the employee percent or fixed amount, and whether the employer adds a percent or matches what you pay up to a cap. Then add each payslip. Every period is checked against the rule, and the difference is named for employee money and employer money separately.</p>
+              </li>
+              <li data-slide="1">
+                <span class="sx-film__no">02</span>
+                <h3 data-en="The statement says what arrived. Add the payslips and compare." data-ko="명세서는 들어온 돈을 적습니다. 급여명세서를 더해 맞춰 봅니다.">The statement says what arrived. Add the payslips and compare.</h3>
+                <p data-en="Add the annual statement: the period, the employee and employer amounts received, the closing balance and the fees. The desk sums the payslips dated inside that period, puts the totals beside the statement, and flags what did not arrive. The tolerance is one cent per payslip, so normal rounding does not raise a false alarm." data-ko="연금 명세서를 넣습니다. 기간, 입금된 근로자·사용자 부담금, 기말 잔액, 수수료를 적습니다. 데스크는 그 기간 안의 급여명세서를 더해 합계를 명세서 옆에 놓고, 들어오지 않은 금액을 표시합니다. 허용 오차는 급여명세서 한 장당 1센트라 보통의 반올림은 경고로 잡히지 않습니다.">Add the annual statement: the period, the employee and employer amounts received, the closing balance and the fees. The desk sums the payslips dated inside that period, puts the totals beside the statement, and flags what did not arrive. The tolerance is one cent per payslip, so normal rounding does not raise a false alarm.</p>
+              </li>
+              <li data-slide="2">
+                <span class="sx-film__no">03</span>
+                <h3 data-en="One audit sheet, three letters, twelve paydays on the calendar." data-ko="감사표 한 장, 편지 세 통, 달력에 열두 급여일.">One audit sheet, three letters, twelve paydays on the calendar.</h3>
+                <p data-en="The ledger grows into a record for your whole career, with old jobs kept beside the current one. Copy the payroll, provider or escalation letter in English or Korean, print the audit sheet, save the payslips as CSV or the whole ledger as a backup, and put payday check reminders into your calendar." data-ko="원장은 경력 전체의 기록으로 쌓이고, 이전 직장도 현재 직장 옆에 남습니다. 영문 또는 국문으로 급여팀·연금 기관·감독기관 편지를 복사하고, 감사표를 인쇄하고, 급여명세서는 CSV로 원장은 백업 파일로 저장하고, 급여일 확인 알림을 달력에 넣으세요.">The ledger grows into a record for your whole career, with old jobs kept beside the current one. Copy the payroll, provider or escalation letter in English or Korean, print the audit sheet, save the payslips as CSV or the whole ledger as a backup, and put payday check reminders into your calendar.</p>
+              </li>
+            </ol>
+            <div class="sx-film__rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="sx-film__stage" aria-hidden="true">
+            <figure class="sx-film__art" data-slide="0">
+              <svg viewBox="0 0 520 420" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A payslip beside a scheme rule card">
+                <rect x="48" y="44" width="240" height="330" rx="16" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <text x="72" y="82" font-family="ui-monospace,monospace" font-size="12" fill="var(--accent)">PAYSLIP · 25 NOV 2026</text>
+                <text x="72" y="124" font-family="ui-serif,Georgia,serif" font-size="30" fill="currentColor">£3,750.00</text>
+                <path d="M72 146h192M72 176h192M72 206h192M72 236h192" stroke="currentColor" stroke-opacity=".16" stroke-width="1.5"/>
+                <text x="72" y="168" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">gross pay</text>
+                <text x="264" y="168" text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">3,750.00</text>
+                <text x="72" y="198" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">pension deducted</text>
+                <text x="264" y="198" text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="var(--accent)">77.52</text>
+                <text x="72" y="228" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">employer shown</text>
+                <text x="264" y="228" text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">77.52</text>
+                <rect x="72" y="276" width="192" height="62" rx="10" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="2"/>
+                <text x="90" y="302" font-family="ui-monospace,monospace" font-size="11" fill="var(--accent)">SHOULD BE 96.90</text>
+                <text x="90" y="322" font-family="ui-monospace,monospace" font-size="11" fill="currentColor">short 19.38 · 2.4% paid</text>
+                <rect x="318" y="88" width="154" height="248" rx="16" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="2"/>
+                <text x="340" y="124" font-family="ui-monospace,monospace" font-size="11" fill="var(--accent)">RULE</text>
+                <text x="340" y="164" font-family="ui-serif,Georgia,serif" font-size="28" fill="currentColor">3%</text>
+                <text x="340" y="190" font-family="ui-monospace,monospace" font-size="11" fill="currentColor" fill-opacity=".7">of £3,230 band</text>
+                <path d="M340 210h110" stroke="currentColor" stroke-opacity=".2" stroke-width="1.5"/>
+                <text x="340" y="238" font-family="ui-serif,Georgia,serif" font-size="28" fill="currentColor">100%</text>
+                <text x="340" y="264" font-family="ui-monospace,monospace" font-size="11" fill="currentColor" fill-opacity=".7">match up to 4%</text>
+                <path d="M288 212h24" stroke="var(--accent)" stroke-width="2.4"/>
+                <path d="M304 204l10 8-10 8" stroke="var(--accent)" stroke-width="2.4"/>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="1">
+              <svg viewBox="0 0 520 420" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A statement reconciled against payslips">
+                <rect x="46" y="42" width="240" height="336" rx="16" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <text x="70" y="80" font-family="ui-monospace,monospace" font-size="12" fill="var(--accent)">STATEMENT</text>
+                <text x="70" y="112" font-family="ui-monospace,monospace" font-size="11" fill="currentColor" fill-opacity=".65">6 APR 2026 TO 31 DEC 2026</text>
+                <text x="70" y="152" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">employee received</text>
+                <text x="266" y="152" text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">755.82</text>
+                <text x="70" y="182" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">employer received</text>
+                <text x="266" y="182" text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">658.92</text>
+                <path d="M70 204h192M70 234h192M70 264h192" stroke="currentColor" stroke-opacity=".16" stroke-width="1.5"/>
+                <text x="70" y="226" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">9 payslips deducted</text>
+                <text x="266" y="226" text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">852.72</text>
+                <text x="70" y="256" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">9 payslips employer</text>
+                <text x="266" y="256" text-anchor="end" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">755.82</text>
+                <rect x="70" y="296" width="192" height="56" rx="10" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="2"/>
+                <text x="88" y="320" font-family="ui-monospace,monospace" font-size="11" fill="var(--accent)">NOT RECEIVED</text>
+                <text x="88" y="340" font-family="ui-monospace,monospace" font-size="12" fill="currentColor">96.90 + 96.90 = 193.80</text>
+                <rect x="314" y="120" width="158" height="188" rx="16" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="2"/>
+                <text x="338" y="156" font-family="ui-monospace,monospace" font-size="11" fill="var(--accent)">GAP TODAY</text>
+                <text x="338" y="204" font-family="ui-serif,Georgia,serif" font-size="38" fill="currentColor">£310</text>
+                <text x="338" y="240" font-family="ui-monospace,monospace" font-size="11" fill="currentColor" fill-opacity=".7">payslips 116.28</text>
+                <text x="338" y="262" font-family="ui-monospace,monospace" font-size="11" fill="currentColor" fill-opacity=".7">statement 193.80</text>
+                <path d="M286 214h20" stroke="var(--accent)" stroke-width="2.4"/>
+                <path d="M298 206l10 8-10 8" stroke="var(--accent)" stroke-width="2.4"/>
+                <rect x="314" y="330" width="158" height="42" rx="999" fill="var(--accent)"/>
+                <text x="393" y="356" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#fff">SHORT £310.08</text>
+              </svg>
+            </figure>
+            <figure class="sx-film__art" data-slide="2">
+              <svg viewBox="0 0 520 420" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="An audit sheet, three letters and a calendar reminder">
+                <rect x="44" y="56" width="236" height="306" rx="16" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <text x="68" y="92" font-family="ui-monospace,monospace" font-size="11" fill="var(--accent)">AUDIT SHEET</text>
+                <path d="M68 112h188" stroke="currentColor" stroke-opacity=".22" stroke-width="1.5"/>
+                <rect x="68" y="130" width="150" height="9" rx="4.5" fill="var(--accent)" fill-opacity=".7"/>
+                <rect x="68" y="158" width="182" height="9" rx="4.5" fill="currentColor" fill-opacity=".16"/>
+                <rect x="68" y="186" width="122" height="9" rx="4.5" fill="currentColor" fill-opacity=".16"/>
+                <rect x="68" y="214" width="164" height="9" rx="4.5" fill="currentColor" fill-opacity=".16"/>
+                <rect x="68" y="242" width="96" height="9" rx="4.5" fill="var(--accent)" fill-opacity=".36"/>
+                <rect x="68" y="270" width="140" height="9" rx="4.5" fill="currentColor" fill-opacity=".16"/>
+                <rect x="306" y="46" width="158" height="184" rx="14" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <path d="M326 84h118M326 106h118M326 128h86M326 150h110M326 172h74M326 194h96" stroke="currentColor" stroke-opacity=".28" stroke-width="3"/>
+                <text x="326" y="220" font-family="ui-monospace,monospace" font-size="10" fill="var(--accent)">3 LETTERS EN / KO</text>
+                <rect x="306" y="264" width="158" height="98" rx="14" fill="var(--card,#fff)" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+                <path d="M306 292h158" stroke="currentColor" stroke-opacity=".2" stroke-width="1.5"/>
+                <path d="M306 320h158M306 342h158M352 264v98M401 264v98" stroke="currentColor" stroke-opacity=".12" stroke-width="1.5"/>
+                <rect x="362" y="299" width="28" height="14" rx="7" fill="var(--accent)"/>
+                <text x="326" y="285" font-family="ui-monospace,monospace" font-size="10" fill="var(--accent)">.ICS PAYDAYS</text>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="desk">
+    <div class="wrap">
+      <p class="kicker" data-en="The desk" data-ko="데스크">The desk</p>
+      <h2 data-en="Put in the payslips. Find what did not arrive." data-ko="급여명세서를 넣으면 들어오지 않은 돈이 보입니다.">Put in the payslips. Find what did not arrive.</h2>
+      <p class="lede" data-en="Start with the sample member, or add your own scheme. Every payslip adds a row to the ledger and every statement is kept beside it. The ledger never leaves this device." data-ko="표본 가입자로 시작하거나 내 제도를 추가하세요. 급여명세서를 넣을 때마다 원장에 한 줄이 쌓이고, 연금 명세서도 옆에 남습니다. 원장은 이 기기 밖으로 나가지 않습니다.">Start with the sample member, or add your own scheme. Every payslip adds a row to the ledger and every statement is kept beside it. The ledger never leaves this device.</p>
+
+      <div class="deskbar">
+        <button type="button" id="sampleBtn" class="btn btn--ghost" data-en="Load the sample member" data-ko="표본 가입자 불러오기">Load the sample member</button>
+        <button type="button" id="icsBtn" class="btn" data-en="Payday reminders (.ics)" data-ko="급여일 알림 (.ics)">Payday reminders (.ics)</button>
+        <button type="button" id="csvBtn" class="btn" data-en="Payslip CSV" data-ko="급여명세서 CSV">Payslip CSV</button>
+        <button type="button" id="backupBtn" class="btn" data-en="Backup JSON" data-ko="백업 JSON">Backup JSON</button>
+        <label class="filebtn"><span data-en="Restore backup" data-ko="백업 복원">Restore backup</span><input type="file" id="restoreInput" accept="application/json,.json" /></label>
+        <button type="button" id="printBtn" class="btn" data-en="Print audit sheet" data-ko="감사표 인쇄">Print audit sheet</button>
+        <button type="button" id="clearAll" class="btn btn--danger" data-en="Clear all" data-ko="모두 지우기">Clear all</button>
+      </div>
+
+      <div class="kpis" id="kpis" aria-live="polite">
+        <div class="kpi"><b id="kpiSchemes">0</b><span data-en="schemes" data-ko="연금 제도">schemes</span></div>
+        <div class="kpi"><b id="kpiPayslips">0</b><span data-en="payslips in the ledger" data-ko="원장의 급여명세서">payslips in the ledger</span></div>
+        <div class="kpi"><b id="kpiStatements">0</b><span data-en="statements checked" data-ko="대조한 연금 명세서">statements checked</span></div>
+        <div class="kpi kpi--accent"><b id="kpiMissing">£0.00</b><span data-en="missing today (this scheme)" data-ko="지금 빠진 돈 (이 제도)">missing today (this scheme)</span></div>
+      </div>
+
+      <div class="desk">
+        <div class="card card--pad-lg desk__main">
+          <div class="meterbar">
+            <div id="schemeTabs" class="tabs" role="tablist" aria-label="Schemes"></div>
+            <button type="button" id="addSchemeBtn" class="btn btn--sm" data-en="+ Add a scheme" data-ko="+ 제도 추가">+ Add a scheme</button>
+          </div>
+
+          <details id="schemeBox" class="meterbox" open>
+            <summary data-en="Scheme rules" data-ko="제도 규칙">Scheme rules</summary>
+            <div class="grid2">
+              <label class="fld"><span data-en="Scheme name" data-ko="제도 이름">Scheme name</span><input id="schemeName" type="text" maxlength="60" autocomplete="off" placeholder="Northwind Ltd Retirement Plan" /></label>
+              <label class="fld"><span data-en="Employer" data-ko="회사명">Employer</span><input id="schemeEmployer" type="text" maxlength="60" autocomplete="off" placeholder="Northwind Ltd" /></label>
+              <label class="fld"><span data-en="Pension provider" data-ko="연금 기관">Pension provider</span><input id="schemeProvider" type="text" maxlength="60" autocomplete="off" placeholder="Aviva" /></label>
+              <label class="fld"><span data-en="Currency" data-ko="통화">Currency</span><select id="schemeCurrency"></select></label>
+              <label class="fld"><span data-en="Contribution basis" data-ko="부담금 기준">Contribution basis</span><select id="schemeBasis"></select></label>
+              <label class="fld"><span data-en="Pay frequency" data-ko="급여 주기">Pay frequency</span><select id="schemeFreq"></select></label>
+              <label class="fld"><span data-en="Track from" data-ko="기록 시작일">Track from</span><input id="schemeStart" type="date" /></label>
+              <label class="fld"><span data-en="Band lower limit a year" data-ko="구간 하한 (연간)">Band lower limit a year</span><input id="schemeBandLower" type="text" inputmode="decimal" placeholder="6240" /></label>
+              <label class="fld"><span data-en="Band upper limit a year" data-ko="구간 상한 (연간)">Band upper limit a year</span><input id="schemeBandUpper" type="text" inputmode="decimal" placeholder="50270" /></label>
+              <label class="fld"><span data-en="Employee contribution %" data-ko="근로자 부담금 %">Employee contribution %</span><input id="schemeEmpRate" type="text" inputmode="decimal" placeholder="5" /></label>
+              <label class="fld"><span data-en="Fixed employee amount per pay period" data-ko="매 급여기간 고정 근로자 부담금">Fixed employee amount per pay period</span><input id="schemeEmpFixed" type="text" inputmode="decimal" placeholder="0" /></label>
+              <label class="fld"><span data-en="Employer contribution" data-ko="사용자 부담금 방식">Employer contribution</span><select id="schemeErMode"></select></label>
+              <label class="fld"><span data-en="Employer contribution %" data-ko="사용자 부담금 %">Employer contribution %</span><input id="schemeErRate" type="text" inputmode="decimal" placeholder="3" /></label>
+              <label class="fld"><span data-en="Match cap: % of pay" data-ko="매칭 상한: 급여의 %">Match cap: % of pay</span><input id="schemeErMatchCap" type="text" inputmode="decimal" placeholder="4" /></label>
+              <label class="fld"><span data-en="Match rate: % of your contribution" data-ko="매칭 비율: 본인 부담금의 %">Match rate: % of your contribution</span><input id="schemeErMatchRate" type="text" inputmode="decimal" placeholder="100" /></label>
+              <label class="fld"><span data-en="Minimum total contribution % (optional)" data-ko="합계 최소 부담금 % (선택)">Minimum total contribution % (optional)</span><input id="schemeMinTotal" type="text" inputmode="decimal" placeholder="0" /></label>
+              <label class="fld"><span data-en="Assumed return % a year" data-ko="가정 연 수익률 %">Assumed return % a year</span><input id="schemeReturn" type="text" inputmode="decimal" placeholder="5" /></label>
+              <label class="fld"><span data-en="Target fee % a year" data-ko="목표 수수료 % (연)">Target fee % a year</span><input id="schemeFeeTarget" type="text" inputmode="decimal" placeholder="0.3" /></label>
+              <label class="fld"><span data-en="Inflation % a year" data-ko="물가 상승률 % (연)">Inflation % a year</span><input id="schemeInflation" type="text" inputmode="decimal" placeholder="2.5" /></label>
+              <label class="fld"><span data-en="Current age" data-ko="현재 나이">Current age</span><input id="schemeAge" type="text" inputmode="numeric" placeholder="32" /></label>
+              <label class="fld"><span data-en="Retirement age" data-ko="은퇴 나이">Retirement age</span><input id="schemeRetireAge" type="text" inputmode="numeric" placeholder="68" /></label>
+              <label class="fld"><span data-en="Marginal tax rate % (for the cost of 1% more)" data-ko="한계세율 % (1% 더 넣을 때 실부담 계산)">Marginal tax rate % (for the cost of 1% more)</span><input id="schemeMarginalTax" type="text" inputmode="decimal" placeholder="20" /></label>
+              <label class="fld"><span data-en="Vesting of employer money" data-ko="사용자 부담금 귀속 방식">Vesting of employer money</span><select id="schemeVestMode"></select></label>
+              <label class="fld"><span data-en="Cliff after years" data-ko="절벽형 기준 연수">Cliff after years</span><input id="schemeVestCliff" type="text" inputmode="numeric" placeholder="3" /></label>
+              <label class="fld"><span data-en="Graded over years" data-ko="단계형 전체 연수">Graded over years</span><input id="schemeVestGraded" type="text" inputmode="numeric" placeholder="6" /></label>
+              <label class="fld"><span data-en="Service start date" data-ko="근속 시작일">Service start date</span><input id="schemeServiceStart" type="date" /></label>
+            </div>
+            <p class="hint" id="ruleHint"></p>
+            <div class="rowbtns">
+              <button type="button" id="saveScheme" class="btn btn--sm btn--primary" data-en="Save scheme rules" data-ko="제도 규칙 저장">Save scheme rules</button>
+              <button type="button" id="deleteScheme" class="btn btn--sm btn--ghost" data-en="Delete this scheme" data-ko="이 제도 삭제">Delete this scheme</button>
+            </div>
+          </details>
+
+          <h3 data-en="Add a payslip" data-ko="급여명세서 추가">Add a payslip</h3>
+          <div class="addread">
+            <label class="fld fld--d"><span data-en="Pay date" data-ko="급여일">Pay date</span><input id="payDate" type="date" /></label>
+            <label class="fld fld--g"><span data-en="Gross pay" data-ko="세전 급여">Gross pay</span><input id="payGross" type="text" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="3750" /></label>
+            <label class="fld fld--e"><span data-en="Employee pension deducted" data-ko="공제된 근로자 연금">Employee pension deducted</span><input id="payEmp" type="text" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="96.90" /></label>
+            <label class="fld fld--r"><span data-en="Employer contribution shown (blank if not shown)" data-ko="표시된 사용자 부담금 (없으면 비움)">Employer contribution shown (blank if not shown)</span><input id="payEr" type="text" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="96.90" /></label>
+            <label class="fld fld--n"><span data-en="Note (optional)" data-ko="메모 (선택)">Note (optional)</span><input id="payNote" type="text" maxlength="160" autocomplete="off" /></label>
+            <button type="button" id="addPayslip" class="btn btn--sm btn--primary" data-en="Add to the ledger" data-ko="원장에 추가">Add to the ledger</button>
+          </div>
+          <p id="payMsg" class="msg" role="status" aria-live="polite"></p>
+
+          <div class="tablewrap">
+            <table class="tbl" id="payTable">
+              <thead>
+                <tr>
+                  <th data-en="Pay date" data-ko="급여일">Pay date</th>
+                  <th class="opt" data-en="Gross" data-ko="세전 급여">Gross</th>
+                  <th class="opt" data-en="Pensionable" data-ko="연금 대상">Pensionable</th>
+                  <th class="opt" data-en="Employee due" data-ko="근로자 기준">Employee due</th>
+                  <th data-en="Deducted" data-ko="공제">Deducted</th>
+                  <th data-en="Diff" data-ko="차이">Diff</th>
+                  <th class="opt" data-en="Employer due" data-ko="사용자 기준">Employer due</th>
+                  <th class="opt" data-en="Shown" data-ko="표시">Shown</th>
+                  <th data-en="Diff" data-ko="차이">Diff</th>
+                  <th><span class="sr" data-en="Remove" data-ko="삭제">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody id="payRows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="payEmpty" data-en="No payslips yet. Load the sample member or add the first pay date." data-ko="아직 급여명세서가 없습니다. 표본 가입자를 불러오거나 첫 급여일을 넣어 보세요.">No payslips yet. Load the sample member or add the first pay date.</p>
+
+          <h3 data-en="Add a statement" data-ko="연금 명세서 추가">Add a statement</h3>
+          <div class="stmtform">
+            <label class="fld"><span data-en="Period start" data-ko="기간 시작">Period start</span><input id="stmtFrom" type="date" /></label>
+            <label class="fld"><span data-en="Period end" data-ko="기간 종료">Period end</span><input id="stmtTo" type="date" /></label>
+            <label class="fld"><span data-en="Employee contributions received" data-ko="입금된 근로자 부담금">Employee contributions received</span><input id="stmtEmp" type="text" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="755.82" /></label>
+            <label class="fld"><span data-en="Employer contributions received" data-ko="입금된 사용자 부담금">Employer contributions received</span><input id="stmtEr" type="text" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="658.92" /></label>
+            <label class="fld"><span data-en="Closing balance (optional)" data-ko="기말 잔액 (선택)">Closing balance (optional)</span><input id="stmtBalance" type="text" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="9180.40" /></label>
+            <label class="fld"><span data-en="Fees taken (optional)" data-ko="빠져나간 수수료 (선택)">Fees taken (optional)</span><input id="stmtFees" type="text" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="58.20" /></label>
+            <label class="fld"><span data-en="Note (optional)" data-ko="메모 (선택)">Note (optional)</span><input id="stmtNote" type="text" maxlength="160" autocomplete="off" /></label>
+            <button type="button" id="addStatement" class="btn btn--sm btn--primary" data-en="Add this statement" data-ko="이 명세서 추가">Add this statement</button>
+          </div>
+          <p id="stmtMsg" class="msg" role="status" aria-live="polite"></p>
+
+          <div class="tablewrap">
+            <table class="tbl tbl--stmt">
+              <thead>
+                <tr>
+                  <th data-en="Statement period" data-ko="명세서 기간">Statement period</th>
+                  <th data-en="Employee" data-ko="근로자">Employee</th>
+                  <th data-en="Employer" data-ko="사용자">Employer</th>
+                  <th data-en="Verdict" data-ko="판정">Verdict</th>
+                  <th><span class="sr" data-en="Remove" data-ko="삭제">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody id="stmtRows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="stmtEmpty" data-en="No statements yet. The sample member has two, one for each job." data-ko="아직 연금 명세서가 없습니다. 표본 가입자에는 직장마다 하나씩 두 장이 들어 있습니다.">No statements yet. The sample member has two, one for each job.</p>
+        </div>
+
+        <aside class="card card--pad-lg desk__side" id="side">
+          <p class="kicker" data-en="This scheme" data-ko="이 제도">This scheme</p>
+          <div id="sideBig" class="big" data-status="none">…</div>
+          <p id="sideSub" class="sub"></p>
+          <ul id="sideChecks" class="checks"></ul>
+        </aside>
+      </div>
+
+      <div class="desk2">
+        <div class="card card--pad-lg">
+          <p class="kicker" data-en="Fees, vesting and projection" data-ko="수수료, 귀속, 예상 적립액">Fees, vesting and projection</p>
+          <div id="projBig" class="big">…</div>
+          <p id="projSub" class="sub"></p>
+          <ul id="projLines" class="lines"></ul>
+        </div>
+
+        <div class="card card--pad-lg">
+          <p class="kicker" data-en="Letters" data-ko="편지">Letters</p>
+          <div class="profrow">
+            <label class="fld"><span data-en="Your name (for the letter)" data-ko="이름 (편지에 적힘)">Your name (for the letter)</span><input id="profName" type="text" maxlength="80" autocomplete="name" /></label>
+            <label class="fld"><span data-en="Member number (for the letter)" data-ko="가입자 번호 (편지에 적힘)">Member number (for the letter)</span><input id="profMember" type="text" maxlength="40" autocomplete="off" /></label>
+          </div>
+          <div class="letterbtns" role="group" aria-label="Letter">
+            <button type="button" id="letterPayroll" class="btn btn--sm" data-en="Payroll letter" data-ko="급여팀 편지">Payroll letter</button>
+            <button type="button" id="letterProvider" class="btn btn--sm" data-en="Provider letter" data-ko="연금 기관 편지">Provider letter</button>
+            <button type="button" id="letterEscalation" class="btn btn--sm" data-en="Escalation letter" data-ko="감독기관 편지">Escalation letter</button>
+          </div>
+          <pre id="letterText" class="lettertext" tabindex="0"></pre>
+          <div class="verdictbtns">
+            <button type="button" id="copyLetterBtn" class="btn btn--primary" data-en="Copy the letter" data-ko="편지 복사">Copy the letter</button>
+            <button type="button" id="dlLetterBtn" class="btn btn--ghost" data-en="Download .txt" data-ko=".txt 내려받기">Download .txt</button>
+            <button type="button" id="copySummaryBtn" class="btn btn--ghost" data-en="Copy summary" data-ko="요약 복사">Copy summary</button>
+          </div>
+          <p id="letterMsg" class="msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <p class="kicker" data-en="How the check works" data-ko="대조 방식">How the check works</p>
+      <h2 data-en="Four steps, and the arithmetic is shown." data-ko="네 단계, 계산 과정은 그대로 보입니다.">Four steps, and the arithmetic is shown.</h2>
+      <div class="steps">
+        <div class="card step" data-sx-reveal>
+          <span class="step__no">01</span>
+          <h3 data-en="Pensionable pay comes first" data-ko="먼저 연금 대상 급여를 구합니다">Pensionable pay comes first</h3>
+          <p data-en="Not every scheme charges a percentage on the whole salary. On a band, only the part between the lower and upper limit counts. On £3,750 a month with a band from £6,240 to £50,270 a year, the monthly band is £520 to £4,189.17 and the pensionable pay is £3,230." data-ko="모든 제도가 급여 전액에 비율을 붙이지는 않습니다. 구간 제도에서는 하한과 상한 사이의 금액만 셉니다. 월 £3,750에 연 £6,240에서 £50,270 구간이면 월 구간은 £520에서 £4,189.17이고 연금 대상 급여는 £3,230입니다.">Not every scheme charges a percentage on the whole salary. On a band, only the part between the lower and upper limit counts. On £3,750 a month with a band from £6,240 to £50,270 a year, the monthly band is £520 to £4,189.17 and the pensionable pay is £3,230.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:1">
+          <span class="step__no">02</span>
+          <h3 data-en="Employee money against the rule" data-ko="근로자 돈을 규칙과 맞춰 보기">Employee money against the rule</h3>
+          <p data-en="3% of £3,230 is £96.90 a month. Each payslip is checked against that figure. A deduction of £77.52 is £19.38 short; a difference of one cent is treated as rounding. The employer line is checked the same way for a percent or a match with a cap." data-ko="£3,230의 3%는 한 달에 £96.90입니다. 급여명세서마다 이 숫자와 맞춰 봅니다. £77.52가 공제됐으면 £19.38 부족하고, 1센트 차이는 반올림으로 봅니다. 사용자 부담금 줄도 비율이나 상한 있는 매칭으로 같은 방식으로 확인합니다.">3% of £3,230 is £96.90 a month. Each payslip is checked against that figure. A deduction of £77.52 is £19.38 short; a difference of one cent is treated as rounding. The employer line is checked the same way for a percent or a match with a cap.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:2">
+          <span class="step__no">03</span>
+          <h3 data-en="The statement against the payslips" data-ko="명세서를 급여명세서와 맞춰 보기">The statement against the payslips</h3>
+          <p data-en="The desk adds the payslips inside the statement period: £852.72 deducted by employees and £755.82 on employer lines, against £755.82 and £658.92 received. Both are £96.90 short, so £193.80 never arrived. The tolerance is one cent per payslip plus one cent." data-ko="데스크는 명세서 기간 안의 급여명세서를 더합니다. 근로자 공제 합계 £852.72, 사용자 부담금 합계 £755.82인데 입금액은 £755.82와 £658.92입니다. 둘 다 £96.90씩 부족해 £193.80이 들어오지 않았습니다. 허용 오차는 급여명세서 한 장당 1센트에 1센트를 더한 값입니다.">The desk adds the payslips inside the statement period: £852.72 deducted by employees and £755.82 on employer lines, against £755.82 and £658.92 received. Both are £96.90 short, so £193.80 never arrived. The tolerance is one cent per payslip plus one cent.</p>
+        </div>
+        <div class="card step" data-sx-reveal style="--sx-d:3">
+          <span class="step__no">04</span>
+          <h3 data-en="The gap, the fee and the future" data-ko="차이, 수수료, 그리고 미래">The gap, the fee and the future</h3>
+          <p data-en="£19.38 short on a deduction, £96.90 missing on an employer line and £193.80 not received make £310.08 missing today, £1,446.10 by 68 at 4.37% a year. The fee is 0.63% of the balance against a 0.30% target, which costs £21,208.55 over the years shown." data-ko="공제 부족 £19.38, 사용자 부담금 누락 £96.90, 미입금 £193.80을 더하면 지금 빠진 돈은 £310.08이고, 연 4.37%로 68세까지 불리면 £1,446.10입니다. 수수료는 잔액의 0.63%로 목표 0.30%보다 높아, 표시된 기간 동안 £21,208.55를 더 냅니다.">£19.38 short on a deduction, £96.90 missing on an employer line and £193.80 not received make £310.08 missing today, £1,446.10 by 68 at 4.37% a year. The fee is 0.63% of the balance against a 0.30% target, which costs £21,208.55 over the years shown.</p>
+        </div>
+      </div>
+
+      <div class="card card--pad-lg worked" data-sx-reveal>
+        <h3 data-en="The sample member, worked out" data-ko="표본 가입자를 계산하면">The sample member, worked out</h3>
+        <div class="tablewrap">
+          <table class="tbl tbl--worked">
+            <tbody>
+              <tr><th data-en="Scheme" data-ko="제도">Scheme</th><td>Northwind Ltd Retirement Plan · band 6,240 to 50,270 · employee 3% · employer match 100% up to 4%</td></tr>
+              <tr><th data-en="April 2026 payslip" data-ko="2026년 4월 급여명세서">April 2026 payslip</th><td>gross £3,750.00 → pensionable £3,230.00 · 3% = £96.90 · employer £96.90</td></tr>
+              <tr><th data-en="25 September 2026" data-ko="2026년 9월 25일">25 September 2026</th><td>employer line shown £0.00 · expected £96.90 · short £96.90</td></tr>
+              <tr><th data-en="25 November 2026" data-ko="2026년 11월 25일">25 November 2026</th><td>deducted £77.52 (2.4%) · expected £96.90 · short £19.38</td></tr>
+              <tr><th data-en="Payslip short total" data-ko="급여명세서 부족 합계">Payslip short total</th><td>£96.90 + £19.38 = £116.28</td></tr>
+              <tr><th data-en="Statement 6 April to 31 December" data-ko="4월 6일부터 12월 31일 명세서">Statement 6 April to 31 December</th><td>received £755.82 + £658.92 against £852.72 + £755.82 · short £193.80</td></tr>
+              <tr class="sum sum--accent"><th data-en="Missing today" data-ko="지금 빠진 돈">Missing today</th><td>£310.08 → £1,446.10 by 68</td></tr>
+              <tr><th data-en="Vested employer money" data-ko="귀속된 사용자 부담금">Vested employer money</th><td>4 completed years · 66.67% vested · £568.48 of £852.72 (unvested £284.24)</td></tr>
+              <tr><th data-en="Projected pot at 68" data-ko="68세 예상 적립액">Projected pot at 68</th><td>£246,809.55 · £101,461.86 in today's money · 4.37% net</td></tr>
+              <tr><th data-en="Fee and target" data-ko="수수료와 목표">Fee and target</th><td>0.63% against 0.30% · drag £21,208.55</td></tr>
+              <tr><th data-en="1% more a month" data-ko="매달 1% 더 넣으면">1% more a month</th><td>+£33,777.91 by 68 for £25.84 a month after 20% tax</td></tr>
+              <tr><th data-en="Unclaimed match" data-ko="받지 못한 매칭">Unclaimed match</th><td>1% of band pay = £32.30 a month, £387.60 a year, while the employee pays 3% and the cap is 4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="limits">
+    <div class="wrap">
+      <p class="kicker" data-en="The edges" data-ko="한계">The edges</p>
+      <h2 data-en="What the desk checks, and what only your employer or provider can." data-ko="데스크가 확인하는 것, 회사와 연금 기관만 알 수 있는 것.">What the desk checks, and what only your employer or provider can.</h2>
+      <div class="two">
+        <div class="card card--pad-lg" data-sx-reveal>
+          <h3 data-en="What Vested Interest does" data-ko="Vested Interest가 하는 일">What Vested Interest does</h3>
+          <ul class="list">
+            <li data-en="Keeps each job's scheme rules and every payslip on this device, and turns each payslip into pensionable pay, employee due and employer due." data-ko="직장마다의 제도 규칙과 모든 급여명세서를 이 기기에 보관하고, 급여명세서마다 연금 대상 급여, 근로자 기준액, 사용자 기준액을 계산합니다.">Keeps each job's scheme rules and every payslip on this device, and turns each payslip into pensionable pay, employee due and employer due.</li>
+            <li data-en="Sums the payslips inside each statement period and compares both employee and employer totals with what the statement says arrived." data-ko="각 명세서 기간 안의 급여명세서를 더해 근로자 합계와 사용자 합계를 명세서 입금액과 각각 대조합니다.">Sums the payslips inside each statement period and compares both employee and employer totals with what the statement says arrived.</li>
+            <li data-en="Shows vesting, fee percent against a target, lifetime fee drag, the projected pot, the value in today's money and the cost of 1% more." data-ko="귀속률, 목표 대비 수수료, 기간 동안의 수수료 부담, 예상 적립액, 오늘 돈 기준 가치, 1% 더 넣을 때의 실부담을 보여 줍니다.">Shows vesting, fee percent against a target, lifetime fee drag, the projected pot, the value in today's money and the cost of 1% more.</li>
+            <li data-en="Drafts the payroll, provider and escalation letters in English or Korean, prints an audit sheet, and exports CSV, a backup and payday reminders." data-ko="영문·국문 급여팀·연금 기관·감독기관 편지를 쓰고, 감사표를 인쇄하며, CSV, 백업, 급여일 알림을 내보냅니다.">Drafts the payroll, provider and escalation letters in English or Korean, prints an audit sheet, and exports CSV, a backup and payday reminders.</li>
+          </ul>
+        </div>
+        <div class="card card--pad-lg" data-sx-reveal style="--sx-d:1">
+          <h3 data-en="What it cannot do" data-ko="하지 않는 일">What it cannot do</h3>
+          <ul class="list">
+            <li data-en="It does not read your payslips, statement or scheme booklet. The amounts and rules are typed by you, so check them against your own papers." data-ko="급여명세서, 연금 명세서, 제도 안내서를 읽지 않습니다. 금액과 규칙은 직접 적는 것이므로 본인 서류와 확인하세요.">It does not read your payslips, statement or scheme booklet. The amounts and rules are typed by you, so check them against your own papers.</li>
+            <li data-en="It does not know your scheme's legal minimum, tax rules or annual allowance. The minimum total field is only the number you enter, and the letters are not tax or legal advice." data-ko="제도의 법정 최소치, 세법, 연간 납입 한도를 모릅니다. 합계 최소 부담금 칸은 직접 넣은 숫자일 뿐이고, 편지는 세무·법률 자문이 아닙니다.">It does not know your scheme's legal minimum, tax rules or annual allowance. The minimum total field is only the number you enter, and the letters are not tax or legal advice.</li>
+            <li data-en="Projections are arithmetic with your return and fee, not a forecast. Real funds rise and fall and fees change." data-ko="예상 적립액은 직접 넣은 수익률과 수수료로 계산한 산수일 뿐 예측이 아닙니다. 실제 펀드는 오르내리고 수수료도 바뀝니다.">Projections are arithmetic with your return and fee, not a forecast. Real funds rise and fall and fees change.</li>
+            <li data-en="It does not contact your employer, provider or regulator, does not send any letter, and promises no payment." data-ko="회사, 연금 기관, 감독기관에 연락하지 않고, 편지를 보내지 않으며, 지급을 약속하지 않습니다.">It does not contact your employer, provider or regulator, does not send any letter, and promises no payment.</li>
+            <li data-en="It is not affiliated with any employer, pension provider or regulator. Check the numbers before you send anything." data-ko="어떤 회사, 연금 기관, 감독기관과도 무관합니다. 보내기 전에 숫자를 확인하세요.">It is not affiliated with any employer, pension provider or regulator. Check the numbers before you send anything.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <p class="kicker" data-en="FAQ" data-ko="자주 묻는 질문">FAQ</p>
+      <h2 data-en="Questions before you start" data-ko="시작하기 전에">Questions before you start</h2>
+      <details>
+        <summary data-en="Does Vested Interest send my payslips or statement anywhere?" data-ko="급여명세서나 연금 명세서를 어디로 보내나요?">Does Vested Interest send my payslips or statement anywhere?</summary>
+        <p data-en="No. Every number, letter, CSV and calendar file is made inside this browser tab. The ledger is kept in this browser on your device. There is no account, no analytics, no cookie, no upload and no read of your documents. You type or paste the few numbers you want to check." data-ko="아니요. 모든 숫자, 편지, CSV, 달력 파일은 이 브라우저 탭 안에서 만들어집니다. 원장은 이 브라우저의 기기 저장소에 남습니다. 계정, 분석, 쿠키, 업로드가 없고 서류를 읽지도 않습니다. 확인할 숫자 몇 개만 직접 적거나 붙여 넣습니다.">No. Every number, letter, CSV and calendar file is made inside this browser tab. The ledger is kept in this browser on your device. There is no account, no analytics, no cookie, no upload and no read of your documents. You type or paste the few numbers you want to check.</p>
+      </details>
+      <details>
+        <summary data-en="How is my contribution worked out when my scheme uses a pay band?" data-ko="구간 제도인데 부담금은 어떻게 계산하나요?">How is my contribution worked out when my scheme uses a pay band?</summary>
+        <p data-en="A band pension charges a percentage only on the part of your pay between the lower and upper limit. With a monthly salary of 3,750 and a band from 6,240 to 50,270 a year, the monthly band runs from 520 to 4,189.17, so 3,230 of your pay is pensionable. At 3% that is 96.90." data-ko="구간 제도는 급여 중 하한과 상한 사이의 금액에만 비율을 붙입니다. 월급 3,750에 연 6,240에서 50,270 구간이면 월 구간은 520에서 4,189.17이고, 3,230만 연금 대상입니다. 3%면 96.90입니다.">A band pension charges a percentage only on the part of your pay between the lower and upper limit. With a monthly salary of 3,750 and a band from 6,240 to 50,270 a year, the monthly band runs from 520 to 4,189.17, so 3,230 of your pay is pensionable. At 3% that is 96.90.</p>
+      </details>
+      <details>
+        <summary data-en="What is the difference between a percent employer contribution and a match?" data-ko="사용자 부담금의 비율 방식과 매칭 방식은 어떻게 다른가요?">What is the difference between a percent employer contribution and a match?</summary>
+        <p data-en="A percent adds a fixed share of your pay, for example 3%. A match adds a share of what you pay, up to a cap. A 100% match up to 4% pays one pound for every pound you pay, but only on the first 4% of your pay, so paying 3% gets you 3% and leaves 1% of free employer money on the table." data-ko="비율 방식은 급여의 일정 비율을 더합니다. 예를 들어 3%입니다. 매칭 방식은 본인이 넣은 금액의 일정 비율을 상한까지 더합니다. 급여의 4%까지 100% 매칭이면 넣은 1파운드마다 1파운드를 더하지만 급여의 4%까지만입니다. 3%를 넣으면 3%만 받고 1%만큼의 회사 돈을 남기게 됩니다.">A percent adds a fixed share of your pay, for example 3%. A match adds a share of what you pay, up to a cap. A 100% match up to 4% pays one pound for every pound you pay, but only on the first 4% of your pay, so paying 3% gets you 3% and leaves 1% of free employer money on the table.</p>
+      </details>
+      <details>
+        <summary data-en="My statement is once a year but my payslips are monthly. How are they compared?" data-ko="명세서는 1년에 한 번인데 급여명세서는 매달입니다. 어떻게 대조하나요?">My statement is once a year but my payslips are monthly. How are they compared?</summary>
+        <p data-en="The desk adds the payslips dated inside the statement period, separately for employee deductions and for the employer contribution, and puts each total beside the amount the statement says was received. The tolerance is one cent per payslip plus one cent, so normal rounding does not raise a false alarm." data-ko="데스크는 명세서 기간 안의 날짜를 가진 급여명세서를 근로자 공제와 사용자 부담금으로 따로 더해, 각 합계를 명세서 입금액 옆에 놓습니다. 허용 오차는 급여명세서 한 장당 1센트에 1센트를 더한 값이라 보통의 반올림은 경고로 잡히지 않습니다.">The desk adds the payslips dated inside the statement period, separately for employee deductions and for the employer contribution, and puts each total beside the amount the statement says was received. The tolerance is one cent per payslip plus one cent, so normal rounding does not raise a false alarm.</p>
+      </details>
+      <details>
+        <summary data-en="What does the employer contribution line in a payslip mean?" data-ko="급여명세서의 사용자 부담금 줄은 무슨 뜻인가요?">What does the employer contribution line in a payslip mean?</summary>
+        <p data-en="Some payslips show the employer contribution and some do not. Leave the field blank if it is not shown; the desk then uses the expected amount from the scheme rules. If a payslip shows 0.00 where a match or percent should be, that period is flagged as short." data-ko="급여명세서에 사용자 부담금이 표시되는 경우도 있고 없는 경우도 있습니다. 표시되지 않으면 칸을 비워 두세요. 데스크는 제도 규칙에서 계산한 기준액을 씁니다. 매칭이나 비율이 있어야 하는 자리에 0.00이 적혀 있으면 그 급여기를 부족으로 표시합니다.">Some payslips show the employer contribution and some do not. Leave the field blank if it is not shown; the desk then uses the expected amount from the scheme rules. If a payslip shows 0.00 where a match or percent should be, that period is flagged as short.</p>
+      </details>
+      <details>
+        <summary data-en="How does the vesting calculation work?" data-ko="귀속률 계산은 어떻게 하나요?">How does the vesting calculation work?</summary>
+        <p data-en="Employer money may be yours only after a service period. Choose immediate, a cliff (all or nothing after the years you enter) or graded (an equal share for each completed year). The desk counts completed years to the day you pin, so a cliff from 1 January 2024 reaches three years on 1 January 2027." data-ko="사용자 부담금은 일정 근속 기간이 지나야 내 돈이 되는 경우가 있습니다. 즉시 귀속, 절벽형(정한 연수 뒤 전부 또는 전무), 단계형(완료한 해마다 같은 비율) 중에서 고릅니다. 데스크는 기준일까지 채운 연수를 세므로, 2024년 1월 1일 시작한 3년 절벽형은 2027년 1월 1일에 3년이 됩니다.">Employer money may be yours only after a service period. Choose immediate, a cliff (all or nothing after the years you enter) or graded (an equal share for each completed year). The desk counts completed years to the day you pin, so a cliff from 1 January 2024 reaches three years on 1 January 2027.</p>
+      </details>
+      <details>
+        <summary data-en="What assumptions sit behind the projection and the fee drag?" data-ko="예상 적립액과 수수료 부담에는 어떤 가정이 들어가나요?">What assumptions sit behind the projection and the fee drag?</summary>
+        <p data-en="The projection grows the latest statement balance at your return minus the fee you enter, adds the latest payslip contribution every month until your retirement age, and shows both the nominal pot and the value in today's money after inflation. The fee drag compares your fee percent against your target fee. Real funds and fees move, so treat these as arithmetic, not a forecast." data-ko="예상 적립액은 최근 명세서 잔액을 직접 넣은 수익률에서 수수료를 뺀 비율로 불리고, 최근 급여명세서의 부담금을 은퇴 나이까지 매달 더하며, 명목 적립액과 물가를 반영한 오늘 돈 기준 가치를 함께 보여 줍니다. 수수료 부담은 내 수수료 비율을 목표 수수료와 비교합니다. 실제 펀드와 수수료는 변하므로 예측이 아니라 산수로 보세요.">The projection grows the latest statement balance at your return minus the fee you enter, adds the latest payslip contribution every month until your retirement age, and shows both the nominal pot and the value in today's money after inflation. The fee drag compares your fee percent against your target fee. Real funds and fees move, so treat these as arithmetic, not a forecast.</p>
+      </details>
+      <details>
+        <summary data-en="Is this financial, tax or legal advice, and does it contact anyone?" data-ko="금융·세무·법률 자문인가요? 누군가에게 연락하나요?">Is this financial, tax or legal advice, and does it contact anyone?</summary>
+        <p data-en="No. The desk is arithmetic on numbers you type from your own payslips, statement and scheme rules. It does not read documents, does not connect to an employer or provider, does not send any letter, and is not affiliated with any employer, pension provider or regulator. Check the figures against your own papers before you send anything." data-ko="아니요. 데스크는 본인 급여명세서, 연금 명세서, 제도 규칙에서 직접 적은 숫자로 하는 산수입니다. 서류를 읽지 않고, 회사나 연금 기관에 연결하지 않으며, 편지를 보내지 않고, 어떤 회사·연금 기관·감독기관과도 무관합니다. 보내기 전에 본인 서류와 숫자를 확인하세요.">No. The desk is arithmetic on numbers you type from your own payslips, statement and scheme rules. It does not read documents, does not connect to an employer or provider, does not send any letter, and is not affiliated with any employer, pension provider or regulator. Check the figures against your own papers before you send anything.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="printSheet" aria-hidden="true"></section>
+</main>
+
+<footer class="sx-mega">
+  <div class="sx-mega__inner">
+    <div class="sx-mega__top">
+      <div>
+        <p class="sx-mega__kicker" data-en="Vested Interest" data-ko="Vested Interest">Vested Interest</p>
+        <h2 class="sx-mega__head" data-en="A ledger for every job. A statement that has to match it." data-ko="직장마다 쌓이는 원장. 그 원장과 맞아야 하는 연금 명세서.">A ledger for every job. A statement that has to match it.</h2>
+        <p class="sx-mega__pitch" data-en="One payslip a month is enough. The ledger grows into a career of evidence across jobs, and every statement you check stays beside it. Free, in the browser, nothing uploaded." data-ko="한 달에 급여명세서 한 장이면 충분합니다. 원장은 직장을 넘어 경력 전체의 증빙으로 쌓이고, 대조한 명세서도 옆에 남습니다. 무료, 브라우저 안에서, 업로드 없음.">One payslip a month is enough. The ledger grows into a career of evidence across jobs, and every statement you check stays beside it. Free, in the browser, nothing uploaded.</p>
+        <p class="sx-micro">© 2026 Halftone Studio · <a href="./privacy.html" data-en="Privacy" data-ko="개인정보">Privacy</a> · <a href="./test/run.html" data-en="Engine tests" data-ko="엔진 검사">Engine tests</a></p>
+      </div>
+      <nav class="sx-mega__cols" aria-label="Footer">
+        <div>
+          <h3 data-en="The desk" data-ko="데스크">The desk</h3>
+          <ul>
+            <li><a href="#desk" data-en="Scheme ledger" data-ko="제도 원장">Scheme ledger</a></li>
+            <li><a href="#desk" data-en="Payslip check" data-ko="급여명세서 확인">Payslip check</a></li>
+            <li><a href="#how" data-en="How it works" data-ko="작동 방식">How it works</a></li>
+            <li><a href="#faq" data-en="FAQ" data-ko="자주 묻는 질문">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Pairs with" data-ko="함께 쓰면">Pairs with</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/owed/" data-en="Owed" data-ko="Owed">Owed</a><span data-en="Pay slip against the contract, week by week" data-ko="급여명세서와 계약 조건 대조">Pay slip against the contract, week by week</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/rollover/" data-en="Rollover" data-ko="Rollover">Rollover</a><span data-en="Household meter ledger and bill audit" data-ko="가정용 계량기 원장과 청구서 검산">Household meter ledger and bill audit</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/apps/notice/" data-en="Notice" data-ko="Notice">Notice</a><span data-en="The last day notice can be given on a contract" data-ko="계약 해지 통보 마지막 날">The last day notice can be given on a contract</span></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/netto/" data-en="Netto" data-ko="Netto">Netto</a><span data-en="Korean take-home pay and tax" data-ko="한국 프리랜서 실수령·세금">Korean take-home pay and tax</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="Studio" data-ko="스튜디오">Studio</h3>
+          <ul>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/hub/" data-en="All tools" data-ko="전체 도구">All tools</a></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/store/" data-en="Halftone Studio" data-ko="Halftone Studio">Halftone Studio</a><span data-en="Workbooks and kits" data-ko="워크북과 키트">Workbooks and kits</span></li>
+            <li><a href="https://kismet43.gumroad.com/l/all-access-bundle" data-en="$49 All-Access Bundle" data-ko="$49 올액세스 번들">$49 All-Access Bundle</a></li>
+            <li><a href="https://kmisuk9999-stack.github.io/kKk/blog/" data-en="Offprint" data-ko="Offprint">Offprint</a><span data-en="Plain guides" data-ko="쉬운 가이드">Plain guides</span></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="sx-mega__word sx-mega__word--long" aria-hidden="true">Vested Interest</p>
+    <div class="sx-mega__base">
+      <p data-en="Workplace pension contribution desk. Numbers you enter, arithmetic shown. Not financial, tax or legal advice, and not affiliated with any employer, pension provider or regulator." data-ko="직장 연금 부담금 데스크. 직접 넣은 숫자로 계산 과정을 보여 줍니다. 금융·세무·법률 자문이 아니며 어떤 회사·연금 기관·감독기관과도 무관합니다.">Workplace pension contribution desk. Numbers you enter, arithmetic shown. Not financial, tax or legal advice, and not affiliated with any employer, pension provider or regulator.</p>
+      <a class="sx-mega__totop" href="#top" data-en="Back to top ↑" data-ko="맨 위로 ↑">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../shared/studio-shader.js?v=20261216"></script>
+<script src="../../shared/studio-motion.js?v=20261216"></script>
+<script src="./core.js?v=20270102a"></script>
+<script src="./app.js?v=20270102a"></script>
+</body>
+</html>

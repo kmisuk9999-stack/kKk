@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy · Vested Interest</title>
+<meta name="description" content="What Vested Interest stores, where it stores it, and what it never does: no account, no upload, no analytics, no third-party scripts. The pension contribution ledger stays on your device." />
+<link rel="canonical" href="https://kmisuk9999-stack.github.io/kKk/apps/vested-interest/privacy.html" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#f4f6f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1310" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../shared/kkk.css" />
+<link rel="stylesheet" href="./app.css?v=20270102a" />
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .doc h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 8px; }
+  .doc .sub { color: var(--ink-3); font-size: 13px; margin: 0 0 30px; }
+  .doc h2 { font-size: 1.08rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14.5px; }
+  .doc ul { padding-left: 20px; }
+  .doc li { margin-bottom: 6px; }
+  .doc .ko { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; }
+  .doc a.back { display: inline-block; margin-top: 30px; font-size: 14px; }
+  .doc code { font-family: var(--mono); font-size: 12.5px; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="kicker">Vested Interest · privacy</p>
+  <h1>Your pension ledger never leaves this device.</h1>
+  <p class="sub">Last updated 2 January 2027 · This page is the whole policy.</p>
+
+  <h2>What is stored</h2>
+  <p>One thing, on your own device: the ledger, kept in this browser under the local storage key <code>vested.v1</code>. It holds the schemes you typed (name, employer, provider, currency, contribution basis, rates, band limits, frequencies, dates, return, fee target, inflation, ages, tax rate, vesting), the payslips you entered (pay date, gross pay, employee deduction, employer contribution shown, note), the statements you entered (period, amounts received, closing balance, fees, note), your language, and the name and member number you typed for letters.</p>
+
+  <h2>Where your ledger goes</h2>
+  <p>Nowhere. Vested Interest has no upload box and no server. Every number, letter, CSV, calendar file and printed sheet is made inside this browser tab. There is no database, no cloud backup and no endpoint that accepts anything. There is no account and no sign in.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No uploads. After the page loads it makes no network requests; the letter, the audit sheet, the CSV and the .ics file are written by your own browser to your own device.</li>
+    <li>No analytics, no cookies, no advertising, no third-party scripts, no fonts loaded from another domain, no tracking pixels.</li>
+    <li>No reading of your payslips, statements, scheme booklet or any other document. There is no OCR and no PDF parser. The numbers are typed by you.</li>
+    <li>No fetching of rates, returns, fees, inflation, tax or legal minimums. The numbers you enter are the numbers used, and the minimum total field is only the value you typed.</li>
+    <li>No connection to an employer, payroll system, pension provider, bank or regulator. No letter is sent and no claim is filed for you.</li>
+    <li>No sale or sharing of data. We cannot sell what we never receive.</li>
+  </ul>
+
+  <h2>What you control</h2>
+  <ul>
+    <li>Clear all empties the schemes, payslips and statements kept in this browser.</li>
+    <li>Backup JSON saves the whole ledger to a file you choose. Restore reads a Vested Interest backup file you pick and replaces the ledger in this browser with it.</li>
+    <li>Deleting a payslip, a statement or a scheme removes it from this device. Clearing this site's data in your browser settings removes everything.</li>
+    <li>The service worker caches the page shell so the desk opens offline. It caches only code and styles, never your ledger.</li>
+    <li>Letters, CSV, .ics and the printed audit sheet are produced locally and only leave your device if you copy, download or print them yourself.</li>
+  </ul>
+
+  <h2>Outside the app</h2>
+  <p>Vested Interest is a ledger and a calculator on the numbers you type from your payslips, statements and scheme rules. It does not verify your scheme's legal minimum, tax treatment or annual allowance, does not decide whether a contribution is owed, and shows arithmetic only. It is not financial, tax or legal advice and is not affiliated with any employer, pension provider or regulator. Check every figure against your own papers before you send a letter.</p>
+
+  <div class="ko" lang="ko">
+    <h2>한국어</h2>
+    <p><strong>저장하는 것.</strong> 이 기기에만 남는 원장 하나이며, 이 브라우저의 <code>vested.v1</code> 로컬 저장소에 보관합니다. 직접 입력한 제도의 이름·회사·연금 기관·통화·부담금 기준·비율·구간 한도·급여 주기·날짜·수익률·목표 수수료·물가·나이·세율·귀속 방식, 급여명세서의 급여일·세전 급여·근로자 공제·표시된 사용자 부담금·메모, 연금 명세서의 기간·입금액·기말 잔액·수수료·메모, 언어, 편지에 적은 이름과 가입자 번호가 들어갑니다.</p>
+    <p><strong>보내는 곳.</strong> 없습니다. Vested Interest에는 업로드 칸도 서버도 없습니다. 모든 숫자, 편지, CSV, 달력 파일, 인쇄용 감사표는 이 브라우저 탭 안에서 만들어집니다. 데이터베이스, 클라우드 백업, 받는 곳이 없으며 계정도 로그인도 없습니다.</p>
+    <p><strong>하지 않는 일.</strong> 페이지를 연 뒤에는 네트워크 요청을 하지 않습니다. 분석, 쿠키, 광고, 외부 스크립트, 외부 글꼴이 없습니다. 급여명세서, 연금 명세서, 제도 안내서를 읽지 않으며 OCR과 PDF 해석 기능이 없습니다. 숫자는 직접 적습니다. 수익률, 수수료, 물가, 세율, 법정 최소치를 조회하지 않으며 직접 넣은 값만 씁니다. 회사, 급여 시스템, 연금 기관, 은행, 감독기관에 연결하지 않고 편지를 보내거나 청구를 대신 넣지 않습니다. 받지 않은 데이터를 팔 수는 없습니다.</p>
+    <p><strong>직접 정하는 것.</strong> 모두 지우기를 누르면 이 브라우저에 있는 제도, 급여명세서, 연금 명세서가 지워집니다. 백업 JSON은 원장 전체를 고른 파일로 저장하고, 백업 복원은 고른 Vested Interest 백업 파일로 이 브라우저의 원장을 바꿉니다. 급여명세서, 명세서, 제도를 삭제하면 이 기기에서 지워집니다. 브라우저 설정에서 이 사이트 데이터를 지우면 전부 사라집니다. 서비스 워커는 오프라인 실행을 위해 페이지 껍데기만 캐시하며 원장은 캐시하지 않습니다. 편지, CSV, .ics, 인쇄용 감사표는 기기 안에서 만들어지고 직접 복사·내려받기·인쇄할 때만 기기 밖으로 나갑니다.</p>
+    <p><strong>앱 밖의 한계.</strong> Vested Interest는 직접 넣은 급여명세서, 연금 명세서, 제도 규칙의 숫자로 하는 원장이자 계산기입니다. 제도의 법정 최소치, 세제, 연간 납입 한도를 확인하지 않으며 부담금이 정당한지 결정하지 않고 산수만 보여 줍니다. 금융·세무·법률 자문이 아니며 어떤 회사, 연금 기관, 감독기관과도 무관합니다. 편지를 보내기 전에 본인 서류와 모든 숫자를 확인하세요.</p>
+  </div>
+
+  <a class="back" href="./index.html">← Vested Interest</a>
+</main>
+</body>
+</html>
