@@ -124,7 +124,10 @@
       eq(r.cap.kind, "sdr", id); eq(r.cap.sdr, 1519, id);
       eq(r.damageDays, 7, id); eq(r.delayDays, 21, id); eq(r.lostAfterDays, 21, id); eq(r.sueYears, 2, id);
     });
-    eq(C.regimeById("eu-uk").ackDays, 14);
+    eq(C.regimeById("eu-uk").ackDays, null);
+    lacks(C.regimeById("eu-uk").note.en, "14 days"); lacks(C.regimeById("eu-uk").table.en, "14-day");
+    has(C.regimeById("eu-uk").note.en, "Article 3a"); has(C.regimeById("eu-uk").note.en, "national enforcement body");
+    has(C.regimeById("eu-uk").note.ko, "국가집행기관");
     eq(C.regimeById("montreal").ackDays, null);
     eq(C.regimeById("canada").feeRefund, "always");
   });
@@ -295,9 +298,9 @@
     eq(sue.dateISO, "2028-12-20"); eq(e.sueBy, "2028-12-20");
   });
 
-  t("EU domestic adds the 14-day acknowledgement and keeps the Montreal clocks", function () {
+  t("EU domestic keeps the Montreal clocks and carries no acknowledgement deadline", function () {
     var e = C.evaluate(base({ regime: "eu-uk", arrivalDate: "2026-12-20" }), TODAY);
-    eq(e.ackDays, 14); eq(e.phase, "waiting"); eq(e.primary.id, "lost-on");
+    eq(e.ackDays, null); eq(e.phase, "waiting"); eq(e.primary.id, "lost-on");
     eq(e.regime.cap.sdr, 1519);
   });
 
@@ -500,12 +503,15 @@
     has(L, "photographs of the damage or of the item");
   });
 
-  t("EU letter cites 889/2002 and the 14-day acknowledgement", function () {
+  t("EU letter cites 2027/97 as amended by 889/2002 and drops the false 14-day acknowledgement", function () {
     var inp = base({ regime: "eu-uk", arrivalDate: "2026-12-20", expenses: [{ label: "Toothpaste", cat: "hygiene", amount: 8, receipt: true }] });
     var L = C.buildClaimLetter(inp, TODAY, "en");
-    has(L, "Regulation (EC) 889/2002"); has(L, "Article 3a(3)");
+    has(L, "Regulation (EC) 2027/97"); has(L, "Regulation (EC) 889/2002"); has(L, "Article 3a"); has(L, "Article 6(2)");
+    has(L, "within 7 days of receipt"); has(L, "within 21 days");
+    lacks(L, "Article 3a(3)"); lacks(L, "within 14 days that");
     var K = C.buildClaimLetter(inp, TODAY, "ko");
-    has(K, "889/2002"); has(K, "14일");
+    has(K, "889/2002"); has(K, "제3a조"); has(K, "제6조제2항"); has(K, "7일"); has(K, "21일");
+    lacks(K, "제3a조제3항"); lacks(K, "14일 안에 접수");
   });
 
   t("Canada letter cites APPR section 23", function () {
@@ -617,7 +623,7 @@
     eq(C.RULES_CHECKED, "December 2026");
     eq(C.SDR_CAP, 1519); eq(C.US_CAP, 4700);
     eq(C.DAMAGE_DAYS, 7); eq(C.DELAY_DAYS, 21); eq(C.LOST_AFTER_DAYS, 21);
-    eq(C.SUE_YEARS, 2); eq(C.EU_ACK_DAYS, 14);
+    eq(C.SUE_YEARS, 2); eq(C.EU_ACK_DAYS, undefined);
   });
 
   /* ---------- report ---------- */

@@ -290,7 +290,7 @@
 
     /* 1. the rule that applies */
     var ruleHint = "";
-    if (e.ackDays) ruleHint = L("EU carriers must acknowledge a written complaint within 14 days (EC 889/2002 Art. 3a(3)).", "EU 항공사는 서면 청구를 받은 날부터 14일 안에 접수를 알려야 합니다(EC 889/2002 제3a조제3항).");
+    if (e.regime.id === "eu-uk") ruleHint = L("A higher limit is possible by declaring the bag's value at check-in and paying a supplementary fee (EC 889/2002 Art. 3a); the Annex notice sets 7 days for damage and 21 days for delay in writing.", "체크인 때 가방 가치를 신고하고 추가 요금을 내면 한도를 높일 수 있습니다(EC 889/2002 제3a조). 부속 공지는 서면 이의를 파손 7일, 지연 21일로 정합니다.");
     rows.push(checkRow("pass", L("Rule that applies", "적용되는 규칙"), e.regime.name[state.lang] + " · " + e.event[state.lang === "ko" ? "longKo" : "longEn"], ruleHint));
 
     /* 2. written claim deadline */

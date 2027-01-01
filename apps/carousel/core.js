@@ -28,7 +28,6 @@
   var DELAY_DAYS = 21;           /* Art. 31(2): delay in writing, from delivery */
   var LOST_AFTER_DAYS = 21;      /* a bag still missing after 21 days is treated as lost */
   var SUE_YEARS = 2;             /* Art. 35: two years from arrival */
-  var EU_ACK_DAYS = 14;          /* EC 889/2002 Art. 3a(3): acknowledge a complaint */
   var VALUE_FLOOR = 0.10;        /* a used thing is never written down below 10 percent */
   var DEP_RATES = [10, 20, 30];
   var MAX_EXPENSES = 40;
@@ -59,13 +58,13 @@
       name: { en: "Domestic flight in the EU or UK, EC 889/2002", ko: "EU·영국 국내선, EC 889/2002" },
       cap: { kind: "sdr", sdr: SDR_CAP },
       damageDays: DAMAGE_DAYS, delayDays: DELAY_DAYS, lostAfterDays: LOST_AFTER_DAYS,
-      sueYears: SUE_YEARS, ackDays: EU_ACK_DAYS, feeRefund: "claim",
-      table: { en: "1,519 SDR plus a 14-day acknowledgement", ko: "1,519 SDR + 14일 접수 통지" },
+      sueYears: SUE_YEARS, ackDays: null, feeRefund: "claim",
+      table: { en: "1,519 SDR; higher by special declaration at check-in", ko: "1,519 SDR, 체크인 때 특별 신고로 올릴 수 있음" },
       note: {
-        en: "Regulation (EC) 889/2002 applies Articles 19, 22 and 31 of the Montreal Convention to carriage by EU carriers inside one state, and the UK keeps the same rules. A carrier must tell you within 14 days of receiving your complaint that it has been received and is being assessed. Airline baggage desks in the EU also answer through national enforcement bodies.",
-        ko: "규정 (EC) 889/2002는 EU 항공사의 한 국가 내 운송에도 몬트리올 협약 제19조·제22조·제31조를 적용하고, 영국도 같은 규칙을 유지합니다. 항공사는 청구를 받은 날부터 14일 안에 접수했고 검토 중이라는 사실을 알려야 합니다. EU 각국의 국가집행기관(NEB)에도 도움을 요청할 수 있습니다."
+        en: "Regulation (EC) 2027/97, as amended by Regulation (EC) 889/2002, extends the Montreal Convention to carriage by EU air carriers inside one Member State, and the UK keeps the same rules. The cap is 1,519 SDR per passenger. Under Article 3a a passenger may declare a special interest in delivery at check-in and pay a supplementary fee to raise it, and Article 6(2) requires the carrier to point this out at check-in. The Annex notice sets 7 days to complain in writing about damage and 21 days for delay, counted from the date the bag was placed at your disposal, and 2 years for court. A stalled claim can go to the national enforcement body (NEB) of the Member State or to the European Consumer Centre.",
+        ko: "규정 (EC) 2027/97(규정 (EC) 889/2002로 개정)은 EU 항공사의 한 회원국 내 운송에도 몬트리올 협약을 적용하고, 영국도 같은 규칙을 유지합니다. 배상 한도는 승객 1인당 1,519 SDR입니다. 제3a조에 따라 체크인 때 수하물의 특별 가치 신고를 하고 추가 요금을 내면 한도를 높일 수 있고, 제6조제2항은 항공사가 체크인 때 그 사실을 안내하도록 정합니다. 같은 규정 부속 공지는 가방을 인도받은 날부터 파손은 7일, 지연은 21일 안에 서면으로 이의를 내고, 소송은 2년 안에 제기하도록 정합니다. 처리가 막힌 청구는 그 회원국의 국가집행기관(NEB)이나 유럽소비자센터에 도움을 요청할 수 있습니다."
       },
-      source: "Regulation (EC) No 889/2002 Arts. 1, 3a; Montreal Convention Arts. 19, 22, 31; UK retained the same rules"
+      source: "Regulation (EC) No 2027/97 as amended by Regulation (EC) No 889/2002, Arts. 1, 3(1), 3a, 6(2) and Annex notice (7 days, 21 days, 2 years); Montreal Convention Arts. 19, 22, 31, 35; UK retained the same rules"
     },
     {
       id: "canada",
@@ -561,7 +560,7 @@
       if (regime.id === "montreal") {
         L.push("이 여정은 몬트리올 협약이 적용되는 국제 운송입니다. 협약 제17조제2항, 제19조, 제22조제2항에 따라 운송인은 위탁 수하물의 파손·분실·인도 지연으로 생긴 손해를 승객 1인당 1,519 SDR 한도로 배상할 책임이 있습니다.");
       } else if (regime.id === "eu-uk") {
-        L.push("이 항공편은 EU(또는 영국) 역내 운송으로, 규정 (EC) 889/2002가 몬트리올 협약 제19조·제22조·제31조를 적용합니다. 배상 한도는 승객 1인당 1,519 SDR이고, 같은 규정 제3a조제3항에 따라 항공사는 이 청구를 받은 날부터 14일 안에 접수 사실과 검토 중임을 알려야 합니다.");
+        L.push("이 항공편은 EU(또는 영국) 역내 운송입니다. 규정 (EC) 2027/97(규정 (EC) 889/2002로 개정) 제1조와 제3조제1항에 따라 몬트리올 협약의 모든 조항이 적용되므로, 배상 한도는 승객 1인당 1,519 SDR입니다. 같은 규정 제3a조에 따라 체크인 때 특별 가치 신고를 하고 추가 요금을 내면 한도를 높일 수 있고, 제6조제2항에 따라 항공사는 체크인 때 그 사실을 안내해야 합니다. 같은 규정 부속 공지에 따라 파손은 가방을 인도받은 날부터 7일, 지연은 인도일부터 21일 안에 서면으로 이의를 내고, 소송은 도착일부터 2년 안에 제기할 수 있습니다.");
       } else if (regime.id === "canada") {
         L.push("이 항공편은 캐나다 국내선입니다. 항공여객보호규정(SOR/2019-150) 제23조에 따라 항공사는 분실·손상 수하물에 대해 몬트리올 협약과 같은 기준(승객 1인당 1,519 SDR)으로 배상하고, 그 수하물에 낸 요금도 환급해야 합니다.");
       } else if (regime.id === "us") {
@@ -573,7 +572,7 @@
       if (regime.id === "montreal") {
         L.push("This journey is international carriage governed by the Montreal Convention. Under Articles 17(2), 19 and 22(2) of the Convention the carrier is liable for damage caused by the loss, damage or delay of checked baggage, up to 1,519 Special Drawing Rights per passenger.");
       } else if (regime.id === "eu-uk") {
-        L.push("This was carriage within the EU (or the UK). Regulation (EC) 889/2002 applies Articles 19, 22 and 31 of the Montreal Convention to it, with the same limit of 1,519 Special Drawing Rights per passenger. Under Article 3a(3) of that Regulation you must tell me within 14 days that you have received this complaint and are assessing it.");
+        L.push("This was carriage within the EU (or the UK). Regulation (EC) 2027/97, as amended by Regulation (EC) 889/2002, applies all provisions of the Montreal Convention to it, with a limit of 1,519 Special Drawing Rights per passenger. Under Article 3a you may raise the limit by making a special declaration of interest in delivery at check-in and paying a supplementary fee, and Article 6(2) requires you to point this out at check-in. The Annex notice requires a written complaint about damage within 7 days of receipt and about delay within 21 days of the date the baggage was placed at my disposal, and allows an action in court within two years of arrival.");
       } else if (regime.id === "canada") {
         L.push("This was a domestic flight in Canada. Section 23 of the Air Passenger Protection Regulations (SOR/2019-150) requires you to compensate lost or damaged baggage on the Montreal Convention terms, 1,519 Special Drawing Rights per passenger, and to refund the fees paid for that baggage.");
       } else if (regime.id === "us") {
@@ -665,7 +664,7 @@
       }
       lines.push("");
       lines.push("이 서신을 받은 날부터 14일 안에 " + fmtMoney(c.total, cur) + "를 지급해 주시고, 위 연락처로 서면 회신해 주시기 바랍니다.");
-      if (e.regime.id === "eu-uk") lines.push("규정 (EC) 889/2002 제3a조제3항에 따라 이 청구를 받은 날부터 14일 안에 접수 사실과 검토 중임을 알려 주시기 바랍니다.");
+      if (e.regime.id === "eu-uk") lines.push("규정 (EC) 2027/97(규정 (EC) 889/2002로 개정) 부속 공지에 따라 파손은 가방을 인도받은 날부터 7일, 지연은 인도일부터 21일 안에 서면으로 이의를 내고, 소송은 도착일부터 2년 안에 제기할 수 있습니다. 같은 규정 제3a조에 따라 체크인 때 특별 가치 신고를 하고 추가 요금을 내면 배상 한도를 높일 수 있습니다.");
       lines.push("");
       lines.push(name);
       lines.push(contact);
@@ -723,7 +722,7 @@
       }
       lines.push("");
       lines.push("I ask you to pay " + fmtMoney(c.total, cur) + " within 14 days of this letter and to reply in writing to the contact above.");
-      if (e.regime.id === "eu-uk") lines.push("Under Article 3a(3) of Regulation (EC) 889/2002 I ask you to confirm within 14 days that this complaint has been received and is being assessed.");
+      if (e.regime.id === "eu-uk") lines.push("Under the Annex notice to Regulation (EC) 2027/97 as amended by Regulation (EC) 889/2002, a written complaint about damage is due within 7 days of receipt and about delay within 21 days of the date the baggage was placed at my disposal, and an action in court within two years of arrival. Article 3a of that Regulation lets a passenger raise the limit by a special declaration of interest in delivery at check-in and a supplementary fee.");
       if ((e.effectiveEvent === "delayed" && e.phase === "returned") && e.primary && e.primary.state !== "passed") {
         lines.push("Under Article 31(2) of the Montreal Convention a written complaint about delay must reach the carrier within 21 days of the date the baggage was placed at my disposal; this letter is sent within that period.");
       }
@@ -874,7 +873,7 @@
   return {
     RULES_CHECKED: RULES_CHECKED, SDR_CAP: SDR_CAP, US_CAP: US_CAP,
     DAMAGE_DAYS: DAMAGE_DAYS, DELAY_DAYS: DELAY_DAYS, LOST_AFTER_DAYS: LOST_AFTER_DAYS,
-    SUE_YEARS: SUE_YEARS, EU_ACK_DAYS: EU_ACK_DAYS, VALUE_FLOOR: VALUE_FLOOR, DEP_RATES: DEP_RATES,
+    SUE_YEARS: SUE_YEARS, VALUE_FLOOR: VALUE_FLOOR, DEP_RATES: DEP_RATES,
     MAX_EXPENSES: MAX_EXPENSES, MAX_CONTENTS: MAX_CONTENTS,
     REGIMES: REGIMES, EVENTS: EVENTS, EXPENSE_CATS: EXPENSE_CATS, CURRENCIES: CURRENCIES,
     regimeById: regimeById, eventById: eventById, catById: catById,
